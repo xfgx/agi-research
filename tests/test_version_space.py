@@ -63,3 +63,52 @@ def test_structured_library_rejects_composition():
     library = SkillLibrary()
     library.learn_structured("5 * 5", "5*5", "25")
     assert library.lookup_structured("5 * 5 then halve it") is None
+
+
+def test_structured_learning_uses_calculator_observation_for_paraphrases():
+    from agent import Agent
+    from skills import SkillLibrary
+
+    class WordedCalculator:
+        def generate(self, instructions, messages):
+            if any(
+                m["role"] == "user" and m["content"].startswith("OBSERVATION:")
+                for m in messages
+            ):
+                return "FINAL: 44"
+            return 'ACTION: calculator {"expression": "4*11"}'
+
+    library = SkillLibrary()
+    agent = Agent(
+        model=WordedCalculator(),
+        use_critic=True,
+        skills=library,
+        use_structured_skills=True,
+    )
+    first = agent.run("compute 4 times 11")
+    second = agent.run("compute 4 times 11")
+    assert first.answer == "44" and first.from_skill is False
+    assert second.answer == "44" and second.from_skill is True
+
+
+def test_structured_learning_rejects_wrong_final_after_calculator():
+    from agent import Agent
+    from skills import SkillLibrary
+
+    class WrongFinal:
+        def generate(self, instructions, messages):
+            if any(
+                m["role"] == "user" and m["content"].startswith("OBSERVATION:")
+                for m in messages
+            ):
+                return "FINAL: 45"
+            return 'ACTION: calculator {"expression": "4*11"}'
+
+    library = SkillLibrary()
+    Agent(
+        model=WrongFinal(),
+        use_critic=False,
+        skills=library,
+        use_structured_skills=True,
+    ).run("compute 4 times 11")
+    assert library.lookup_structured("compute 4 times 11") is None

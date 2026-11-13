@@ -24,6 +24,32 @@ _ACTION = re.compile(r"ACTION:\s*([a-zA-Z0-9_]+)\s*(\{.*\})?\s*$", re.DOTALL)
 _FINAL = re.compile(r"FINAL:\s*(.*)$", re.DOTALL)
 
 
+def _verified_calculator_expression(trace: "Trace") -> str | None:
+    """Return a calculator expression only when its tool result verifies the answer.
+
+    A Critic may be inapplicable to a paraphrased task even though the
+    calculator tool produced a trustworthy observation. Conversely, a model
+    can emit a wrong FINAL after a correct tool call. Learning must therefore
+    compare the final answer with the calculator observation instead of using
+    Critic applicability as a proxy.
+    """
+    if trace.answer is None:
+        return None
+    answer = trace.answer.strip()
+    for step in trace.steps:
+        if step.get("type") != "action" or step.get("tool") != "calculator":
+            continue
+        expression = step.get("args", {}).get("expression")
+        observation = step.get("observation")
+        if (
+            isinstance(expression, str)
+            and isinstance(observation, str)
+            and observation.strip() == answer
+        ):
+            return expression
+    return None
+
+
 @dataclass
 class Trace:
     steps: list[dict] = field(default_factory=list)
@@ -88,17 +114,18 @@ class Agent:
             verified = (not self.use_critic) or trace.critic_applicable
             if verified:
                 if self.use_structured_skills:
-                    expression = next((
-                        step.get("args", {}).get("expression")
-                        for step in trace.steps
-                        if step.get("type") == "action"
-                        and step.get("tool") == "calculator"
-                        and isinstance(step.get("args", {}).get("expression"), str)
-                    ), None)
+                    expression = _verified_calculator_expression(trace)
                     if expression is not None:
                         self.skills.learn_structured(task, expression, trace.answer)
                 else:
                     self.skills.learn(task, trace.answer)
+            elif self.use_structured_skills:
+                # A paraphrased task may not be covered by the independent
+                # Critic. The calculator observation is still a sufficient
+                # local proof, provided the final answer matches it exactly.
+                expression = _verified_calculator_expression(trace)
+                if expression is not None:
+                    self.skills.learn_structured(task, expression, trace.answer)
         return trace
 
     def _loop(self, task: str) -> Trace:
