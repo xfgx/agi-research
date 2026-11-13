@@ -43,3 +43,23 @@ def test_aliased_prefix_abstains_before_identifying_trace():
     result = gate.predict("17 * 23")
     assert result.value is None
     assert result.reason == "surviving hypotheses disagree"
+
+
+def test_agent_can_opt_into_structured_skill_admission():
+    from agent import Agent
+    from model_port import MockModel
+    from skills import SkillLibrary
+    library = SkillLibrary()
+    agent = Agent(model=MockModel(), use_critic=True, skills=library,
+                  use_structured_skills=True)
+    first = agent.run("5 * 5")
+    second = agent.run("5 * 5")
+    assert first.answer == "25" and first.from_skill is False
+    assert second.answer == "25" and second.from_skill is True
+
+
+def test_structured_library_rejects_composition():
+    from skills import SkillLibrary
+    library = SkillLibrary()
+    library.learn_structured("5 * 5", "5*5", "25")
+    assert library.lookup_structured("5 * 5 then halve it") is None

@@ -56,11 +56,13 @@ class Agent:
     max_steps: int = 4
     use_critic: bool = False  # Stage 1: independent self-evaluation + recovery
     skills: Optional[SkillLibrary] = None  # Stage 3: reuse verified solutions
+    use_structured_skills: bool = False  # Stage 4: opt-in structural admission
 
     def run(self, task: str) -> Trace:
         # Stage 3: reuse a cached, previously-verified answer if we have one.
         if self.skills is not None:
-            cached = self.skills.lookup(task)
+            cached = (self.skills.lookup_structured(task)
+                      if self.use_structured_skills else self.skills.lookup(task))
             if cached is not None:
                 trace = Trace(answer=cached, from_skill=True)
                 trace.steps.append({"type": "skill-hit", "answer": cached})
@@ -85,7 +87,18 @@ class Agent:
         if self.skills is not None and trace.answer is not None:
             verified = (not self.use_critic) or trace.critic_applicable
             if verified:
-                self.skills.learn(task, trace.answer)
+                if self.use_structured_skills:
+                    expression = next((
+                        step.get("args", {}).get("expression")
+                        for step in trace.steps
+                        if step.get("type") == "action"
+                        and step.get("tool") == "calculator"
+                        and isinstance(step.get("args", {}).get("expression"), str)
+                    ), None)
+                    if expression is not None:
+                        self.skills.learn_structured(task, expression, trace.answer)
+                else:
+                    self.skills.learn(task, trace.answer)
         return trace
 
     def _loop(self, task: str) -> Trace:
