@@ -1,0 +1,4 @@
+{"id": "calc-1", "task": "What is 2 + 2*3?", "expect": "8", "match": "exact"}
+{"id": "calc-2", "task": "Compute 144 / 12.", "expect": "12", "match": "exact"}
+{"id": "calc-3", "task": "Evaluate 7 * 8 - 6.", "expect": "50", "match": "exact"}
+{"id": "qa-1", "task": "What is the capital of France?", "expect": "Paris", "match": "contains"}
