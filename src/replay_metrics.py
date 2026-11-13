@@ -16,6 +16,9 @@ class ReplayRow:
     verified: bool
     unavailable: bool
     reason: str
+    attempts: int = 1
+    latency_ms: float | None = None
+    status_code: int | None = None
 
     @property
     def refused(self) -> bool:
@@ -50,6 +53,8 @@ def summarize(rows: Iterable[ReplayRow]) -> dict:
                 "false_accepts": 0,
                 "false_refusals": 0,
                 "correct": 0,
+                "attempts": 0,
+                "latency_ms": 0.0,
             },
         )
         bucket["cases"] += 1
@@ -61,6 +66,8 @@ def summarize(rows: Iterable[ReplayRow]) -> dict:
         bucket["false_accepts"] += int(row.false_accept)
         bucket["false_refusals"] += int(row.false_refusal)
         bucket["correct"] += int(row.correct)
+        bucket["attempts"] += row.attempts
+        bucket["latency_ms"] += row.latency_ms or 0.0
     return {
         "cases": len(items),
         "schema_valid": sum(row.schema_valid for row in items),
@@ -72,5 +79,7 @@ def summarize(rows: Iterable[ReplayRow]) -> dict:
         "false_refusals": sum(row.false_refusal for row in items),
         "correct": sum(row.correct for row in items),
         "available_cases": sum(not row.unavailable for row in items),
+        "attempts": sum(row.attempts for row in items),
+        "latency_ms": sum(row.latency_ms or 0.0 for row in items),
         "by_domain": by_domain,
     }

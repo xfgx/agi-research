@@ -57,4 +57,6 @@ token cost, and separate `schema_valid`, `executed`, `verified`, and
 The repository's `replay_metrics.py` adds the remaining policy counters:
 `refused`, `false_accepts`, `false_refusals`, and per-domain breakdowns.
 Unavailable cases are excluded from correctness rather than being counted as
-safe refusals.
+safe refusals. `bounded_retry.py` retries only transient statuses with an
+explicit maximum and records attempts, status, and latency fields for the
+caller to attach to each row.
