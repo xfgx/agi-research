@@ -73,6 +73,13 @@ class PriorBudgetLibrary:
             program = "unknown"
         return TaskInfo(operator, values, residue, program, truth)
 
+    def _known_operator(self, operator: str | None) -> bool:
+        if operator == "*":
+            return "*" in self.lexicon or "times" in self.lexicon or "multiply" in self.lexicon or "multiplied" in self.lexicon
+        if operator == "+":
+            return "+" in self.lexicon or "plus" in self.lexicon or "add" in self.lexicon
+        return False
+
     def observe(self, task: str) -> None:
         info = self._parse(task)
         if info.operator == "*" and info.program == "p0*p1":
@@ -89,7 +96,7 @@ class PriorBudgetLibrary:
         if len(self.evidence) < self.min_support:
             self.abstentions += 1
             return None, "insufficient support"
-        if info.operator != "*":
+        if not self._known_operator(info.operator) or info.operator != "*":
             self.abstentions += 1
             return None, "operator not in learned domain"
         if self.residue_aware and not set(info.residue) <= self.benign_residue:
