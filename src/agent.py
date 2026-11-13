@@ -1,15 +1,14 @@
 """
-Stage 0 agent loop: Controller + one-step tool use, with the Safety gate.
+Agent loop: Controller + one-step tool use (Stage 0), with an optional Critic
+(Stage 1) that independently verifies and recovers the answer.
 
 Protocol (the model emits exactly one of these per turn):
     ACTION: <tool_name> <json-args>
     FINAL: <answer>
 
 The Controller parses the model output, routes ACTIONs through the SafetyGate
-to the tool, feeds the OBSERVATION back, and stops at FINAL or max_steps.
-
-This is deliberately small — the measurable baseline that later stages
-(memory, planner/critic, learning) must beat.
+to the tool, feeds the OBSERVATION back, and stops at FINAL or max_steps. When
+use_critic is set, the Critic re-checks the final answer and may correct it.
 """
 from __future__ import annotations
 
@@ -20,6 +19,7 @@ from dataclasses import dataclass, field
 from model_port import ModelPort, Message
 from safety import SafetyGate
 from tools import Tool, DEFAULT_TOOLS
+from critic import critique
 
 _ACTION = re.compile(r"ACTION:\s*([a-zA-Z0-9_]+)\s*(\{.*\})?\s*$", re.DOTALL)
 _FINAL = re.compile(r"FINAL:\s*(.*)$", re.DOTALL)
@@ -29,6 +29,9 @@ _FINAL = re.compile(r"FINAL:\s*(.*)$", re.DOTALL)
 class Trace:
     steps: list[dict] = field(default_factory=list)
     answer: str | None = None
+    # Stage 1 bookkeeping: did the Critic change the answer?
+    critic_applicable: bool = False
+    critic_corrected: bool = False
 
 
 def _instructions(tools: dict[str, Tool]) -> str:
@@ -50,8 +53,25 @@ class Agent:
     tools: dict[str, Tool] = field(default_factory=lambda: dict(DEFAULT_TOOLS))
     gate: SafetyGate = field(default_factory=SafetyGate)
     max_steps: int = 4
+    use_critic: bool = False  # Stage 1: independent self-evaluation + recovery
 
     def run(self, task: str) -> Trace:
+        trace = self._loop(task)
+        if self.use_critic:
+            verdict = critique(task, trace.answer)
+            trace.critic_applicable = verdict.applicable
+            if verdict.applicable and not verdict.agreed:
+                trace.critic_corrected = True
+                trace.steps.append({
+                    "type": "critic",
+                    "note": verdict.note,
+                    "from": trace.answer,
+                    "to": verdict.corrected,
+                })
+                trace.answer = verdict.corrected
+        return trace
+
+    def _loop(self, task: str) -> Trace:
         instructions = _instructions(self.tools)
         messages: list[Message] = [{"role": "user", "content": task}]
         trace = Trace()

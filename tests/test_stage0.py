@@ -1,4 +1,4 @@
-"""Offline tests for the Stage 0 harness (no network, no API key)."""
+"""Offline tests for the Stage 0 + Stage 1 harness (no network, no API key)."""
 import os
 import sys
 
@@ -39,6 +39,24 @@ def test_non_sensitive_passes():
     gate = SafetyGate()
     d = gate.check(DEFAULT_TOOLS["calculator"], {"expression": "1+1"})
     assert d.allowed is True
+
+
+# --- Stage 1: Critic -------------------------------------------------------
+
+def test_critic_recovers_wrong_arithmetic():
+    from model_port import FlakyMockModel
+    base = Agent(model=FlakyMockModel(), use_critic=False).run("What is 2 + 2*3?")
+    crit = Agent(model=FlakyMockModel(), use_critic=True).run("What is 2 + 2*3?")
+    assert base.answer != "8"
+    assert crit.answer == "8"
+    assert crit.critic_corrected is True
+
+
+def test_critic_not_applicable_on_qa():
+    crit = Agent(model=MockModel(), use_critic=True).run("What is the capital of France?")
+    assert crit.answer == "Paris"
+    assert crit.critic_applicable is False
+    assert crit.critic_corrected is False
 
 
 if __name__ == "__main__":
