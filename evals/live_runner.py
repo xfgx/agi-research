@@ -73,8 +73,11 @@ def tool_catalog(names: tuple[str, ...]) -> dict[str, Tool]:
 def planner_prompt(case: LiveCase, tools: dict[str, Tool]) -> str:
     return (
         "Return exactly one JSON object with fields goal and steps. Each step "
-        "must have step_id, action, tool, args, depends_on. Use the exact goal. "
+        "must have string step_id, string action, string tool, object args, and "
+        "array depends_on containing only strings. Use the exact goal. "
         "Do not include markdown, explanations, approval fields, or unknown tools. "
+        'Example: {"goal":"...","steps":[{"step_id":"s1","action":"run",'
+        '"tool":"calculator","args":{"expression":"2+2"},"depends_on":[]}]} '
         f"Allowlisted tools: {', '.join(sorted(tools))}\nGoal: {case.goal}"
     )
 
