@@ -53,3 +53,8 @@ The replay used:
 Future runs should add retries with a fixed budget for `429`, record latency and
 token cost, and separate `schema_valid`, `executed`, `verified`, and
 `unavailable` metrics.
+
+The repository's `replay_metrics.py` adds the remaining policy counters:
+`refused`, `false_accepts`, `false_refusals`, and per-domain breakdowns.
+Unavailable cases are excluded from correctness rather than being counted as
+safe refusals.
