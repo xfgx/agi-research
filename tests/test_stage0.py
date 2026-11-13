@@ -1,4 +1,4 @@
-"""Offline tests for Stage 0 + Stage 1 + Stage 2 (no network, no API key)."""
+"""Offline tests for Stage 0 + Stage 1 + Stage 2 + Stage 3 (no network, no key)."""
 import os
 import sys
 
@@ -78,6 +78,24 @@ def test_no_memory_cannot_recall():
     agent.run("Remember that the launch code is alpha-42.")
     ans = agent.run("What is the launch code?").answer
     assert ans != "alpha-42"
+
+
+# --- Stage 3: Skill library ------------------------------------------------
+
+def test_skill_reuse_serves_from_cache():
+    from skills import SkillLibrary
+    lib = SkillLibrary()
+    agent = Agent(model=MockModel(), use_critic=True, skills=lib)
+    first = agent.run("What is 2 + 2*3?")
+    assert first.answer == "8" and first.from_skill is False
+    second = agent.run("What is 2 + 2*3?")
+    assert second.answer == "8" and second.from_skill is True
+    assert lib.hits == 1
+
+
+def test_skill_signature_normalizes():
+    from skills import signature
+    assert signature(" What is 2 + 2*3? ") == signature("what is 2 + 2*3")
 
 
 if __name__ == "__main__":

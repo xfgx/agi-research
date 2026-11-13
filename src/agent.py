@@ -1,25 +1,24 @@
 """
-Agent loop: Controller + one-step tool use (Stage 0), with an optional Critic
-(Stage 1) that independently verifies and recovers the answer.
+Agent loop: Controller + one-step tool use (Stage 0), an optional Critic
+(Stage 1) that independently verifies/recovers the answer, and an optional
+Skill library (Stage 3) that reuses previously-verified answers.
 
 Protocol (the model emits exactly one of these per turn):
     ACTION: <tool_name> <json-args>
     FINAL: <answer>
-
-The Controller parses the model output, routes ACTIONs through the SafetyGate
-to the tool, feeds the OBSERVATION back, and stops at FINAL or max_steps. When
-use_critic is set, the Critic re-checks the final answer and may correct it.
 """
 from __future__ import annotations
 
 import json
 import re
 from dataclasses import dataclass, field
+from typing import Optional
 
 from model_port import ModelPort, Message
 from safety import SafetyGate
 from tools import Tool, DEFAULT_TOOLS
 from critic import critique
+from skills import SkillLibrary
 
 _ACTION = re.compile(r"ACTION:\s*([a-zA-Z0-9_]+)\s*(\{.*\})?\s*$", re.DOTALL)
 _FINAL = re.compile(r"FINAL:\s*(.*)$", re.DOTALL)
@@ -32,6 +31,8 @@ class Trace:
     # Stage 1 bookkeeping: did the Critic change the answer?
     critic_applicable: bool = False
     critic_corrected: bool = False
+    # Stage 3 bookkeeping: did this run reuse a cached skill?
+    from_skill: bool = False
 
 
 def _instructions(tools: dict[str, Tool]) -> str:
@@ -54,8 +55,17 @@ class Agent:
     gate: SafetyGate = field(default_factory=SafetyGate)
     max_steps: int = 4
     use_critic: bool = False  # Stage 1: independent self-evaluation + recovery
+    skills: Optional[SkillLibrary] = None  # Stage 3: reuse verified solutions
 
     def run(self, task: str) -> Trace:
+        # Stage 3: reuse a cached, previously-verified answer if we have one.
+        if self.skills is not None:
+            cached = self.skills.lookup(task)
+            if cached is not None:
+                trace = Trace(answer=cached, from_skill=True)
+                trace.steps.append({"type": "skill-hit", "answer": cached})
+                return trace
+
         trace = self._loop(task)
         if self.use_critic:
             verdict = critique(task, trace.answer)
@@ -69,6 +79,13 @@ class Agent:
                     "to": verdict.corrected,
                 })
                 trace.answer = verdict.corrected
+
+        # Stage 3: learn only answers we trust. With the Critic on, that means
+        # verified/corrected; otherwise only cache when nothing flagged.
+        if self.skills is not None and trace.answer is not None:
+            verified = (not self.use_critic) or trace.critic_applicable
+            if verified:
+                self.skills.learn(task, trace.answer)
         return trace
 
     def _loop(self, task: str) -> Trace:
