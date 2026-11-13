@@ -61,3 +61,11 @@ def test_unknown_coverage_policy_fails_at_construction():
         assert "unknown coverage policy" in str(exc)
     else:
         raise AssertionError("unknown coverage policy was accepted")
+
+
+def test_fractional_division_does_not_crash_or_truncate():
+    gate = StructuredSkillGate()
+    gate.observe("5 / 2", "5/2", "2.5")
+    value, reason = gate.predict("10 / 4")
+    assert value == 2.5
+    assert reason == "observed program structure"

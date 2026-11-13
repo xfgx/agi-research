@@ -7,8 +7,10 @@ Unknown language remains an abstention.
 from __future__ import annotations
 
 import ast
+import math
 import re
 from dataclasses import dataclass
+from numbers import Real
 
 _NUMBER = re.compile(r"(?<![A-Za-z])-?\d+")
 
@@ -95,7 +97,7 @@ def expression_program(expression: str) -> Expr | None:
     return convert(tree)
 
 
-def evaluate(program: Expr, values: tuple[int, ...]) -> int | None:
+def evaluate(program: Expr, values: tuple[int, ...]) -> int | float | None:
     if program.kind == "var":
         return values[program.value] if program.value is not None and program.value < len(values) else None
     if program.kind == "const":
@@ -109,7 +111,7 @@ def evaluate(program: Expr, values: tuple[int, ...]) -> int | None:
     if program.kind == "add": return a + b
     if program.kind == "sub": return a - b
     if program.kind == "mul": return a * b
-    if program.kind == "div": return None if b == 0 else a // b
+    if program.kind == "div": return None if b == 0 else a / b
     if program.kind == "pow": return a ** b
     if program.kind == "mod": return None if b == 0 else a % b
     return None
@@ -131,12 +133,13 @@ class StructuredSkillGate:
         if self.coverage_bounds is None:
             self.coverage_bounds = {}
 
-    def observe(self, task: str, expression: str, answer: int | str) -> None:
+    def observe(self, task: str, expression: str, answer: int | float | str) -> None:
         parsed_task = task_program(task)
         learned = expression_program(expression)
         if parsed_task is None or learned is None:
             return
-        if evaluate(learned, parsed_task[1]) != int(answer):
+        expected = _parse_number(answer)
+        if expected is None or evaluate(learned, parsed_task[1]) != expected:
             return
         self.programs.add(learned)
         previous = self.coverage_bounds.get(learned)
@@ -172,3 +175,23 @@ class StructuredSkillGate:
             self.abstentions += 1
             return None, "program evaluation failed"
         return value, "observed program structure"
+
+
+def _parse_number(value: int | float | str) -> int | float | None:
+    """Parse calculator output without truncating fractional results."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, Real):
+        number = value
+    else:
+        text = str(value).strip()
+        try:
+            number = int(text)
+        except ValueError:
+            try:
+                number = float(text)
+            except ValueError:
+                return None
+    if isinstance(number, float) and not math.isfinite(number):
+        return None
+    return number
