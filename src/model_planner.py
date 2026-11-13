@@ -53,12 +53,15 @@ class ModelPlanner:
                 _SCHEMA + "\nAllowlisted tools: " + ", ".join(sorted(self.tools)),
                 [{"role": "user", "content": goal}],
             )
-            payload = _json_object(raw)
-            graph = self._parse(goal, payload)
-            return graph
+            return self.parse_proposal(goal, raw)
         except (ValueError, TypeError, json.JSONDecodeError, TaskGraphError) as exc:
             self.last_error = str(exc)
             return None
+
+    def parse_proposal(self, goal: str, raw: str) -> TaskGraph:
+        """Parse a model proposal using the same strict rules as `propose`."""
+        payload = _json_object(raw)
+        return self._parse(goal, payload)
 
     def _parse(self, requested_goal: str, payload: Any) -> TaskGraph:
         if not isinstance(payload, dict):
