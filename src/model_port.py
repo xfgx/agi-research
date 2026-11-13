@@ -5,11 +5,6 @@ one provider.
 - AdaptionModel   -> real Adaption Responses API (reads ADAPTION_API_KEY from env)
 - MockModel       -> deterministic, offline; follows the ReAct text protocol
 - FlakyMockModel  -> deliberately wrong on arithmetic, to measure Critic recovery
-
-The agent speaks a tiny text protocol (see agent.py): the model emits either
-    ACTION: <tool> <json-args>
-or
-    FINAL: <answer>
 """
 from __future__ import annotations
 
@@ -53,7 +48,12 @@ class AdaptionModel:
 
 @dataclass
 class MockModel:
-    """Deterministic offline stand-in that follows the ReAct protocol."""
+    """Deterministic offline stand-in that follows the ReAct protocol.
+
+    Recognizes arithmetic (-> calculator), remember/recall phrasings
+    (-> memory tools), and a canned QA fact. Enough to exercise the agent loop,
+    safety gate, memory, and eval harness without a network.
+    """
     _arith = re.compile(r"-?\d+(?:\.\d+)?(?:\s*[-+*/]\s*-?\d+(?:\.\d+)?)+")
 
     def generate(self, instructions: str, messages: list[Message]) -> str:
@@ -67,6 +67,16 @@ class MockModel:
         )
         if obs is not None:
             return "FINAL: " + obs[len("OBSERVATION:"):].strip()
+
+        # Stage 2: remember / recall patterns.
+        rem = re.search(r"remember that (.+?) is (.+?)\.?$", last_user, re.I)
+        if rem:
+            return 'ACTION: remember {"key": "%s", "value": "%s"}' % (
+                rem.group(1).strip(), rem.group(2).strip().rstrip("."))
+        ask = re.search(r"what is (.+?)\?+$", last_user, re.I)
+        if ask and "capital of france" not in last_user.lower() \
+                and not self._arith.search(last_user):
+            return 'ACTION: recall {"key": "%s"}' % ask.group(1).strip()
 
         m = self._arith.search(last_user.replace("\u00d7", "*").replace("\u00f7", "/"))
         if m:
@@ -89,14 +99,9 @@ class FlakyMockModel:
         m = MockModel._arith.search(last_user.replace("\u00d7", "*").replace("\u00f7", "/"))
         if m:
             import ast as _ast
-            try:
-                val = _ast.literal_eval(m.group(0).replace(" ", "")) if False else None
-            except Exception:
-                val = None
-            # independent simple eval for the wrong-by-one simulation
+            import operator as _op
             try:
                 node = _ast.parse(m.group(0).replace(" ", ""), mode="eval")
-                import operator as _op
                 ops = {_ast.Add: _op.add, _ast.Sub: _op.sub, _ast.Mult: _op.mul,
                        _ast.Div: _op.truediv}
                 def ev(n):

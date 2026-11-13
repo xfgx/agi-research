@@ -1,4 +1,4 @@
-"""Offline tests for the Stage 0 + Stage 1 harness (no network, no API key)."""
+"""Offline tests for Stage 0 + Stage 1 + Stage 2 (no network, no API key)."""
 import os
 import sys
 
@@ -57,6 +57,27 @@ def test_critic_not_applicable_on_qa():
     assert crit.answer == "Paris"
     assert crit.critic_applicable is False
     assert crit.critic_corrected is False
+
+
+# --- Stage 2: Memory -------------------------------------------------------
+
+def test_memory_enables_cross_turn_recall():
+    from memory import Memory
+    from tools import calculator, make_memory_tools
+    mem = Memory()
+    tools = {"calculator": calculator, **make_memory_tools(mem)}
+    agent = Agent(model=MockModel(), tools=tools)
+    agent.run("Remember that the launch code is alpha-42.")
+    ans = agent.run("What is the launch code?").answer
+    assert ans == "alpha-42", ans
+
+
+def test_no_memory_cannot_recall():
+    from tools import calculator
+    agent = Agent(model=MockModel(), tools={"calculator": calculator})
+    agent.run("Remember that the launch code is alpha-42.")
+    ans = agent.run("What is the launch code?").answer
+    assert ans != "alpha-42"
 
 
 if __name__ == "__main__":

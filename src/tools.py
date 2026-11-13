@@ -1,9 +1,9 @@
 """
-Tools / actuators for Stage 0.
+Tools / actuators.
 
 Each tool declares whether it is `sensitive` (externally effective / irreversible).
 Sensitive tools must pass the Safety layer's approval gate before running
-(see safety.py). The calculator is pure and non-sensitive.
+(see safety.py). The calculator and memory tools are non-sensitive.
 """
 from __future__ import annotations
 
@@ -68,3 +68,37 @@ write_note = Tool(
 
 
 DEFAULT_TOOLS = {t.name: t for t in (calculator, write_note)}
+
+
+def make_memory_tools(memory):
+    """Build remember/recall tools backed by a shared Memory instance.
+
+    `remember` is non-sensitive here (writes to the agent's own scratch memory,
+    not an external system). Set sensitive=True if memory is externally visible.
+    """
+    def _remember(args: dict) -> str:
+        key = str(args.get("key", "")).strip()
+        value = str(args.get("value", "")).strip()
+        if not key:
+            return "error: missing key"
+        memory.remember(key, value)
+        return f"remembered: {key} = {value}"
+
+    def _recall(args: dict) -> str:
+        key = str(args.get("key", "")).strip()
+        val = memory.recall(key)
+        return val if val is not None else "unknown"
+
+    remember = Tool(
+        name="remember",
+        description='Store a fact. Args: {"key": "...", "value": "..."}',
+        run=_remember,
+        sensitive=False,
+    )
+    recall = Tool(
+        name="recall",
+        description='Retrieve a stored fact. Args: {"key": "..."}',
+        run=_recall,
+        sensitive=False,
+    )
+    return {remember.name: remember, recall.name: recall}
