@@ -1,0 +1,2 @@
+adaption>=0.1.0        # Adaption SDK (see https://docs.adaptionlabs.ai/)
+python-dotenv>=1.0.0
