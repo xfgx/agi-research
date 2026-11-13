@@ -117,13 +117,19 @@ def evaluate(program: Expr, values: tuple[int, ...]) -> int | None:
 
 @dataclass
 class StructuredSkillGate:
+    policy: str = "structure_only"
     programs: set[Expr] = None
     observations: int = 0
     abstentions: int = 0
+    coverage_bounds: dict[Expr, tuple[tuple[int, int], ...]] = None
 
     def __post_init__(self):
+        if self.policy not in {"structure_only", "structure_plus_range"}:
+            raise ValueError(f"unknown coverage policy: {self.policy}")
         if self.programs is None:
             self.programs = set()
+        if self.coverage_bounds is None:
+            self.coverage_bounds = {}
 
     def observe(self, task: str, expression: str, answer: int | str) -> None:
         parsed_task = task_program(task)
@@ -133,6 +139,15 @@ class StructuredSkillGate:
         if evaluate(learned, parsed_task[1]) != int(answer):
             return
         self.programs.add(learned)
+        previous = self.coverage_bounds.get(learned)
+        current = tuple((value, value) for value in parsed_task[1])
+        if previous is None:
+            self.coverage_bounds[learned] = current
+        else:
+            self.coverage_bounds[learned] = tuple(
+                (min(old[0], new[0]), max(old[1], new[1]))
+                for old, new in zip(previous, current)
+            )
         self.observations += 1
 
     def predict(self, task: str) -> tuple[int | None, str]:
@@ -144,6 +159,14 @@ class StructuredSkillGate:
         if program not in self.programs:
             self.abstentions += 1
             return None, "program structure not observed"
+        if self.policy == "structure_plus_range":
+            bounds = self.coverage_bounds.get(program)
+            if bounds is None or any(
+                value < low or value > high
+                for value, (low, high) in zip(values, bounds)
+            ):
+                self.abstentions += 1
+                return None, "numeric coverage outside observed range"
         value = evaluate(program, values)
         if value is None:
             self.abstentions += 1

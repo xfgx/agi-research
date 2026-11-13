@@ -41,3 +41,23 @@ def test_expression_binding_is_positional_for_equal_literals():
 
 def test_unknown_language_abstains():
     assert task_program("calculate 17 by 23") is None
+
+
+def test_range_policy_abstains_outside_observed_numeric_domain():
+    gate = StructuredSkillGate(policy="structure_plus_range")
+    gate.observe("5 * 5", "5*5", 25)
+    gate.observe("9 * 9", "9*9", 81)
+    gate.observe("3 * 7", "3*7", 21)
+    assert gate.predict("7 * 8")[0] == 56
+    value, reason = gate.predict("17 * 23")
+    assert value is None
+    assert reason == "numeric coverage outside observed range"
+
+
+def test_unknown_coverage_policy_fails_at_construction():
+    try:
+        StructuredSkillGate(policy="permissive_guessing")
+    except ValueError as exc:
+        assert "unknown coverage policy" in str(exc)
+    else:
+        raise AssertionError("unknown coverage policy was accepted")

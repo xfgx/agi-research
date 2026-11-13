@@ -25,6 +25,21 @@ The narrow IR represents expressions as trees:
 A skill is reused only when the candidate tree is structurally equal to a tree
 observed in a verified execution trace. Unknown language is an abstention.
 
+The gate exposes an explicit numeric coverage policy:
+
+- `structure_only` (the default) reuses a verified structure for new operand
+  values. This is the high-coverage mode and assumes the declared arithmetic
+  operator has the intended semantics.
+- `structure_plus_range` additionally requires every positional operand to be
+  inside the min/max range observed for that learned program. This is a
+  fail-closed mode for experiments where numeric extrapolation is not yet
+  justified.
+
+The range policy is deliberately not enabled by default: it prevents
+`17 * 23` after training only on small examples, even when ordinary
+multiplication is the intended hypothesis. The choice must therefore be
+measured and recorded rather than hidden inside the parser.
+
 ## Safety invariant
 
 > Same operator and same numbers do not imply same program. Reuse requires
