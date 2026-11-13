@@ -101,11 +101,16 @@ class PlanVerifier:
         by_id = {result.step_id: result for result in results}
         if len(by_id) != len(results):
             return Verification(False, "duplicate step result")
+        expected_ids = {step.step_id for step in graph.steps}
+        if set(by_id) != expected_ids:
+            extra = sorted(set(by_id) - expected_ids)
+            missing = sorted(expected_ids - set(by_id))
+            if extra:
+                return Verification(False, f"unexpected step result: {extra[0]}")
+            return Verification(False, f"missing result: {missing[0]}")
         for step_id in graph.topological_order():
             step = graph.step(step_id)
             result = by_id.get(step_id)
-            if result is None:
-                return Verification(False, f"missing result: {step_id}")
             if not result.ok:
                 return Verification(False, f"step failed: {step_id}")
             if step.sensitive and not result.approved:

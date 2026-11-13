@@ -84,3 +84,19 @@ def test_world_model_abstains_on_unknown_and_conflict():
     assert model.predict("search", {"q": "other"}).output is None
     model.observe("search", {"q": "refund"}, "doc-2", verified=True)
     assert model.predict("search", {"q": "refund"}).output is None
+
+
+def test_verifier_rejects_results_for_unplanned_steps():
+    plan = TaskGraph(
+        goal="one step",
+        steps=(TaskStep("planned", "planned"),),
+    )
+    verification = PlanVerifier().verify(
+        plan,
+        (
+            StepResult("planned", True, "ok"),
+            StepResult("injected", True, "untrusted"),
+        ),
+    )
+    assert verification.accepted is False
+    assert "unexpected" in verification.reason
