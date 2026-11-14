@@ -58,7 +58,7 @@ def detect_operator(text: str) -> str | None:
     return None
 
 
-def _apply(hypothesis: Hypothesis, values: list[int]) -> int | None:
+def apply_hypothesis(hypothesis: Hypothesis, values: list[int]) -> int | None:
     if len(values) != len(hypothesis.slots):
         return None
     left, right = (values[index] for index in hypothesis.slots)
@@ -73,6 +73,12 @@ def _apply(hypothesis: Hypothesis, values: list[int]) -> int | None:
     if hypothesis.operator == "%":
         return None if right == 0 else left % right
     return None
+
+
+# Keep the old private name for callers written before the public helper was
+# added.  The active-evidence module uses the public name so that probe
+# selection does not need to duplicate arithmetic semantics.
+_apply = apply_hypothesis
 
 
 def _binary_hypotheses(operator: str) -> set[Hypothesis]:
