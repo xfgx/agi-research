@@ -48,3 +48,27 @@ are deterministic. It does not prove planning quality, grounding, autonomy, or
 AGI. The next meaningful step is a bounded model-backed run through this same
 path, with real tool traces, explicit cost/latency accounting, and held-out
 verification rather than a separate live benchmark.
+
+## Bounded live verification
+
+The same vertical path was then exercised against `stack:deepseek-v4-flash-1`
+through the Adaption Responses API. The first text-only attempt used two calls
+and both proposals were rejected by the strict planner schema. That was a
+transport/schema failure, not a successful task.
+
+The transport was changed to a native `submit_plan` function call with a strict
+JSON schema. A second bounded run used two calls:
+
+- API calls: `2`;
+- completed and accepted episodes: `2/2`;
+- second-call verified-context hits: `1`;
+- verified episodes: `2`;
+- unavailable calls: `0`;
+- reported cost: approximately `$0.00005389`;
+- last-call latency: approximately `918 ms`;
+- raw responses and credentials: not persisted.
+
+This is a smoke-sized live result, not a claim of planning competence or AGI.
+It demonstrates that the model-backed proposal path can enter the same
+planner → tool → verifier → episodic/semantic-memory path as the offline
+runtime.
