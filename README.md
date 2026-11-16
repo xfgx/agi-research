@@ -43,6 +43,10 @@ safe continuation across turns.
 - Phase 0 starts a separate environment-first line: `src/world.py` provides a
   persistent relational world whose agent-facing contract exposes consequences
   but no reward, query, reset, or hidden state. See `docs/phase0-world.md`.
+- Phase 1 adds a public-history forward model with 24-step held-out forecasts,
+  persistence baseline, and shuffled-history ablation. It is accepted only
+  when its relative log-loss beats both baselines. See
+  `docs/phase1-forward-model.md`.
 - `scripts/run_agent.py` — CLI entry point using Adaption as the policy model.
 - `src/agent.py` — lower-level model/tool loop and compatibility layer.
 - `src/agent_runtime.py` — world/policy runtime with deterministic transition checks.
