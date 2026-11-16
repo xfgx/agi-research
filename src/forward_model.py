@@ -171,6 +171,58 @@ class HistoryForwardModel:
         return tuple(predictions)
 
 
+class SmoothedHistoryBaseline(HistoryForwardModel):
+    """A shrinkage baseline with context-frequency interpolation.
+
+    The model estimates a smoothed public-history distribution, then shrinks
+    sparse context cells toward the action-only distribution.  This is a
+    stronger non-belief baseline than a fixed fallback and must be measured
+    before crediting a latent-state model for gains.
+    """
+
+    def __init__(
+        self, *, smoothing: float = 0.25, interpolation_strength: float = 4.0
+    ) -> None:
+        super().__init__(smoothing=smoothing)
+        if interpolation_strength <= 0:
+            raise ValueError("interpolation_strength must be positive")
+        self.interpolation_strength = interpolation_strength
+
+    def predict_distribution(
+        self, previous_token: Token, action: Action
+    ) -> Distribution:
+        if not self._fitted:
+            raise RuntimeError("model is not fitted")
+        action_key = action_token(action)
+        context_counts = self._conditional.get((previous_token, action_key))
+        action_counts = self._by_action.get(action_key)
+        if not action_counts:
+            action_counts = self._global
+
+        vocabulary_size = len(self._vocabulary)
+
+        def smoothed(counts: Counter[Token]) -> Distribution:
+            total = sum(counts.values()) + self.smoothing * vocabulary_size
+            return {
+                token: (counts.get(token, 0) + self.smoothing) / total
+                for token in self._vocabulary
+            }
+
+        action_distribution = smoothed(action_counts)
+        if not context_counts:
+            return action_distribution
+        context_distribution = smoothed(context_counts)
+        count = sum(context_counts.values())
+        context_weight = count / (count + self.interpolation_strength)
+        return {
+            token: (
+                context_weight * context_distribution[token]
+                + (1.0 - context_weight) * action_distribution[token]
+            )
+            for token in self._vocabulary
+        }
+
+
 class PersistenceBaseline:
     """Predict the last public observation token at every future step."""
 

@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from forward_model import (
     HistoryForwardModel,
     PersistenceBaseline,
+    SmoothedHistoryBaseline,
     collect_phase1_data,
     evaluate_forecaster,
     observation_token,
@@ -33,6 +34,15 @@ def test_persistence_baseline_has_the_same_forecast_contract():
     metrics = evaluate_forecaster(persistence, test, horizon=24)
     assert metrics.horizon == 24
     assert metrics.transitions == 48
+
+
+def test_smoothed_history_baseline_has_normalized_predictions():
+    train, test = collect_phase1_data(train_count=8, test_count=2, steps=32)
+    model = SmoothedHistoryBaseline().fit(train)
+    history = test[0].observations[:8]
+    predictions = model.forecast(history, test[0].actions[8:32])
+    assert len(predictions) == 24
+    assert all(abs(sum(dist.values()) - 1.0) < 1e-9 for dist in predictions)
 
 
 def test_phase1_criterion_compares_both_ablations():

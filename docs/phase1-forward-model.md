@@ -181,6 +181,64 @@ transition branches without feeding the model's own predicted observation
 back as if it were real evidence. This keeps the filter distinct from the
 history model's autoregressive rollout.
 
+## Commit B: smoothed-history baseline
+
+Before introducing a learned belief state, the comparison adds a
+frequency-adaptive shrinkage baseline. Each history/action cell receives
+Dirichlet smoothing and is interpolated toward the action-only distribution
+with weight
+
+```text
+cell_count / (cell_count + interpolation_strength)
+```
+
+The run uses the same 32-seed finite prior, 32 training episodes, and 16 test
+episodes per world. Teacher-forced train/test NLL and test recursive NLL are:
+
+| world | raw history train | raw history test | smoothed train | smoothed test | smoothed recursive |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| relational | 1.0340 | 1.3308 | 0.9214 | 1.0400 | 1.0647 |
+| numeric dynamics | 2.3796 | 3.0042 | 2.4941 | 2.8156 | 3.2307 |
+| protocol | 0.5047 | 0.5694 | 0.5184 | 0.5578 | 0.7572 |
+
+Shrinkage improves held-out performance over raw history in every world and
+reduces the relational overconfidence failure, but it does not solve the
+problem: relational smoothed history remains worse than action-only
+teacher-forced (`1.0400` vs `0.9333`), and all three smoothed recursive scores
+remain far above the Bayes-filter ceiling. Any later belief-model gain must be
+measured against this baseline, not only against action-only.
+
+## Commit B2: prior scaling and out-of-prior trap
+
+The finite-prior ceiling was then stress-tested. The teacher-forced Bayes
+filter NLL as the declared prior grows was:
+
+| world | prior 32 | prior 256 | prior 2048 |
+| --- | ---: | ---: | ---: |
+| relational | 0.2680 | 0.3819 | 0.4171 |
+| numeric dynamics | 1.0094 | 0.9716 | 0.9533 |
+| protocol | 0.0852 | 0.1058 | 0.1080 |
+
+This is not a monotone universal law: numeric approaches its state ceiling as
+the prior expands, while relational and protocol become less certain. The
+32-state result must therefore not be generalized to the full world.
+
+The explicit out-of-prior test used eight starts outside the declared
+32-state prior, with four warmup transitions and eight scored transitions:
+
+| world | detected prior miss | mean confidence before stop | mean scored NLL |
+| --- | ---: | ---: | ---: |
+| relational | 87.5% | 0.7810 | 4.3567 |
+| numeric dynamics | 37.5% | 0.5956 | 1.5774 |
+| protocol | 0% | **0.9375** | 0.1263 |
+
+The protocol result is the important negative finding: the filter can remain
+high-confidence without detecting that the initial state is outside its
+declared prior. This is an analogue of the earlier out-of-grammar trap. The
+finite-prior ceiling is therefore a conditional diagnostic, not an
+open-world guarantee; a learned belief model must include uncertainty or
+novelty/OOD handling rather than treating a closed posterior as truth.
+
 ## Data-collection diagnostic
 
 The negative random-trace result does not by itself distinguish a weak model
