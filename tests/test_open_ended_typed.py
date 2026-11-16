@@ -53,6 +53,17 @@ def test_typed_composition_can_use_nodes_not_in_old_operation_registry():
     assert evaluate(body, (-3, 2, -5)) == (3, 5)
 
 
+def test_model_can_introduce_parameters_without_a_new_registry_entry():
+    body = {
+        "op": "map_each",
+        "fn": "clamp",
+        "lo": -2,
+        "hi": 3,
+        "arg": {"op": "input"},
+    }
+    assert evaluate(body, (-9, -1, 2, 8)) == (-2, -1, 2, 3)
+
+
 def test_ungranted_effect_is_rejected_before_execution():
     body = {"op": "input"}
     runtime = OpenEndedTypedRuntime()

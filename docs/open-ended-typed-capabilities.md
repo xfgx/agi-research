@@ -67,7 +67,12 @@ network connections, creates processes, or invokes a model-supplied callable.
 The kernel is intentionally small so that a later extension can add one
 typed primitive at a time and test its resource and semantic contract.
 
-`evals/live_qwen_open_ended_typed.py` runs five bounded calls to
+This iteration adds parameterized elementwise kernels: `add_const`,
+`mul_const`, and bounded `clamp`. A capability can therefore introduce a new
+constant or composition at runtime without requiring a new registry entry or
+a new Python function.
+
+`evals/live_qwen_open_ended_typed.py` runs eight bounded calls to
 `stack:qwen3-5-397b-1`. Qwen submits a new name, a typed body, and bounded
 test inputs. The acceptance decision is local and the API key/raw responses
 are not saved.
@@ -89,6 +94,14 @@ Three proposals were rejected by the local typed parser. This is a measured
 40% admission rate, not a capability claim; the rejections are useful
 evidence that the current proposal interface still needs a better schema
 prompt or a more ergonomic typed representation.
+
+The parameterized-kernel follow-up used eight fresh bounded Qwen calls. It
+admitted **2/8** proposals: one `clamp` capability and one pairwise
+capability. The other six proposals were rejected by the local typed
+admission path. The negative result matters: adding expressive kernels did not
+by itself make the model reliably emit valid typed programs. The next
+improvement should target proposal representation and feedback, not silently
+weaken the checker.
 
 For manual QA:
 
@@ -175,11 +188,11 @@ The interpreter is the safety boundary, not the intelligence claim.
 </details>
 
 <details>
-<summary>5. What does the 2/5 live result establish?</summary>
+<summary>5. What does the 2/8 parameterized-kernel result establish?</summary>
 
 A. AGI has been created.  
 B. A bounded Qwen proposal path produced two locally verified typed
-   capabilities in five calls. **Correct.**  
+   capabilities in eight calls. **Correct.**  
 C. The grammar is no longer limited in every sense.
 
 The result demonstrates a working experiment and exposes remaining proposal

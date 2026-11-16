@@ -29,6 +29,7 @@ PURE_KERNELS = frozenset(
     {
         "input",
         "unary_seq",
+        "map_each",
         "pairwise",
         "map_pair",
         "filter",
@@ -98,7 +99,7 @@ def _node_count(node: dict[str, Any], depth: int = 0) -> int:
     if op == "input":
         if set(node) != {"op"}:
             raise CapabilityError("input node has unexpected fields")
-    elif op in {"unary_seq", "pairwise", "filter", "take"}:
+    elif op in {"unary_seq", "map_each", "pairwise", "filter", "take"}:
         if not isinstance(node.get("arg"), dict):
             raise CapabilityError(f"{op} requires arg")
         children = [node["arg"]]
@@ -118,6 +119,22 @@ def _node_count(node: dict[str, Any], depth: int = 0) -> int:
         "negate_each",
     }:
         raise CapabilityError("unsupported unary sequence kernel")
+    if op == "map_each":
+        fn = node.get("fn")
+        if fn not in {"add_const", "mul_const", "clamp"}:
+            raise CapabilityError("unsupported elementwise kernel")
+        if fn in {"add_const", "mul_const"} and (
+            not isinstance(node.get("value"), int) or abs(node["value"]) > 256
+        ):
+            raise CapabilityError("elementwise constant exceeds bound")
+        if fn == "clamp" and (
+            not isinstance(node.get("lo"), int)
+            or not isinstance(node.get("hi"), int)
+            or node["lo"] > node["hi"]
+            or abs(node["lo"]) > 256
+            or abs(node["hi"]) > 256
+        ):
+            raise CapabilityError("invalid clamp bounds")
     if op == "map_pair" and node.get("fn") not in {"add", "sub", "min", "max"}:
         raise CapabilityError("unsupported pair kernel")
     if op == "filter" and node.get("predicate") not in {"nonnegative", "positive", "even"}:
@@ -129,6 +146,8 @@ def _node_count(node: dict[str, Any], depth: int = 0) -> int:
     if op != "input" and frozenset(node) not in {
         frozenset({"op", "arg"}),
         frozenset({"op", "fn", "arg"}),
+        frozenset({"op", "fn", "value", "arg"}),
+        frozenset({"op", "fn", "lo", "hi", "arg"}),
         frozenset({"op", "predicate", "arg"}),
         frozenset({"op", "count", "arg"}),
         frozenset({"op", "left", "right"}),
@@ -154,7 +173,7 @@ def infer_type(node: dict[str, Any]) -> str:
             raise CapabilityError("concat requires seq<int> inputs")
         return SEQ_INT
     child_type = infer_type(node["arg"])
-    if op in {"unary_seq", "filter", "take"}:
+    if op in {"unary_seq", "map_each", "filter", "take"}:
         if child_type != SEQ_INT:
             raise CapabilityError(f"{op} requires seq<int>")
         return SEQ_INT
@@ -214,6 +233,18 @@ def evaluate(node: dict[str, Any], values: Iterable[int], *, max_items: int = 25
                 return tuple(abs(item) for item in sequence)
             if fn == "negate_each":
                 return tuple(-item for item in sequence)
+        if op == "map_each":
+            sequence = _seq(child)
+            fn = current["fn"]
+            if fn == "add_const":
+                return tuple(item + current["value"] for item in sequence)
+            if fn == "mul_const":
+                return tuple(item * current["value"] for item in sequence)
+            if fn == "clamp":
+                return tuple(
+                    max(current["lo"], min(current["hi"], item))
+                    for item in sequence
+                )
         if op == "pairwise":
             sequence = _seq(child)
             return tuple(zip(sequence, sequence[1:]))

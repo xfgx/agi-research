@@ -25,6 +25,8 @@ ENDPOINT = "https://api.prod.adaptionlabs.ai/api/v1/responses"
 MODEL = "stack:qwen3-5-397b-1"
 KERNEL_DOC = (
     "Typed pure kernels: input; unary_seq(fn=sort|reverse|unique|abs_each|negate_each,arg); "
+    "map_each(fn=add_const|mul_const,value=int,arg) or "
+    "map_each(fn=clamp,lo=int,hi=int,arg); "
     "pairwise(arg); map_pair(fn=add|sub|min|max,arg); "
     "filter(predicate=nonnegative|positive|even,arg); take(count=0..256,arg); "
     "concat(left,right). The body must type-check from seq<int> to seq<int>."
@@ -39,6 +41,37 @@ class Task:
 
 
 TASKS = (
+    Task(
+        "shifted_values",
+        {
+            "op": "map_each",
+            "fn": "add_const",
+            "value": 3,
+            "arg": {"op": "input"},
+        },
+        ((-3, 1, -2), (4, -9, 0), (7, 2, 2)),
+    ),
+    Task(
+        "scaled_values",
+        {
+            "op": "map_each",
+            "fn": "mul_const",
+            "value": -2,
+            "arg": {"op": "input"},
+        },
+        ((-3, 1, -2), (4, -9, 0), (7, 2, 2)),
+    ),
+    Task(
+        "clamped_values",
+        {
+            "op": "map_each",
+            "fn": "clamp",
+            "lo": -2,
+            "hi": 3,
+            "arg": {"op": "input"},
+        },
+        ((-9, -1, 2, 8), (4, -9, 0), (7, 2, 2)),
+    ),
     Task(
         "absolute_sorted",
         {
