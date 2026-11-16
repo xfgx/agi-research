@@ -1,0 +1,206 @@
+"""A user-facing autonomous agent session.
+
+This module is deliberately not a benchmark runner. It is the product-facing
+loop: a user gives a goal, a model chooses from registered capabilities, the
+runtime executes only allowlisted actions, and the session persists useful
+state without persisting raw model generations.
+"""
+from __future__ import annotations
+
+import json
+import re
+import tempfile
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Protocol
+
+from safety import SafetyGate
+from tools import Tool
+
+
+class TextModel(Protocol):
+    def generate(self, instructions: str, messages: list[dict[str, str]]) -> str: ...
+
+
+_ACTION = re.compile(r"^ACTION:\s*([a-zA-Z0-9_]+)\s*(\{.*\})?\s*$", re.DOTALL)
+_FINAL = re.compile(r"^FINAL:\s*(.*)$", re.DOTALL)
+
+
+@dataclass
+class SessionState:
+    session_id: str
+    facts: dict[str, str] = field(default_factory=dict)
+    events: list[dict[str, str]] = field(default_factory=list)
+
+    def public_context(self, limit: int = 12) -> list[dict[str, str]]:
+        return [dict(item) for item in self.events[-limit:]]
+
+
+class JsonSessionStore:
+    """Crash-safe, local-only session persistence; no model generations."""
+
+    def __init__(self, path: str | Path) -> None:
+        self.path = Path(path)
+
+    def load(self, session_id: str) -> SessionState:
+        if not self.path.exists():
+            return SessionState(session_id)
+        try:
+            payload = json.loads(self.path.read_text(encoding="utf-8"))
+            if payload.get("session_id") != session_id:
+                return SessionState(session_id)
+            facts = payload.get("facts", {})
+            events = payload.get("events", [])
+            if not isinstance(facts, dict) or not isinstance(events, list):
+                return SessionState(session_id)
+            clean_events = [
+                {"kind": str(x.get("kind", "")), "text": str(x.get("text", ""))}
+                for x in events
+                if isinstance(x, dict)
+            ]
+            return SessionState(session_id, {str(k): str(v) for k, v in facts.items()}, clean_events)
+        except (OSError, ValueError, TypeError, json.JSONDecodeError):
+            return SessionState(session_id)
+
+    def save(self, state: SessionState) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {"session_id": state.session_id, "facts": state.facts, "events": state.events[-200:]}
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=self.path.parent, delete=False) as handle:
+            json.dump(payload, handle, ensure_ascii=False, sort_keys=True)
+            temporary = Path(handle.name)
+        temporary.replace(self.path)
+
+
+def _exact(args: dict, fields: dict[str, int]) -> None:
+    if not isinstance(args, dict) or set(args) != set(fields):
+        raise ValueError(f"arguments must contain exactly: {sorted(fields)}")
+    for key, max_length in fields.items():
+        value = args[key]
+        if not isinstance(value, str) or not value.strip() or len(value) > max_length:
+            raise ValueError(f"{key} must be a non-empty string <= {max_length} chars")
+
+
+def _session_tools(state: SessionState, workspace: Path) -> dict[str, Tool]:
+    workspace = workspace.resolve()
+
+    def remember(args: dict) -> str:
+        _exact(args, {"key": 128, "value": 2000})
+        key, value = args["key"].strip().lower(), args["value"].strip()
+        state.facts[key] = value
+        state.events.append({"kind": "memory", "text": f"remembered {key}"})
+        return f"remembered: {key}"
+
+    def recall(args: dict) -> str:
+        _exact(args, {"key": 128})
+        key = args["key"].strip().lower()
+        value = state.facts.get(key)
+        return value if value is not None else "unknown"
+
+    def list_workspace(args: dict) -> str:
+        _exact(args, {"path": 256})
+        target = (workspace / args["path"]).resolve()
+        if target != workspace and workspace not in target.parents:
+            raise ValueError("path escapes workspace")
+        if not target.is_dir():
+            raise ValueError("path is not a directory")
+        names = sorted(item.name for item in target.iterdir())[:200]
+        return "\n".join(names) if names else "(empty)"
+
+    def read_file(args: dict) -> str:
+        _exact(args, {"path": 256})
+        target = (workspace / args["path"]).resolve()
+        if target != workspace and workspace not in target.parents:
+            raise ValueError("path escapes workspace")
+        if not target.is_file():
+            raise ValueError("path is not a file")
+        return target.read_text(encoding="utf-8", errors="replace")[:12000]
+
+    return {
+        "remember": Tool("remember", 'Persist a fact. Args: {"key":"...","value":"..."}', remember, validate_args=lambda a: _exact(a, {"key": 128, "value": 2000}), verify_output=lambda x: x.startswith("remembered:")),
+        "recall": Tool("recall", 'Retrieve a fact. Args: {"key":"..."}', recall, validate_args=lambda a: _exact(a, {"key": 128}), verify_output=lambda x: x != "unknown"),
+        "list_workspace": Tool("list_workspace", 'List files. Args: {"path":"."}', list_workspace, validate_args=lambda a: _exact(a, {"path": 256})),
+        "read_file": Tool("read_file", 'Read a UTF-8 text file. Args: {"path":"relative/path"}', read_file, validate_args=lambda a: _exact(a, {"path": 256})),
+    }
+
+
+@dataclass(frozen=True)
+class ServiceResult:
+    status: str
+    answer: str | None
+    actions: tuple[str, ...]
+    reason: str
+
+
+class AutonomousAgent:
+    """Long-lived general-purpose session around a model policy."""
+
+    def __init__(self, model: TextModel, store: JsonSessionStore, session_id: str, workspace: str | Path = ".", gate: SafetyGate | None = None, max_steps: int = 12) -> None:
+        if max_steps < 1:
+            raise ValueError("max_steps must be positive")
+        self.model = model
+        self.store = store
+        self.state = store.load(session_id)
+        self.tools = _session_tools(self.state, Path(workspace))
+        self.gate = gate or SafetyGate()
+        self.max_steps = max_steps
+
+    def _instructions(self) -> str:
+        tools = "\n".join(f"- {tool.name}: {tool.description}" for tool in self.tools.values())
+        return (
+            "You are an autonomous general-purpose assistant. Pursue the user's goal "
+            "using available tools, inspect observations, and revise your approach when "
+            "needed. Never claim an action happened unless its observation confirms it. "
+            "On every turn emit exactly one line in one of these forms:\n"
+            "ACTION: <tool> <JSON object>\nFINAL: <answer>\n"
+            "Available tools:\n" + tools
+        )
+
+    def run(self, goal: str) -> ServiceResult:
+        if not goal.strip():
+            return ServiceResult("abstained", None, (), "empty goal")
+        messages = [{"role": "user", "content": goal}]
+        for event in self.state.public_context():
+            messages.append({"role": "user", "content": f"SESSION_EVENT: {event['text']}"})
+        actions: list[str] = []
+        for _ in range(self.max_steps):
+            raw = self.model.generate(self._instructions(), messages).strip()
+            final = _FINAL.fullmatch(raw)
+            if final:
+                answer = final.group(1).strip()
+                self.state.events.append({"kind": "final", "text": answer[:2000]})
+                self.store.save(self.state)
+                return ServiceResult("completed", answer, tuple(actions), "model finished")
+            match = _ACTION.fullmatch(raw)
+            if not match:
+                self.state.events.append({"kind": "error", "text": "invalid model action"})
+                self.store.save(self.state)
+                return ServiceResult("abstained", None, tuple(actions), "invalid model protocol")
+            name = match.group(1)
+            try:
+                args = json.loads(match.group(2) or "{}")
+            except json.JSONDecodeError:
+                args = None
+            tool = self.tools.get(name)
+            if tool is None or not isinstance(args, dict):
+                observation = "denied: unknown tool or invalid arguments"
+            else:
+                try:
+                    if tool.validate_args is not None:
+                        tool.validate_args(args)
+                    decision = self.gate.check(tool, args)
+                    if not decision.allowed:
+                        observation = f"denied: {decision.reason}"
+                    else:
+                        observation = tool.run(args)
+                        if tool.verify_output is not None and not tool.verify_output(observation):
+                            observation = "error: tool output failed verification"
+                except (TypeError, ValueError, OSError) as exc:
+                    observation = f"error: {exc}"
+            actions.append(name)
+            messages.extend([
+                {"role": "assistant", "content": raw},
+                {"role": "user", "content": f"OBSERVATION: {observation}"},
+            ])
+            self.state.events.append({"kind": "action", "text": f"{name}: {observation[:500]}"})
+            self.store.save(self.state)
+        return ServiceResult("abstained", None, tuple(actions), "step budget exhausted")
