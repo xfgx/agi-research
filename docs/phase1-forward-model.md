@@ -495,3 +495,31 @@ larger, automatically generated goal set; otherwise the system may be choosing
 the easiest safe objective rather than forming a useful curriculum. The
 aggregate-only result is stored in
 `artifacts/live_qwen_goal_family_10steps.json`.
+
+## Qwen complex multi-stage mission
+
+The runtime was then given a genuinely compositional mission rather than one
+local objective:
+
+1. discover an unknown route;
+2. find and take a hidden parcel;
+3. deliver it to `delta`;
+4. only after delivery, open the mailbox;
+5. write `ORBIT`, send it, and read a receipt;
+6. stop only after both independent end conditions hold.
+
+The first 12-step run achieved delivery and receipt in both episodes, but one
+episode exhausted the stop budget. After increasing only the bounded stop limit
+to 14, the repeat run produced:
+
+| seed | delivered | receipt | clean stop | invalid actions | budget exhaustion |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 151 | yes | yes | yes | 0 | 0 |
+| 163 | yes | yes | yes | 0 | 0 |
+
+The final run used 26 Qwen API calls. This demonstrates short-horizon
+dependent-subgoal execution and recovery through consequences in a new world
+mechanic. It still does not demonstrate open-ended autonomy: the mission,
+action vocabulary, and evaluator remain authored, and the sample is two
+episodes. The aggregate-only result is stored in
+`artifacts/live_qwen_complex_mission_14steps.json`.

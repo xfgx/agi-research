@@ -1,0 +1,32 @@
+{
+  "mode": "live_qwen_complex_mission",
+  "provider": "Adaption Responses API",
+  "model": "stack:qwen3-5-397b-1",
+  "world": "complex_mission_world",
+  "mission": [
+    "discover route",
+    "find parcel",
+    "deliver parcel to delta",
+    "open mailbox after delivery",
+    "write ORBIT",
+    "send message",
+    "read receipt"
+  ],
+  "episodes": 2,
+  "api_calls": 26,
+  "successful": 2,
+  "delivered": 2,
+  "receipts": 2,
+  "clean_stops": 2,
+  "invalid_actions": 0,
+  "step_budget_exhaustion": 0,
+  "raw_responses_saved": false,
+  "api_key_printed": false,
+  "diagnostic": "An earlier 12-step run achieved both subgoals but exhausted the stop budget in one episode; the 14-step rerun stopped cleanly in both episodes.",
+  "limitations": [
+    "Two episodes are exploratory.",
+    "The mission and action vocabulary are still authored by the experimenter.",
+    "Success is checked after the episode using private state.",
+    "This is long-horizon task execution, not AGI evidence."
+  ]
+}
