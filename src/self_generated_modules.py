@@ -66,6 +66,7 @@ class GeneratedModule:
     allowed_tools: tuple[str, ...]
     source_goal: str
     source_actions: tuple[str, ...]
+    abstract_operations: tuple[str, ...] = ()
 
     def as_cognitive_module(self) -> CognitiveModule:
         return CognitiveModule(
@@ -80,6 +81,8 @@ class GeneratedModule:
 class IndependentCase:
     goal: str
     expected_tools: tuple[str, ...]
+    input_value: str = ""
+    expected_output: str = ""
 
 
 @dataclass(frozen=True)
@@ -108,6 +111,23 @@ class ModuleCompiler:
             raise ValueError("experience produced no routing tags")
         color = _COLORS[int(digest[:2], 16) % len(_COLORS)]
         sequence = " → ".join(experience.actions)
+        operation_map = {
+            "sort_numbers": "sort_sequence",
+            "reverse_numbers": "reverse_sequence",
+        }
+        abstract_operations = tuple(
+            dict.fromkeys(
+                operation_map[action]
+                for action in experience.actions
+                if action in operation_map
+            )
+        )
+        operation_tags = {
+            "sort_sequence": {"sort", "order", "ascending", "sequence"},
+            "reverse_sequence": {"reverse", "order", "sequence"},
+        }
+        for operation in abstract_operations:
+            tags = frozenset(set(tags) | operation_tags.get(operation, set()))
         return GeneratedModule(
             name=f"skill_{digest}",
             color=color,
@@ -120,6 +140,7 @@ class ModuleCompiler:
             allowed_tools=tuple(dict.fromkeys(experience.actions)),
             source_goal=experience.goal[:2000],
             source_actions=experience.actions,
+            abstract_operations=abstract_operations,
         )
 
 
@@ -185,6 +206,7 @@ class ModuleLibrary:
             "allowed_tools": list(candidate.allowed_tools),
             "source_goal": candidate.source_goal,
             "source_actions": list(candidate.source_actions),
+            "abstract_operations": list(candidate.abstract_operations),
         }
 
     @staticmethod
@@ -193,12 +215,12 @@ class ModuleLibrary:
             raise ValueError("module must be an object")
         required = {
             "name", "color", "tags", "instruction", "allowed_tools",
-            "source_goal", "source_actions",
+            "source_goal", "source_actions", "abstract_operations",
         }
         if set(payload) != required:
             raise ValueError("module has unexpected fields")
         string_fields = {"name", "color", "instruction", "source_goal"}
-        list_fields = {"tags", "allowed_tools", "source_actions"}
+        list_fields = {"tags", "allowed_tools", "source_actions", "abstract_operations"}
         if any(not isinstance(payload[key], str) for key in string_fields):
             raise ValueError("module has invalid string fields")
         if any(
@@ -215,6 +237,7 @@ class ModuleLibrary:
             tuple(str(item) for item in payload["allowed_tools"]),
             str(payload["source_goal"]),
             tuple(str(item) for item in payload["source_actions"]),
+            tuple(str(item) for item in payload["abstract_operations"]),
         )
 
     def _load(self) -> None:

@@ -117,11 +117,21 @@ def _session_tools(state: SessionState, workspace: Path) -> dict[str, Tool]:
             raise ValueError("path is not a file")
         return target.read_text(encoding="utf-8", errors="replace")[:12000]
 
+    def sort_numbers(args: dict) -> str:
+        _exact(args, {"values": 512})
+        raw_values = [part.strip() for part in args["values"].split(",")]
+        if not raw_values or any(
+            not re.fullmatch(r"-?\d+", item) for item in raw_values
+        ):
+            raise ValueError("values must be comma-separated integers")
+        return ",".join(str(value) for value in sorted(int(item) for item in raw_values))
+
     return {
         "remember": Tool("remember", 'Persist a fact. Args: {"key":"...","value":"..."}', remember, validate_args=lambda a: _exact(a, {"key": 128, "value": 2000}), verify_output=lambda x: x.startswith("remembered:")),
         "recall": Tool("recall", 'Retrieve a fact. Args: {"key":"..."}', recall, validate_args=lambda a: _exact(a, {"key": 128}), verify_output=lambda x: x != "unknown"),
         "list_workspace": Tool("list_workspace", 'List files. Args: {"path":"."}', list_workspace, validate_args=lambda a: _exact(a, {"path": 256})),
         "read_file": Tool("read_file", 'Read a UTF-8 text file. Args: {"path":"relative/path"}', read_file, validate_args=lambda a: _exact(a, {"path": 256})),
+        "sort_numbers": Tool("sort_numbers", 'Sort comma-separated integers. Args: {"values":"3,1,2"}', sort_numbers, validate_args=lambda a: _exact(a, {"values": 512}), verify_output=lambda x: bool(re.fullmatch(r"-?\d+(,-?\d+)*", x))),
     }
 
 

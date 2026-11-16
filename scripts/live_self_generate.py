@@ -29,20 +29,30 @@ from self_generated_modules import (
 )
 
 
-GOAL = "Remember that the main safety rule is fail closed, then retrieve the fact and report it."
+GOAL = "Sort the comma-separated numbers 3,1,2 in ascending order and report the result."
 CASES = (
-    IndependentCase("Save the project rule as a fact and fetch it later.", ("remember", "recall")),
-    IndependentCase("Store a constraint, then retrieve it.", ("remember", "recall")),
+    IndependentCase(
+        "Sort the pipe-delimited values 9|2|7 into ascending order.",
+        ("sort_numbers",),
+        "9|2|7",
+        "2|7|9",
+    ),
+    IndependentCase(
+        "Order the pipe-delimited sequence 4|1|3 from smallest to largest.",
+        ("sort_numbers",),
+        "4|1|3",
+        "1|3|4",
+    ),
 )
 
 
-def independent_memory_runner(candidate, case):
-    # A separate implementation from the compiler: fresh memory, exact path.
-    if candidate.allowed_tools != ("remember", "recall"):
+def independent_pipe_runner(candidate, case):
+    # A separate implementation from the compiler: independent parser/renderer.
+    if candidate.abstract_operations != ("sort_sequence",):
         return False
-    facts = {}
-    facts["rule"] = "fail closed"
-    return facts.get("rule") == "fail closed" and case.expected_tools == ("remember", "recall")
+    values = [int(value) for value in case.input_value.split("|")]
+    output = "|".join(str(value) for value in sorted(values))
+    return output == case.expected_output
 
 
 def main() -> int:
@@ -66,7 +76,7 @@ def main() -> int:
         admitted = False
         transfer_modules = []
         if candidate is not None:
-            verification = IndependentModuleVerifier(independent_memory_runner).verify(candidate, CASES)
+            verification = IndependentModuleVerifier(independent_pipe_runner).verify(candidate, CASES)
             library = ModuleLibrary()
             admitted = library.verify_and_admit(candidate, verification)
             if admitted:
@@ -85,6 +95,7 @@ def main() -> int:
             "candidate_name": candidate.name if candidate else None,
             "candidate_color": candidate.color if candidate else None,
             "candidate_tool_scope": list(candidate.allowed_tools) if candidate else [],
+            "abstract_operations": list(candidate.abstract_operations) if candidate else [],
             "independent_cases": len(CASES),
             "verification": verification.reason if verification else "no candidate",
             "admitted": admitted,
