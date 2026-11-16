@@ -34,6 +34,10 @@ safe continuation across turns.
   prerequisite structures and executes them through the unchanged action runtime.
   A bounded live run completed 4/4 graphs across three generated families with
   zero invalid actions or budget exhaustion. See `docs/generated-task-graphs.md`.
+- The semantic graph extension samples heterogeneous task kinds (`observe`,
+  `transform`, `send`, `confirm`, and others) with declared action/argument
+  contracts. Qwen completed 5/5 live graphs covering all four generated graph
+  families; see `docs/generated-semantic-graphs.md`.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather
   than as new named registry entries. See `docs/open-world-synthesis.md`.

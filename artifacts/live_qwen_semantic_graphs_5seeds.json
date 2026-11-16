@@ -1,0 +1,193 @@
+{
+  "api_key_printed": false,
+  "episodes": [
+    {
+      "api_calls": 12,
+      "completed": 10,
+      "edges": 19,
+      "family": "late_join",
+      "invalid_action": false,
+      "latency_ms": 70496.0,
+      "model": "stack:qwen3-5-397b-1",
+      "nodes": 10,
+      "seed": 300,
+      "semantic_kinds": [
+        "archive",
+        "collect",
+        "compare",
+        "compose",
+        "confirm",
+        "observe",
+        "send",
+        "transform",
+        "write"
+      ],
+      "shape": {
+        "check_tasks": 3,
+        "edges": 19,
+        "family": "late_join",
+        "joins": 7,
+        "nodes": 10,
+        "perform_tasks": 7,
+        "roots": 2,
+        "semantic_kinds": 9
+      },
+      "status": "completed",
+      "step_budget_exhausted": false,
+      "steps": 11,
+      "stopped_by_model": true,
+      "success": true
+    },
+    {
+      "api_calls": 10,
+      "completed": 8,
+      "edges": 12,
+      "family": "staggered_merge",
+      "invalid_action": false,
+      "latency_ms": 62060.57,
+      "model": "stack:qwen3-5-397b-1",
+      "nodes": 8,
+      "seed": 301,
+      "semantic_kinds": [
+        "collect",
+        "compose",
+        "confirm",
+        "observe",
+        "send",
+        "transform",
+        "write"
+      ],
+      "shape": {
+        "check_tasks": 2,
+        "edges": 12,
+        "family": "staggered_merge",
+        "joins": 4,
+        "nodes": 8,
+        "perform_tasks": 6,
+        "roots": 1,
+        "semantic_kinds": 7
+      },
+      "status": "completed",
+      "step_budget_exhausted": false,
+      "steps": 9,
+      "stopped_by_model": true,
+      "success": true
+    },
+    {
+      "api_calls": 12,
+      "completed": 10,
+      "edges": 25,
+      "family": "braided_branches",
+      "invalid_action": false,
+      "latency_ms": 71799.23,
+      "model": "stack:qwen3-5-397b-1",
+      "nodes": 10,
+      "seed": 303,
+      "semantic_kinds": [
+        "collect",
+        "compare",
+        "compose",
+        "confirm",
+        "observe",
+        "send",
+        "transform",
+        "write"
+      ],
+      "shape": {
+        "check_tasks": 3,
+        "edges": 25,
+        "family": "braided_branches",
+        "joins": 7,
+        "nodes": 10,
+        "perform_tasks": 7,
+        "roots": 1,
+        "semantic_kinds": 8
+      },
+      "status": "completed",
+      "step_budget_exhausted": false,
+      "steps": 11,
+      "stopped_by_model": true,
+      "success": true
+    },
+    {
+      "api_calls": 11,
+      "completed": 9,
+      "edges": 16,
+      "family": "layered_frontier",
+      "invalid_action": false,
+      "latency_ms": 72549.72,
+      "model": "stack:qwen3-5-397b-1",
+      "nodes": 9,
+      "seed": 304,
+      "semantic_kinds": [
+        "collect",
+        "compose",
+        "confirm",
+        "observe",
+        "send",
+        "transform",
+        "write"
+      ],
+      "shape": {
+        "check_tasks": 2,
+        "edges": 16,
+        "family": "layered_frontier",
+        "joins": 5,
+        "nodes": 9,
+        "perform_tasks": 7,
+        "roots": 1,
+        "semantic_kinds": 7
+      },
+      "status": "completed",
+      "step_budget_exhausted": false,
+      "steps": 10,
+      "stopped_by_model": true,
+      "success": true
+    },
+    {
+      "api_calls": 11,
+      "completed": 9,
+      "edges": 16,
+      "family": "layered_frontier",
+      "invalid_action": false,
+      "latency_ms": 65028.08,
+      "model": "stack:qwen3-5-397b-1",
+      "nodes": 9,
+      "seed": 313,
+      "semantic_kinds": [
+        "collect",
+        "compare",
+        "compose",
+        "confirm",
+        "observe",
+        "send",
+        "transform"
+      ],
+      "shape": {
+        "check_tasks": 3,
+        "edges": 16,
+        "family": "layered_frontier",
+        "joins": 5,
+        "nodes": 9,
+        "perform_tasks": 6,
+        "roots": 1,
+        "semantic_kinds": 7
+      },
+      "status": "completed",
+      "step_budget_exhausted": false,
+      "steps": 10,
+      "stopped_by_model": true,
+      "success": true
+    }
+  ],
+  "mode": "live_qwen_semantic_graphs",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false,
+  "seeds": [
+    300,
+    301,
+    303,
+    304,
+    313
+  ]
+}
