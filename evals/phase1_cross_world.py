@@ -15,7 +15,7 @@ from forward_model import (
     collect_phase1_data,
     evaluate_forecaster,
 )
-from world import NumericDynamicsWorld, RelationalWorld
+from world import NumericDynamicsWorld, ProtocolWorld, RelationalWorld
 
 
 def evaluate_world(factory):
@@ -53,6 +53,7 @@ def run_cross_world() -> dict[str, object]:
     results = {
         "relational": evaluate_world(RelationalWorld),
         "numeric_dynamics": evaluate_world(NumericDynamicsWorld),
+        "protocol": evaluate_world(ProtocolWorld),
     }
     return {
         "phase": 1,

@@ -51,8 +51,9 @@ safe continuation across turns.
   promoted only if it beats an alternative on committed future batches
   without calibration degradation. See
   `docs/phase1-relative-acceptance.md`.
-- Phase 1 cross-world evaluation now includes a hidden numeric-dynamics world
-  and an action-only ablation in addition to the relational world. A result is
+- Phase 1 cross-world evaluation now includes hidden numeric-dynamics and
+  undocumented protocol worlds, plus an action-only ablation, in addition to
+  the relational world. A result is
   accepted only when history-conditioned log-loss beats action-only,
   shuffled-history, and persistence baselines.
 - The stronger action-only gate currently fails in both worlds; this negative

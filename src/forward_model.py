@@ -41,6 +41,8 @@ def observation_token(observation: Observation) -> Token:
         "position_band": payload.get("position_band"),
         "velocity_band": payload.get("velocity_band"),
         "noise": payload.get("noise"),
+        "protocol_code": payload.get("protocol_code"),
+        "buffer_band": payload.get("buffer_band"),
     }
     return repr((observation.action, tuple(sorted(fields.items()))))
 

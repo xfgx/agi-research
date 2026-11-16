@@ -97,6 +97,7 @@ repeat the same ablations.
 
 This first model is a transparent smoothed categorical table, not a learned
 neural representation. The public tokenization is hand-defined and the
-cross-world test currently includes only relational and numeric dynamics.
+cross-world test currently includes relational, numeric dynamics, and an
+undocumented stateful protocol.
 Relative acceptance is implemented separately, but it does not override this
 failed action-only gate.

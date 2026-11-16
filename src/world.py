@@ -359,6 +359,141 @@ class NumericDynamicsWorld:
 
 
 @dataclass(frozen=True)
+class _ProtocolState:
+    connected: bool
+    sequence: int
+    buffer_size: int
+    protocol_mode: int
+    latent_key: int
+
+
+class ProtocolWorld:
+    """A third mechanics: an undocumented stateful text protocol."""
+
+    ACTIONS = ("connect", "send", "flush", "wait")
+    MESSAGES = ("PING", "DATA", "CLOSE")
+
+    def __init__(self, seed: int, *, latent_key: int | None = None) -> None:
+        self._rng = random.Random(seed)
+        self._time = 0
+        key = (
+            latent_key
+            if latent_key is not None
+            else self._rng.randrange(0, 2**16)
+        )
+        self._state = _ProtocolState(
+            connected=False,
+            sequence=self._rng.randrange(0, 3),
+            buffer_size=0,
+            protocol_mode=self._rng.randrange(0, 2),
+            latent_key=key,
+        )
+
+    @property
+    def time(self) -> int:
+        return self._time
+
+    def step(self, action: Action) -> Observation:
+        if not isinstance(action, Action):
+            raise TypeError("action must be an Action")
+        if action.name not in self.ACTIONS:
+            raise ValueError(f"unknown action: {action.name}")
+        self._time += 1
+        state = self._state
+        if action.name == "connect":
+            connected = not state.connected
+            self._state = _ProtocolState(
+                connected=connected,
+                sequence=state.sequence + int(connected),
+                buffer_size=state.buffer_size,
+                protocol_mode=state.protocol_mode,
+                latent_key=state.latent_key,
+            )
+            return Observation(
+                self._time,
+                action.name,
+                {"event": "handshake", "status": "ok" if connected else "closed"},
+            )
+        if action.name == "send":
+            accepted = state.connected and action.argument in self.MESSAGES
+            buffer_size = (
+                state.buffer_size + int(accepted)
+                if accepted
+                else state.buffer_size
+            )
+            self._state = _ProtocolState(
+                connected=state.connected,
+                sequence=state.sequence + int(accepted),
+                buffer_size=buffer_size,
+                protocol_mode=state.protocol_mode,
+                latent_key=state.latent_key,
+            )
+            return Observation(
+                self._time,
+                action.name,
+                {
+                    "event": "frame",
+                    "status": "accepted" if accepted else "rejected",
+                    "buffer_band": min(buffer_size, 2),
+                },
+            )
+        if action.name == "flush":
+            status = (
+                "ack"
+                if state.connected and state.buffer_size > 0
+                else "empty"
+            )
+            code = (state.sequence + state.protocol_mode) % 3
+            self._state = _ProtocolState(
+                connected=state.connected,
+                sequence=state.sequence,
+                buffer_size=0,
+                protocol_mode=state.protocol_mode,
+                latent_key=state.latent_key,
+            )
+            return Observation(
+                self._time,
+                action.name,
+                {"event": "response", "status": status, "protocol_code": code},
+            )
+        timed_out = state.connected and self._rng.random() < 0.2
+        self._state = _ProtocolState(
+            connected=False if timed_out else state.connected,
+            sequence=state.sequence,
+            buffer_size=state.buffer_size,
+            protocol_mode=state.protocol_mode,
+            latent_key=state.latent_key,
+        )
+        return Observation(
+            self._time,
+            action.name,
+            {"event": "timeout" if timed_out else "idle", "status": "ok"},
+        )
+
+    def _audit_hidden_state(self) -> _ProtocolState:
+        return self._state
+
+    def _audit_state_digest(self) -> str:
+        encoded = json.dumps(
+            {
+                "connected": self._state.connected,
+                "sequence": self._state.sequence,
+                "buffer_size": self._state.buffer_size,
+                "protocol_mode": self._state.protocol_mode,
+                "latent_key": self._state.latent_key,
+            },
+            sort_keys=True,
+        ).encode()
+        return hashlib.sha256(encoded).hexdigest()
+
+    @staticmethod
+    def random_action(rng: random.Random) -> Action:
+        name = rng.choice(ProtocolWorld.ACTIONS)
+        argument = rng.choice(ProtocolWorld.MESSAGES) if name == "send" else ""
+        return Action(name, argument)
+
+
+@dataclass(frozen=True)
 class Trajectory:
     actions: tuple[Action, ...]
     observations: tuple[Observation, ...]
