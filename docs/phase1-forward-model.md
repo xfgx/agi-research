@@ -37,6 +37,7 @@ action traces. Absolute correctness is not a valid acceptance criterion here.
   - canonical public observation tokens;
   - smoothed history-conditioned distributions;
   - recursive 24-step forecasts;
+  - separate teacher-forced diagnostic scores;
   - log-loss, top-1 accuracy, and expected calibration error;
   - persistence and shuffled-history baselines.
 - `evals/phase1_forward_model.py`
@@ -109,6 +110,11 @@ This is not a capability win. It is a diagnostic showing that data collection
 can change the measured regime, without establishing that the current model
 benefits reliably. The probing sequences are evaluator fixtures, not an
 autonomous goal generator, and must not be presented as AGI behavior.
+
+Teacher-forced and recursive scores are kept separate. A model can use the
+realized previous observation successfully while failing when it feeds its own
+prediction back into the next step. The latter is the relevant metric for
+long-horizon autonomous use; the former only localizes where a failure occurs.
 
 ## Limitations
 

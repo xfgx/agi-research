@@ -253,6 +253,69 @@ def evaluate_forecaster(
     )
 
 
+def evaluate_teacher_forced(
+    model: HistoryForwardModel | PersistenceBaseline,
+    trajectories: Sequence[Trajectory],
+    *,
+    warmup: int = 8,
+    horizon: int = 24,
+) -> ForecastMetrics:
+    """Score one-step predictions using the realized previous observation.
+
+    This is diagnostic only. It is intentionally separate from
+    ``evaluate_forecaster`` so teacher-forced skill cannot be mistaken for
+    free-running multi-step skill.
+    """
+
+    if warmup < 1 or horizon < 1:
+        raise ValueError("warmup and horizon must be positive")
+    losses: list[float] = []
+    confidences: list[float] = []
+    correct: list[bool] = []
+    for trajectory in trajectories:
+        if len(trajectory.observations) < warmup + horizon:
+            continue
+        for index in range(warmup, warmup + horizon):
+            previous = trajectory.observations[index - 1 : index]
+            distribution = model.predict_distribution(
+                observation_token(previous[0]), trajectory.actions[index]
+            ) if isinstance(model, HistoryForwardModel) else model.forecast(
+                previous, (trajectory.actions[index],)
+            )[0]
+            target = observation_token(trajectory.observations[index])
+            losses.append(-math.log(max(distribution.get(target, 0.0), 1e-12)))
+            predicted, confidence = max(
+                distribution.items(), key=lambda item: (item[1], item[0])
+            )
+            confidences.append(confidence)
+            correct.append(predicted == target)
+    if not losses:
+        raise ValueError("no trajectory contains the requested horizon")
+    calibration = 0.0
+    for bucket in range(10):
+        members = [
+            index
+            for index, confidence in enumerate(confidences)
+            if bucket / 10 <= confidence < (bucket + 1) / 10
+            or (bucket == 9 and confidence == 1)
+        ]
+        if members:
+            accuracy = sum(correct[index] for index in members) / len(members)
+            mean_confidence = sum(confidences[index] for index in members) / len(
+                members
+            )
+            calibration += len(members) / len(confidences) * abs(
+                accuracy - mean_confidence
+            )
+    return ForecastMetrics(
+        horizon=horizon,
+        transitions=len(losses),
+        log_loss=sum(losses) / len(losses),
+        calibration_error=calibration,
+        top1_accuracy=sum(correct) / len(correct),
+    )
+
+
 def collect_phase1_data(
     *,
     train_count: int = 64,
@@ -294,6 +357,9 @@ def run_phase1_evaluation(
     persistence = PersistenceBaseline(vocabulary)
     metrics = {
         "history_model": evaluate_forecaster(model, test).to_dict(),
+        "history_model_teacher_forced": evaluate_teacher_forced(
+            model, test
+        ).to_dict(),
         "action_only": evaluate_forecaster(action_only, test).to_dict(),
         "persistence": evaluate_forecaster(persistence, test).to_dict(),
         "shuffled_history": evaluate_forecaster(shuffled, test).to_dict(),

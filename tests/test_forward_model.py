@@ -43,4 +43,5 @@ def test_phase1_criterion_compares_both_ablations():
     assert report["criterion"]["passed"] is False
     history_loss = report["metrics"]["history_model"]["log_loss"]
     assert history_loss < report["metrics"]["persistence"]["log_loss"]
+    assert "history_model_teacher_forced" in report["metrics"]
     assert history_loss < report["metrics"]["shuffled_history"]["log_loss"]
