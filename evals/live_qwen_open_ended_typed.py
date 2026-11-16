@@ -128,7 +128,12 @@ def _pairs(task: Task) -> tuple[tuple[tuple[int, ...], tuple[int, ...]], ...]:
     return expected
 
 
-def _request(api_key: str, task: Task) -> tuple[dict, float]:
+def _request(
+    api_key: str,
+    task: Task,
+    *,
+    feedback: str | None = None,
+) -> tuple[dict, float]:
     examples = _pairs(task)
     prompt = (
         "Propose one NEW named typed capability. The name must not be a tool "
@@ -143,6 +148,12 @@ def _request(api_key: str, task: Task) -> tuple[dict, float]:
         )
         + "\nThe third example is withheld; choose a compact body that generalizes."
     )
+    if feedback:
+        prompt += (
+            "\nA local independent checker rejected the previous proposal with "
+            f"this bounded diagnostic: {feedback}. Produce a corrected proposal; "
+            "do not ask for the withheld output."
+        )
     body = {
         "model": MODEL,
         "input": prompt,
@@ -220,17 +231,33 @@ def run_one(api_key: str, task: Task) -> dict[str, object]:
             (7, -2, 5, 5),
             evaluate(task.body, (7, -2, 5, 5)),
         )
+        calls = 1
+        initial_reason = evidence.reason
+        if not evidence.accepted:
+            repaired, repair_latency = _request(
+                api_key, task, feedback=evidence.reason
+            )
+            evidence = runtime.admit(
+                repaired,
+                examples[:2],
+                (examples[2],),
+                (7, -2, 5, 5),
+                evaluate(task.body, (7, -2, 5, 5)),
+            )
+            latency += repair_latency
+            calls = 2
         return {
             "task": task.name,
             "model": MODEL,
             "status": "completed",
-            "api_calls": 1,
+            "api_calls": calls,
             "accepted": evidence.accepted,
             "proposal_name": evidence.name,
             "node_count": evidence.node_count,
             "training_passed": evidence.training_passed,
             "held_out_passed": evidence.held_out_passed,
             "execution_matches": evidence.execution_matches,
+            "initial_reason": initial_reason,
             "reason": evidence.reason,
             "latency_ms": round(latency, 2),
         }
@@ -251,10 +278,11 @@ def run() -> dict[str, object]:
         raise SystemExit("ADAPTION_API_KEY is not set")
     results = [run_one(key, task) for task in TASKS]
     return {
-        "mode": "live_qwen_open_ended_typed",
+        "mode": "live_qwen_open_ended_typed_feedback",
         "model": MODEL,
         "results": results,
-        "api_calls": len(results),
+        "api_calls": sum(int(result.get("api_calls", 0)) for result in results),
+        "max_calls_per_task": 2,
         "raw_responses_saved": False,
         "api_key_printed": False,
         "sandbox_removed": False,

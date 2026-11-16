@@ -56,8 +56,9 @@ safe continuation across turns.
   `docs/self-testing-hypotheses.md`.
 - The open-ended typed capability runtime lets Qwen invent capability names
   and compose a bounded typed kernel without adding a registry entry. After
-  adding parameterized kernels, live Qwen admitted 2/8 proposals after
-  held-out and execution checks; effect grants remain fail-closed. See
+  adding parameterized kernels and one bounded diagnostic repair attempt,
+  live Qwen admitted 7/8 proposals in 12 calls after held-out and execution
+  checks; effect grants remain fail-closed. See
   `docs/open-ended-typed-capabilities.md`.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather

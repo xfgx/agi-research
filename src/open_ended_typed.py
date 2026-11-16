@@ -372,8 +372,19 @@ class OpenEndedTypedRuntime:
                 True, spec.name, training_passed, held_out_passed, True, nodes,
                 "admitted_typed_capability",
             )
-        except (CapabilityError, TypeError, ValueError):
-            return CapabilityEvidence(False, None, 0, 0, False, 0, "proposal_rejected")
+        except CapabilityError as exc:
+            diagnostic = str(exc).replace("\n", " ")[:120]
+            return CapabilityEvidence(
+                False,
+                None,
+                0,
+                0,
+                False,
+                0,
+                f"proposal_rejected:{diagnostic}",
+            )
+        except (TypeError, ValueError):
+            return CapabilityEvidence(False, None, 0, 0, False, 0, "proposal_rejected:malformed")
 
     def execute(self, name: str, values: Iterable[int]) -> tuple[int, ...]:
         spec = self._admitted.get(name)

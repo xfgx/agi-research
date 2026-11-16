@@ -99,9 +99,32 @@ The parameterized-kernel follow-up used eight fresh bounded Qwen calls. It
 admitted **2/8** proposals: one `clamp` capability and one pairwise
 capability. The other six proposals were rejected by the local typed
 admission path. The negative result matters: adding expressive kernels did not
-by itself make the model reliably emit valid typed programs. The next
-improvement should target proposal representation and feedback, not silently
-weaken the checker.
+by itself make the model reliably emit valid typed programs.
+
+The next run added one bounded repair attempt after rejection, using only the
+checker diagnostic and the original training examples. It admitted **7/8**
+proposals in **12 API calls**; four tasks used the repair attempt, and three
+were accepted on the first attempt. One task remained rejected because the
+second proposal still used an unsupported typed node. This is evidence for a
+useful feedback loop, not evidence that the checker should be weakened.
+
+## What would count as AGI evidence
+
+This runtime is not an AGI test by itself. A serious claim would require the
+same agent to satisfy all of these on held-out worlds and task families:
+
+- invent and verify capabilities outside the researcher-authored task
+  templates;
+- transfer them across genuinely different representations and domains;
+- formulate its own falsifiable goals from model uncertainty;
+- maintain a persistent world model and recover from failed plans;
+- improve its own search strategy under a fixed resource budget;
+- beat random, heuristic, fresh-copy, and ablated baselines;
+- retain capability without catastrophic interference;
+- operate for long horizons with no hand-written task-specific repair rules;
+- preserve the safety and authorization boundary while doing all of the above.
+
+No single pass rate on this DSL can establish those properties.
 
 For manual QA:
 
