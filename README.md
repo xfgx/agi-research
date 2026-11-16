@@ -38,6 +38,10 @@ safe continuation across turns.
   `transform`, `send`, `confirm`, and others) with declared action/argument
   contracts. Qwen completed 5/5 live graphs covering all four generated graph
   families; see `docs/generated-semantic-graphs.md`.
+- The hold-out protocol extension uses new `measure`, `reconcile`, `redact`,
+  `commit`, `validate`, `release`, and `audit` actions. Qwen completed 5/5
+  graphs across all four families without changing the runtime; see
+  `docs/heldout-action-protocols.md`.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather
   than as new named registry entries. See `docs/open-world-synthesis.md`.
