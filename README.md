@@ -113,6 +113,8 @@ safe continuation across turns.
   message, and route recombinations, including paired fresh-copy controls.
 - `docs/latent-affordance-recovery.md` — paired recovery on opaque action
   affordance graphs.
+- `docs/continual-memory-ablation.md` — ordered versus shuffled episodic-memory
+  transfer on generated missions.
 - `docs/process-isolation.md` — process workers, IPC, limits, and benchmark.
 - `tests/` — offline checks that do not require a network or API key.
 
