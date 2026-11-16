@@ -16,7 +16,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from agent_task_runtime import AgentTaskRuntime
+from deliberation import AdaptiveDeliberator
 from episodic_trace import EpisodicStore
 from memory import Memory
 from tools import calculator, make_memory_tools, write_note
@@ -157,14 +157,21 @@ def run(api_key: str, model: str, max_calls: int = 4, goals: tuple[str, ...] = D
     live = LiveHTTPModel(api_key, model)
     episodes, semantic = EpisodicStore(), Memory()
     tools = {"calculator": calculator, "write_note": write_note, **make_memory_tools(semantic)}
-    runtime = AgentTaskRuntime(live, tools, episodes=episodes, semantic=semantic)
+    deliberator = AdaptiveDeliberator(
+        live, tools, episodes=episodes, semantic=semantic,
+        max_attempts=int(os.environ.get("LIVE_MAX_ATTEMPTS", "2")),
+    )
     results = []
     unavailable = 0
     selected_goals = goals[:max_calls]
     for index, goal in enumerate(selected_goals):
         try:
-            result = runtime.run(goal, f"live-episode-{index}")
-            results.append({"goal": goal, "status": result.status, "accepted": result.accepted, "context_hits": result.context_hits, "reason": result.reason})
+            result = deliberator.run(goal, f"live-episode-{index}")
+            results.append({
+                "goal": goal, "status": result.status, "accepted": result.accepted,
+                "attempts": result.attempts, "budgets": result.budgets,
+                "context_hits": result.context_hits, "reason": result.reason,
+            })
         except urllib.error.HTTPError as exc:
             unavailable += 1
             results.append({"goal": goal, "status": "unavailable", "http_status": exc.code})
