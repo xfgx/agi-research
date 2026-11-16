@@ -14,7 +14,7 @@ from dataclasses import dataclass
 import hashlib
 import json
 import random
-from typing import Iterable, Mapping, Protocol
+from typing import Callable, Iterable, Mapping, Protocol
 
 
 ObjectName = str
@@ -245,6 +245,118 @@ class RelationalWorld:
         ).encode()
         return hashlib.sha256(encoded).hexdigest()
 
+    @staticmethod
+    def random_action(rng: random.Random) -> Action:
+        name = rng.choice(RelationalWorld.ACTIONS)
+        if name in {"inspect", "open"}:
+            argument = rng.choice(RelationalWorld.CONTAINERS)
+        elif name == "move":
+            argument = (
+                f"{rng.choice(RelationalWorld.OBJECTS)}:"
+                f"{rng.choice(RelationalWorld.CONTAINERS)}"
+            )
+        elif name == "probe":
+            argument = str(rng.randrange(16))
+        else:
+            argument = ""
+        return Action(name, argument)
+
+
+@dataclass(frozen=True)
+class _NumericState:
+    position: int
+    velocity: int
+    friction: int
+    latent_mode: int
+    latent_key: int
+
+
+class NumericDynamicsWorld:
+    """A second world with hidden inertia, friction, and stochastic drift."""
+
+    ACTIONS = ("wait", "push_left", "push_right", "measure")
+
+    def __init__(self, seed: int, *, latent_key: int | None = None) -> None:
+        self._rng = random.Random(seed)
+        self._time = 0
+        key = (
+            latent_key
+            if latent_key is not None
+            else self._rng.randrange(0, 2**16)
+        )
+        self._state = _NumericState(
+            position=self._rng.randrange(-3, 4),
+            velocity=self._rng.randrange(-2, 3),
+            friction=self._rng.randrange(0, 2),
+            latent_mode=self._rng.randrange(0, 3),
+            latent_key=key,
+        )
+
+    @property
+    def time(self) -> int:
+        return self._time
+
+    def step(self, action: Action) -> Observation:
+        if not isinstance(action, Action):
+            raise TypeError("action must be an Action")
+        if action.name not in self.ACTIONS:
+            raise ValueError(f"unknown action: {action.name}")
+        self._time += 1
+        acceleration = {
+            "wait": 0,
+            "push_left": -1,
+            "push_right": 1,
+            "measure": 0,
+        }[action.name]
+        state = self._state
+        noise = self._rng.choice((-1, 0, 0, 0, 1))
+        velocity = max(-6, min(6, state.velocity + acceleration))
+        if state.friction and velocity:
+            velocity -= 1 if velocity > 0 else -1
+        position = state.position + velocity + noise
+        self._state = _NumericState(
+            position=position,
+            velocity=velocity,
+            friction=state.friction,
+            latent_mode=state.latent_mode,
+            latent_key=state.latent_key,
+        )
+        band = -1 if position < -3 else 1 if position > 3 else 0
+        velocity_band = -1 if velocity < 0 else 1 if velocity > 0 else 0
+        # The observation is a coarse consequence; exact position, velocity,
+        # friction, and latent key remain hidden.
+        return Observation(
+            self._time,
+            action.name,
+            {
+                "event": "motion",
+                "accepted": True,
+                "position_band": band,
+                "velocity_band": velocity_band,
+                "noise": noise,
+            },
+        )
+
+    def _audit_hidden_state(self) -> _NumericState:
+        return self._state
+
+    def _audit_state_digest(self) -> str:
+        encoded = json.dumps(
+            {
+                "position": self._state.position,
+                "velocity": self._state.velocity,
+                "friction": self._state.friction,
+                "latent_mode": self._state.latent_mode,
+                "latent_key": self._state.latent_key,
+            },
+            sort_keys=True,
+        ).encode()
+        return hashlib.sha256(encoded).hexdigest()
+
+    @staticmethod
+    def random_action(rng: random.Random) -> Action:
+        return Action(rng.choice(NumericDynamicsWorld.ACTIONS))
+
 
 @dataclass(frozen=True)
 class Trajectory:
@@ -266,10 +378,17 @@ class Trajectory:
 class RandomAgent:
     """A deliberately weak baseline used only to audit environment difficulty."""
 
-    def __init__(self, seed: int) -> None:
+    def __init__(
+        self,
+        seed: int,
+        action_factory: Callable[[random.Random], Action] | None = None,
+    ) -> None:
         self._rng = random.Random(seed)
+        self._action_factory = action_factory
 
     def next_action(self) -> Action:
+        if self._action_factory is not None:
+            return self._action_factory(self._rng)
         name = self._rng.choice(RelationalWorld.ACTIONS)
         if name in {"inspect", "open"}:
             argument = self._rng.choice(RelationalWorld.CONTAINERS)
@@ -286,11 +405,12 @@ class RandomAgent:
 
 
 def run_random_episode(
-    world: RelationalWorld, *, agent_seed: int, steps: int
+    world: World, *, agent_seed: int, steps: int
 ) -> Trajectory:
     if not 1 <= steps <= 10_000:
         raise ValueError("steps must be between 1 and 10000")
-    agent = RandomAgent(agent_seed)
+    factory = getattr(world, "random_action", None)
+    agent = RandomAgent(agent_seed, action_factory=factory)
     actions: list[Action] = []
     observations: list[Observation] = []
     for _ in range(steps):
@@ -302,7 +422,7 @@ def run_random_episode(
         tuple(actions),
         tuple(observations),
         world._audit_state_digest(),
-        hidden.latent_key,
+        getattr(hidden, "latent_key", 0),
     )
 
 

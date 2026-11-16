@@ -38,6 +38,9 @@ def observation_token(observation: Observation) -> Token:
         "signal": payload.get("signal"),
         "value": payload.get("value"),
         "drift_observed": payload.get("drift_observed"),
+        "position_band": payload.get("position_band"),
+        "velocity_band": payload.get("velocity_band"),
+        "noise": payload.get("noise"),
     }
     return repr((observation.action, tuple(sorted(fields.items()))))
 
@@ -87,6 +90,7 @@ class HistoryForwardModel:
         trajectories: Sequence[Trajectory],
         *,
         shuffle_history_seed: int | None = None,
+        use_history: bool = True,
     ) -> "HistoryForwardModel":
         if not trajectories:
             raise ValueError("at least one trajectory is required")
@@ -98,7 +102,13 @@ class HistoryForwardModel:
             for action, observation in zip(
                 trajectory.actions, trajectory.observations
             ):
-                rows.append((previous, action_token(action), observation_token(observation)))
+                rows.append(
+                    (
+                        previous if use_history else "<START>",
+                        action_token(action),
+                        observation_token(observation),
+                    )
+                )
                 previous = observation_token(observation)
         if not rows:
             raise ValueError("trajectories contain no transitions")
@@ -242,13 +252,17 @@ def evaluate_forecaster(
 
 
 def collect_phase1_data(
-    *, train_count: int = 64, test_count: int = 32, steps: int = 40
+    *,
+    train_count: int = 64,
+    test_count: int = 32,
+    steps: int = 40,
+    world_factory=RelationalWorld,
 ) -> tuple[tuple[Trajectory, ...], tuple[Trajectory, ...]]:
     if train_count < 1 or test_count < 1 or steps < 25:
         raise ValueError("need positive counts and at least 25 steps")
     train = tuple(
         run_random_episode(
-            RelationalWorld(seed=50_000 + index),
+            world_factory(seed=50_000 + index),
             agent_seed=60_000 + index,
             steps=steps,
         )
@@ -256,7 +270,7 @@ def collect_phase1_data(
     )
     test = tuple(
         run_random_episode(
-            RelationalWorld(seed=70_000 + index),
+            world_factory(seed=70_000 + index),
             agent_seed=80_000 + index,
             steps=steps,
         )
@@ -272,15 +286,20 @@ def run_phase1_evaluation(
         train_count=train_count, test_count=test_count, steps=steps
     )
     model = HistoryForwardModel().fit(train)
+    action_only = HistoryForwardModel().fit(train, use_history=False)
     shuffled = HistoryForwardModel().fit(train, shuffle_history_seed=12345)
     vocabulary = set(model._vocabulary)
     persistence = PersistenceBaseline(vocabulary)
     metrics = {
         "history_model": evaluate_forecaster(model, test).to_dict(),
+        "action_only": evaluate_forecaster(action_only, test).to_dict(),
         "persistence": evaluate_forecaster(persistence, test).to_dict(),
         "shuffled_history": evaluate_forecaster(shuffled, test).to_dict(),
     }
     criterion = (
+        metrics["history_model"]["log_loss"]
+        < metrics["action_only"]["log_loss"]
+        and
         metrics["history_model"]["log_loss"]
         < metrics["persistence"]["log_loss"]
         and metrics["history_model"]["log_loss"]
@@ -296,6 +315,10 @@ def run_phase1_evaluation(
         "forecast_horizon": 24,
         "metrics": metrics,
         "criterion": {
+            "history_model_strictly_better_than_action_only": (
+                metrics["history_model"]["log_loss"]
+                < metrics["action_only"]["log_loss"]
+            ),
             "history_model_strictly_better_than_persistence": (
                 metrics["history_model"]["log_loss"]
                 < metrics["persistence"]["log_loss"]

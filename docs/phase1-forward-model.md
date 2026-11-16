@@ -61,21 +61,42 @@ per episode, and evaluates a 24-step forecast after an 8-step warmup.
 The transition criterion is:
 
 ```text
-history_model.log_loss <
-    persistence.log_loss
+history_model.log_loss < action_only.log_loss
+and
+history_model.log_loss < persistence.log_loss
 and
 history_model.log_loss <
     shuffled_history.log_loss
 ```
 
-This is a criterion for relative predictive value, not proof of a correct
-world model. The next commit must add freeze/reveal and relative promotion
-without allowing the evaluation observations to influence the candidate after
-the forecast has been committed.
+## Cross-world negative result
+
+The initial persistence/shuffled comparison is not strong enough by itself.
+Adding an action-only model—which preserves the action distribution but
+removes temporal context—changes the conclusion:
+
+```text
+history-conditioned rollout < persistence       yes
+history-conditioned rollout < shuffled history  yes
+history-conditioned rollout < action-only       no
+```
+
+The same failure appears in the second numeric-dynamics world. With 64
+training and 32 held-out episodes, the history model had log-loss `1.2597`
+versus `0.9169` for action-only in the relational world, and `3.5338` versus
+`2.8777` in numeric dynamics. The Phase 1 capability gate is therefore
+`passed=false`.
+
+This is the intended scientific outcome: the implementation is not allowed to
+claim that history is useful merely because it beats a weak persistence
+baseline. No synthesis or goal-generation phase should be promoted on this
+result. The next model revision must explain or remove this deficit and then
+repeat the same ablations.
 
 ## Limitations
 
 This first model is a transparent smoothed categorical table, not a learned
 neural representation. The public tokenization is hand-defined and the
-relational world is still one domain. A passing result only shows that the
-world has exploitable temporal regularities under this bounded protocol.
+cross-world test currently includes only relational and numeric dynamics.
+Relative acceptance is implemented separately, but it does not override this
+failed action-only gate.

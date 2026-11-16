@@ -38,7 +38,9 @@ def test_persistence_baseline_has_the_same_forecast_contract():
 def test_phase1_criterion_compares_both_ablations():
     report = run_phase1_evaluation(train_count=32, test_count=16, steps=40)
     assert report["forecast_horizon"] == 24
-    assert report["criterion"]["passed"] is True
+    # The stronger action-only baseline is intentionally a visible negative
+    # result; the earlier persistence/shuffled comparison was insufficient.
+    assert report["criterion"]["passed"] is False
     history_loss = report["metrics"]["history_model"]["log_loss"]
     assert history_loss < report["metrics"]["persistence"]["log_loss"]
     assert history_loss < report["metrics"]["shuffled_history"]["log_loss"]
