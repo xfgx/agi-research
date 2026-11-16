@@ -65,11 +65,14 @@ def test_mismatch_closes_session_and_blocks_reselection():
         alternative=baseline,
         batches=inputs,
     )
-    bad = FutureObservationBatch(
-        outputs[0].batch_id,
-        tuple(reversed(outputs[0].observations)),
+    bad = tuple(
+        FutureObservationBatch(
+            future_input.batch_id,
+            (future_input.history[-1],) * len(future_input.actions),
+        )
+        for future_input in inputs
     )
-    result = session.reveal((bad, outputs[1]))
+    result = session.reveal(bad)
     assert result.status == RelativeStatus.REJECTED
     assert result.accepted is False
     try:

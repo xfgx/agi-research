@@ -93,6 +93,23 @@ baseline. No synthesis or goal-generation phase should be promoted on this
 result. The next model revision must explain or remove this deficit and then
 repeat the same ablations.
 
+## Data-collection diagnostic
+
+The negative random-trace result does not by itself distinguish a weak model
+from an uninformative action distribution. A separate evaluator-owned
+structured-sequence ablation therefore repeats the comparison without changing
+the world or the acceptance rule:
+
+- random actions: history loses to action-only in all three worlds;
+- repeated probing sequences: the result changes by mechanics, but the
+  default fixed-seed run still does not pass the numeric or protocol gate;
+- the relational, numeric, and protocol outcomes remain separate measurements.
+
+This is not a capability win. It is a diagnostic showing that data collection
+can change the measured regime, without establishing that the current model
+benefits reliably. The probing sequences are evaluator fixtures, not an
+autonomous goal generator, and must not be presented as AGI behavior.
+
 ## Limitations
 
 This first model is a transparent smoothed categorical table, not a learned
