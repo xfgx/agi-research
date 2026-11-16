@@ -1,4 +1,4 @@
-# Stage 33 — Self-generated modules from verified experience
+# Stage 33–34 — Self-generated modules from verified experience
 
 ## Background
 
@@ -58,6 +58,13 @@ The existing `ModuleRouter` can receive verified modules alongside the base
 modules. This makes activation observable: the live report includes the
 candidate name, colour, tool scope, verification result, and transfer routing.
 
+Stage 34 adds a typed abstract operation to the candidate. A live
+`sort_numbers` experience over comma-separated text compiles to the abstract
+operation `sort_sequence`. The independent verifier executes that operation
+over pipe-delimited text with a separate parser and renderer. The generated
+module therefore carries a constrained transferable procedure, not just a
+keyword list.
+
 ## Verification
 
 ### Local checks
@@ -90,7 +97,29 @@ base `memory` module.
 This is real evidence for a narrow **experience → candidate → independent
 verification → admission → transfer-routing** pipeline. It is not evidence of
 open-ended skill invention, because the current compiler uses a constrained
-schema and the held-out runner is still a small memory domain.
+schema and the held-out runner is still a small task family.
+
+### Stage 34 live transfer
+
+The next live run used a new work type rather than memory:
+
+```text
+live experience:  sort_numbers("3,1,2") → "1,2,3"
+abstract skill:  sort_sequence
+held-out input:  "9|2|7" → "2|7|9"
+                 "4|1|3" → "1|3|4"
+```
+
+The live model selected `sort_numbers` once and completed. The local compiler
+created `skill_adb651123c` with colour `orange` and abstract operation
+`sort_sequence`. A separate pipe-based implementation passed both independent
+cases, and the generated skill was admitted and activated for a paraphrased
+pipe-sequence goal.
+
+This is stronger than routing-only transfer because the operation was actually
+executed on a different representation. It remains a narrow, explicitly
+registered primitive: the agent did not invent a new algorithm or prove
+general transfer.
 
 ## Alternatives
 

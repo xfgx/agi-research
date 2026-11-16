@@ -58,3 +58,22 @@ def test_success_creates_pending_module(tmp_path):
     assert result.generated_candidate is not None
     assert result.generated_candidate in library.pending
     assert result.generated_candidate not in library.verified
+
+
+def test_new_work_type_sort_numbers(tmp_path):
+    class SortModel:
+        def __init__(self): self.calls = 0
+        def generate(self, instructions, messages):
+            self.calls += 1
+            if self.calls == 1:
+                return 'ACTION: sort_numbers {"values":"3,1,2"}'
+            return 'FINAL: 1,2,3'
+    result = AutonomousAgent(
+        SortModel(),
+        JsonSessionStore(tmp_path / "sort.json"),
+        "sort",
+        tmp_path,
+    ).run("sort 3,1,2")
+    assert result.status == "completed"
+    assert result.actions == ("sort_numbers",)
+    assert result.answer == "1,2,3"
