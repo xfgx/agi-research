@@ -39,6 +39,14 @@ TOOL_DESCRIPTIONS = {
     "uppercase_text": 'Convert text to uppercase. Args exactly {"text": "..."}.',
     "lowercase_text": 'Convert text to lowercase. Args exactly {"text": "..."}.',
     "text_length": 'Count text characters. Args exactly {"text": "..."}.',
+    "casefold_text": 'Case-fold text. Args exactly {"text": "..."}.',
+    "trim_text": 'Trim surrounding whitespace. Args exactly {"text": "..."}.',
+    "reverse_text": 'Reverse text. Args exactly {"text": "..."}.',
+    "word_count": 'Count whitespace-separated words. Args exactly {"text": "..."}.',
+    "replace_spaces": 'Replace spaces with underscores. Args exactly {"text": "..."}.',
+    "prefix_text": 'Add a prefix. Args exactly {"text": "...", "prefix": "..."}.',
+    "suffix_text": 'Add a suffix. Args exactly {"text": "...", "suffix": "..."}.',
+    "sha256_text": 'Hash text with SHA-256. Args exactly {"text": "..."}.',
 }
 
 DEFAULT_GOALS = (

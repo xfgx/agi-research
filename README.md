@@ -27,12 +27,16 @@ safe continuation across turns.
   argument snapshots, multiple sink results, and a wider set of pure text
   primitives. Stateful tools remain serialized unless explicitly marked
   parallel-safe.
+- Stage 39 adds fresh process-per-step workers with versioned JSON IPC,
+  independent timeout/address-space limits, and a sequential-versus-concurrent
+  benchmark over a broader pure primitive registry.
 - `scripts/run_agent.py` — CLI entry point using Adaption as the policy model.
 - `src/agent.py` — lower-level model/tool loop and compatibility layer.
 - `src/agent_runtime.py` — world/policy runtime with deterministic transition checks.
 - `src/` — memory, learning, tool, safety, and planning components.
 - `docs/agent-service.md` — how to run the product-facing agent.
 - `docs/self-generated-modules.md` — experience-to-skill lifecycle and limits.
+- `docs/process-isolation.md` — process workers, IPC, limits, and benchmark.
 - `tests/` — offline checks that do not require a network or API key.
 
 ## Run a real session

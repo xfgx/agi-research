@@ -11,6 +11,7 @@ from cognitive_loop import ConcurrentTaskExecutor
 from episodic_trace import EpisodicStore
 from memory import Memory
 from model_planner import ModelPlanner
+from process_executor import ProcessIsolatedTaskExecutor, ProcessLimits, ProcessTool
 from safety import SafetyGate
 from task_graph import PlanVerifier
 from tools import Tool
@@ -51,6 +52,8 @@ class AgentTaskRuntime:
         episodes: EpisodicStore | None = None,
         semantic: Memory | None = None,
         max_workers: int = 4,
+        process_isolated: bool = False,
+        process_limits: ProcessLimits | None = None,
     ) -> None:
         if max_workers < 1:
             raise ValueError("max_workers must be positive")
@@ -60,6 +63,8 @@ class AgentTaskRuntime:
         self.episodes = episodes or EpisodicStore()
         self.semantic = semantic or Memory()
         self.max_workers = max_workers
+        self.process_isolated = process_isolated
+        self.process_limits = process_limits or ProcessLimits()
 
     def run(self, goal: str, episode_id: str) -> IntegratedResult:
         context = self.episodes.search(goal, verified_only=True)
@@ -67,13 +72,28 @@ class AgentTaskRuntime:
         graph = planner.propose(goal)
         if graph is None:
             return IntegratedResult("abstained", planner.last_error or "planner rejected proposal", episode_id, len(context), False)
-        report = ConcurrentTaskExecutor(
-            self.tools,
-            self.gate,
-            PlanVerifier(),
-            self.episodes,
-            max_workers=self.max_workers,
-        ).execute(graph, episode_id)
+        if self.process_isolated:
+            process_tools = {
+                name: tool
+                for name, tool in self.tools.items()
+                if isinstance(tool, ProcessTool)
+            }
+            report = ProcessIsolatedTaskExecutor(
+                process_tools,
+                self.gate,
+                PlanVerifier(),
+                limits=self.process_limits,
+                episodes=self.episodes,
+                max_workers=self.max_workers,
+            ).execute(graph, episode_id)
+        else:
+            report = ConcurrentTaskExecutor(
+                self.tools,
+                self.gate,
+                PlanVerifier(),
+                self.episodes,
+                max_workers=self.max_workers,
+            ).execute(graph, episode_id)
         sink_results = tuple(
             (result.step_id, result.output) for result in report.sink_results
         )
