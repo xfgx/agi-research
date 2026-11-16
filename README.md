@@ -109,6 +109,8 @@ safe continuation across turns.
   evidence, structured contracts, recovery results, and limitations.
 - `docs/long-horizon-recovery.md` — ordered mission recovery under a bounded
   evaluator-only disturbance.
+- `docs/generated-mission-recovery.md` — recovery across seed-generated target,
+  message, and route recombinations.
 - `docs/process-isolation.md` — process workers, IPC, limits, and benchmark.
 - `tests/` — offline checks that do not require a network or API key.
 

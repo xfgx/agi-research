@@ -1,0 +1,69 @@
+{
+  "api_key_printed": false,
+  "episode_count": 4,
+  "episodes": [
+    {
+      "api_calls": 17,
+      "disturbance_injected": true,
+      "invalid_action": false,
+      "latency_ms": 144092.16,
+      "message": "LUNA",
+      "model": "stack:qwen3-5-397b-1",
+      "recovery_success": true,
+      "seed": 291,
+      "step_budget_exhausted": false,
+      "steps": 16,
+      "stopped_by_model": true,
+      "success": true,
+      "target": "delta"
+    },
+    {
+      "api_calls": 17,
+      "disturbance_injected": true,
+      "invalid_action": false,
+      "latency_ms": 154318.13,
+      "message": "ORBIT",
+      "model": "stack:qwen3-5-397b-1",
+      "recovery_success": true,
+      "seed": 303,
+      "step_budget_exhausted": false,
+      "steps": 16,
+      "stopped_by_model": true,
+      "success": true,
+      "target": "hub"
+    },
+    {
+      "api_calls": 18,
+      "disturbance_injected": true,
+      "invalid_action": false,
+      "latency_ms": 136825.93,
+      "message": "LUNA",
+      "model": "stack:qwen3-5-397b-1",
+      "recovery_success": false,
+      "seed": 315,
+      "step_budget_exhausted": true,
+      "steps": 18,
+      "stopped_by_model": false,
+      "success": false,
+      "target": "delta"
+    },
+    {
+      "api_calls": 17,
+      "disturbance_injected": true,
+      "invalid_action": false,
+      "latency_ms": 142134.51,
+      "message": "LUNA",
+      "model": "stack:qwen3-5-397b-1",
+      "recovery_success": true,
+      "seed": 327,
+      "step_budget_exhausted": false,
+      "steps": 16,
+      "stopped_by_model": true,
+      "success": true,
+      "target": "hub"
+    }
+  ],
+  "mode": "live_qwen_generated_mission_recovery",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false
+}

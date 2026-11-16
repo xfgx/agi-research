@@ -11,7 +11,7 @@ checklist of falsifiable gates, not a promise that the project will pass them.
 | 1. New capabilities outside hand-designed templates | Qwen admitted 7/8 bounded typed proposals after one diagnostic repair pass | Partial |
 | 2. Transfer across domains and representations | Same protocol admitted 9/9 proposals across `seq<int>`, `seq<pair<int,int>>`, and `text` in 11 bounded calls | Initial evidence |
 | 3. Self-generated falsifiable goals | On two withheld world mechanics and two seeds, Qwen self-selected goals succeeded 4/4 versus 3/4 for a seeded-random goal selector; the comparison is small and goals remain public candidates | Initial evidence |
-| 4. Long-horizon planning and recovery | In a four-seed ordered mission with one disturbance, Qwen recovered 2/4; both failures exhausted 18 actions after delivery but before receipt, with no fresh-copy control yet | Not demonstrated |
+| 4. Long-horizon planning and recovery | Qwen recovered 2/4 in the fixed mission and 3/4 in seed-generated recombinations; both runs are single-world, small-sample tests without fresh-copy controls | Not demonstrated |
 | 5. Persistent world model and honest memory | World/forward-model components exist, but no end-to-end capability gate | Not demonstrated |
 | 6. Self-improvement of search strategy | One suite improved from 2/8 to 7/8 with repair, but an independent no-repair run scored 9/9; causal gain is not established | Partial |
 | 7. Baseline superiority | Qwen scored 9/9 with and without repair on fresh stochastic runs versus heuristic 0/9 and seeded random 1/9; causal ablation evidence is still insufficient | Initial evidence |
@@ -158,3 +158,21 @@ This is initial long-horizon evidence but not a passed Gate D: there is no
 fresh-copy/no-disturbance control, only one world mechanism, and the mission
 and disturbance remain researcher-authored. The next run must compare the
 same budget against a fresh copy and add multiple disturbance schedules.
+
+## Generated-mission recovery transfer (live Qwen)
+
+To check whether the fixed-mission result was memorization, the same runtime
+was evaluated on `GeneratedMissionWorld`. Across four new seeds, the target
+location, message token, and route topology were generated from the seed. The
+disturbance and 18-action budget stayed bounded and unchanged.
+
+Qwen `stack:qwen3-5-397b-1` recovered on **3/4** episodes using **69** API
+calls. All four disturbances were injected and no invalid actions occurred.
+The successful episodes covered both generated target locations (`hub` and
+`delta`) and both observed message tokens (`ORBIT` and `LUNA`); the failed
+episode exhausted the step budget.
+
+This is stronger than the fixed-template run but remains only
+transfer-within-one authored family. The generator, action schema, and
+disturbance are still researcher-defined, and there is no fresh-copy or
+no-disturbance control. Gate D and criterion 9 therefore remain open.

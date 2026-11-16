@@ -103,3 +103,29 @@ class GeneratedMissionWorld:
 
     def _audit_hidden_state(self) -> _GeneratedState:
         return self._state
+
+    def inject_disturbance(self) -> None:
+        """Evaluator-only disturbance; not part of the agent action set."""
+        state = self._state
+        if state.delivered:
+            self._state = _GeneratedState(
+                state.location,
+                state.parcel_location,
+                state.carrying,
+                state.delivered,
+                False,
+                "",
+                False,
+                False,
+            )
+        else:
+            self._state = _GeneratedState(
+                state.location,
+                "dock",
+                False,
+                False,
+                state.mailbox_open,
+                state.message,
+                state.sent,
+                state.receipt,
+            )

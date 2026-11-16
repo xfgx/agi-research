@@ -17,3 +17,14 @@ def test_generated_mission_accepts_its_generated_spec():
     world.step(Action("read_receipt"))
     state = world._audit_hidden_state()
     assert state.delivered and state.receipt and state.message == spec.message
+
+
+def test_generated_mission_disturbance_resets_unfinished_progress():
+    world = GeneratedMissionWorld(171)
+    world.step(Action("travel", "dock"))
+    world.step(Action("take"))
+    world.inject_disturbance()
+    state = world._audit_hidden_state()
+    assert not state.delivered
+    assert not state.carrying
+    assert state.parcel_location == "dock"
