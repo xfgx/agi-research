@@ -64,8 +64,11 @@ PYTHONPATH=src python tests/test_open_world_synthesis.py
 The local sealed experiment uses the hidden program
 `map_sub(pairwise(input))`. Starting from two demonstrations, the learner
 selected two disagreement tests, rejected six inconsistent candidates, and
-left one candidate. With zero experiment budget it abstained rather than
-calling an ambiguous fit “solved”.
+left one candidate. Under the status boundary, that result is
+`provisional_accept`, not `verified_accept`: no independent predictive
+criterion exists yet. With zero experiment budget it reports
+`budget_exhausted`, executes zero teacher calls, and does not call an
+ambiguous fit “solved”.
 
 This is stronger than a train/test split in one respect: the test inputs are
 chosen after inspecting the current hypotheses. It is still bounded to the
@@ -74,10 +77,19 @@ DSL and to a teacher that supplies observations.
 The live protocol made one bounded request per model. Qwen proposed a valid
 DSL hypothesis that passed both held-out cases and supplied a novel experiment
 input. DeepSeek's proposal was rejected by the local DSL/execution checks.
-The local active learner solved the sealed task in two tests and rejected six
-overfit candidates. These are separate measurements: the live model proposal
-is not treated as the teacher, and the local sealed teacher is not evidence
-that the model solved an open-world task.
+The local active learner reached `provisional_accept` in two tests and rejected
+six overfit candidates. These are separate measurements: the live model
+proposal is not treated as the teacher, and the local sealed teacher is not
+evidence that the model solved an open-world task.
+
+### Status and effect boundary
+
+`verified_accept` is deliberately unreachable in this stage. A sole surviving
+program is only `provisional_accept` until a later predictive-acceptance
+criterion exists. `HypothesisArchive` stores provisional programs separately
+from verified programs, and `HypothesisEffectExecutor` asks `SafetyGate` before
+any effect. Every non-verified status is denied before the effect callback is
+called.
 
 ## Alternatives
 

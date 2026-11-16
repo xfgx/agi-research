@@ -136,7 +136,7 @@ def run(api_key: str, model: str) -> dict[str, object]:
             "model_held_out_passed": held_out_passed,
             "model_test_input_is_novel": experiment_input
             not in {case.input_values for case in DEMONSTRATIONS},
-            "local_active_status": active.status,
+            "local_active_status": active.status.value,
             "local_active_tests": len(active.proposed_tests),
             "local_rejected_overfit": active.rejected_overfit_candidates,
             "latency_ms": round(latency, 2),

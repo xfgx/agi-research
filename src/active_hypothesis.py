@@ -12,6 +12,7 @@ pretends that agreement between its own hypotheses is a verifier.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from enum import Enum
 from typing import Callable
 
 from open_world_synthesis import (
@@ -25,6 +26,14 @@ from open_world_synthesis import (
 
 Input = tuple[int, ...]
 Teacher = Callable[[Input], tuple[int, ...]]
+
+
+class HypothesisStatus(str, Enum):
+    VERIFIED_ACCEPT = "verified_accept"
+    PROVISIONAL_ACCEPT = "provisional_accept"
+    AMBIGUOUS = "ambiguous"
+    BUDGET_EXHAUSTED = "budget_exhausted"
+    INVALID_RUN = "invalid_run"
 
 
 def default_challenge_inputs() -> tuple[Input, ...]:
@@ -53,7 +62,7 @@ class ExperimentProposal:
 
 @dataclass(frozen=True)
 class ActiveHypothesisResult:
-    status: str
+    status: HypothesisStatus
     hypothesis: SynthesizedProgram | None
     observations: tuple[SynthesisExample, ...]
     proposed_tests: tuple[ExperimentProposal, ...]
@@ -62,6 +71,30 @@ class ActiveHypothesisResult:
     reason: str
     requested_tests: int = 0
     executed_tests: int = 0
+
+
+@dataclass
+class HypothesisArchive:
+    """Keep provisional evidence separate from trusted verified skills."""
+
+    provisional: list[SynthesizedProgram] | None = None
+    verified: list[SynthesizedProgram] | None = None
+
+    def __post_init__(self) -> None:
+        if self.provisional is None:
+            self.provisional = []
+        if self.verified is None:
+            self.verified = []
+
+    def record(self, result: ActiveHypothesisResult) -> bool:
+        if result.hypothesis is None:
+            return False
+        if result.status is HypothesisStatus.VERIFIED_ACCEPT:
+            self.verified.append(result.hypothesis)
+            return True
+        if result.status is HypothesisStatus.PROVISIONAL_ACCEPT:
+            self.provisional.append(result.hypothesis)
+        return False
 
 
 class ActiveHypothesisLearner:
@@ -147,7 +180,7 @@ class ActiveHypothesisLearner:
         for _ in range(max_tests):
             if len(candidates) == 1:
                 return ActiveHypothesisResult(
-                    "solved",
+                    HypothesisStatus.PROVISIONAL_ACCEPT,
                     candidates[0],
                     tuple(observations),
                     tuple(proposals),
@@ -160,7 +193,7 @@ class ActiveHypothesisLearner:
             proposal = self._proposal(candidates, used_inputs, self.challenge_inputs)
             if proposal is None:
                 return ActiveHypothesisResult(
-                    "ambiguous" if candidates else "abstained",
+                    HypothesisStatus.AMBIGUOUS,
                     None if len(candidates) != 1 else candidates[0],
                     tuple(observations),
                     tuple(proposals),
@@ -179,7 +212,7 @@ class ActiveHypothesisLearner:
             rejected += before - len(candidates)
 
         return ActiveHypothesisResult(
-            "budget_exhausted",
+            HypothesisStatus.BUDGET_EXHAUSTED,
             None,
             tuple(observations),
             tuple(proposals),

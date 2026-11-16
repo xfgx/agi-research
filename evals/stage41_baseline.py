@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from active_hypothesis import ActiveHypothesisLearner, default_challenge_inputs  # noqa: E402
+from active_hypothesis import HypothesisStatus  # noqa: E402
 from open_world_synthesis import Expr, SynthesisExample, evaluate  # noqa: E402
 
 
@@ -34,8 +35,16 @@ def _result(result, *, audit_input=None, teacher=None) -> dict[str, object]:
             "input": list(audit_input),
             "prediction_matches_hidden_world": predicted == actual,
         }
+    # This evaluator is intentionally a historical pre-guard view.  Preserve
+    # the old label so the committed baseline remains comparable after the
+    # runtime stops calling provisional evidence "solved".
+    status = (
+        "solved"
+        if result.status is HypothesisStatus.PROVISIONAL_ACCEPT
+        else result.status.value
+    )
     return {
-        "status": result.status,
+        "status": status,
         "hypothesis": result.hypothesis.name if result.hypothesis else None,
         "proposed_tests": len(result.proposed_tests),
         "requested_tests": result.requested_tests,
