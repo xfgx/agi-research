@@ -99,6 +99,9 @@ class ModelPlanner:
                 raise ValueError("invalid step field type")
             if tool not in self.tools:
                 raise ValueError(f"unknown tool: {tool}")
+            validator = self.tools[tool].validate_args
+            if validator is not None:
+                validator(args)
             # Sensitivity is sourced from the registered Tool, never from the
             # model's output. Approval is still decided by SafetyGate later.
             steps.append(

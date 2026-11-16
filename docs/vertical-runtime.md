@@ -72,3 +72,55 @@ This is a smoke-sized live result, not a claim of planning competence or AGI.
 It demonstrates that the model-backed proposal path can enter the same
 planner → tool → verifier → episodic/semantic-memory path as the offline
 runtime.
+
+## Stage 27 — typed tools and outcome-aware verification
+
+Stage 26 proved that a model proposal could enter the executable path. Stage
+27 closes two gaps exposed by the first multi-goal live run:
+
+1. `args` are now part of the tool contract, not merely an untyped dictionary;
+2. a tool call is not enough to establish a successful episode — its output
+   must also satisfy the tool's result predicate.
+
+`Tool.validate_args` rejects unexpected fields, wrong types, empty strings, and
+bounded-overlength values. The planner applies this check while parsing a model
+proposal, and `TaskExecutor` repeats it immediately before the tool runs. The
+second check protects static planners and replayed plans as well as live model
+output. `Tool.verify_output` then gives each tool a small fail-closed output
+predicate. In particular, `recall` returning `unknown` is a failed step rather
+than a verified success.
+
+The provider-facing `submit_plan` schema intentionally remains a compatible
+wire envelope (`args` is an object). The authoritative per-tool contract is
+local and is enforced before execution; this avoids depending on provider
+support for a complex conditional JSON schema while preserving the safety
+invariant at the trust boundary.
+
+## Verification
+
+Local checks passed:
+
+- strict planner rejection of extra calculator arguments;
+- executor rejection of the same malformed static plan;
+- remember/recall typed round trip;
+- rejection of an unknown recall result;
+- Python bytecode compilation for the changed modules.
+
+A bounded live run before the verifier fix exposed the defect: four calls
+produced three accepted episodes, including an accepted `recall` whose actual
+output was `unknown`. After the fix, the same four-goal suite produced:
+
+- `2/4` accepted and verified calculator episodes;
+- `1` planner abstention because the model's returned goal did not exactly
+  match the requested memory goal;
+- `1` recall abstention because the missing fact failed output verification;
+- `0` unavailable calls;
+- total reported cost approximately `$0.0030551951`;
+- total latency approximately `9932 ms`;
+- no external note was written and no raw response or credential was stored.
+
+This demonstrates a stronger invariant — unknown evidence cannot silently
+become verified memory — but it is not evidence of general planning ability or
+AGI. The next research question is to make task success predicates explicit and
+composable for non-trivial tasks, rather than relying on tool-local string
+predicates alone.

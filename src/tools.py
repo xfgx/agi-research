@@ -13,12 +13,18 @@ from dataclasses import dataclass
 from typing import Callable
 
 
+ArgValidator = Callable[[dict], None]
+OutputVerifier = Callable[[str], bool]
+
+
 @dataclass
 class Tool:
     name: str
     description: str
     run: Callable[[dict], str]
     sensitive: bool = False
+    validate_args: ArgValidator | None = None
+    verify_output: OutputVerifier | None = None
 
 
 _OPS = {
@@ -38,6 +44,26 @@ def _eval(node):
     raise ValueError("unsupported expression")
 
 
+def _exact_string_args(args: dict, expected: dict[str, int]) -> None:
+    """Reject shape/type surprises before a tool can observe model data."""
+    if not isinstance(args, dict) or set(args) != set(expected):
+        raise ValueError(f"arguments must contain exactly: {sorted(expected)}")
+    for key, max_length in expected.items():
+        value = args[key]
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"{key} must be a non-empty string")
+        if len(value) > max_length:
+            raise ValueError(f"{key} exceeds max length {max_length}")
+
+
+def _validate_calculator(args: dict) -> None:
+    _exact_string_args(args, {"expression": 256})
+
+
+def _validate_note(args: dict) -> None:
+    _exact_string_args(args, {"text": 2000})
+
+
 def _calculator(args: dict) -> str:
     expr = str(args.get("expression", ""))
     tree = ast.parse(expr, mode="eval")
@@ -52,6 +78,8 @@ calculator = Tool(
     description='Evaluate an arithmetic expression. Args: {"expression": "2 + 2*3"}',
     run=_calculator,
     sensitive=False,
+    validate_args=_validate_calculator,
+    verify_output=lambda output: bool(output.strip()),
 )
 
 
@@ -64,6 +92,8 @@ write_note = Tool(
     description='Persist a note. Args: {"text": "..."} (sensitive, approval-gated)',
     run=_write_note,
     sensitive=True,
+    validate_args=_validate_note,
+    verify_output=lambda output: output.startswith("note written:"),
 )
 
 
@@ -77,15 +107,17 @@ def make_memory_tools(memory):
     not an external system). Set sensitive=True if memory is externally visible.
     """
     def _remember(args: dict) -> str:
-        key = str(args.get("key", "")).strip()
-        value = str(args.get("value", "")).strip()
+        _exact_string_args(args, {"key": 128, "value": 512})
+        key = args["key"].strip()
+        value = args["value"].strip()
         if not key:
             return "error: missing key"
         memory.remember(key, value)
         return f"remembered: {key} = {value}"
 
     def _recall(args: dict) -> str:
-        key = str(args.get("key", "")).strip()
+        _exact_string_args(args, {"key": 128})
+        key = args["key"].strip()
         val = memory.recall(key)
         return val if val is not None else "unknown"
 
@@ -94,11 +126,15 @@ def make_memory_tools(memory):
         description='Store a fact. Args: {"key": "...", "value": "..."}',
         run=_remember,
         sensitive=False,
+        validate_args=lambda args: _exact_string_args(args, {"key": 128, "value": 512}),
+        verify_output=lambda output: output.startswith("remembered:"),
     )
     recall = Tool(
         name="recall",
         description='Retrieve a stored fact. Args: {"key": "..."}',
         run=_recall,
         sensitive=False,
+        validate_args=lambda args: _exact_string_args(args, {"key": 128}),
+        verify_output=lambda output: output != "unknown",
     )
     return {remember.name: remember, recall.name: recall}

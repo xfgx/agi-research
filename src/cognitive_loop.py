@@ -60,6 +60,12 @@ class TaskExecutor:
             if tool is None:
                 results.append(StepResult(step_id, False, f"unknown tool: {step.tool}"))
                 continue
+            try:
+                if tool.validate_args is not None:
+                    tool.validate_args(dict(step.args))
+            except (TypeError, ValueError) as exc:
+                results.append(StepResult(step_id, False, f"invalid tool arguments: {exc}"))
+                continue
             decision = self.gate.check(tool, dict(step.args))
             if not decision.allowed:
                 results.append(StepResult(step_id, False, decision.reason))
@@ -68,6 +74,12 @@ class TaskExecutor:
                 output = tool.run(dict(step.args))
             except Exception as exc:
                 results.append(StepResult(step_id, False, f"tool error: {exc}"))
+                continue
+            if not isinstance(output, str):
+                results.append(StepResult(step_id, False, "tool output must be text"))
+                continue
+            if tool.verify_output is not None and not tool.verify_output(output):
+                results.append(StepResult(step_id, False, "tool output failed verification"))
                 continue
             results.append(
                 StepResult(
