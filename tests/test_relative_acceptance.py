@@ -1,0 +1,116 @@
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from forward_model import HistoryForwardModel, PersistenceBaseline, collect_phase1_data
+from relative_acceptance import (
+    FutureInputBatch,
+    FutureObservationBatch,
+    RelativeAcceptanceSession,
+    RelativeStatus,
+    future_batch_from_trajectory,
+)
+
+
+def _fixture():
+    train, test = collect_phase1_data(train_count=16, test_count=4, steps=40)
+    model = HistoryForwardModel().fit(train)
+    baseline = PersistenceBaseline(model._vocabulary)
+    inputs = []
+    outputs = []
+    for index, trajectory in enumerate(test[:2]):
+        future_inputs, future_outputs = future_batch_from_trajectory(
+            f"test-{index}", 1000 + index, trajectory.observations, trajectory.actions
+        )
+        inputs.append(future_inputs)
+        outputs.append(future_outputs)
+    return train, model, baseline, inputs, outputs
+
+
+def test_relative_acceptance_is_verified_without_exact_match():
+    train, model, baseline, inputs, outputs = _fixture()
+    session = RelativeAcceptanceSession()
+    commitment = session.freeze(
+        model_version="test-model",
+        candidate=model,
+        alternative=baseline,
+        batches=inputs,
+    )
+    result = session.reveal(outputs)
+    assert commitment
+    assert result.status == RelativeStatus.VERIFIED_RELATIVE
+    assert result.accepted is True
+    assert result.candidate.log_loss < result.alternative.log_loss
+    assert result.events == ("freeze", "reveal")
+
+
+def test_reveal_before_freeze_is_invalid():
+    session = RelativeAcceptanceSession()
+    result = session.reveal(
+        (FutureObservationBatch("missing", ()),)
+    )
+    assert result.status == RelativeStatus.INVALID_RUN
+    assert result.accepted is False
+
+
+def test_mismatch_closes_session_and_blocks_reselection():
+    _, model, baseline, inputs, outputs = _fixture()
+    session = RelativeAcceptanceSession()
+    session.freeze(
+        model_version="test-model",
+        candidate=model,
+        alternative=baseline,
+        batches=inputs,
+    )
+    bad = FutureObservationBatch(
+        outputs[0].batch_id,
+        tuple(reversed(outputs[0].observations)),
+    )
+    result = session.reveal((bad, outputs[1]))
+    assert result.status == RelativeStatus.REJECTED
+    assert result.accepted is False
+    try:
+        session.freeze(
+            model_version="replacement",
+            candidate=model,
+            alternative=baseline,
+            batches=inputs,
+        )
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError("re-selection after reveal must be rejected")
+
+
+def test_duplicate_and_training_overlap_are_rejected():
+    train, model, baseline, inputs, _ = _fixture()
+    duplicate = RelativeAcceptanceSession()
+    try:
+        duplicate.freeze(
+            model_version="test-model",
+            candidate=model,
+            alternative=baseline,
+            batches=(inputs[0], inputs[0]),
+        )
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("duplicate future inputs must be rejected")
+
+    overlap = RelativeAcceptanceSession(
+        training_input_fingerprints=(inputs[0].fingerprint(),)
+    )
+    try:
+        overlap.freeze(
+            model_version="test-model",
+            candidate=model,
+            alternative=baseline,
+            batches=(inputs[0],),
+        )
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("training/future overlap must be rejected")

@@ -47,6 +47,10 @@ safe continuation across turns.
   persistence baseline, and shuffled-history ablation. It is accepted only
   when its relative log-loss beats both baselines. See
   `docs/phase1-forward-model.md`.
+- Phase 1 also adds a one-way relative freeze/reveal contract: a candidate is
+  promoted only if it beats an alternative on committed future batches
+  without calibration degradation. See
+  `docs/phase1-relative-acceptance.md`.
 - `scripts/run_agent.py` — CLI entry point using Adaption as the policy model.
 - `src/agent.py` — lower-level model/tool loop and compatibility layer.
 - `src/agent_runtime.py` — world/policy runtime with deterministic transition checks.
