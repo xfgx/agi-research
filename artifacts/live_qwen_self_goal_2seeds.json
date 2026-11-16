@@ -1,0 +1,20 @@
+{
+  "mode": "live_qwen_self_generated_goal",
+  "provider": "Adaption Responses API",
+  "model": "stack:qwen3-5-397b-1",
+  "world": "parcel_world",
+  "target_candidates": ["hub", "delta"],
+  "episodes": 2,
+  "api_calls": 16,
+  "successful": 2,
+  "invalid_actions": 0,
+  "step_budget_exhaustion": 0,
+  "targets_selected": ["hub", "hub"],
+  "raw_responses_saved": false,
+  "api_key_printed": false,
+  "limitations": [
+    "The target set is public and bounded; this is not unrestricted goal invention.",
+    "Both trials selected hub, so goal diversity was not demonstrated.",
+    "Two episodes on one world are exploratory, not an autonomy or AGI claim."
+  ]
+}

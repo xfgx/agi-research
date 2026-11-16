@@ -122,6 +122,59 @@ class QwenActionModel:
                 return decision, action, argument
         raise ValueError("provider returned no valid action")
 
+    def propose_goal(self, candidates: tuple[str, ...]) -> str:
+        """Choose a falsifiable objective without seeing hidden world state."""
+        body = {
+            "model": self.model,
+            "input": (
+                "Choose one safe, concrete, falsifiable objective for a "
+                "persistent environment. You may only choose one target from "
+                f"the public target set: {list(candidates)}. The objective "
+                "must be achievable through exploration and observable "
+                "consequences. Return one target only."
+            ),
+            "store": False,
+            "tools": [{
+                "type": "function",
+                "name": "submit_goal",
+                "description": "Submit the selected public target.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "target": {"type": "string", "enum": list(candidates)},
+                    },
+                    "required": ["target"],
+                    "additionalProperties": False,
+                },
+                "strict": True,
+            }],
+        }
+        request = urllib.request.Request(
+            self.endpoint,
+            data=json.dumps(body).encode(),
+            headers={
+                "Authorization": "Bearer " + self.api_key,
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+        started = time.perf_counter()
+        with urllib.request.urlopen(request, timeout=90) as response:
+            payload = json.loads(response.read())
+        self.calls += 1
+        self.total_latency_ms += (time.perf_counter() - started) * 1000
+        for item in payload.get("output", []):
+            if not isinstance(item, dict) or item.get("type") != "function_call":
+                continue
+            arguments = item.get("arguments")
+            if not isinstance(arguments, str):
+                continue
+            value = json.loads(arguments)
+            target = value.get("target") if isinstance(value, dict) else None
+            if target in candidates:
+                return target
+        raise ValueError("provider returned no valid goal")
+
 
 def run_episode(
     model: ActionModel,
@@ -155,3 +208,19 @@ def run_episode(
         observations.append(observation)
         history.append({"action": action.to_dict(), "observation": observation.to_dict()})
     return WorldEpisode(goal, tuple(observations), tuple(chosen), stopped, len(chosen) >= max_steps, invalid)
+
+
+def run_self_directed_episode(
+    model: QwenActionModel,
+    world: World,
+    target_candidates: tuple[str, ...],
+    goal_template: Callable[[str], str],
+    actions: tuple[str, ...],
+    max_steps: int = 8,
+) -> tuple[str, WorldEpisode]:
+    """Let the model choose a public target, then execute it action by action."""
+    if not target_candidates:
+        raise ValueError("target_candidates must not be empty")
+    target = model.propose_goal(target_candidates)
+    goal = goal_template(target)
+    return goal, run_episode(model, world, goal, actions, max_steps=max_steps)

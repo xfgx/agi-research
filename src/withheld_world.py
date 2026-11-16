@@ -88,10 +88,20 @@ class ParcelWorld:
                 )
             payload = {"event": "take", "accepted": accepted, "carrying": self._state.carrying}
         else:
-            accepted = self._state.carrying and self._state.location == "delta"
+            target = action.argument or "delta"
+            accepted = (
+                self._state.carrying
+                and target in self.LOCATIONS
+                and self._state.location == target
+            )
             if accepted:
-                self._state = _ParcelState("delta", "delta", False, True)
-            payload = {"event": "place", "accepted": accepted, "delivered": self._state.delivered}
+                self._state = _ParcelState(target, target, False, True)
+            payload = {
+                "event": "place",
+                "accepted": accepted,
+                "target": target,
+                "delivered": self._state.delivered,
+            }
         return Observation(self._time, action.name, payload)
 
     def _audit_hidden_state(self) -> _ParcelState:

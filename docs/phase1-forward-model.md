@@ -447,3 +447,24 @@ success is checked privately after the episode. The next gate is a family of
 withheld worlds with different affordances and generated goals, plus a
 reactive/random baseline and a no-memory ablation. The aggregate-only result is
 stored in `artifacts/live_qwen_withheld_world_2seeds.json`.
+
+## Qwen self-generated goal loop
+
+The withheld-world runtime now has a second phase: before acting, Qwen chooses a
+falsifiable target from a public target set (`hub` or `delta`). The runtime then
+turns that choice into a goal and gives Qwen the same consequence-only action
+loop. The evaluator checks whether the parcel reached the target Qwen itself
+selected; it does not substitute a researcher-selected target after the fact.
+
+| seed | selected target | successful | invalid actions | stopped after confirmation |
+| ---: | --- | ---: | ---: | ---: |
+| 101 | hub | yes | 0 | yes |
+| 113 | hub | yes | 0 | yes |
+
+Both Qwen-generated goals were completed in six steps using 16 API calls total.
+This is evidence that goal selection and execution can be connected in the same
+runtime. It is not unrestricted autonomous goal generation: the target set is
+still bounded and public, and both trials selected the same target. The next
+experiment must expand the target space across withheld worlds and include a
+no-goal-selection ablation. The aggregate-only result is stored in
+`artifacts/live_qwen_self_goal_2seeds.json`.
