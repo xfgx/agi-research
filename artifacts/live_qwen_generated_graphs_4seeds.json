@@ -1,0 +1,8 @@
+{
+  "mode": "live_qwen_generated_graphs",
+  "model": "stack:qwen3-5-397b-1",
+  "status": "pending_live_run",
+  "raw_responses_saved": false,
+  "api_key_printed": false,
+  "note": "No live result recorded because ADAPTION_API_KEY was unavailable in the worker."
+}
