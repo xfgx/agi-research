@@ -16,8 +16,9 @@ safe continuation across turns.
 - `src/adaptive_modules.py` — inspectable conditional activation of coloured
   capability modules with deterministic or temperature-controlled routing.
 - `src/self_generated_modules.py` — compile verified experience into pending
-  declarative skills, independently verify them, and persist only admitted
-  modules.
+  declarative skills, compose runtime-owned typed operations without a
+  per-operation compiler map, independently verify them, and persist only
+  admitted modules.
 - `scripts/run_agent.py` — CLI entry point using Adaption as the policy model.
 - `src/agent.py` — lower-level model/tool loop and compatibility layer.
 - `src/agent_runtime.py` — world/policy runtime with deterministic transition checks.

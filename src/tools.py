@@ -25,6 +25,12 @@ class Tool:
     sensitive: bool = False
     validate_args: ArgValidator | None = None
     verify_output: OutputVerifier | None = None
+    # Optional declarative capability metadata.  The model cannot set these
+    # fields; they are supplied by the registered runtime tool.
+    operation_id: str | None = None
+    input_type: str | None = None
+    output_type: str | None = None
+    semantic_tags: tuple[str, ...] = ()
 
 
 _OPS = {

@@ -77,3 +77,29 @@ def test_new_work_type_sort_numbers(tmp_path):
     assert result.status == "completed"
     assert result.actions == ("sort_numbers",)
     assert result.answer == "1,2,3"
+
+
+def test_runtime_records_generic_composed_capability(tmp_path):
+    class ComposeModel:
+        def __init__(self): self.calls = 0
+        def generate(self, instructions, messages):
+            self.calls += 1
+            if self.calls == 1:
+                return 'ACTION: sort_numbers {"values":"3,1,2"}'
+            if self.calls == 2:
+                return 'ACTION: reverse_numbers {"values":"1,2,3"}'
+            return "FINAL: 3,2,1"
+
+    library = ModuleLibrary(tmp_path / "modules.json")
+    result = AutonomousAgent(
+        ComposeModel(),
+        JsonSessionStore(tmp_path / "session.json"),
+        "compose",
+        tmp_path,
+        module_library=library,
+    ).run("sort the values and then reverse the sequence")
+    assert result.status == "completed"
+    assert result.actions == ("sort_numbers", "reverse_numbers")
+    candidate = library.pending[result.generated_candidate]
+    assert candidate.abstract_operations == ("sort_sequence", "reverse_sequence")
+    assert candidate.operation_contracts[0].output_type == "delimited_integer_sequence"

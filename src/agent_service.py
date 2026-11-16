@@ -17,7 +17,12 @@ from typing import Any, Protocol
 from safety import SafetyGate
 from tools import Tool
 from adaptive_modules import ModuleRouter
-from self_generated_modules import Experience, ModuleCompiler, ModuleLibrary
+from self_generated_modules import (
+    Experience,
+    ModuleCompiler,
+    ModuleLibrary,
+    OperationContract,
+)
 
 
 class TextModel(Protocol):
@@ -126,12 +131,42 @@ def _session_tools(state: SessionState, workspace: Path) -> dict[str, Tool]:
             raise ValueError("values must be comma-separated integers")
         return ",".join(str(value) for value in sorted(int(item) for item in raw_values))
 
+    def reverse_numbers(args: dict) -> str:
+        _exact(args, {"values": 512})
+        raw_values = [part.strip() for part in args["values"].split(",")]
+        if not raw_values or any(
+            not re.fullmatch(r"-?\d+", item) for item in raw_values
+        ):
+            raise ValueError("values must be comma-separated integers")
+        return ",".join(raw_values[::-1])
+
     return {
         "remember": Tool("remember", 'Persist a fact. Args: {"key":"...","value":"..."}', remember, validate_args=lambda a: _exact(a, {"key": 128, "value": 2000}), verify_output=lambda x: x.startswith("remembered:")),
         "recall": Tool("recall", 'Retrieve a fact. Args: {"key":"..."}', recall, validate_args=lambda a: _exact(a, {"key": 128}), verify_output=lambda x: x != "unknown"),
         "list_workspace": Tool("list_workspace", 'List files. Args: {"path":"."}', list_workspace, validate_args=lambda a: _exact(a, {"path": 256})),
         "read_file": Tool("read_file", 'Read a UTF-8 text file. Args: {"path":"relative/path"}', read_file, validate_args=lambda a: _exact(a, {"path": 256})),
-        "sort_numbers": Tool("sort_numbers", 'Sort comma-separated integers. Args: {"values":"3,1,2"}', sort_numbers, validate_args=lambda a: _exact(a, {"values": 512}), verify_output=lambda x: bool(re.fullmatch(r"-?\d+(,-?\d+)*", x))),
+        "sort_numbers": Tool(
+            "sort_numbers",
+            'Sort comma-separated integers. Args: {"values":"3,1,2"}',
+            sort_numbers,
+            validate_args=lambda a: _exact(a, {"values": 512}),
+            verify_output=lambda x: bool(re.fullmatch(r"-?\d+(,-?\d+)*", x)),
+            operation_id="sort_sequence",
+            input_type="delimited_integer_sequence",
+            output_type="delimited_integer_sequence",
+            semantic_tags=("sort", "order", "ascending", "sequence"),
+        ),
+        "reverse_numbers": Tool(
+            "reverse_numbers",
+            'Reverse comma-separated integers. Args: {"values":"1,2,3"}',
+            reverse_numbers,
+            validate_args=lambda a: _exact(a, {"values": 512}),
+            verify_output=lambda x: bool(re.fullmatch(r"-?\d+(,-?\d+)*", x)),
+            operation_id="reverse_sequence",
+            input_type="delimited_integer_sequence",
+            output_type="delimited_integer_sequence",
+            semantic_tags=("reverse", "sequence"),
+        ),
     }
 
 
@@ -162,12 +197,26 @@ class AutonomousAgent:
         self.module_library = module_library
         self.module_compiler = module_compiler or ModuleCompiler()
 
-    def _generate_candidate(self, goal: str, actions: list[str], answer: str) -> str | None:
+    def _generate_candidate(
+        self,
+        goal: str,
+        actions: list[str],
+        answer: str,
+        operation_contracts: list[OperationContract],
+    ) -> str | None:
         if self.module_library is None or not actions:
+            return None
+        if len(actions) != len(operation_contracts):
             return None
         try:
             candidate = self.module_compiler.compile(
-                Experience(goal, tuple(actions), answer, True)
+                Experience(
+                    goal,
+                    tuple(actions),
+                    answer,
+                    True,
+                    tuple(operation_contracts),
+                )
             )
         except ValueError:
             return None
@@ -193,12 +242,15 @@ class AutonomousAgent:
         for event in self.state.public_context():
             messages.append({"role": "user", "content": f"SESSION_EVENT: {event['text']}"})
         actions: list[str] = []
+        operation_contracts: list[OperationContract] = []
         for _ in range(self.max_steps):
             raw = self.model.generate(self._instructions(activation), messages).strip()
             final = _FINAL.fullmatch(raw)
             if final:
                 answer = final.group(1).strip()
-                candidate_name = self._generate_candidate(goal, actions, answer)
+                candidate_name = self._generate_candidate(
+                    goal, actions, answer, operation_contracts
+                )
                 self.state.events.append({"kind": "final", "text": answer[:2000]})
                 self.store.save(self.state)
                 return ServiceResult("completed", answer, tuple(actions), "model finished", activation.names, activation.temperature, candidate_name)
@@ -229,6 +281,15 @@ class AutonomousAgent:
                 except (TypeError, ValueError, OSError) as exc:
                     observation = f"error: {exc}"
             actions.append(name)
+            if tool is not None and tool.operation_id is not None:
+                operation_contracts.append(
+                    OperationContract(
+                        tool.operation_id,
+                        tool.input_type or "unknown",
+                        tool.output_type or "unknown",
+                        frozenset(tool.semantic_tags),
+                    )
+                )
             messages.extend([
                 {"role": "assistant", "content": raw},
                 {"role": "user", "content": f"OBSERVATION: {observation}"},

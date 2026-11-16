@@ -55,6 +55,22 @@ class Experience:
     actions: tuple[str, ...]
     outcome: str
     success: bool
+    operation_contracts: tuple["OperationContract", ...] = ()
+
+
+@dataclass(frozen=True)
+class OperationContract:
+    """Runtime-owned type information observed during an episode.
+
+    The compiler treats operation IDs as opaque symbols.  It never contains a
+    per-tool mapping such as ``sort_numbers -> sort_sequence``.  A verifier
+    may interpret the symbols independently when it evaluates transfer.
+    """
+
+    operation_id: str
+    input_type: str
+    output_type: str
+    semantic_tags: frozenset[str] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -67,6 +83,7 @@ class GeneratedModule:
     source_goal: str
     source_actions: tuple[str, ...]
     abstract_operations: tuple[str, ...] = ()
+    operation_contracts: tuple[OperationContract, ...] = ()
 
     def as_cognitive_module(self) -> CognitiveModule:
         return CognitiveModule(
@@ -111,23 +128,26 @@ class ModuleCompiler:
             raise ValueError("experience produced no routing tags")
         color = _COLORS[int(digest[:2], 16) % len(_COLORS)]
         sequence = " → ".join(experience.actions)
-        operation_map = {
-            "sort_numbers": "sort_sequence",
-            "reverse_numbers": "reverse_sequence",
-        }
-        abstract_operations = tuple(
-            dict.fromkeys(
-                operation_map[action]
-                for action in experience.actions
-                if action in operation_map
-            )
-        )
-        operation_tags = {
-            "sort_sequence": {"sort", "order", "ascending", "sequence"},
-            "reverse_sequence": {"reverse", "order", "sequence"},
-        }
-        for operation in abstract_operations:
-            tags = frozenset(set(tags) | operation_tags.get(operation, set()))
+        contracts = experience.operation_contracts
+        if contracts and len(contracts) != len(experience.actions):
+            raise ValueError("one operation contract is required per action")
+        if any(
+            not contract.operation_id
+            or not re.fullmatch(r"[a-zA-Z0-9_.:-]+", contract.operation_id)
+            or not contract.input_type
+            or not contract.output_type
+            for contract in contracts
+        ):
+            raise ValueError("experience contains malformed operation contracts")
+        for previous, current in zip(contracts, contracts[1:]):
+            if previous.output_type != current.input_type:
+                raise ValueError("operation contracts are not composable")
+        # This is deliberately generic: the compiler records the opaque
+        # operation sequence supplied by the registered tools.  It does not
+        # know the meaning of any particular operation ID.
+        abstract_operations = tuple(contract.operation_id for contract in contracts)
+        for contract in contracts:
+            tags = frozenset(set(tags) | set(contract.semantic_tags))
         return GeneratedModule(
             name=f"skill_{digest}",
             color=color,
@@ -141,6 +161,7 @@ class ModuleCompiler:
             source_goal=experience.goal[:2000],
             source_actions=experience.actions,
             abstract_operations=abstract_operations,
+            operation_contracts=contracts,
         )
 
 
@@ -207,6 +228,15 @@ class ModuleLibrary:
             "source_goal": candidate.source_goal,
             "source_actions": list(candidate.source_actions),
             "abstract_operations": list(candidate.abstract_operations),
+            "operation_contracts": [
+                {
+                    "operation_id": contract.operation_id,
+                    "input_type": contract.input_type,
+                    "output_type": contract.output_type,
+                    "semantic_tags": sorted(contract.semantic_tags),
+                }
+                for contract in candidate.operation_contracts
+            ],
         }
 
     @staticmethod
@@ -217,7 +247,7 @@ class ModuleLibrary:
             "name", "color", "tags", "instruction", "allowed_tools",
             "source_goal", "source_actions", "abstract_operations",
         }
-        if set(payload) != required:
+        if not required <= set(payload) or set(payload) - (required | {"operation_contracts"}):
             raise ValueError("module has unexpected fields")
         string_fields = {"name", "color", "instruction", "source_goal"}
         list_fields = {"tags", "allowed_tools", "source_actions", "abstract_operations"}
@@ -229,6 +259,34 @@ class ModuleLibrary:
             for key in list_fields
         ):
             raise ValueError("module has invalid field types")
+        # Stage 33–34 files had no operation_contracts field.  Treating the
+        # field as optional preserves already-admitted declarative skills
+        # instead of clearing the entire library on upgrade.
+        raw_contracts = payload.get("operation_contracts", [])
+        if not isinstance(raw_contracts, list):
+            raise ValueError("module has invalid operation contracts")
+        contracts: list[OperationContract] = []
+        for raw_contract in raw_contracts:
+            if not isinstance(raw_contract, dict) or set(raw_contract) != {
+                "operation_id", "input_type", "output_type", "semantic_tags"
+            }:
+                raise ValueError("module has malformed operation contract")
+            if (
+                not isinstance(raw_contract["operation_id"], str)
+                or not isinstance(raw_contract["input_type"], str)
+                or not isinstance(raw_contract["output_type"], str)
+                or not isinstance(raw_contract["semantic_tags"], list)
+                or not all(isinstance(item, str) for item in raw_contract["semantic_tags"])
+            ):
+                raise ValueError("module has invalid operation contract fields")
+            contracts.append(
+                OperationContract(
+                    raw_contract["operation_id"],
+                    raw_contract["input_type"],
+                    raw_contract["output_type"],
+                    frozenset(raw_contract["semantic_tags"]),
+                )
+            )
         return GeneratedModule(
             str(payload["name"]),
             str(payload["color"]),
@@ -238,6 +296,7 @@ class ModuleLibrary:
             str(payload["source_goal"]),
             tuple(str(item) for item in payload["source_actions"]),
             tuple(str(item) for item in payload["abstract_operations"]),
+            tuple(contracts),
         )
 
     def _load(self) -> None:

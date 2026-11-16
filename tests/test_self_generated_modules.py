@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -11,6 +12,7 @@ from self_generated_modules import (
     IndependentModuleVerifier,
     ModuleCompiler,
     ModuleLibrary,
+    OperationContract,
 )
 
 
@@ -73,6 +75,14 @@ def test_skill_executes_on_pipe_representation():
         ("sort_numbers",),
         "1,2,3",
         True,
+        (
+            OperationContract(
+                "sort_sequence",
+                "delimited_integer_sequence",
+                "delimited_integer_sequence",
+                frozenset({"sort", "order", "sequence"}),
+            ),
+        ),
     )
     candidate = ModuleCompiler().compile(experience)
     assert candidate.abstract_operations == ("sort_sequence",)
@@ -100,6 +110,46 @@ def test_skill_executes_on_pipe_representation():
     )
     verification = IndependentModuleVerifier(independent_pipe_runner).verify(candidate, cases)
     assert verification.passed
+
+
+def test_compiler_builds_new_composition_without_operation_mapping():
+    experience = Experience(
+        "Sort the values and then reverse the resulting sequence.",
+        ("first_tool", "second_tool"),
+        "done",
+        True,
+        (
+            OperationContract("ascending_transform", "numbers", "numbers", frozenset({"order"})),
+            OperationContract("reverse_transform", "numbers", "numbers", frozenset({"reverse"})),
+        ),
+    )
+    candidate = ModuleCompiler().compile(experience)
+    assert candidate.abstract_operations == (
+        "ascending_transform",
+        "reverse_transform",
+    )
+    assert candidate.operation_contracts[0].output_type == "numbers"
+    assert candidate.operation_contracts[1].input_type == "numbers"
+
+
+def test_legacy_module_without_contracts_survives_reload(tmp_path):
+    experience = Experience(
+        "remember a fact",
+        ("remember",),
+        "ok",
+        True,
+    )
+    candidate = ModuleCompiler().compile(experience)
+    path = tmp_path / "legacy.json"
+    path.write_text(
+        '{"pending":[],"verified":['
+        + json.dumps(ModuleLibrary._encode(candidate))
+        .replace(',"operation_contracts":[]', "")
+        + '],"quarantined":{}}',
+        encoding="utf-8",
+    )
+    reopened = ModuleLibrary(path)
+    assert candidate.name in reopened.verified
 
 
 if __name__ == "__main__":

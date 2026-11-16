@@ -1,4 +1,4 @@
-# Stage 33–34 — Self-generated modules from verified experience
+# Stage 33–35 — Self-generated modules from verified experience
 
 ## Background
 
@@ -65,6 +65,34 @@ over pipe-delimited text with a separate parser and renderer. The generated
 module therefore carries a constrained transferable procedure, not just a
 keyword list.
 
+## Stage 35 — composition without a compiler operation map
+
+Stage 34 still had a research smell: the compiler itself contained a table
+that translated concrete tool names into abstract operations. That made the
+experiment look more general than it was. Stage 35 removes that table.
+
+Registered tools may now expose runtime-owned `OperationContract` metadata:
+
+```text
+tool action       operation_id       input → output
+sort_numbers      sort_sequence      delimited_integer_sequence → same
+reverse_numbers   reverse_sequence   delimited_integer_sequence → same
+```
+
+The compiler treats these IDs as opaque symbols. It only checks that the
+observed contracts line up type-wise and records their order. Therefore a
+successful episode can produce a new composition such as:
+
+```text
+sort_sequence → reverse_sequence
+```
+
+without a new compiler branch for either operation or for the composition.
+The independent verifier owns the semantic oracle and executes the candidate
+on pipe-delimited values. This keeps the proof honest: the compiler records
+what the runtime observed, while the verifier separately decides whether the
+composition actually works on another representation.
+
 ## Verification
 
 ### Local checks
@@ -79,6 +107,9 @@ Passed direct tests cover:
 - strict module schema decoding;
 - conflict handling;
 - no activation outside the registered module set.
+- generic typed composition from an ordered action trace;
+- rejection of non-composable adjacent operation contracts;
+- persistence of operation contracts with the admitted module.
 
 ### Bounded live check
 
@@ -120,6 +151,43 @@ This is stronger than routing-only transfer because the operation was actually
 executed on a different representation. It remains a narrow, explicitly
 registered primitive: the agent did not invent a new algorithm or prove
 general transfer.
+
+### Stage 35 composition transfer
+
+The source episode now performs two registered operations:
+
+```text
+sort_numbers("3,1,2") → "1,2,3"
+reverse_numbers("1,2,3") → "3,2,1"
+```
+
+The compiler receives only the ordered runtime contracts and produces the
+opaque composition `sort_sequence → reverse_sequence`. It has no
+`tool-name-to-operation` switch. A separate pipe-based oracle then evaluates
+the same composition:
+
+```text
+9|2|7 → 9|7|2
+4|1|3 → 4|3|1
+```
+
+The candidate is admitted only after both held-out cases pass. This is the
+first stage in this line of work where the generated artifact represents an
+ordered composition rather than one primitive. It still does not establish
+open-ended algorithm discovery: the primitive contracts and the verifier's
+oracle are supplied by the runtime.
+
+Two bounded live runs supplied the source episode independently:
+
+- `stack:deepseek-v4-flash-1`: completed with
+  `sort_numbers → reverse_numbers`;
+- `stack:qwen3-5-397b-1`: completed with the same action sequence.
+
+Both runs produced candidate `skill_f239349be0`; the local independent oracle
+passed 2/2 held-out pipe cases and admitted the candidate. The live models
+supplied the trace only; they did not grade the transfer or install the
+module. The result is therefore evidence for repeatable composition capture
+across two model policies, not evidence of open-ended self-programming.
 
 ## Alternatives
 

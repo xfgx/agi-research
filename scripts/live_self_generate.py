@@ -26,32 +26,40 @@ from self_generated_modules import (
     IndependentModuleVerifier,
     ModuleCompiler,
     ModuleLibrary,
+    OperationContract,
 )
 
 
-GOAL = "Sort the comma-separated numbers 3,1,2 in ascending order and report the result."
+GOAL = "Sort the comma-separated numbers 3,1,2 and then reverse the resulting sequence."
 CASES = (
     IndependentCase(
-        "Sort the pipe-delimited values 9|2|7 into ascending order.",
-        ("sort_numbers",),
+        "Sort the pipe-delimited values 9|2|7 and then reverse the sequence.",
+        ("sort_numbers", "reverse_numbers"),
         "9|2|7",
-        "2|7|9",
+        "9|7|2",
     ),
     IndependentCase(
-        "Order the pipe-delimited sequence 4|1|3 from smallest to largest.",
-        ("sort_numbers",),
+        "Order the pipe-delimited sequence 4|1|3 and then reverse it.",
+        ("sort_numbers", "reverse_numbers"),
         "4|1|3",
-        "1|3|4",
+        "4|3|1",
     ),
 )
 
 
 def independent_pipe_runner(candidate, case):
     # A separate implementation from the compiler: independent parser/renderer.
-    if candidate.abstract_operations != ("sort_sequence",):
+    if candidate.abstract_operations != ("sort_sequence", "reverse_sequence"):
         return False
     values = [int(value) for value in case.input_value.split("|")]
-    output = "|".join(str(value) for value in sorted(values))
+    for operation in candidate.abstract_operations:
+        if operation == "sort_sequence":
+            values = sorted(values)
+        elif operation == "reverse_sequence":
+            values = list(reversed(values))
+        else:
+            return False
+    output = "|".join(str(value) for value in values)
     return output == case.expected_output
 
 
@@ -70,7 +78,22 @@ def main() -> int:
             router=ModuleRouter(temperature=0.0, seed=11),
         )
         result = agent.run(GOAL)
-        experience = Experience(GOAL, result.actions, result.answer or "", result.status == "completed")
+        operation_contracts = tuple(
+            OperationContract(
+                agent.tools[action].operation_id or "",
+                agent.tools[action].input_type or "unknown",
+                agent.tools[action].output_type or "unknown",
+                frozenset(agent.tools[action].semantic_tags),
+            )
+            for action in result.actions
+        )
+        experience = Experience(
+            GOAL,
+            result.actions,
+            result.answer or "",
+            result.status == "completed",
+            operation_contracts,
+        )
         candidate = ModuleCompiler().compile(experience) if experience.success else None
         verification = None
         admitted = False
