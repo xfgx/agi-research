@@ -27,3 +27,5 @@ def test_stage41_layer_zero_baseline_is_frozen():
     assert cases["out_of_test_space_trap"]["hypothesis"] is None
     assert cases["zero_budget"]["status"] == "budget_exhausted"
     assert cases["zero_budget"]["hypothesis"] is None
+    assert cases["zero_budget"]["requested_tests"] == 0
+    assert cases["zero_budget"]["executed_tests"] == 0

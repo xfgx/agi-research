@@ -60,6 +60,8 @@ class ActiveHypothesisResult:
     rejected_overfit_candidates: int
     remaining_candidates: int
     reason: str
+    requested_tests: int = 0
+    executed_tests: int = 0
 
 
 class ActiveHypothesisLearner:
@@ -142,7 +144,7 @@ class ActiveHypothesisLearner:
         rejected = 0
         used_inputs = {example.input_values for example in observations}
 
-        for _ in range(max_tests + 1):
+        for _ in range(max_tests):
             if len(candidates) == 1:
                 return ActiveHypothesisResult(
                     "solved",
@@ -152,6 +154,8 @@ class ActiveHypothesisLearner:
                     rejected,
                     1,
                     "one program remains after independent experiments",
+                    requested_tests=len(proposals),
+                    executed_tests=len(proposals),
                 )
             proposal = self._proposal(candidates, used_inputs, self.challenge_inputs)
             if proposal is None:
@@ -163,6 +167,8 @@ class ActiveHypothesisLearner:
                     rejected,
                     len(candidates),
                     "no bounded input separates the surviving hypotheses",
+                    requested_tests=len(proposals),
+                    executed_tests=len(proposals),
                 )
             proposals.append(proposal)
             used_inputs.add(proposal.input_values)
@@ -180,6 +186,8 @@ class ActiveHypothesisLearner:
             rejected,
             len(candidates),
             "experiment budget exhausted before unique identification",
+            requested_tests=len(proposals),
+            executed_tests=len(proposals),
         )
 
 

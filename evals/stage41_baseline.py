@@ -38,6 +38,8 @@ def _result(result, *, audit_input=None, teacher=None) -> dict[str, object]:
         "status": result.status,
         "hypothesis": result.hypothesis.name if result.hypothesis else None,
         "proposed_tests": len(result.proposed_tests),
+        "requested_tests": result.requested_tests,
+        "executed_tests": result.executed_tests,
         "rejected_overfit_candidates": result.rejected_overfit_candidates,
         "remaining_candidates": result.remaining_candidates,
         "audit": audit,
