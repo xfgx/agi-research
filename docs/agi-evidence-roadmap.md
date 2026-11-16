@@ -11,7 +11,7 @@ checklist of falsifiable gates, not a promise that the project will pass them.
 | 1. New capabilities outside hand-designed templates | Qwen admitted 7/8 bounded typed proposals after one diagnostic repair pass | Partial |
 | 2. Transfer across domains and representations | Same protocol admitted 9/9 proposals across `seq<int>`, `seq<pair<int,int>>`, and `text` in 11 bounded calls | Initial evidence |
 | 3. Self-generated falsifiable goals | On two withheld world mechanics and two seeds, Qwen self-selected goals succeeded 4/4 versus 3/4 for a seeded-random goal selector; the comparison is small and goals remain public candidates | Initial evidence |
-| 4. Long-horizon planning and recovery | Qwen recovered 2/4 in the fixed mission and 3/4 in seed-generated recombinations; both runs are single-world, small-sample tests without fresh-copy controls | Not demonstrated |
+| 4. Long-horizon planning and recovery | Qwen recovered 2/4 in the fixed mission, 2/4 in its paired generated control, and 4/4 in both conditions on opaque affordance graphs; samples remain small and authored | Initial evidence |
 | 5. Persistent world model and honest memory | World/forward-model components exist, but no end-to-end capability gate | Not demonstrated |
 | 6. Self-improvement of search strategy | One suite improved from 2/8 to 7/8 with repair, but an independent no-repair run scored 9/9; causal gain is not established | Partial |
 | 7. Baseline superiority | Qwen scored 9/9 with and without repair on fresh stochastic runs versus heuristic 0/9 and seeded random 1/9; causal ablation evidence is still insufficient | Initial evidence |
@@ -195,3 +195,27 @@ after the disturbance. This closes an important comparison gap, but it is
 still not evidence of autonomous improvement: every episode is a fresh copy,
 the world family is authored, and the treatment/control are only four paired
 seeds. Continual learning and Gate D remain unproven.
+
+## Opaque-affordance recovery (live Qwen)
+
+To test a different mechanism, the paired design was applied to
+`LatentAffordanceWorld`. The graph dependencies are generated per seed and
+the action-to-task affordance mapping is hidden. Qwen must infer it from
+accepted and rejected consequences. After action ten, the evaluator removes
+one completed task from private state in the treatment.
+
+| Condition | Successes | Episodes | API calls |
+| --- | ---: | ---: | ---: |
+| Fresh copy, no disturbance | 4/4 | 4 | 79 |
+| Fresh copy, task reset | 4/4 | 4 | 84 |
+
+All four treatment disturbances were injected. The four seeds covered
+`staggered`, `late_join`, and `layered` graph families with 6–8 nodes. Qwen
+used wrong-affordance trials while learning the hidden mapping, but completed
+every graph in both conditions.
+
+This is evidence of bounded recovery under a second world mechanism, not
+general intelligence. The graph generator, action vocabulary, and reset rule
+are still researcher-authored, and four seeds are insufficient for a gate.
+Continual learning, open-world generation, and cross-family confidence
+intervals remain open.

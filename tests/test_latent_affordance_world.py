@@ -35,3 +35,11 @@ def test_generic_executor_can_complete_after_learning_mapping():
                     done.add(task_id)
                     del pending[task_id]
         assert len(done) == len(world.spec.tasks)
+
+
+def test_disturbance_removes_only_evaluator_state():
+    world = LatentAffordanceWorld(500)
+    task = world.spec.tasks[0]
+    world._state = type(world._state)(frozenset({task.node_id}), 1, 0)
+    world.inject_disturbance()
+    assert task.node_id not in world._audit_hidden_state().completed

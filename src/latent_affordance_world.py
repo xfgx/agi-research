@@ -188,3 +188,15 @@ class LatentAffordanceWorld:
 
     def _audit_hidden_state(self) -> _State:
         return self._state
+
+    def inject_disturbance(self) -> None:
+        """Evaluator-only reset of one learned task completion."""
+        if not self._state.completed:
+            return
+        completed = sorted(self._state.completed)
+        victim = completed[len(completed) // 2]
+        self._state = _State(
+            self._state.completed - {victim},
+            self._state.affordance_trials,
+            self._state.wrong_affordance,
+        )
