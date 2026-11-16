@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from agent_service import AutonomousAgent, JsonSessionStore
+from self_generated_modules import ModuleLibrary
 from safety import SafetyGate
 
 class FakeModel:
@@ -43,3 +44,17 @@ if __name__ == "__main__":
         test_workspace_escape_is_rejected(Path(d))
         test_missing_goal_abstains(Path(d))
     print("PASS agent service tests")
+
+
+def test_success_creates_pending_module(tmp_path):
+    library = ModuleLibrary(tmp_path / "modules.json")
+    result = AutonomousAgent(
+        FakeModel(),
+        JsonSessionStore(tmp_path / "session.json"),
+        "s2",
+        tmp_path,
+        module_library=library,
+    ).run("remember and retrieve answer")
+    assert result.generated_candidate is not None
+    assert result.generated_candidate in library.pending
+    assert result.generated_candidate not in library.verified

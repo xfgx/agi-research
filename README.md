@@ -15,11 +15,15 @@ safe continuation across turns.
 - `src/agent_service.py` — persistent user-facing autonomous session.
 - `src/adaptive_modules.py` — inspectable conditional activation of coloured
   capability modules with deterministic or temperature-controlled routing.
+- `src/self_generated_modules.py` — compile verified experience into pending
+  declarative skills, independently verify them, and persist only admitted
+  modules.
 - `scripts/run_agent.py` — CLI entry point using Adaption as the policy model.
 - `src/agent.py` — lower-level model/tool loop and compatibility layer.
 - `src/agent_runtime.py` — world/policy runtime with deterministic transition checks.
 - `src/` — memory, learning, tool, safety, and planning components.
 - `docs/agent-service.md` — how to run the product-facing agent.
+- `docs/self-generated-modules.md` — experience-to-skill lifecycle and limits.
 - `tests/` — offline checks that do not require a network or API key.
 
 ## Run a real session
