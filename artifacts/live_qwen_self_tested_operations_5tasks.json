@@ -1,0 +1,78 @@
+{
+  "api_key_printed": false,
+  "mode": "live_qwen_self_tested_operations",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false,
+  "results": [
+    {
+      "accepted": true,
+      "alternatives_separated": 3,
+      "api_calls": 1,
+      "exact_held_out": 1,
+      "execution_matches": true,
+      "expression": "map_sub(pairwise(input))",
+      "latency_ms": 9088.96,
+      "model": "stack:qwen3-5-397b-1",
+      "reason": "admitted_with_falsification_tests",
+      "status": "completed",
+      "task": "adjacent_difference",
+      "tests_used": 3
+    },
+    {
+      "accepted": true,
+      "alternatives_separated": 3,
+      "api_calls": 1,
+      "exact_held_out": 1,
+      "execution_matches": true,
+      "expression": "map_add(pairwise(input))",
+      "latency_ms": 6281.87,
+      "model": "stack:qwen3-5-397b-1",
+      "reason": "admitted_with_falsification_tests",
+      "status": "completed",
+      "task": "adjacent_sum",
+      "tests_used": 3
+    },
+    {
+      "accepted": true,
+      "alternatives_separated": 3,
+      "api_calls": 1,
+      "exact_held_out": 1,
+      "execution_matches": true,
+      "expression": "sort(unique(input))",
+      "latency_ms": 7112.13,
+      "model": "stack:qwen3-5-397b-1",
+      "reason": "admitted_with_falsification_tests",
+      "status": "completed",
+      "task": "sorted_unique",
+      "tests_used": 3
+    },
+    {
+      "accepted": false,
+      "alternatives_separated": 0,
+      "api_calls": 1,
+      "exact_held_out": 0,
+      "execution_matches": false,
+      "expression": null,
+      "latency_ms": 8686.23,
+      "model": "stack:qwen3-5-397b-1",
+      "reason": "proposal_parse_failed",
+      "status": "completed",
+      "task": "positive_sorted",
+      "tests_used": 0
+    },
+    {
+      "accepted": true,
+      "alternatives_separated": 3,
+      "api_calls": 1,
+      "exact_held_out": 1,
+      "execution_matches": true,
+      "expression": "reverse(unique(input))",
+      "latency_ms": 14655.76,
+      "model": "stack:qwen3-5-397b-1",
+      "reason": "admitted_with_falsification_tests",
+      "status": "completed",
+      "task": "reverse_unique",
+      "tests_used": 3
+    }
+  ]
+}

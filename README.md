@@ -50,6 +50,10 @@ safe continuation across turns.
   programs that pass held-out and separate execution checks. In the live run,
   3/5 proposals were admitted and 2/5 were quarantined; see
   `docs/operation-discovery-runtime.md`.
+- The self-testing extension asks Qwen to propose falsification inputs with
+  each operation hypothesis. Independent separation, held-out, and execution
+  gates admitted 4/5 proposals; one malformed proposal was quarantined. See
+  `docs/self-testing-hypotheses.md`.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather
   than as new named registry entries. See `docs/open-world-synthesis.md`.
