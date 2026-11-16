@@ -1,0 +1,23 @@
+{
+  "mode": "live_qwen_self_goal_family",
+  "provider": "Adaption Responses API",
+  "model": "stack:qwen3-5-397b-1",
+  "worlds": ["mailbox", "balance"],
+  "episodes": 4,
+  "api_calls": 25,
+  "successful": 4,
+  "invalid_actions": 0,
+  "step_budget_exhaustion": 0,
+  "targets": {
+    "mailbox": ["obtain receipt in the mailbox", "obtain receipt in the mailbox"],
+    "balance": ["balance levels in the two-level system", "balance levels in the two-level system"]
+  },
+  "raw_responses_saved": false,
+  "api_key_printed": false,
+  "diagnostic": "An earlier 8-step run reached one mailbox goal but exhausted the stop budget; the bounded 10-step rerun stopped cleanly in all four episodes.",
+  "limitations": [
+    "The target sets are bounded and public.",
+    "Both seeds selected the same goal within each world.",
+    "Four episodes are exploratory and do not establish open-ended autonomy or AGI."
+  ]
+}

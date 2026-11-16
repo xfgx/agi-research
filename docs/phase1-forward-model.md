@@ -468,3 +468,30 @@ still bounded and public, and both trials selected the same target. The next
 experiment must expand the target space across withheld worlds and include a
 no-goal-selection ablation. The aggregate-only result is stored in
 `artifacts/live_qwen_self_goal_2seeds.json`.
+
+## Qwen goal-family transfer and stop control
+
+The self-goal loop was expanded to two additional withheld mechanics without
+changing the runtime: `MailboxWorld` (open/write/send/read) and `BalanceWorld`
+(measure/add/drain). Each world exposes its own bounded candidate goals, and
+Qwen selects one before acting.
+
+The first 8-step run revealed a real autonomy issue: one mailbox episode
+achieved its selected objective but exhausted the stop budget instead of
+stopping. This was not hidden as success. After changing only the bounded stop
+budget from 8 to 10, the repeated run produced:
+
+| world | episodes | goals achieved | clean stops | invalid actions | budget exhaustion |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| mailbox | 2 | 2 | 2 | 0 | 0 |
+| balance | 2 | 2 | 2 | 0 | 0 |
+
+The final run used 25 Qwen API calls. Qwen selected `obtain receipt` in both
+mailbox episodes and `balance levels` in both balance episodes. This is a
+useful transfer and stop-control result, but it also shows that the current
+self-goal selector has low diversity: it repeatedly chooses the same objective
+within a world. The next gate must add a no-goal-selection ablation and a
+larger, automatically generated goal set; otherwise the system may be choosing
+the easiest safe objective rather than forming a useful curriculum. The
+aggregate-only result is stored in
+`artifacts/live_qwen_goal_family_10steps.json`.
