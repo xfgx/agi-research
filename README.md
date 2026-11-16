@@ -46,6 +46,10 @@ safe continuation across turns.
   Qwen infer it from rejection/acceptance consequences. Qwen completed 4/4
   graphs with 62 bounded trials and 32 wrong-affordance observations; see
   `docs/latent-affordance-inference.md`.
+- The operation-discovery runtime admits only Qwen-proposed declarative
+  programs that pass held-out and separate execution checks. In the live run,
+  3/5 proposals were admitted and 2/5 were quarantined; see
+  `docs/operation-discovery-runtime.md`.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather
   than as new named registry entries. See `docs/open-world-synthesis.md`.
