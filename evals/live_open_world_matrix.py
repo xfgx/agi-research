@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from open_world_synthesis import SynthesisExample, evaluate, parse_expression  # noqa: E402
 
 ENDPOINT = "https://api.prod.adaptionlabs.ai/api/v1/responses"
-MODELS = ("stack:deepseek-v4-flash-1", "stack:qwen3-5-397b-1")
+MODELS = ("stack:qwen3-5-397b-1",)
 
 
 @dataclass(frozen=True)

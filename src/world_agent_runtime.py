@@ -1,0 +1,157 @@
+"""A bounded model-in-the-loop runtime for persistent worlds.
+
+The model proposes one action at a time.  The world alone produces the next
+observation, and the runtime never exposes hidden state or an evaluator score.
+This is an execution component, not a benchmark-specific plan generator.
+"""
+from __future__ import annotations
+
+import json
+import time
+import urllib.request
+from dataclasses import dataclass
+from typing import Any, Callable, Protocol
+
+from world import Action, Observation, World
+
+
+class ActionModel(Protocol):
+    def choose(
+        self,
+        goal: str,
+        actions: tuple[str, ...],
+        history: tuple[dict[str, object], ...],
+    ) -> tuple[str, str, str]:
+        ...
+
+
+@dataclass(frozen=True)
+class WorldEpisode:
+    goal: str
+    observations: tuple[Observation, ...]
+    actions: tuple[Action, ...]
+    stopped_by_model: bool
+    exhausted: bool
+    invalid_action: bool
+
+
+class QwenActionModel:
+    """Minimal Qwen adapter; raw provider output never leaves this object."""
+
+    def __init__(
+        self,
+        api_key: str,
+        model: str,
+        endpoint: str,
+        action_help: dict[str, str] | None = None,
+    ) -> None:
+        if not api_key:
+            raise ValueError("missing api key")
+        self.api_key = api_key
+        self.model = model
+        self.endpoint = endpoint
+        self.action_help = dict(action_help or {})
+        self.calls = 0
+        self.total_latency_ms = 0.0
+
+    @staticmethod
+    def _schema(actions: tuple[str, ...]) -> dict[str, object]:
+        return {
+            "type": "object",
+            "properties": {
+                "decision": {"type": "string", "enum": ["act", "stop"]},
+                "action": {"type": "string", "enum": list(actions)},
+                "argument": {"type": "string", "maxLength": 64},
+            },
+            "required": ["decision", "action", "argument"],
+            "additionalProperties": False,
+        }
+
+    def choose(self, goal, actions, history):
+        prompt = (
+            "You are controlling a persistent hidden environment. Pursue the goal "
+            "using exactly one allowed action per turn. You receive consequences, "
+            "not hidden state or a score. Do not claim success without evidence. "
+            "Use decision=stop only when the goal is visibly complete.\n"
+            f"GOAL: {goal}\nALLOWED_ACTIONS: {list(actions)}\n"
+            "ACTION_ARGUMENTS:\n"
+            + json.dumps(self.action_help, ensure_ascii=False, sort_keys=True)
+            + "\n"
+            "PUBLIC_HISTORY:\n" + json.dumps(history, ensure_ascii=False) +
+            "\nReturn one structured action now."
+        )
+        body = {
+            "model": self.model,
+            "input": prompt,
+            "store": False,
+            "tools": [{
+                "type": "function",
+                "name": "submit_action",
+                "description": "Submit the next action decision.",
+                "parameters": self._schema(actions),
+                "strict": True,
+            }],
+        }
+        request = urllib.request.Request(
+            self.endpoint,
+            data=json.dumps(body).encode(),
+            headers={
+                "Authorization": "Bearer " + self.api_key,
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+        started = time.perf_counter()
+        with urllib.request.urlopen(request, timeout=90) as response:
+            payload = json.loads(response.read())
+        self.calls += 1
+        self.total_latency_ms += (time.perf_counter() - started) * 1000
+        for item in payload.get("output", []):
+            if not isinstance(item, dict) or item.get("type") != "function_call":
+                continue
+            arguments = item.get("arguments")
+            if not isinstance(arguments, str):
+                continue
+            value = json.loads(arguments)
+            if not isinstance(value, dict):
+                continue
+            decision = value.get("decision")
+            action = value.get("action")
+            argument = value.get("argument")
+            if decision in {"act", "stop"} and action in actions and isinstance(argument, str):
+                return decision, action, argument
+        raise ValueError("provider returned no valid action")
+
+
+def run_episode(
+    model: ActionModel,
+    world: World,
+    goal: str,
+    actions: tuple[str, ...],
+    max_steps: int = 8,
+) -> WorldEpisode:
+    if max_steps < 1:
+        raise ValueError("max_steps must be positive")
+    history: list[dict[str, object]] = []
+    observations: list[Observation] = []
+    chosen: list[Action] = []
+    invalid = False
+    stopped = False
+    for _ in range(max_steps):
+        decision, action_name, argument = model.choose(goal, actions, tuple(history))
+        if decision == "stop":
+            stopped = True
+            break
+        if decision != "act":
+            invalid = True
+            break
+        action = Action(name=action_name, argument=argument)
+        try:
+            observation = world.step(action)
+        except (TypeError, ValueError):
+            invalid = True
+            break
+        chosen.append(action)
+        observations.append(observation)
+        history.append({"action": action.to_dict(), "observation": observation.to_dict()})
+    return WorldEpisode(goal, tuple(observations), tuple(chosen), stopped, len(chosen) >= max_steps, invalid)

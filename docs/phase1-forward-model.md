@@ -390,3 +390,34 @@ provides an exact oracle. It is evidence of a useful model capability, not
 AGI, open-world autonomy, or an implementation of self-generated goals. The
 aggregate-only run is stored in `artifacts/live_open_world_matrix_6calls.json`;
 raw provider output was not retained.
+
+## Qwen-only action-by-action world runtime
+
+The next implementation moves the live model out of the batch planner path.
+`world_agent_runtime.py` gives Qwen one public history at a time. Qwen chooses
+one action, the persistent world advances, and only the returned consequence is
+fed into the next turn. The runtime does not expose hidden state, reward, or a
+query interface; the private state is consulted only after the episode for
+measurement.
+
+The Qwen-only run used two independent seeds in each of the three existing
+worlds (six episodes, 24 API calls):
+
+| world | episodes | successful | invalid actions | budget exhaustion |
+| --- | ---: | ---: | ---: | ---: |
+| relational | 2 | 2 | 0 | 0 |
+| numeric dynamics | 2 | 2 | 0 | 0 |
+| protocol | 2 | 2 | 0 | 0 |
+
+All six episodes completed successfully and Qwen stopped after observing
+consequences rather than receiving a precomputed plan. This is a stronger
+integration result than a one-shot answer: the policy had to choose a sequence
+of actions, incorporate observations, and decide when to stop.
+
+It is still not AGI. The action affordances, goals, worlds, and post-episode
+success predicates remain experimenter-defined, and two seeds are too small for
+an autonomy claim. The next meaningful gate is not another toy score: run the
+same runtime on withheld world implementations and goals, compare against a
+random/reactive policy, and require retained performance after removing the
+private evaluator from the execution path. The aggregate-only result is stored
+in `artifacts/live_qwen_world_loop_2seeds.json`.

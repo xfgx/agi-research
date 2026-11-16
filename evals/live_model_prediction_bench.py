@@ -30,7 +30,7 @@ from world import NumericDynamicsWorld, ProtocolWorld, RelationalWorld  # noqa: 
 
 
 ENDPOINT = "https://api.prod.adaptionlabs.ai/api/v1/responses"
-MODELS = ("stack:deepseek-v4-flash-1", "stack:qwen3-5-397b-1")
+MODELS = ("stack:qwen3-5-397b-1",)
 
 
 def _public_observation(observation):

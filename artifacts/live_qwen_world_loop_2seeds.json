@@ -1,0 +1,28 @@
+{
+  "mode": "live_qwen_persistent_world_loop",
+  "provider": "Adaption Responses API",
+  "model": "stack:qwen3-5-397b-1",
+  "seeds": [71, 83],
+  "episodes": 6,
+  "api_calls": 24,
+  "completed": 6,
+  "successful": 6,
+  "invalid_actions": 0,
+  "step_budget_exhausted": 0,
+  "raw_responses_saved": false,
+  "api_key_printed": false,
+  "results": [
+    {"world": "relational", "seed": 71, "success": true, "steps": 5},
+    {"world": "numeric", "seed": 71, "success": true, "steps": 3},
+    {"world": "protocol", "seed": 71, "success": true, "steps": 3},
+    {"world": "relational", "seed": 83, "success": true, "steps": 3},
+    {"world": "numeric", "seed": 83, "success": true, "steps": 1},
+    {"world": "protocol", "seed": 83, "success": true, "steps": 3}
+  ],
+  "limitations": [
+    "Two seeds and six episodes are exploratory, not a capability claim.",
+    "The worlds, action affordances, and goals are still authored by the experimenter.",
+    "Success is evaluated only after the episode using private evaluator state.",
+    "This demonstrates action-by-action control in these worlds, not AGI."
+  ]
+}
