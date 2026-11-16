@@ -88,6 +88,20 @@ versus `0.9169` for action-only in the relational world, and `3.5338` versus
 `2.8777` in numeric dynamics. The Phase 1 capability gate is therefore
 `passed=false`.
 
+The cross-world evaluator now separates two diagnostics:
+
+- `teacher_forced_history_gain_vs_shuffled`: whether realized public history
+  contains predictive information;
+- `recursive_history_penalty_vs_teacher_forced`: how much is lost when the
+  model feeds its own predictions back instead of receiving realized history.
+
+The default run shows positive teacher-forced history gain in all three worlds
+(`0.0241`, `1.2407`, and `0.1532` log-loss respectively for relational,
+numeric, and protocol), but that information is not converted into a winning
+24-step recursive model. This points to state/belief tracking and error
+recovery as the next technical problem, not simply more data or temperature
+scaling.
+
 This is the intended scientific outcome: the implementation is not allowed to
 claim that history is useful merely because it beats a weak persistence
 baseline. No synthesis or goal-generation phase should be promoted on this

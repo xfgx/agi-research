@@ -14,6 +14,7 @@ from forward_model import (
     PersistenceBaseline,
     collect_phase1_data,
     evaluate_forecaster,
+    evaluate_teacher_forced,
 )
 from world import NumericDynamicsWorld, ProtocolWorld, RelationalWorld
 
@@ -28,6 +29,15 @@ def evaluate_world(factory):
     persistence = PersistenceBaseline(history_model._vocabulary)
     metrics = {
         "history_model": evaluate_forecaster(history_model, test).to_dict(),
+        "history_model_teacher_forced": evaluate_teacher_forced(
+            history_model, test
+        ).to_dict(),
+        "shuffled_history_teacher_forced": evaluate_teacher_forced(
+            shuffled, test
+        ).to_dict(),
+        "action_only_teacher_forced": evaluate_teacher_forced(
+            action_only, test
+        ).to_dict(),
         "action_only": evaluate_forecaster(action_only, test).to_dict(),
         "shuffled_history": evaluate_forecaster(shuffled, test).to_dict(),
         "persistence": evaluate_forecaster(persistence, test).to_dict(),
@@ -35,6 +45,16 @@ def evaluate_world(factory):
     history_loss = metrics["history_model"]["log_loss"]
     return {
         "metrics": metrics,
+        "diagnostic": {
+            "teacher_forced_history_gain_vs_shuffled": (
+                metrics["shuffled_history_teacher_forced"]["log_loss"]
+                - metrics["history_model_teacher_forced"]["log_loss"]
+            ),
+            "recursive_history_penalty_vs_teacher_forced": (
+                metrics["history_model"]["log_loss"]
+                - metrics["history_model_teacher_forced"]["log_loss"]
+            ),
+        },
         "criterion": {
             "beats_action_only": history_loss < metrics["action_only"]["log_loss"],
             "beats_shuffled_history": history_loss
