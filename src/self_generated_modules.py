@@ -1,0 +1,288 @@
+"""Safe self-generated skills from verified agent experience.
+
+The compiler creates declarative capability modules, never executable code.
+Admission requires independent cases and a separate verifier callback. A model
+may provide the experience, but it cannot directly install a new tool or
+permission.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable, Iterable
+
+from adaptive_modules import CognitiveModule, ModuleRouter
+
+
+_STOP = {
+    "a", "an", "and", "the", "to", "of", "in", "on", "then", "it",
+    "that", "this", "is", "my", "with", "for", "please",
+}
+_COLORS = ("violet", "orange", "cyan", "magenta")
+
+
+def _words(text: str) -> set[str]:
+    return {
+        word for word in re.findall(r"[a-zA-Z0-9_]+", text.lower())
+        if word not in _STOP and len(word) > 2
+    }
+
+
+def _concepts(text: str, actions: Iterable[str] = ()) -> set[str]:
+    words = _words(text)
+    action_set = set(actions)
+    concepts: set[str] = set()
+    if action_set & {"remember", "recall"} or words & {
+        "remember", "retrieve", "recall", "store", "save", "fetch", "fact",
+    }:
+        concepts.add("memory")
+    if action_set & {"list_workspace", "read_file"} or words & {
+        "inspect", "project", "workspace", "repository", "file", "read",
+    }:
+        concepts.add("workspace")
+    if words & {"verify", "check", "evidence", "validate", "test"}:
+        concepts.add("verification")
+    return concepts
+
+
+@dataclass(frozen=True)
+class Experience:
+    goal: str
+    actions: tuple[str, ...]
+    outcome: str
+    success: bool
+
+
+@dataclass(frozen=True)
+class GeneratedModule:
+    name: str
+    color: str
+    tags: frozenset[str]
+    instruction: str
+    allowed_tools: tuple[str, ...]
+    source_goal: str
+    source_actions: tuple[str, ...]
+
+    def as_cognitive_module(self) -> CognitiveModule:
+        return CognitiveModule(
+            self.name,
+            self.color,
+            self.tags,
+            self.instruction,
+        )
+
+
+@dataclass(frozen=True)
+class IndependentCase:
+    goal: str
+    expected_tools: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Verification:
+    passed: bool
+    checked: int
+    reason: str
+
+
+class ModuleCompiler:
+    """Compile a verified episode into a declarative, non-authoritative skill."""
+
+    def compile(self, experience: Experience) -> GeneratedModule:
+        if not experience.success:
+            raise ValueError("only successful experience may produce a candidate")
+        if not experience.goal.strip() or not experience.actions:
+            raise ValueError("experience must contain a goal and actions")
+        if any(not re.fullmatch(r"[a-zA-Z0-9_]+", action) for action in experience.actions):
+            raise ValueError("experience contains malformed action names")
+        digest = hashlib.sha256(
+            (experience.goal + "\0" + ",".join(experience.actions)).encode()
+        ).hexdigest()[:10]
+        concepts = _concepts(experience.goal, experience.actions)
+        tags = frozenset(_words(experience.goal) | concepts | set(experience.actions))
+        if not tags:
+            raise ValueError("experience produced no routing tags")
+        color = _COLORS[int(digest[:2], 16) % len(_COLORS)]
+        sequence = " → ".join(experience.actions)
+        return GeneratedModule(
+            name=f"skill_{digest}",
+            color=color,
+            tags=tags,
+            instruction=(
+                f"Reuse the verified procedure {sequence} only when the goal "
+                "matches this module's concepts; inspect every observation and "
+                "do not invent a successful outcome."
+            ),
+            allowed_tools=tuple(dict.fromkeys(experience.actions)),
+            source_goal=experience.goal[:2000],
+            source_actions=experience.actions,
+        )
+
+
+class IndependentModuleVerifier:
+    """Verify routing and tool scope on held-out cases.
+
+    `runner` must be independently implemented from the model and return true
+    only when the case's expected procedure succeeds. This avoids treating
+    self-consistent prompt text as evidence.
+    """
+
+    def __init__(self, runner: Callable[[GeneratedModule, IndependentCase], bool]):
+        self.runner = runner
+
+    def verify(
+        self,
+        candidate: GeneratedModule,
+        cases: tuple[IndependentCase, ...],
+    ) -> Verification:
+        if not cases:
+            return Verification(False, 0, "no independent cases")
+        router = ModuleRouter(
+            modules=(
+                CognitiveModule(
+                    "base_reasoning",
+                    "gray",
+                    frozenset({"generic"}),
+                    "reason about the goal.",
+                ),
+                candidate.as_cognitive_module(),
+            ),
+            temperature=0.0,
+            top_k=1,
+        )
+        for case in cases:
+            if not set(case.expected_tools) <= set(candidate.allowed_tools):
+                return Verification(False, 0, "candidate lacks expected tool scope")
+            activation = router.activate(case.goal)
+            if candidate.name not in activation.names:
+                return Verification(False, 0, "candidate did not transfer to held-out goal")
+            if not self.runner(candidate, case):
+                return Verification(False, 0, "independent case failed")
+        return Verification(True, len(cases), "all independent cases passed")
+
+
+class ModuleLibrary:
+    """Pending candidates are not active; only independently verified modules are."""
+
+    def __init__(self, path: str | Path | None = None) -> None:
+        self.path = Path(path) if path is not None else None
+        self.pending: dict[str, GeneratedModule] = {}
+        self.verified: dict[str, GeneratedModule] = {}
+        self.quarantined: dict[str, str] = {}
+        self._load()
+
+    @staticmethod
+    def _encode(candidate: GeneratedModule) -> dict[str, object]:
+        return {
+            "name": candidate.name,
+            "color": candidate.color,
+            "tags": sorted(candidate.tags),
+            "instruction": candidate.instruction,
+            "allowed_tools": list(candidate.allowed_tools),
+            "source_goal": candidate.source_goal,
+            "source_actions": list(candidate.source_actions),
+        }
+
+    @staticmethod
+    def _decode(payload: object) -> GeneratedModule:
+        if not isinstance(payload, dict):
+            raise ValueError("module must be an object")
+        required = {
+            "name", "color", "tags", "instruction", "allowed_tools",
+            "source_goal", "source_actions",
+        }
+        if set(payload) != required:
+            raise ValueError("module has unexpected fields")
+        string_fields = {"name", "color", "instruction", "source_goal"}
+        list_fields = {"tags", "allowed_tools", "source_actions"}
+        if any(not isinstance(payload[key], str) for key in string_fields):
+            raise ValueError("module has invalid string fields")
+        if any(
+            not isinstance(payload[key], list)
+            or not all(isinstance(item, str) for item in payload[key])
+            for key in list_fields
+        ):
+            raise ValueError("module has invalid field types")
+        return GeneratedModule(
+            str(payload["name"]),
+            str(payload["color"]),
+            frozenset(str(item) for item in payload["tags"]),
+            str(payload["instruction"]),
+            tuple(str(item) for item in payload["allowed_tools"]),
+            str(payload["source_goal"]),
+            tuple(str(item) for item in payload["source_actions"]),
+        )
+
+    def _load(self) -> None:
+        if self.path is None or not self.path.exists():
+            return
+        try:
+            payload = json.loads(self.path.read_text(encoding="utf-8"))
+            for key, destination in (
+                ("pending", self.pending),
+                ("verified", self.verified),
+            ):
+                for raw in payload.get(key, []):
+                    candidate = self._decode(raw)
+                    destination[candidate.name] = candidate
+            self.quarantined = {
+                str(key): str(value)
+                for key, value in payload.get("quarantined", {}).items()
+            }
+        except (OSError, ValueError, TypeError, json.JSONDecodeError):
+            self.pending.clear()
+            self.verified.clear()
+            self.quarantined.clear()
+
+    def _save(self) -> None:
+        if self.path is None:
+            return
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "pending": [self._encode(item) for item in self.pending.values()],
+            "verified": [self._encode(item) for item in self.verified.values()],
+            "quarantined": self.quarantined,
+        }
+        with tempfile.NamedTemporaryFile(
+            "w", encoding="utf-8", dir=self.path.parent, delete=False
+        ) as handle:
+            json.dump(payload, handle, ensure_ascii=False, sort_keys=True)
+            temporary = Path(handle.name)
+        temporary.replace(self.path)
+
+    def add_candidate(self, candidate: GeneratedModule) -> None:
+        if candidate.name in self.verified:
+            return
+        existing = self.pending.get(candidate.name)
+        if existing is not None and existing != candidate:
+            self.quarantined[candidate.name] = "conflicting candidate"
+            self._save()
+            return
+        self.pending[candidate.name] = candidate
+        self._save()
+
+    def verify_and_admit(
+        self,
+        candidate: GeneratedModule,
+        verification: Verification,
+    ) -> bool:
+        self.add_candidate(candidate)
+        if not verification.passed:
+            self.quarantined[candidate.name] = verification.reason
+            self.pending.pop(candidate.name, None)
+            self._save()
+            return False
+        self.pending.pop(candidate.name, None)
+        self.verified[candidate.name] = candidate
+        self._save()
+        return True
+
+    def active_modules(self) -> tuple[CognitiveModule, ...]:
+        return tuple(
+            candidate.as_cognitive_module()
+            for candidate in self.verified.values()
+        )

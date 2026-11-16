@@ -16,6 +16,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from agent_service import AutonomousAgent, JsonSessionStore
 from adaptive_modules import ModuleRouter
+from self_generated_modules import ModuleLibrary
 
 
 class AdaptionTextModel:
@@ -60,6 +61,7 @@ def main() -> int:
     parser.add_argument("--max-steps", type=int, default=8)
     parser.add_argument("--router-temperature", type=float, default=0.0)
     parser.add_argument("--router-seed", type=int, default=0)
+    parser.add_argument("--module-library", default=None)
     args = parser.parse_args()
     agent = AutonomousAgent(
         AdaptionTextModel(os.getenv("ADAPTION_API_KEY", ""), args.model),
@@ -68,6 +70,7 @@ def main() -> int:
         args.workspace,
         max_steps=args.max_steps,
         router=ModuleRouter(temperature=args.router_temperature, seed=args.router_seed),
+        module_library=ModuleLibrary(args.module_library) if args.module_library else None,
     )
     result = agent.run(args.goal)
     print(json.dumps({
@@ -77,6 +80,7 @@ def main() -> int:
         "reason": result.reason,
         "active_modules": result.active_modules,
         "routing_temperature": result.routing_temperature,
+        "generated_candidate": result.generated_candidate,
     }, ensure_ascii=False))
     return 0 if result.status == "completed" else 2
 

@@ -17,6 +17,7 @@ from typing import Any, Protocol
 from safety import SafetyGate
 from tools import Tool
 from adaptive_modules import ModuleRouter
+from self_generated_modules import Experience, ModuleCompiler, ModuleLibrary
 
 
 class TextModel(Protocol):
@@ -132,12 +133,13 @@ class ServiceResult:
     reason: str
     active_modules: tuple[str, ...] = ()
     routing_temperature: float = 0.0
+    generated_candidate: str | None = None
 
 
 class AutonomousAgent:
     """Long-lived general-purpose session around a model policy."""
 
-    def __init__(self, model: TextModel, store: JsonSessionStore, session_id: str, workspace: str | Path = ".", gate: SafetyGate | None = None, max_steps: int = 12, router: ModuleRouter | None = None) -> None:
+    def __init__(self, model: TextModel, store: JsonSessionStore, session_id: str, workspace: str | Path = ".", gate: SafetyGate | None = None, max_steps: int = 12, router: ModuleRouter | None = None, module_library: ModuleLibrary | None = None, module_compiler: ModuleCompiler | None = None) -> None:
         if max_steps < 1:
             raise ValueError("max_steps must be positive")
         self.model = model
@@ -147,6 +149,20 @@ class AutonomousAgent:
         self.gate = gate or SafetyGate()
         self.max_steps = max_steps
         self.router = router or ModuleRouter()
+        self.module_library = module_library
+        self.module_compiler = module_compiler or ModuleCompiler()
+
+    def _generate_candidate(self, goal: str, actions: list[str], answer: str) -> str | None:
+        if self.module_library is None or not actions:
+            return None
+        try:
+            candidate = self.module_compiler.compile(
+                Experience(goal, tuple(actions), answer, True)
+            )
+        except ValueError:
+            return None
+        self.module_library.add_candidate(candidate)
+        return candidate.name
 
     def _instructions(self, activation) -> str:
         tools = "\n".join(f"- {tool.name}: {tool.description}" for tool in self.tools.values())
@@ -172,9 +188,10 @@ class AutonomousAgent:
             final = _FINAL.fullmatch(raw)
             if final:
                 answer = final.group(1).strip()
+                candidate_name = self._generate_candidate(goal, actions, answer)
                 self.state.events.append({"kind": "final", "text": answer[:2000]})
                 self.store.save(self.state)
-                return ServiceResult("completed", answer, tuple(actions), "model finished", activation.names, activation.temperature)
+                return ServiceResult("completed", answer, tuple(actions), "model finished", activation.names, activation.temperature, candidate_name)
             match = _ACTION.fullmatch(raw)
             if not match:
                 self.state.events.append({"kind": "error", "text": "invalid model action"})
