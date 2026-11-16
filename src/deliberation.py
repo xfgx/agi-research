@@ -95,3 +95,33 @@ class AdaptiveDeliberator:
             "abstained", last.reason, False, len(budgets), tuple(budgets),
             last.context_hits, tuple(episode_ids), last,
         )
+
+@dataclass
+class FixedBudgetDeliberator:
+    """One proposal with a fixed reasoning budget, for an honest baseline."""
+
+    model: TextModel
+    tools: Mapping[str, Tool]
+    budget: int = 2
+    gate: SafetyGate | None = None
+    episodes: EpisodicStore | None = None
+    semantic: Memory | None = None
+
+    def run(self, goal: str, episode_id: str) -> DeliberationResult:
+        if self.budget < 1:
+            raise ValueError("budget must be positive")
+        episodes = self.episodes or EpisodicStore()
+        semantic = self.semantic or Memory()
+        attempt_id = f"{episode_id}:attempt-1"
+        runtime = AgentTaskRuntime(
+            _BudgetedModel(self.model, self.budget, 1),
+            self.tools,
+            gate=self.gate,
+            episodes=episodes,
+            semantic=semantic,
+        )
+        result = runtime.run(goal, attempt_id)
+        return DeliberationResult(
+            result.status, result.reason, result.accepted, 1, (self.budget,),
+            result.context_hits, (attempt_id,), result,
+        )
