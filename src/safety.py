@@ -38,3 +38,22 @@ class SafetyGate:
             d = Decision(tool.name, allowed, "approver granted" if allowed else "approver denied")
         self.audit.append(d)
         return d
+
+    def check_hypothesis(self, status: str) -> Decision:
+        """Allow effects only for a locally verified hypothesis.
+
+        Model or caller supplied ``provisional_accept`` is deliberately not a
+        weaker approval.  It is an untrusted archive item and cannot mutate
+        the world.
+        """
+
+        allowed = status == "verified_accept"
+        d = Decision(
+            "hypothesis",
+            allowed,
+            "verified hypothesis"
+            if allowed
+            else f"hypothesis status {status} is not executable",
+        )
+        self.audit.append(d)
+        return d

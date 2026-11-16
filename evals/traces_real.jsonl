@@ -1,0 +1,5 @@
+{"role":"train","task":"5 * 5","expr":"5*5","answer":"25","kind":"ACTION","model":"deepseek-v4-flash","cost":1.448744e-05}
+{"role":"train","task":"9 * 9","expr":"9*9","answer":"81","kind":"ACTION","model":"deepseek-v4-flash","cost":9.28796e-06}
+{"role":"train","task":"3 * 7","expr":"3*7","answer":"21","kind":"ACTION","model":"deepseek-v4-flash","cost":1.062116e-05}
+{"role":"test","task":"17 * 23","expr":null,"answer":"391","kind":"FINAL","model":"deepseek-v4-flash","cost":1.786488e-05}
+{"role":"test","task":"compute 4 times 11","expr":"4*11","answer":"44","kind":"ACTION","model":"deepseek-v4-flash","cost":1.875368e-05}
