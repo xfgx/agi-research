@@ -65,3 +65,9 @@ def test_cross_domain_type_mismatch_is_rejected():
 def test_text_runtime_has_no_host_code_path():
     body = {"op": "text_replace", "old": " ", "new": "_", "arg": {"op": "input"}}
     assert evaluate(body, "a b", "text") == "a_b"
+
+
+def test_pair_domain_has_independent_semantics():
+    body = {"op": "pair_unary", "fn": "sort_right", "arg": {"op": "input"}}
+    value = ((3, 1), (1, 9), (2, 0))
+    assert evaluate(body, value, "seq<pair<int,int>>") == ((2, 0), (3, 1), (1, 9))

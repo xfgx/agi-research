@@ -56,6 +56,24 @@ TASKS = (
         ((1, 4, 9), (-2, 5, 7), (8,)),
     ),
     Task(
+        "pair_swapped",
+        "seq<pair<int,int>>",
+        {"op": "pair_unary", "fn": "swap", "arg": {"op": "input"}},
+        (((1, 2), (3, 4)), ((-2, 5), (7, 1)), ((8, 0),)),
+    ),
+    Task(
+        "pair_sorted_left",
+        "seq<pair<int,int>>",
+        {"op": "pair_unary", "fn": "sort_left", "arg": {"op": "input"}},
+        (((3, 1), (1, 9), (2, 0)), ((-2, 5), (7, 1)), ((8, 0),)),
+    ),
+    Task(
+        "pair_sorted_right",
+        "seq<pair<int,int>>",
+        {"op": "pair_unary", "fn": "sort_right", "arg": {"op": "input"}},
+        (((3, 1), (1, 9), (2, 0)), ((-2, 5), (7, 1)), ((8, 0),)),
+    ),
+    Task(
         "text_trim_upper",
         "text",
         {
@@ -98,6 +116,10 @@ def _request(
     if task.domain == "seq<int>":
         schema = (
             "For seq<int>, use seq_unary(fn=sort|reverse|unique|abs_each,arg)."
+        )
+    elif task.domain == "seq<pair<int,int>>":
+        schema = (
+            "For pair sequences, use pair_unary(fn=swap|sort_left|sort_right,arg)."
         )
     else:
         schema = (
@@ -185,8 +207,13 @@ def _request(
 def run_one(key: str, task: Task) -> dict[str, object]:
     runtime = CrossDomainRuntime()
     examples = _pairs(task)
-    expected_execution = evaluate(task.body, (7, -2, 5, 5) if task.domain == "seq<int>" else "Qwen AGI", task.domain)
-    execution_input = (7, -2, 5, 5) if task.domain == "seq<int>" else "Qwen AGI"
+    if task.domain == "seq<int>":
+        execution_input = (7, -2, 5, 5)
+    elif task.domain == "seq<pair<int,int>>":
+        execution_input = ((7, 2), (5, 5), (-1, 8))
+    else:
+        execution_input = "Qwen AGI"
+    expected_execution = evaluate(task.body, execution_input, task.domain)
     try:
         proposal, latency = _request(key, task)
         evidence = runtime.admit(

@@ -61,8 +61,10 @@ safe continuation across turns.
   checks; effect grants remain fail-closed. See
   `docs/open-ended-typed-capabilities.md`.
 - `docs/agi-evidence-roadmap.md` is the standing claim-gate plan. The first
-  cross-domain body-JSON run admitted 6/6 Qwen proposals across integer
-  sequences and text, but this is only initial transfer evidence.
+  three-domain body-JSON run admitted 9/9 Qwen proposals across integer
+  sequences, integer-pair sequences, and text in 11 calls. Local heuristic
+  and seeded-random baselines scored 0/9 and 1/9; this remains initial
+  transfer evidence.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather
   than as new named registry entries. See `docs/open-world-synthesis.md`.

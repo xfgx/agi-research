@@ -9,14 +9,14 @@ checklist of falsifiable gates, not a promise that the project will pass them.
 | Criterion | Current evidence | Status |
 | --- | --- | --- |
 | 1. New capabilities outside hand-designed templates | Qwen admitted 7/8 bounded typed proposals after one diagnostic repair pass | Partial |
-| 2. Transfer across domains and representations | Same protocol admitted 6/6 proposals across `seq<int>` and `text` in the first body-JSON run | Initial evidence |
+| 2. Transfer across domains and representations | Same protocol admitted 9/9 proposals across `seq<int>`, `seq<pair<int,int>>`, and `text` in 11 bounded calls | Initial evidence |
 | 3. Self-generated falsifiable goals | Existing self-goal experiments are template-bound | Not demonstrated |
 | 4. Long-horizon planning and recovery | No independent long-horizon cross-domain gate yet | Not demonstrated |
 | 5. Persistent world model and honest memory | World/forward-model components exist, but no end-to-end capability gate | Not demonstrated |
 | 6. Self-improvement of search strategy | Diagnostic repair improved one bounded proposal suite from 2/8 to 7/8 | Partial |
-| 7. Baseline superiority | Cross-domain random/fresh-copy/ablation comparison is still missing | Not demonstrated |
+| 7. Baseline superiority | Initial local comparison: Qwen 9/9 versus heuristic 0/9 and seeded random 1/9; matched fresh-copy and ablation runs remain | Initial evidence |
 | 8. Continual learning without interference | Retention tests exist, but not for this capability path | Not demonstrated |
-| 9. New worlds without task-specific repair rules | Not tested beyond the two current representations | Not demonstrated |
+| 9. New worlds without task-specific repair rules | Third representation is now present, but the task families and repair prompts remain researcher-authored | Not demonstrated |
 | 10. Capability/effect boundary under autonomy | Typed interpreter, grants, and fail-closed execution are enforced | Partial |
 
 ## Gates
@@ -76,9 +76,10 @@ name the narrower capability actually measured.
 
 ## Immediate next experiments
 
-1. Repeat cross-domain transfer on a third representation with the same
-   body-JSON contract.
-2. Add fresh-copy, random, and heuristic baselines at equal call budgets.
+1. Repeat the three-domain transfer with fresh seeds and disjoint task
+   families.
+2. Add fresh-copy and ablation baselines at equal call budgets; the current
+   heuristic/random result is only an initial local baseline.
 3. Move from one repair attempt to a precommitted bounded curriculum policy,
    then test whether the policy transfers without domain-specific prompts.
 4. Connect admitted capabilities to a persistent world-model episode and

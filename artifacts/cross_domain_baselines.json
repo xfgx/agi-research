@@ -1,0 +1,36 @@
+{
+  "fresh_runtime_per_task": true,
+  "heuristic": {
+    "accepted": 0,
+    "results": {
+      "integer_absolute": false,
+      "integer_reversed": false,
+      "integer_sorted_unique": false,
+      "pair_sorted_left": false,
+      "pair_sorted_right": false,
+      "pair_swapped": false,
+      "text_replace_spaces": false,
+      "text_reverse_lower": false,
+      "text_trim_upper": false
+    },
+    "total": 9
+  },
+  "mode": "cross_domain_baselines",
+  "note": "These are local baselines scored by the same admission gate; they make no API calls.",
+  "random": {
+    "accepted": 1,
+    "results": {
+      "integer_absolute": true,
+      "integer_reversed": false,
+      "integer_sorted_unique": false,
+      "pair_sorted_left": false,
+      "pair_sorted_right": false,
+      "pair_swapped": false,
+      "text_replace_spaces": false,
+      "text_reverse_lower": false,
+      "text_trim_upper": false
+    },
+    "total": 9
+  },
+  "seed": 29
+}

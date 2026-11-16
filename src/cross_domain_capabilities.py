@@ -1,7 +1,7 @@
 """A small cross-domain extension of the typed capability runtime.
 
-The same proposal/admission contract is used for integer sequences and text.
-The evaluator is still data-only and bounded; the point of this module is to
+The same proposal/admission contract is used for integer sequences, text,
+and integer-pair sequences. The evaluator is still data-only and bounded; the point of this module is to
 test representation transfer without pretending that two domains constitute
 general intelligence.
 """
@@ -19,7 +19,8 @@ class CrossDomainError(ValueError):
 
 SEQ_INT = "seq<int>"
 TEXT = "text"
-TYPES = frozenset({SEQ_INT, TEXT})
+PAIR_SEQ_INT = "seq<pair<int,int>>"
+TYPES = frozenset({SEQ_INT, TEXT, PAIR_SEQ_INT})
 
 
 @dataclass(frozen=True)
@@ -61,7 +62,7 @@ def _node_count(node: dict[str, Any], depth: int = 0) -> int:
     if op == "input":
         if set(node) != {"op"}:
             raise CrossDomainError("input has unexpected fields")
-    elif op in {"seq_unary", "text_unary"}:
+    elif op in {"seq_unary", "text_unary", "pair_unary"}:
         if not isinstance(node.get("arg"), dict):
             raise CrossDomainError(f"{op} requires arg")
         children = [node["arg"]]
@@ -82,6 +83,7 @@ def _node_count(node: dict[str, Any], depth: int = 0) -> int:
         "input": {"op"},
         "seq_unary": {"op", "fn", "arg"},
         "text_unary": {"op", "fn", "arg"},
+        "pair_unary": {"op", "fn", "arg"},
         "text_replace": {"op", "old", "new", "arg"},
     }
     if set(node) != allowed[op]:
@@ -100,6 +102,12 @@ def _node_count(node: dict[str, Any], depth: int = 0) -> int:
         "reverse",
     }:
         raise CrossDomainError("unsupported text kernel")
+    if op == "pair_unary" and node["fn"] not in {
+        "swap",
+        "sort_left",
+        "sort_right",
+    }:
+        raise CrossDomainError("unsupported pair kernel")
     total = 1 + sum(_node_count(child, depth + 1) for child in children)
     if total > 32:
         raise CrossDomainError("expression exceeds node bound")
@@ -117,6 +125,10 @@ def infer_type(node: dict[str, Any], input_type: str) -> str:
         if child_type != SEQ_INT:
             raise CrossDomainError("sequence kernel received non-sequence")
         return SEQ_INT
+    if op == "pair_unary":
+        if child_type != PAIR_SEQ_INT:
+            raise CrossDomainError("pair kernel received non-pair sequence")
+        return PAIR_SEQ_INT
     if op in {"text_unary", "text_replace"}:
         if child_type != TEXT:
             raise CrossDomainError("text kernel received non-text")
@@ -139,6 +151,14 @@ def evaluate(
             not isinstance(item, int) for item in value
         ):
             raise CrossDomainError("invalid bounded integer sequence")
+    elif input_type == PAIR_SEQ_INT:
+        if not isinstance(value, tuple) or len(value) > max_items or any(
+            not isinstance(item, tuple)
+            or len(item) != 2
+            or any(not isinstance(number, int) for number in item)
+            for item in value
+        ):
+            raise CrossDomainError("invalid bounded pair sequence")
     elif not isinstance(value, str) or len(value) > max_chars:
         raise CrossDomainError("invalid bounded text")
 
@@ -171,6 +191,18 @@ def evaluate(
                 return child.strip()
             if fn == "reverse":
                 return child[::-1]
+        if op == "pair_unary":
+            if not isinstance(child, tuple) or any(
+                not isinstance(item, tuple) or len(item) != 2 for item in child
+            ):
+                raise CrossDomainError("pair runtime type mismatch")
+            fn = current["fn"]
+            if fn == "swap":
+                return tuple((right, left) for left, right in child)
+            if fn == "sort_left":
+                return tuple(sorted(child, key=lambda pair: pair[0]))
+            if fn == "sort_right":
+                return tuple(sorted(child, key=lambda pair: pair[1]))
         if op == "text_replace":
             if not isinstance(child, str):
                 raise CrossDomainError("text runtime type mismatch")
