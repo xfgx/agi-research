@@ -1,0 +1,71 @@
+{
+  "mode": "live_model_public_history_prediction",
+  "provider": "Adaption Responses API",
+  "models": ["stack:deepseek-v4-flash-1", "stack:qwen3-5-397b-1"],
+  "cases_per_world": 4,
+  "api_calls": 24,
+  "valid_predictions": 20,
+  "invalid_predictions": 0,
+  "unavailable_http_504": 4,
+  "raw_responses_saved": false,
+  "api_key_printed": false,
+  "results": {
+    "relational": {
+      "baseline_all_cases_log_loss": 0.5774153817,
+      "stack:deepseek-v4-flash-1": {
+        "valid": 4,
+        "unavailable": 0,
+        "log_loss": 0.8406143883,
+        "baseline_on_valid_log_loss": 0.5774153817,
+        "top1_accuracy": 0.5
+      },
+      "stack:qwen3-5-397b-1": {
+        "valid": 4,
+        "unavailable": 0,
+        "log_loss": 1.0401210912,
+        "baseline_on_valid_log_loss": 0.5774153817,
+        "top1_accuracy": 0.5
+      }
+    },
+    "numeric_dynamics": {
+      "baseline_all_cases_log_loss": 1.9357947094,
+      "stack:deepseek-v4-flash-1": {
+        "valid": 3,
+        "unavailable": 1,
+        "log_loss": 2.3578460068,
+        "baseline_on_valid_log_loss": 1.7619035774,
+        "top1_accuracy": 0.3333333333
+      },
+      "stack:qwen3-5-397b-1": {
+        "valid": 1,
+        "unavailable": 3,
+        "log_loss": 0.6830968447,
+        "baseline_on_valid_log_loss": 1.2066025723,
+        "top1_accuracy": 1.0
+      }
+    },
+    "protocol": {
+      "baseline_all_cases_log_loss": 0.2538119868,
+      "stack:deepseek-v4-flash-1": {
+        "valid": 4,
+        "unavailable": 0,
+        "log_loss": 0.4357423263,
+        "baseline_on_valid_log_loss": 0.2538119868,
+        "top1_accuracy": 0.75
+      },
+      "stack:qwen3-5-397b-1": {
+        "valid": 4,
+        "unavailable": 0,
+        "log_loss": 0.2386279862,
+        "baseline_on_valid_log_loss": 0.2538119868,
+        "top1_accuracy": 1.0
+      }
+    }
+  },
+  "limitations": [
+    "The sample is bounded and exploratory: four cases per world.",
+    "The models receive public history and action-conditioned exhaustive options, not hidden state or future outputs.",
+    "HTTP 504 responses are unavailable measurements, not model failures.",
+    "This is a forecasting benchmark, not evidence of AGI or autonomous goal generation."
+  ]
+}

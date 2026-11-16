@@ -322,3 +322,41 @@ cross-world test currently includes relational, numeric dynamics, and an
 undocumented stateful protocol.
 Relative acceptance is implemented separately, but it does not override this
 failed action-only gate.
+## Bounded live model benchmark (Adaption API)
+
+To replace speculation about model behavior with an external measurement, a
+bounded run queried two model stacks through the authorized Adaption Responses
+API. The model received only public observation history, the next action, and
+that case's exhaustive public option list. The hidden world state and the
+future observation were never sent. Responses were required through a strict
+`submit_predictions` function tool; raw responses were not stored and the API
+key was not printed.
+
+The repeat run used four held-out cases per world: 24 requests total (4 cases
+× 3 worlds × 2 models). The local smoothed-history baseline was computed on
+exactly the same valid cases whenever a model response was available.
+
+| world | model | valid / requested | HTTP 504 | model NLL | same-case baseline NLL | top-1 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| relational | DeepSeek V4 Flash | 4 / 4 | 0 | `0.8406` | `0.5774` | `0.50` |
+| relational | Qwen3 5 397B | 4 / 4 | 0 | `1.0401` | `0.5774` | `0.50` |
+| numeric dynamics | DeepSeek V4 Flash | 3 / 4 | 1 | `2.3578` | `1.7619` | `0.33` |
+| numeric dynamics | Qwen3 5 397B | 1 / 4 | 3 | `0.6831` | `1.2066` | `1.00` |
+| protocol | DeepSeek V4 Flash | 4 / 4 | 0 | `0.4357` | `0.2538` | `0.75` |
+| protocol | Qwen3 5 397B | 4 / 4 | 0 | `0.2386` | `0.2538` | `1.00` |
+
+This is a real live-model result, but not a capability claim. On this small
+sample the models did not beat the local baseline on relational; Qwen narrowly
+beat it on protocol; and the apparent Qwen numeric improvement is based on one
+valid case and is therefore not evidence of a reliable effect. Four gateway
+504s are reported as unavailable rather than imputed as model errors. The
+complete aggregate, with no raw provider output, is stored in
+`artifacts/live_model_prediction_bench_4cases.json`.
+
+The result changes the engineering priority: before using a live model as a
+belief-state learner, the experiment needs retries or a provider-side timeout
+configuration that preserves a balanced sample, then a larger pre-registered
+set of worlds/seeds. The current data supports only the narrow statement that
+these model stacks can produce structured predictions on some cases under the
+bounded API contract; it does not support an AGI, autonomy, or generalization
+claim.
