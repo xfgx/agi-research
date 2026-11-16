@@ -245,6 +245,31 @@ class RelationalWorld:
         ).encode()
         return hashlib.sha256(encoded).hexdigest()
 
+    def _audit_prediction_distribution(self, action: Action) -> dict[str, float]:
+        """Evaluator-only one-step distribution from the complete state."""
+
+        from forward_model import observation_token
+        import copy
+
+        if action.name == "wait":
+            observations = []
+            for drift, probability in ((False, 0.65), (True, 0.35)):
+                observations.append(
+                    (
+                        observation_token(
+                            Observation(
+                                self._time + 1,
+                                action.name,
+                                {"event": "tick", "drift_observed": drift},
+                            )
+                        ),
+                        probability,
+                    )
+                )
+            return dict(observations)
+        clone = copy.deepcopy(self)
+        return {observation_token(clone.step(action)): 1.0}
+
     @staticmethod
     def random_action(rng: random.Random) -> Action:
         name = rng.choice(RelationalWorld.ACTIONS)
@@ -352,6 +377,40 @@ class NumericDynamicsWorld:
             sort_keys=True,
         ).encode()
         return hashlib.sha256(encoded).hexdigest()
+
+    def _audit_prediction_distribution(self, action: Action) -> dict[str, float]:
+        from forward_model import observation_token
+
+        state = self._state
+        acceleration = {
+            "wait": 0,
+            "push_left": -1,
+            "push_right": 1,
+            "measure": 0,
+        }[action.name]
+        velocity = max(-6, min(6, state.velocity + acceleration))
+        if state.friction and velocity:
+            velocity -= 1 if velocity > 0 else -1
+        result: dict[str, float] = {}
+        for noise, probability in ((-1, 0.2), (0, 0.6), (1, 0.2)):
+            position = state.position + velocity + noise
+            band = -1 if position < -3 else 1 if position > 3 else 0
+            velocity_band = -1 if velocity < 0 else 1 if velocity > 0 else 0
+            token = observation_token(
+                Observation(
+                    self._time + 1,
+                    action.name,
+                    {
+                        "event": "motion",
+                        "accepted": True,
+                        "position_band": band,
+                        "velocity_band": velocity_band,
+                        "noise": noise,
+                    },
+                )
+            )
+            result[token] = result.get(token, 0.0) + probability
+        return result
 
     @staticmethod
     def random_action(rng: random.Random) -> Action:
@@ -486,6 +545,28 @@ class ProtocolWorld:
         ).encode()
         return hashlib.sha256(encoded).hexdigest()
 
+    def _audit_prediction_distribution(self, action: Action) -> dict[str, float]:
+        from forward_model import observation_token
+        import copy
+
+        if action.name != "wait":
+            clone = copy.deepcopy(self)
+            return {observation_token(clone.step(action)): 1.0}
+        result: dict[str, float] = {}
+        for timed_out, probability in ((False, 0.8), (True, 0.2)):
+            token = observation_token(
+                Observation(
+                    self._time + 1,
+                    action.name,
+                    {
+                        "event": "timeout" if timed_out else "idle",
+                        "status": "ok",
+                    },
+                )
+            )
+            result[token] = probability
+        return result
+
     @staticmethod
     def random_action(rng: random.Random) -> Action:
         name = rng.choice(ProtocolWorld.ACTIONS)
@@ -556,6 +637,22 @@ def run_random_episode(
     return Trajectory(
         tuple(actions),
         tuple(observations),
+        world._audit_state_digest(),
+        getattr(hidden, "latent_key", 0),
+    )
+
+
+def run_action_episode(world: World, actions: Iterable[Action]) -> Trajectory:
+    """Replay an evaluator-owned action sequence without exposing state."""
+
+    action_list = tuple(actions)
+    if not action_list:
+        raise ValueError("actions must not be empty")
+    observations = tuple(world.step(action) for action in action_list)
+    hidden = world._audit_hidden_state()
+    return Trajectory(
+        action_list,
+        observations,
         world._audit_state_digest(),
         getattr(hidden, "latent_key", 0),
     )

@@ -108,6 +108,39 @@ baseline. No synthesis or goal-generation phase should be promoted on this
 result. The next model revision must explain or remove this deficit and then
 repeat the same ablations.
 
+## Oracle-state ceiling
+
+Before implementing a belief model, the experiment measures an evaluator-only
+ceiling. For each held-out transition, the evaluator uses the complete hidden
+world state and the world's transition law to construct the exact one-step
+observation distribution. The agent never receives this distribution, the
+hidden state, or the audit hook; this path cannot promote a model or affect the
+world.
+
+The bounded run uses 64 training episodes and 32 held-out episodes per world,
+with 40 random actions per episode. Mean teacher-forced negative log-likelihood
+is:
+
+| world | evaluator-only oracle | action-only | history |
+| --- | ---: | ---: | ---: |
+| relational | `0.1157` | `0.8958` | `1.2436` |
+| numeric dynamics | `0.9554` | `2.7938` | `2.5756` |
+| protocol | `0.0835` | `0.6125` | `0.4713` |
+
+The oracle beats action-only in all three worlds. This is a sanity ceiling, not
+a capability result: it demonstrates that the environments contain one-step
+predictive structure which a state-aware model could exploit. The gap between
+this ceiling and the public-history model is evidence that the next bottleneck
+is inference and uncertainty over latent state, rather than an absence of all
+predictable dynamics. It does not show that a learned belief model can close
+the gap.
+
+The first implementation deliberately uses the evaluator's transition
+distribution rather than a sparse lookup over hidden-state features. The latter
+is not a valid ceiling because unseen feature combinations can receive an
+arbitrary fallback distribution. The oracle diagnostic is therefore kept
+separate from all agent-facing APIs and from acceptance.
+
 ## Data-collection diagnostic
 
 The negative random-trace result does not by itself distinguish a weak model
