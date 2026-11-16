@@ -49,6 +49,7 @@ Local verification passed:
 
 ```text
 python -m py_compile evals/live_qwen_goal_selection_ablation.py
+python -m py_compile evals/live_qwen_goal_contract_recovery.py
 all tests/test_*.py
 ```
 
@@ -63,6 +64,24 @@ It completed 8 episodes:
 The artifact records `raw_responses_saved: false` and
 `api_key_printed: false`. The result is reproducible as a smoke ablation, but
 the sample is too small to support a confidence interval or a Gate C claim.
+
+### Structured contract and disturbance follow-up
+
+The follow-up evaluator requires Qwen to commit to both a public target and an
+observable criterion before acting. It then injects one evaluator-only
+disturbance after the second action when the episode reaches that point. The
+control uses a seeded-random target with the corresponding valid criterion.
+
+The live Qwen run produced valid contracts in 4/4 episodes for both
+conditions. Among episodes where the disturbance was actually injected,
+self-contract recovered in 1/3 and seeded-random recovered in 4/4. One
+self-contract episode stopped before the disturbance and is not counted as a
+recovery success. This is a negative/insufficient result for autonomous
+recovery, not evidence of AGI.
+
+The separate evaluator is
+`evals/live_qwen_goal_contract_recovery.py`, and its aggregate artifact is
+`artifacts/live_qwen_goal_contract_recovery.json`.
 
 Manual QA:
 
@@ -125,4 +144,12 @@ a new goal or commit to an independently parsed success criterion.
 
 Use a precommitted falsifiable goal contract and compare against random,
 novelty-only, and fresh-copy baselines with matched budgets and more seeds.
+</details>
+
+<details>
+<summary>6. What did the disturbance follow-up show?</summary>
+
+All contracts were valid, but self-contract recovered 1/3 injected episodes
+versus 4/4 for seeded random. The result is negative for a self-selection
+advantage and does not pass the long-horizon recovery gate.
 </details>

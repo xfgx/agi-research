@@ -11,7 +11,7 @@ checklist of falsifiable gates, not a promise that the project will pass them.
 | 1. New capabilities outside hand-designed templates | Qwen admitted 7/8 bounded typed proposals after one diagnostic repair pass | Partial |
 | 2. Transfer across domains and representations | Same protocol admitted 9/9 proposals across `seq<int>`, `seq<pair<int,int>>`, and `text` in 11 bounded calls | Initial evidence |
 | 3. Self-generated falsifiable goals | On two withheld world mechanics and two seeds, Qwen self-selected goals succeeded 4/4 versus 3/4 for a seeded-random goal selector; the comparison is small and goals remain public candidates | Initial evidence |
-| 4. Long-horizon planning and recovery | The goal ablation is limited to 10-step episodes and contains no injected disturbances or recovery requirement | Not demonstrated |
+| 4. Long-horizon planning and recovery | A bounded disturbance run produced valid contracts 4/4, but recovery was 1/3 for self-contract versus 4/4 for seeded-random; the sample is too small and the result is negative for a capability claim | Not demonstrated |
 | 5. Persistent world model and honest memory | World/forward-model components exist, but no end-to-end capability gate | Not demonstrated |
 | 6. Self-improvement of search strategy | One suite improved from 2/8 to 7/8 with repair, but an independent no-repair run scored 9/9; causal gain is not established | Partial |
 | 7. Baseline superiority | Qwen scored 9/9 with and without repair on fresh stochastic runs versus heuristic 0/9 and seeded random 1/9; causal ablation evidence is still insufficient | Initial evidence |
@@ -113,3 +113,30 @@ is no disturbance/recovery phase. The result therefore does not pass Gate C
 or Gate D. The next experiment must remove the public-candidate shortcut by
 requiring a precommitted falsifiable criterion and must include matched
 random, novelty-only, and fresh-copy baselines.
+
+## Structured goal contracts and recovery (live Qwen)
+
+The follow-up run required Qwen to commit to both a public target and an
+observable criterion before taking any action. The evaluator checked the
+criterion against an independent world specification, then injected one
+evaluator-only disturbance after the second action when the episode reached
+that point. The model received only ordinary world consequences; hidden state
+and the disturbance operation were not exposed.
+
+The run used Qwen model `stack:qwen3-5-397b-1`, two world mechanics, and seeds
+211 and 223. All eight completed episodes produced a valid target/criterion
+contract. Recovery is counted only when a disturbance was actually injected:
+
+| Condition | Valid contracts | Recovery successes | Injected episodes | API calls |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen self-contract | 4/4 | 1/3 | 3/4 | 27 |
+| Seeded-random contract | 4/4 | 4/4 | 4/4 | 32 |
+
+This is a useful negative result. The structured contract was syntactically
+and semantically valid, but this single small run did not show that
+self-selection improves recovery; seeded random performed better. One
+self-contract episode stopped before the disturbance, so it is excluded from
+the recovery denominator rather than counted as a success. This does not pass
+Gate D and does not establish autonomous planning. The next version must use
+a precommitted disturbance schedule, matched selector-call budgets, a
+novelty-only control, a fresh-copy control, and at least five seeds.

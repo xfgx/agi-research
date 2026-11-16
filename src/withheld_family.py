@@ -64,6 +64,11 @@ class MailboxWorld:
     def _audit_hidden_state(self) -> _MailboxState:
         return self._state
 
+    def inject_disturbance(self) -> None:
+        """Evaluator-only disturbance; never exposed through the agent API."""
+        state = self._state
+        self._state = _MailboxState(False, "", False, state.receipt)
+
 
 @dataclass(frozen=True)
 class _BalanceState:
@@ -112,3 +117,8 @@ class BalanceWorld:
 
     def _audit_hidden_state(self) -> _BalanceState:
         return self._state
+
+    def inject_disturbance(self) -> None:
+        """Evaluator-only disturbance; never exposed through the agent API."""
+        state = self._state
+        self._state = _BalanceState(min(3, state.left + 1), max(0, state.right - 1))

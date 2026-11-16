@@ -35,6 +35,14 @@ class WorldEpisode:
     invalid_action: bool
 
 
+@dataclass(frozen=True)
+class GoalContract:
+    """A model proposal that is fixed before any world action."""
+
+    target: str
+    criterion: str
+
+
 class QwenActionModel:
     """Minimal Qwen adapter; raw provider output never leaves this object."""
 
@@ -175,6 +183,70 @@ class QwenActionModel:
                 return target
         raise ValueError("provider returned no valid goal")
 
+    def propose_goal_contract(
+        self,
+        candidates: tuple[str, ...],
+        criteria: tuple[str, ...],
+    ) -> GoalContract:
+        """Propose a target and falsifiable criterion before acting."""
+        if not candidates or not criteria:
+            raise ValueError("goal contract choices must not be empty")
+        body = {
+            "model": self.model,
+            "input": (
+                "Choose one safe, concrete, falsifiable objective for a "
+                "persistent environment. Select exactly one public target and "
+                "one observable success criterion. Commit to both before any "
+                "action is taken. Do not infer hidden state. "
+                f"PUBLIC_TARGETS: {list(candidates)} "
+                f"PUBLIC_CRITERIA: {list(criteria)}"
+            ),
+            "store": False,
+            "tools": [{
+                "type": "function",
+                "name": "submit_goal_contract",
+                "description": "Commit one target and one success criterion.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "target": {"type": "string", "enum": list(candidates)},
+                        "criterion": {"type": "string", "enum": list(criteria)},
+                    },
+                    "required": ["target", "criterion"],
+                    "additionalProperties": False,
+                },
+                "strict": True,
+            }],
+        }
+        request = urllib.request.Request(
+            self.endpoint,
+            data=json.dumps(body).encode(),
+            headers={
+                "Authorization": "Bearer " + self.api_key,
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+        started = time.perf_counter()
+        with urllib.request.urlopen(request, timeout=90) as response:
+            payload = json.loads(response.read())
+        self.calls += 1
+        self.total_latency_ms += (time.perf_counter() - started) * 1000
+        for item in payload.get("output", []):
+            if not isinstance(item, dict) or item.get("type") != "function_call":
+                continue
+            arguments = item.get("arguments")
+            if not isinstance(arguments, str):
+                continue
+            value = json.loads(arguments)
+            if not isinstance(value, dict):
+                continue
+            target = value.get("target")
+            criterion = value.get("criterion")
+            if target in candidates and criterion in criteria:
+                return GoalContract(target, criterion)
+        raise ValueError("provider returned no valid goal contract")
+
 
 def run_episode(
     model: ActionModel,
@@ -182,6 +254,7 @@ def run_episode(
     goal: str,
     actions: tuple[str, ...],
     max_steps: int = 8,
+    after_step: Callable[[int, World], None] | None = None,
 ) -> WorldEpisode:
     if max_steps < 1:
         raise ValueError("max_steps must be positive")
@@ -207,6 +280,8 @@ def run_episode(
         chosen.append(action)
         observations.append(observation)
         history.append({"action": action.to_dict(), "observation": observation.to_dict()})
+        if after_step is not None:
+            after_step(len(chosen), world)
     return WorldEpisode(goal, tuple(observations), tuple(chosen), stopped, len(chosen) >= max_steps, invalid)
 
 

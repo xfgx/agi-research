@@ -106,7 +106,7 @@ safe continuation across turns.
 - `docs/agent-service.md` — how to run the product-facing agent.
 - `docs/self-generated-modules.md` — experience-to-skill lifecycle and limits.
 - `docs/autonomous-goal-ablation.md` — bounded Qwen self-goal versus random-goal
-  evidence and its limitations.
+  evidence, structured contracts, recovery results, and limitations.
 - `docs/process-isolation.md` — process workers, IPC, limits, and benchmark.
 - `tests/` — offline checks that do not require a network or API key.
 
