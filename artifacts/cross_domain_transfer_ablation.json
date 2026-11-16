@@ -1,0 +1,46 @@
+{
+  "conditions": {
+    "heuristic": {
+      "accepted": 0,
+      "results": {
+        "integer_absolute": false,
+        "integer_reversed": false,
+        "integer_sorted_unique": false,
+        "pair_sorted_left": false,
+        "pair_sorted_right": false,
+        "pair_swapped": false,
+        "text_replace_spaces": false,
+        "text_reverse_lower": false,
+        "text_trim_upper": false
+      },
+      "total": 9
+    },
+    "qwen_no_repair": {
+      "accepted": 9,
+      "api_calls": 9,
+      "total": 9
+    },
+    "qwen_repair": {
+      "accepted": 9,
+      "api_calls": 11,
+      "total": 9
+    },
+    "seeded_random": {
+      "accepted": 1,
+      "results": {
+        "integer_absolute": true,
+        "integer_reversed": false,
+        "integer_sorted_unique": false,
+        "pair_sorted_left": false,
+        "pair_sorted_right": false,
+        "pair_swapped": false,
+        "text_replace_spaces": false,
+        "text_reverse_lower": false,
+        "text_trim_upper": false
+      },
+      "total": 9
+    }
+  },
+  "interpretation": "The two Qwen conditions use fresh stochastic calls, so equal scores do not prove repair is useless. The first repair run improved 7/9 to 9/9, while the independent no-repair run scored 9/9; report variance rather than a causal repair claim.",
+  "mode": "cross_domain_transfer_ablation"
+}

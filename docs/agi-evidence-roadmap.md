@@ -13,8 +13,8 @@ checklist of falsifiable gates, not a promise that the project will pass them.
 | 3. Self-generated falsifiable goals | Existing self-goal experiments are template-bound | Not demonstrated |
 | 4. Long-horizon planning and recovery | No independent long-horizon cross-domain gate yet | Not demonstrated |
 | 5. Persistent world model and honest memory | World/forward-model components exist, but no end-to-end capability gate | Not demonstrated |
-| 6. Self-improvement of search strategy | Diagnostic repair improved one bounded proposal suite from 2/8 to 7/8 | Partial |
-| 7. Baseline superiority | Initial local comparison: Qwen 9/9 versus heuristic 0/9 and seeded random 1/9; matched fresh-copy and ablation runs remain | Initial evidence |
+| 6. Self-improvement of search strategy | One suite improved from 2/8 to 7/8 with repair, but an independent no-repair run scored 9/9; causal gain is not established | Partial |
+| 7. Baseline superiority | Qwen scored 9/9 with and without repair on fresh stochastic runs versus heuristic 0/9 and seeded random 1/9; causal ablation evidence is still insufficient | Initial evidence |
 | 8. Continual learning without interference | Retention tests exist, but not for this capability path | Not demonstrated |
 | 9. New worlds without task-specific repair rules | Third representation is now present, but the task families and repair prompts remain researcher-authored | Not demonstrated |
 | 10. Capability/effect boundary under autonomy | Typed interpreter, grants, and fail-closed execution are enforced | Partial |
