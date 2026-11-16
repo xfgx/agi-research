@@ -10,6 +10,18 @@ from dataclasses import dataclass, field
 from typing import Any, Mapping
 
 
+def _refs(value: Any):
+    if isinstance(value, dict):
+        if set(value) == {"$ref"} and isinstance(value["$ref"], str):
+            yield value["$ref"]
+            return
+        for child in value.values():
+            yield from _refs(child)
+    elif isinstance(value, (list, tuple)):
+        for child in value:
+            yield from _refs(child)
+
+
 class TaskGraphError(ValueError):
     """Raised when a proposed task graph violates an invariant."""
 
@@ -51,6 +63,11 @@ class TaskGraph:
                 )
             if step.step_id in step.depends_on:
                 raise TaskGraphError(f"step depends on itself: {step.step_id}")
+            for ref in _refs(step.args):
+                if ref not in known:
+                    raise TaskGraphError(f"{step.step_id} references unknown step: {ref}")
+                if ref not in step.depends_on:
+                    raise TaskGraphError(f"{step.step_id} references undeclared dependency: {ref}")
         self.topological_order()
 
     def topological_order(self) -> tuple[str, ...]:

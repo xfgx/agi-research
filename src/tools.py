@@ -44,12 +44,23 @@ def _eval(node):
     raise ValueError("unsupported expression")
 
 
+def _is_ref(value: object) -> bool:
+    return (
+        isinstance(value, dict)
+        and set(value) == {"$ref"}
+        and isinstance(value["$ref"], str)
+        and bool(value["$ref"].strip())
+    )
+
+
 def _exact_string_args(args: dict, expected: dict[str, int]) -> None:
-    """Reject shape/type surprises before a tool can observe model data."""
+    """Reject shape/type surprises; allow refs until executor resolution."""
     if not isinstance(args, dict) or set(args) != set(expected):
         raise ValueError(f"arguments must contain exactly: {sorted(expected)}")
     for key, max_length in expected.items():
         value = args[key]
+        if _is_ref(value):
+            continue
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"{key} must be a non-empty string")
         if len(value) > max_length:
@@ -97,7 +108,25 @@ write_note = Tool(
 )
 
 
-DEFAULT_TOOLS = {t.name: t for t in (calculator, write_note)}
+def _validate_assert_equal(args: dict) -> None:
+    _exact_string_args(args, {"left": 512, "right": 512})
+
+
+def _assert_equal(args: dict) -> str:
+    return "assertion passed" if args["left"] == args["right"] else "assertion failed"
+
+
+assert_equal = Tool(
+    name="assert_equal",
+    description='Verify two text values are equal. Args: {"left": "...", "right": "..."}',
+    run=_assert_equal,
+    sensitive=False,
+    validate_args=_validate_assert_equal,
+    verify_output=lambda output: output == "assertion passed",
+)
+
+
+DEFAULT_TOOLS = {t.name: t for t in (calculator, write_note, assert_equal)}
 
 
 def make_memory_tools(memory):

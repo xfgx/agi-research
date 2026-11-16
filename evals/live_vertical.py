@@ -19,13 +19,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from deliberation import AdaptiveDeliberator
 from episodic_trace import EpisodicStore
 from memory import Memory
-from tools import calculator, make_memory_tools, write_note
+from tools import assert_equal, calculator, make_memory_tools, write_note
 
 
 TOOL_DESCRIPTIONS = {
     "calculator": 'Evaluate arithmetic. Args exactly {"expression": "2 + 2"}.',
     "remember": 'Store an internal fact. Args exactly {"key": "...", "value": "..."}.',
     "recall": 'Retrieve an internal fact. Args exactly {"key": "..."}.',
+    "assert_equal": 'Verify two values are equal. Args exactly {"left": "...", "right": "..."}. A value may be a prior step reference {"$ref": "step_id"}.',
     "write_note": 'Write an external note; sensitive and approval-gated. Args exactly {"text": "..."}.',
 }
 
@@ -156,7 +157,7 @@ class LiveHTTPModel:
 def run(api_key: str, model: str, max_calls: int = 4, goals: tuple[str, ...] = DEFAULT_GOALS) -> dict[str, Any]:
     live = LiveHTTPModel(api_key, model)
     episodes, semantic = EpisodicStore(), Memory()
-    tools = {"calculator": calculator, "write_note": write_note, **make_memory_tools(semantic)}
+    tools = {"calculator": calculator, "write_note": write_note, "assert_equal": assert_equal, **make_memory_tools(semantic)}
     deliberator = AdaptiveDeliberator(
         live, tools, episodes=episodes, semantic=semantic,
         max_attempts=int(os.environ.get("LIVE_MAX_ATTEMPTS", "2")),

@@ -15,6 +15,19 @@ from task_graph import PlanVerifier, StepResult, TaskGraph
 from tools import Tool
 
 
+def _resolve_args(value, outputs):
+    if isinstance(value, dict):
+        if set(value) == {"$ref"}:
+            ref = value["$ref"]
+            if not isinstance(ref, str) or ref not in outputs:
+                raise ValueError(f"unavailable step reference: {ref}")
+            return outputs[ref]
+        return {key: _resolve_args(child, outputs) for key, child in value.items()}
+    if isinstance(value, list):
+        return [_resolve_args(child, outputs) for child in value]
+    return value
+
+
 class Planner(Protocol):
     def propose(self, goal: str) -> TaskGraph | None: ...
 
@@ -48,6 +61,7 @@ class TaskExecutor:
     def execute(self, graph: TaskGraph, episode_id: str | None = None) -> ExecutionReport:
         results: list[StepResult] = []
         completed: set[str] = set()
+        outputs: dict[str, str] = {}
         for step_id in graph.topological_order():
             step = graph.step(step_id)
             if any(dependency not in completed for dependency in step.depends_on):
@@ -61,17 +75,18 @@ class TaskExecutor:
                 results.append(StepResult(step_id, False, f"unknown tool: {step.tool}"))
                 continue
             try:
+                resolved_args = _resolve_args(dict(step.args), outputs)
                 if tool.validate_args is not None:
-                    tool.validate_args(dict(step.args))
+                    tool.validate_args(resolved_args)
             except (TypeError, ValueError) as exc:
                 results.append(StepResult(step_id, False, f"invalid tool arguments: {exc}"))
                 continue
-            decision = self.gate.check(tool, dict(step.args))
+            decision = self.gate.check(tool, resolved_args)
             if not decision.allowed:
                 results.append(StepResult(step_id, False, decision.reason))
                 continue
             try:
-                output = tool.run(dict(step.args))
+                output = tool.run(resolved_args)
             except Exception as exc:
                 results.append(StepResult(step_id, False, f"tool error: {exc}"))
                 continue
@@ -90,6 +105,7 @@ class TaskExecutor:
                 )
             )
             completed.add(step_id)
+            outputs[step_id] = output
 
         result_tuple = tuple(results)
         verification = self.verifier.verify(graph, result_tuple)
