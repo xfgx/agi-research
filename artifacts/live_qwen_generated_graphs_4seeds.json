@@ -1,8 +1,110 @@
 {
+  "api_key_printed": false,
+  "episodes": [
+    {
+      "api_calls": 10,
+      "completed": 8,
+      "edges": 6,
+      "family": "staggered_merge",
+      "invalid_action": false,
+      "latency_ms": 62349.47,
+      "model": "stack:qwen3-5-397b-1",
+      "nodes": 8,
+      "seed": 171,
+      "shape": {
+        "edges": 6,
+        "family": "staggered_merge",
+        "joins": 1,
+        "max_prerequisites": 2,
+        "nodes": 8,
+        "roots": 3
+      },
+      "status": "completed",
+      "step_budget_exhausted": false,
+      "steps": 9,
+      "stopped_by_model": true,
+      "success": true
+    },
+    {
+      "api_calls": 10,
+      "completed": 7,
+      "edges": 7,
+      "family": "dual_branch",
+      "invalid_action": false,
+      "latency_ms": 52423.94,
+      "model": "stack:qwen3-5-397b-1",
+      "nodes": 7,
+      "seed": 183,
+      "shape": {
+        "edges": 7,
+        "family": "dual_branch",
+        "joins": 2,
+        "max_prerequisites": 2,
+        "nodes": 7,
+        "roots": 2
+      },
+      "status": "completed",
+      "step_budget_exhausted": false,
+      "steps": 9,
+      "stopped_by_model": true,
+      "success": true
+    },
+    {
+      "api_calls": 10,
+      "completed": 8,
+      "edges": 6,
+      "family": "staggered_merge",
+      "invalid_action": false,
+      "latency_ms": 62120.44,
+      "model": "stack:qwen3-5-397b-1",
+      "nodes": 8,
+      "seed": 195,
+      "shape": {
+        "edges": 6,
+        "family": "staggered_merge",
+        "joins": 1,
+        "max_prerequisites": 2,
+        "nodes": 8,
+        "roots": 3
+      },
+      "status": "completed",
+      "step_budget_exhausted": false,
+      "steps": 9,
+      "stopped_by_model": true,
+      "success": true
+    },
+    {
+      "api_calls": 11,
+      "completed": 9,
+      "edges": 7,
+      "family": "staggered_merge",
+      "invalid_action": false,
+      "latency_ms": 65618.23,
+      "model": "stack:qwen3-5-397b-1",
+      "nodes": 9,
+      "seed": 207,
+      "shape": {
+        "edges": 7,
+        "family": "staggered_merge",
+        "joins": 1,
+        "max_prerequisites": 2,
+        "nodes": 9,
+        "roots": 3
+      },
+      "status": "completed",
+      "step_budget_exhausted": false,
+      "steps": 10,
+      "stopped_by_model": true,
+      "success": true
+    }
+  ],
   "mode": "live_qwen_generated_graphs",
   "model": "stack:qwen3-5-397b-1",
-  "status": "pending_live_run",
   "raw_responses_saved": false,
-  "api_key_printed": false,
-  "note": "No live result recorded because ADAPTION_API_KEY was unavailable in the worker."
+  "seeds": [
+    171,
+    183,
+    195,
+    207
+  ]
 }

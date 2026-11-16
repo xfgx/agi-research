@@ -32,7 +32,8 @@ safe continuation across turns.
   benchmark over a broader pure primitive registry.
 - The current Qwen-only extension samples seed-generated task DAGs with new
   prerequisite structures and executes them through the unchanged action runtime.
-  See `docs/generated-task-graphs.md`.
+  A bounded live run completed 4/4 graphs across three generated families with
+  zero invalid actions or budget exhaustion. See `docs/generated-task-graphs.md`.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather
   than as new named registry entries. See `docs/open-world-synthesis.md`.

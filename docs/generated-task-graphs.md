@@ -87,11 +87,24 @@ ADAPTION_API_KEY=... \
 PYTHONPATH=src python evals/live_qwen_generated_graphs.py
 ```
 
-At the time of this change the local worker had no `ADAPTION_API_KEY`, so a new
-live result was **not** fabricated or recorded. Previously published Qwen live
-results remain valid for the earlier mission family, but do not count as a
-result for these new DAGs. A live run is required before claiming model
-transfer.
+A bounded live run was then executed with `stack:qwen3-5-397b-1` through the
+Adaption Responses API. Across seeds `171, 183, 195, 207`, Qwen completed all
+four generated graphs:
+
+| Seed | Family | Nodes | Edges | Joins | API calls | Steps | Result |
+|---:|---|---:|---:|---:|---:|---:|---|
+| 171 | staggered_merge | 8 | 6 | 1 | 10 | 9 | success |
+| 183 | dual_branch | 7 | 7 | 2 | 10 | 9 | success |
+| 195 | staggered_merge | 8 | 6 | 1 | 10 | 9 | success |
+| 207 | staggered_merge | 9 | 7 | 1 | 11 | 10 | success |
+
+Aggregate: **4/4 success**, 41 API calls, zero invalid actions, zero step-budget
+exhaustions, and all four runs stopped after the model observed completion.
+Raw responses and the API key were not persisted. This is evidence of Qwen
+following several generated dependency graphs through the same generic action
+runtime; it is not evidence of AGI. The family is still finite and synthetic,
+and three seeds share the same broad family label, so broader graph diversity
+and ablations remain necessary.
 
 ## Alternatives
 
