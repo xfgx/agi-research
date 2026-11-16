@@ -360,3 +360,33 @@ set of worlds/seeds. The current data supports only the narrow statement that
 these model stacks can produce structured predictions on some cases under the
 bounded API contract; it does not support an AGI, autonomy, or generalization
 claim.
+
+## Live open-world composition matrix
+
+A second live experiment tested whether the model can infer a composition that
+was not named as a task-specific operation. Each task exposed two
+input/output demonstrations. The model had to propose one expression in the
+generic typed DSL; a local parser and independent held-out evaluator then
+checked two unseen examples. The evaluator never revealed the hidden expression
+to the model.
+
+The matrix used three task families and two model stacks, for six bounded API
+calls:
+
+| model | accepted tasks | held-out exact matches | rejected proposals |
+| --- | ---: | ---: | ---: |
+| DeepSeek V4 Flash | `0/3` | `0/6` | `3` |
+| Qwen3 5 397B | `3/3` | `6/6` | `0` |
+
+Qwen passed all three families, including the depth-3 composition
+`sort → pairwise → subtract`, while DeepSeek produced proposals rejected by
+the local typed parser. This is the first live result in this branch showing
+repeatable cross-task compositional synthesis rather than selection of a single
+pre-registered operation.
+
+The result remains narrowly scoped. All tasks use the same tiny integer DSL,
+there are only two held-out examples per family, and the local verifier still
+provides an exact oracle. It is evidence of a useful model capability, not
+AGI, open-world autonomy, or an implementation of self-generated goals. The
+aggregate-only run is stored in `artifacts/live_open_world_matrix_6calls.json`;
+raw provider output was not retained.
