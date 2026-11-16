@@ -42,6 +42,10 @@ safe continuation across turns.
   `commit`, `validate`, `release`, and `audit` actions. Qwen completed 5/5
   graphs across all four families without changing the runtime; see
   `docs/heldout-action-protocols.md`.
+- The latent-affordance extension hides the task-to-action mapping and makes
+  Qwen infer it from rejection/acceptance consequences. Qwen completed 4/4
+  graphs with 62 bounded trials and 32 wrong-affordance observations; see
+  `docs/latent-affordance-inference.md`.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather
   than as new named registry entries. See `docs/open-world-synthesis.md`.

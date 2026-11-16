@@ -1,0 +1,118 @@
+{
+  "api_key_printed": false,
+  "episodes": [
+    {
+      "affordance_trials": 11,
+      "api_calls": 13,
+      "completed": 8,
+      "edges": 7,
+      "family": "staggered",
+      "invalid_action": false,
+      "latency_ms": 166851.52,
+      "model": "stack:qwen3-5-397b-1",
+      "nodes": 8,
+      "seed": 500,
+      "shape": {
+        "affordances": 4,
+        "edges": 7,
+        "family": "staggered",
+        "joins": 1,
+        "nodes": 8,
+        "roots": 2
+      },
+      "status": "completed",
+      "step_budget_exhausted": false,
+      "steps": 12,
+      "stopped_by_model": true,
+      "success": true,
+      "wrong_affordance": 3
+    },
+    {
+      "affordance_trials": 21,
+      "api_calls": 23,
+      "completed": 8,
+      "edges": 8,
+      "family": "late_join",
+      "invalid_action": false,
+      "latency_ms": 203055.71,
+      "model": "stack:qwen3-5-397b-1",
+      "nodes": 8,
+      "seed": 501,
+      "shape": {
+        "affordances": 4,
+        "edges": 8,
+        "family": "late_join",
+        "joins": 2,
+        "nodes": 8,
+        "roots": 2
+      },
+      "status": "completed",
+      "step_budget_exhausted": false,
+      "steps": 22,
+      "stopped_by_model": true,
+      "success": true,
+      "wrong_affordance": 13
+    },
+    {
+      "affordance_trials": 14,
+      "api_calls": 16,
+      "completed": 6,
+      "edges": 6,
+      "family": "layered",
+      "invalid_action": false,
+      "latency_ms": 111979.16,
+      "model": "stack:qwen3-5-397b-1",
+      "nodes": 6,
+      "seed": 503,
+      "shape": {
+        "affordances": 4,
+        "edges": 6,
+        "family": "layered",
+        "joins": 1,
+        "nodes": 6,
+        "roots": 1
+      },
+      "status": "completed",
+      "step_budget_exhausted": false,
+      "steps": 15,
+      "stopped_by_model": true,
+      "success": true,
+      "wrong_affordance": 8
+    },
+    {
+      "affordance_trials": 16,
+      "api_calls": 18,
+      "completed": 8,
+      "edges": 6,
+      "family": "staggered",
+      "invalid_action": false,
+      "latency_ms": 166429.92,
+      "model": "stack:qwen3-5-397b-1",
+      "nodes": 8,
+      "seed": 504,
+      "shape": {
+        "affordances": 4,
+        "edges": 6,
+        "family": "staggered",
+        "joins": 1,
+        "nodes": 8,
+        "roots": 3
+      },
+      "status": "completed",
+      "step_budget_exhausted": false,
+      "steps": 17,
+      "stopped_by_model": true,
+      "success": true,
+      "wrong_affordance": 8
+    }
+  ],
+  "mode": "live_qwen_latent_affordances",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false,
+  "seeds": [
+    500,
+    501,
+    503,
+    504
+  ]
+}
