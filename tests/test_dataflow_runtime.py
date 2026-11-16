@@ -10,7 +10,6 @@ from cognitive_loop import TaskExecutor
 from cognitive_loop import ConcurrentTaskExecutor
 from agent_task_runtime import AgentTaskRuntime
 from episodic_trace import EpisodicStore
-from episodic_trace import EpisodicStore
 from memory import Memory
 from safety import SafetyGate
 from task_graph import PlanVerifier, TaskGraph, TaskGraphError, TaskStep
