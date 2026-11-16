@@ -33,6 +33,9 @@ safe continuation across turns.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather
   than as new named registry entries. See `docs/open-world-synthesis.md`.
+- Stage 41 adds active hypothesis formation: maintain a version space, choose
+  disagreement-maximizing experiments, query an independent environment, and
+  abstain when evidence is insufficient. See `docs/active-hypothesis.md`.
 - `scripts/run_agent.py` — CLI entry point using Adaption as the policy model.
 - `src/agent.py` — lower-level model/tool loop and compatibility layer.
 - `src/agent_runtime.py` — world/policy runtime with deterministic transition checks.

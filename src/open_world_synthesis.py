@@ -234,23 +234,34 @@ class ProgramSynthesizer:
         for example in examples:
             if len(example.input_values) > 256 or len(example.expected_output) > 256:
                 raise ValueError("examples exceed the bounded contract")
+        for candidate in self.enumerate():
+            if all(
+                evaluate(candidate.expression, example.input_values)
+                == example.expected_output
+                for example in examples
+            ):
+                return SynthesizedProgram(
+                    candidate.expression, len(examples), candidate.search_depth
+                )
+        return None
+
+    def enumerate(self) -> tuple[SynthesizedProgram, ...]:
+        """Enumerate unique, typed programs in deterministic complexity order."""
+
+        candidates: list[SynthesizedProgram] = []
+        seen_names: set[str] = set()
         seen = 0
         for depth in range(self.max_depth + 1):
-            candidates = _children((), depth)
-            for expression in candidates:
+            expressions = _children((), depth)
+            for expression in expressions:
                 seen += 1
                 if seen > self.max_candidates:
-                    return None
-                try:
-                    if all(
-                        evaluate(expression, example.input_values)
-                        == example.expected_output
-                        for example in examples
-                    ):
-                        return SynthesizedProgram(expression, len(examples), depth)
-                except (SynthesisError, ValueError, TypeError):
+                    return tuple(candidates)
+                if expression.render() in seen_names:
                     continue
-        return None
+                seen_names.add(expression.render())
+                candidates.append(SynthesizedProgram(expression, 0, depth))
+        return tuple(candidates)
 
 
 @dataclass(frozen=True)
