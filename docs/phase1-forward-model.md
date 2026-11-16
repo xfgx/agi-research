@@ -141,6 +141,46 @@ is not a valid ceiling because unseen feature combinations can receive an
 arbitrary fallback distribution. The oracle diagnostic is therefore kept
 separate from all agent-facing APIs and from acceptance.
 
+## Bayes-filter ceiling
+
+The next diagnostic asks whether the oracle advantage is recoverable from
+history at all. `FinitePriorBayesFilter` knows the exact transition branches
+and emission function of each world, but not which initial hidden state was
+sampled. Its declared evaluator prior is the 32 initial seeds `0..31`; the
+held-out episodes are sampled from that same prior. The filter is therefore
+exact for this finite prior, not an approximation disguised as a learned
+model.
+
+On the same held-out transitions, the teacher-forced scores were:
+
+| world | oracle-state | Bayes filter | action-only | history |
+| --- | ---: | ---: | ---: | ---: |
+| relational | `0.1198` | `0.2381` | `0.9258` | `1.3780` |
+| numeric dynamics | `0.9486` | `0.9608` | `2.9419` | `3.0502` |
+| protocol | `0.0812` | `0.0830` | `0.6326` | `0.5558` |
+
+The corresponding 24-step open-loop scores were:
+
+| world | Bayes filter | action-only | history |
+| --- | ---: | ---: | ---: |
+| relational | `0.3941` | `0.9258` | `1.3923` |
+| numeric dynamics | `1.1314` | `2.9419` | `3.6550` |
+| protocol | `0.2870` | `0.6326` | `0.8057` |
+
+Within this finite prior, the Bayes filter nearly reaches the state ceiling in
+all three worlds and substantially beats both public-history baselines. This
+supports the diagnosis that the current failure is an inference/model
+representation problem, not an absence of predictable structure. It does
+**not** prove that the state is globally identifiable: a 32-state evaluator
+prior can be easier than the full world distribution. The next belief-model
+experiment must therefore enlarge and vary the prior rather than treat these
+numbers as a general-world claim.
+
+The recursive score is obtained by propagating the belief through all possible
+transition branches without feeding the model's own predicted observation
+back as if it were real evidence. This keeps the filter distinct from the
+history model's autoregressive rollout.
+
 ## Data-collection diagnostic
 
 The negative random-trace result does not by itself distinguish a weak model

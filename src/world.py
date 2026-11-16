@@ -270,6 +270,64 @@ class RelationalWorld:
         clone = copy.deepcopy(self)
         return {observation_token(clone.step(action)): 1.0}
 
+    def _audit_transition_branches(
+        self, action: Action
+    ) -> tuple[tuple[float, Observation, "RelationalWorld"], ...]:
+        """Evaluator-only exact state-transition branches.
+
+        This is used only by the finite-prior Bayesian ceiling.  The agent
+        never receives hidden states or branch transitions.
+        """
+
+        import copy
+
+        if action.name != "wait":
+            clone = copy.deepcopy(self)
+            return ((1.0, clone.step(action), clone),)
+
+        branches = [(0.65, False, self._state.locations)]
+        for object_name, old_container in self._state.locations:
+            choices = [
+                container
+                for container in self.CONTAINERS
+                if container != old_container
+            ]
+            for new_container in choices:
+                locations = tuple(
+                    sorted(
+                        (
+                            name,
+                            new_container if name == object_name else container,
+                        )
+                        for name, container in self._state.locations
+                    )
+                )
+                branches.append((0.35 / 6, True, locations))
+
+        result = []
+        for probability, drifted, locations in branches:
+            clone = copy.deepcopy(self)
+            clone._time += 1
+            clone._state = _HiddenState(
+                locations=locations,
+                open_containers=self._state.open_containers,
+                latent_mode=self._state.latent_mode,
+                latent_key=self._state.latent_key,
+                drift_counter=self._state.drift_counter + int(drifted),
+            )
+            result.append(
+                (
+                    probability,
+                    Observation(
+                        clone._time,
+                        action.name,
+                        {"event": "tick", "drift_observed": drifted},
+                    ),
+                    clone,
+                )
+            )
+        return tuple(result)
+
     @staticmethod
     def random_action(rng: random.Random) -> Action:
         name = rng.choice(RelationalWorld.ACTIONS)
@@ -411,6 +469,57 @@ class NumericDynamicsWorld:
             )
             result[token] = result.get(token, 0.0) + probability
         return result
+
+    def _audit_transition_branches(
+        self, action: Action
+    ) -> tuple[tuple[float, Observation, "NumericDynamicsWorld"], ...]:
+        """Evaluator-only exact branches for the stochastic transition."""
+
+        import copy
+
+        state = self._state
+        acceleration = {
+            "wait": 0,
+            "push_left": -1,
+            "push_right": 1,
+            "measure": 0,
+        }[action.name]
+        velocity = max(-6, min(6, state.velocity + acceleration))
+        if state.friction and velocity:
+            velocity -= 1 if velocity > 0 else -1
+
+        result = []
+        for noise, probability in ((-1, 0.2), (0, 0.6), (1, 0.2)):
+            position = state.position + velocity + noise
+            band = -1 if position < -3 else 1 if position > 3 else 0
+            velocity_band = -1 if velocity < 0 else 1 if velocity > 0 else 0
+            clone = copy.deepcopy(self)
+            clone._time += 1
+            clone._state = _NumericState(
+                position=position,
+                velocity=velocity,
+                friction=state.friction,
+                latent_mode=state.latent_mode,
+                latent_key=state.latent_key,
+            )
+            result.append(
+                (
+                    probability,
+                    Observation(
+                        clone._time,
+                        action.name,
+                        {
+                            "event": "motion",
+                            "accepted": True,
+                            "position_band": band,
+                            "velocity_band": velocity_band,
+                            "noise": noise,
+                        },
+                    ),
+                    clone,
+                )
+            )
+        return tuple(result)
 
     @staticmethod
     def random_action(rng: random.Random) -> Action:
@@ -566,6 +675,45 @@ class ProtocolWorld:
             )
             result[token] = probability
         return result
+
+    def _audit_transition_branches(
+        self, action: Action
+    ) -> tuple[tuple[float, Observation, "ProtocolWorld"], ...]:
+        """Evaluator-only exact branches for the protocol transition."""
+
+        import copy
+
+        if action.name != "wait":
+            clone = copy.deepcopy(self)
+            return ((1.0, clone.step(action), clone),)
+
+        state = self._state
+        result = []
+        for timed_out, probability in ((False, 0.8), (True, 0.2)):
+            clone = copy.deepcopy(self)
+            clone._time += 1
+            clone._state = _ProtocolState(
+                connected=False if timed_out else state.connected,
+                sequence=state.sequence,
+                buffer_size=state.buffer_size,
+                protocol_mode=state.protocol_mode,
+                latent_key=state.latent_key,
+            )
+            result.append(
+                (
+                    probability,
+                    Observation(
+                        clone._time,
+                        action.name,
+                        {
+                            "event": "timeout" if timed_out else "idle",
+                            "status": "ok",
+                        },
+                    ),
+                    clone,
+                )
+            )
+        return tuple(result)
 
     @staticmethod
     def random_action(rng: random.Random) -> Action:
