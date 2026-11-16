@@ -145,3 +145,131 @@ C. It removes the need for a safety gate.
 
 **Answer: A.** The episode tests planning, dependency ordering, memory interaction, and an independent final oracle while retaining bounded scope.
 </toggle>
+
+## Stage 38 — bounded concurrent fork/join execution
+
+Stage 37 could *describe* a fork/join graph and execute it in topological
+order, but the runtime still treated every node as a sequential action. Stage
+38 moves the graph into a bounded concurrent executor. This matters because a
+branch is only a meaningful runtime primitive if independent branches can make
+progress without waiting on one another.
+
+> **Definition — branch isolation:** a worker receives a private, resolved
+> argument tree and a snapshot of completed outputs. The coordinator publishes
+> a branch result only after the whole ready frontier finishes. A sibling
+> therefore cannot observe an undeclared intermediate value.
+
+### Intuition
+
+For this graph:
+
+```text
+source
+├── uppercase ──┐
+└── length ─────┘
+```
+
+`uppercase` and `length` become ready together. The coordinator submits both
+to a bounded worker pool, waits for the frontier, and then exposes both
+terminal results. The number of sinks is derived from the graph: no single
+sink, sink name, or pipeline shape is hard-coded.
+
+If a branch fails, its descendants are marked `dependency failed`; an
+independent sibling is still allowed to finish, but the complete graph is not
+accepted. This preserves useful diagnostics without turning partial success
+into verified success.
+
+### Code
+
+`ConcurrentTaskExecutor` adds four invariants:
+
+1. only `parallel_safe` registered tools enter the worker pool;
+2. stateful or unmarked tools remain serialized;
+3. `SafetyGate` decisions are protected by a lock and still fail closed;
+4. results are merged by the coordinator in deterministic topological order.
+
+The report now exposes:
+
+```python
+report.sink_results       # all terminal StepResult objects
+report.parallel_batches   # frontiers that actually overlapped
+report.executor           # "concurrent"
+```
+
+The default pure tool set is also wider: echo, uppercase, lowercase, text
+length, and concatenation can be composed with the existing calculator,
+assertion, and memory primitives. These helpers remain allowlisted operations;
+the model cannot install arbitrary Python code.
+
+The product-facing `AgentTaskRuntime` now uses this executor by default. A
+caller can bound the worker count, and the sequential `TaskExecutor` remains
+available for compatibility and comparison.
+
+### Verification
+
+The local regression suite checks:
+
+- two independent branches overlap through a `threading.Barrier`;
+- one source fans out to uppercase and length branches;
+- both sinks are returned in the report;
+- an independent branch can complete while a failed branch causes the join to
+  abstain;
+- stateful tools are not accidentally parallelized;
+- previous linear dataflow, planner, service, and generated-module tests still
+  pass.
+
+This is stronger than merely recording dependency metadata: the barrier test
+would time out under a sequential executor. It still does not provide OS
+process isolation or arbitrary code execution. The boundary is runtime
+isolation through private arguments, bounded workers, allowlisted tools, and
+fail-closed verification.
+
+### Alternatives
+
+#### One process per branch
+
+| Pros | Cons |
+|---|---|
+| Stronger memory and crash isolation | Tool closures and live state require an IPC/serialization protocol |
+| A runaway branch can be killed independently | Higher latency and a larger authority boundary |
+
+The current executor is a safer incremental step because all tools are already
+registered Python callables. A process sandbox is the next option if
+untrusted code execution is ever introduced.
+
+#### Always serialize all nodes
+
+| Pros | Cons |
+|---|---|
+| Simplest reasoning and shared-state behavior | Wastes independent branch capacity |
+| No worker coordination needed | Cannot test or exploit real fork/join progress |
+
+Stage 38 keeps serialization as the default for stateful tools while allowing
+explicitly safe pure operations to overlap.
+
+### Limits and next experiment
+
+The concurrency evidence is local and deterministic; no live API call is
+needed to prove the executor's scheduling invariant. A future bounded live
+episode should ask the authorized model to propose a multi-sink graph using
+the wider primitive set, then compare sequential and concurrent execution under
+the same plan and quota. That would measure planning plus runtime speedup
+without claiming arbitrary autonomy or AGI.
+
+### Bounded live check
+
+The same three-node, two-sink task was sent once to each explicitly authorized
+Adaption model after tightening the planner's byte-for-byte goal instruction.
+Both models produced an accepted graph in one API call:
+
+| Model | Steps | Sinks | Parallel frontier | Oracle |
+|---|---:|---:|---|---|
+| `stack:deepseek-v4-flash-1` | 3 | 2 | 2 branches | passed |
+| `stack:qwen3-5-397b-1` | 3 | 2 | 2 branches | passed |
+
+The independent sink oracle checked the two outputs as the set
+`{"FORK JOIN", "9"}` without depending on the model's step IDs or ordering.
+The initial stricter live attempt exposed a planner-format mismatch and was
+recorded as abstention; the bounded rerun with an explicit copy-verbatim
+contract succeeded. This is useful interface evidence, not a claim that the
+models invented arbitrary concurrency.

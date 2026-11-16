@@ -23,6 +23,10 @@ safe continuation across turns.
   verification across multiple input/output representations.
 - Stage 37 adds typed fork/join dependencies, cycle rejection, and
   topological execution of generated compositions.
+- Stage 38 adds a bounded concurrent fork/join executor with branch-local
+  argument snapshots, multiple sink results, and a wider set of pure text
+  primitives. Stateful tools remain serialized unless explicitly marked
+  parallel-safe.
 - `scripts/run_agent.py` — CLI entry point using Adaption as the policy model.
 - `src/agent.py` — lower-level model/tool loop and compatibility layer.
 - `src/agent_runtime.py` — world/policy runtime with deterministic transition checks.

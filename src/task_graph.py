@@ -92,6 +92,19 @@ class TaskGraph:
                 return step
         raise KeyError(step_id)
 
+    def sink_ids(self) -> tuple[str, ...]:
+        """Return every terminal node without assuming a fixed sink count."""
+        referenced = {
+            dependency
+            for step in self.steps
+            for dependency in step.depends_on
+        }
+        return tuple(
+            step_id
+            for step_id in self.topological_order()
+            if step_id not in referenced
+        )
+
 
 @dataclass(frozen=True)
 class StepResult:

@@ -31,6 +31,9 @@ class Tool:
     input_type: str | None = None
     output_type: str | None = None
     semantic_tags: tuple[str, ...] = ()
+    # Only stateless or explicitly thread-safe tools may run in parallel.
+    # The executor serializes tools that leave this false.
+    parallel_safe: bool = False
 
 
 _OPS = {
@@ -129,10 +132,93 @@ assert_equal = Tool(
     sensitive=False,
     validate_args=_validate_assert_equal,
     verify_output=lambda output: output == "assertion passed",
+    parallel_safe=True,
 )
 
 
-DEFAULT_TOOLS = {t.name: t for t in (calculator, write_note, assert_equal)}
+def _validate_text(args: dict) -> None:
+    _exact_string_args(args, {"text": 2000})
+
+
+def _validate_two_texts(args: dict) -> None:
+    _exact_string_args(args, {"left": 2000, "right": 2000})
+
+
+def _text_echo(args: dict) -> str:
+    return args["text"]
+
+
+def _text_upper(args: dict) -> str:
+    return args["text"].upper()
+
+
+def _text_lower(args: dict) -> str:
+    return args["text"].lower()
+
+
+def _text_length(args: dict) -> str:
+    return str(len(args["text"]))
+
+
+def _text_concat(args: dict) -> str:
+    return args["left"] + args["right"]
+
+
+echo_text = Tool(
+    "echo_text",
+    'Return text unchanged. Args: {"text":"..."}',
+    _text_echo,
+    validate_args=_validate_text,
+    verify_output=lambda output: isinstance(output, str),
+    parallel_safe=True,
+)
+uppercase_text = Tool(
+    "uppercase_text",
+    'Convert text to uppercase. Args: {"text":"..."}',
+    _text_upper,
+    validate_args=_validate_text,
+    verify_output=lambda output: isinstance(output, str),
+    parallel_safe=True,
+)
+lowercase_text = Tool(
+    "lowercase_text",
+    'Convert text to lowercase. Args: {"text":"..."}',
+    _text_lower,
+    validate_args=_validate_text,
+    verify_output=lambda output: isinstance(output, str),
+    parallel_safe=True,
+)
+text_length = Tool(
+    "text_length",
+    'Count text characters. Args: {"text":"..."}',
+    _text_length,
+    validate_args=_validate_text,
+    verify_output=lambda output: bool(output.isdigit()),
+    parallel_safe=True,
+)
+concat_text = Tool(
+    "concat_text",
+    'Concatenate two strings. Args: {"left":"...","right":"..."}',
+    _text_concat,
+    validate_args=_validate_two_texts,
+    verify_output=lambda output: isinstance(output, str),
+    parallel_safe=True,
+)
+
+
+DEFAULT_TOOLS = {
+    t.name: t
+    for t in (
+        calculator,
+        write_note,
+        assert_equal,
+        echo_text,
+        uppercase_text,
+        lowercase_text,
+        text_length,
+        concat_text,
+    )
+}
 
 
 def make_memory_tools(memory):

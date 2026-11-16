@@ -19,7 +19,9 @@ class TextModel(Protocol):
     def generate(self, instructions: str, messages: list[dict[str, str]]) -> str: ...
 
 
-_SCHEMA = """Return exactly one JSON object with this schema:
+_SCHEMA = """Return exactly one JSON object with this schema. The `goal` field
+must copy the requested goal byte-for-byte; do not summarize, translate, or
+normalize it:
 {"goal": "<exact requested goal>", "steps": [
   {"step_id": "<unique id>", "action": "<description>",
    "tool": "<allowlisted tool>", "args": {}, "depends_on": ["<step id>"]}
