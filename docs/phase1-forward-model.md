@@ -523,3 +523,27 @@ mechanic. It still does not demonstrate open-ended autonomy: the mission,
 action vocabulary, and evaluator remain authored, and the sample is two
 episodes. The aggregate-only result is stored in
 `artifacts/live_qwen_complex_mission_14steps.json`.
+
+## Seed-generated recombined missions
+
+The complex mission was then made parametric. A seed independently generates
+the delivery target (`hub` or `delta`), the message payload (`ORBIT`, `NOVA`,
+or `LUNA`), and the hidden route. Qwen receives the resulting natural-language
+mission but the runtime, action interface, and execution protocol remain
+unchanged.
+
+| seed | target | message | steps | success | clean stop |
+| ---: | --- | --- | ---: | --- | --- |
+| 171 | delta | NOVA | 10 | yes | yes |
+| 183 | hub | ORBIT | 10 | yes | yes |
+| 195 | delta | ORBIT | 10 | yes | yes |
+| 207 | hub | LUNA | 10 | yes | yes |
+
+All four recombined missions succeeded: 44 Qwen API calls, zero invalid
+actions, and zero stop-budget exhaustions. This is stronger than repeating one
+fixed complex prompt because the target, payload, and route changed together.
+It remains a bounded family: every mission shares the same delivery-then-mail
+skeleton. The next meaningful challenge is to generate different task graphs,
+not merely different constants, and compare against a fixed-goal/no-memory
+ablation. The aggregate-only result is stored in
+`artifacts/live_qwen_generated_missions_4seeds.json`.

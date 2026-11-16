@@ -1,0 +1,24 @@
+{
+  "mode": "live_qwen_generated_missions",
+  "provider": "Adaption Responses API",
+  "model": "stack:qwen3-5-397b-1",
+  "episodes": 4,
+  "api_calls": 44,
+  "successful": 4,
+  "clean_stops": 4,
+  "invalid_actions": 0,
+  "step_budget_exhaustion": 0,
+  "generated_variants": [
+    {"seed": 171, "target": "delta", "message": "NOVA", "steps": 10},
+    {"seed": 183, "target": "hub", "message": "ORBIT", "steps": 10},
+    {"seed": 195, "target": "delta", "message": "ORBIT", "steps": 10},
+    {"seed": 207, "target": "hub", "message": "LUNA", "steps": 10}
+  ],
+  "raw_responses_saved": false,
+  "api_key_printed": false,
+  "limitations": [
+    "Mission generation still uses a bounded seed-defined schema.",
+    "All four missions share the same high-level delivery-then-mail composition.",
+    "Four episodes do not establish broad autonomy or AGI."
+  ]
+}
