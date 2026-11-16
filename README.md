@@ -36,6 +36,10 @@ safe continuation across turns.
 - Stage 41 adds active hypothesis formation: maintain a version space, choose
   disagreement-maximizing experiments, query an independent environment, and
   abstain when evidence is insufficient. See `docs/active-hypothesis.md`.
+- Stage 41 also adds a freeze/reveal predictive-acceptance contract with
+  disjoint future inputs, commitment hashes, and a one-way promotion from
+  `provisional_accept` to `verified_accept`. See
+  `docs/predictive-acceptance.md`.
 - `scripts/run_agent.py` — CLI entry point using Adaption as the policy model.
 - `src/agent.py` — lower-level model/tool loop and compatibility layer.
 - `src/agent_runtime.py` — world/policy runtime with deterministic transition checks.
