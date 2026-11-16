@@ -176,3 +176,22 @@ This is stronger than the fixed-template run but remains only
 transfer-within-one authored family. The generator, action schema, and
 disturbance are still researcher-defined, and there is no fresh-copy or
 no-disturbance control. Gate D and criterion 9 therefore remain open.
+
+## Paired fresh-copy control (live Qwen)
+
+The same four generated seeds were then run with a fresh Qwen model instance
+per episode, an identical 18-step budget, and identical task specifications.
+The control omitted the disturbance; the treatment injected it after action
+four.
+
+| Condition | Successes | Episodes | API calls |
+| --- | ---: | ---: | ---: |
+| Fresh copy, no disturbance | 4/4 | 4 | 46 |
+| Fresh copy, disturbance | 2/4 | 4 | 70 |
+
+The paired difference is therefore **2 fewer successes** under disturbance.
+Seeds 291 and 303 recovered; seeds 315 and 327 exhausted the 18-step budget
+after the disturbance. This closes an important comparison gap, but it is
+still not evidence of autonomous improvement: every episode is a fresh copy,
+the world family is authored, and the treatment/control are only four paired
+seeds. Continual learning and Gate D remain unproven.

@@ -63,6 +63,24 @@ The aggregate artifact is
 `artifacts/live_qwen_generated_mission_recovery.json`; raw responses and the
 API key are not stored.
 
+### Paired fresh-copy control
+
+The paired control uses the same four generated seeds, the same 18-step
+budget, and a fresh Qwen model instance for every episode. The control omits
+the disturbance; the treatment injects it after action four. This isolates
+the cost of recovery from changes in target, message, or route.
+
+The evaluator is
+`evals/live_qwen_generated_mission_controls.py`. Its result must be reported
+as a paired difference, not as a standalone pass rate. A fresh-copy control
+still does not test continual learning: every episode starts without prior
+agent memory.
+
+The bounded paired run produced 4/4 successes without disturbance and 2/4
+with disturbance on the same four seeds. The treatment therefore lost two
+successes; both failures exhausted the 18-step budget after the disturbance.
+This measures recovery cost, not self-improvement or AGI.
+
 ## Alternatives
 
 | Approach | Pros | Cons |
