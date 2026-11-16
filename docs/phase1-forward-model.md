@@ -260,6 +260,38 @@ enumerated support. Zero posterior mass is useful positive evidence of a
 missing prior state, but non-zero mass is not evidence that the prior is
 complete.
 
+## Learned belief model and promotion gate
+
+The first learned candidate is a public-history-only discrete HMM. It learns
+action-conditioned transition and emission tables with Baum-Welch, filters a
+belief distribution during inference, and propagates that distribution
+open-loop rather than feeding predicted observations back as evidence.
+
+Promotion is intentionally conjunctive:
+
+```text
+candidate beats smoothed-history at h = 1, 4, 24
+and calibration regression <= 0.02
+and OOD detection >= 0.50
+and validation false-positive rate <= 0.20
+```
+
+The OOD threshold is selected from the validation surprise distribution, not
+from the OOD episodes. A candidate is tested on eight starts outside the
+declared prior. Results for the first `K=3` model were:
+
+| world | recursive h=1 candidate/baseline | h=4 | h=24 | OOD detect | promoted |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| relational | `1.1134 / 1.0802` | `1.0307 / 1.1036` | `0.9316 / 1.0279` | 0.25 | **no** |
+| numeric dynamics | `1.8500 / 2.3208` | `2.2448 / 2.9085` | `2.6798 / 3.2874` | 0.25 | **no** |
+| protocol | `0.5985 / 0.6093` | `0.4852 / 0.5741` | `0.6387 / 0.7267` | 0.375 | **no** |
+
+The candidate beats the smoothed baseline on all recursive horizons in the
+numeric and protocol runs, but no candidate is promoted. Relational fails at
+the shortest horizon and calibration gate; all three fail the OOD detection
+threshold. This is the intended result: a learned model can improve loss
+without earning authority to call an unfamiliar state safe.
+
 ## Data-collection diagnostic
 
 The negative random-trace result does not by itself distinguish a weak model
