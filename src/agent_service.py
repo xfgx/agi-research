@@ -16,6 +16,7 @@ from typing import Any, Protocol
 
 from safety import SafetyGate
 from tools import Tool
+from adaptive_modules import ModuleRouter
 
 
 class TextModel(Protocol):
@@ -129,12 +130,14 @@ class ServiceResult:
     answer: str | None
     actions: tuple[str, ...]
     reason: str
+    active_modules: tuple[str, ...] = ()
+    routing_temperature: float = 0.0
 
 
 class AutonomousAgent:
     """Long-lived general-purpose session around a model policy."""
 
-    def __init__(self, model: TextModel, store: JsonSessionStore, session_id: str, workspace: str | Path = ".", gate: SafetyGate | None = None, max_steps: int = 12) -> None:
+    def __init__(self, model: TextModel, store: JsonSessionStore, session_id: str, workspace: str | Path = ".", gate: SafetyGate | None = None, max_steps: int = 12, router: ModuleRouter | None = None) -> None:
         if max_steps < 1:
             raise ValueError("max_steps must be positive")
         self.model = model
@@ -143,8 +146,9 @@ class AutonomousAgent:
         self.tools = _session_tools(self.state, Path(workspace))
         self.gate = gate or SafetyGate()
         self.max_steps = max_steps
+        self.router = router or ModuleRouter()
 
-    def _instructions(self) -> str:
+    def _instructions(self, activation) -> str:
         tools = "\n".join(f"- {tool.name}: {tool.description}" for tool in self.tools.values())
         return (
             "You are an autonomous general-purpose assistant. Pursue the user's goal "
@@ -152,29 +156,30 @@ class AutonomousAgent:
             "needed. Never claim an action happened unless its observation confirms it. "
             "On every turn emit exactly one line in one of these forms:\n"
             "ACTION: <tool> <JSON object>\nFINAL: <answer>\n"
-            "Available tools:\n" + tools
+            "Available tools:\n" + tools + "\n\n" + activation.prompt()
         )
 
     def run(self, goal: str) -> ServiceResult:
         if not goal.strip():
             return ServiceResult("abstained", None, (), "empty goal")
+        activation = self.router.activate(goal)
         messages = [{"role": "user", "content": goal}]
         for event in self.state.public_context():
             messages.append({"role": "user", "content": f"SESSION_EVENT: {event['text']}"})
         actions: list[str] = []
         for _ in range(self.max_steps):
-            raw = self.model.generate(self._instructions(), messages).strip()
+            raw = self.model.generate(self._instructions(activation), messages).strip()
             final = _FINAL.fullmatch(raw)
             if final:
                 answer = final.group(1).strip()
                 self.state.events.append({"kind": "final", "text": answer[:2000]})
                 self.store.save(self.state)
-                return ServiceResult("completed", answer, tuple(actions), "model finished")
+                return ServiceResult("completed", answer, tuple(actions), "model finished", activation.names, activation.temperature)
             match = _ACTION.fullmatch(raw)
             if not match:
                 self.state.events.append({"kind": "error", "text": "invalid model action"})
                 self.store.save(self.state)
-                return ServiceResult("abstained", None, tuple(actions), "invalid model protocol")
+                return ServiceResult("abstained", None, tuple(actions), "invalid model protocol", activation.names, activation.temperature)
             name = match.group(1)
             try:
                 args = json.loads(match.group(2) or "{}")
@@ -203,4 +208,4 @@ class AutonomousAgent:
             ])
             self.state.events.append({"kind": "action", "text": f"{name}: {observation[:500]}"})
             self.store.save(self.state)
-        return ServiceResult("abstained", None, tuple(actions), "step budget exhausted")
+        return ServiceResult("abstained", None, tuple(actions), "step budget exhausted", activation.names, activation.temperature)

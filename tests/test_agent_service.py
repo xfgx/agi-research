@@ -20,6 +20,7 @@ def test_persistent_autonomous_session(tmp_path):
     first = AutonomousAgent(FakeModel(), store, "s1", tmp_path).run("remember and retrieve answer")
     assert first.status == "completed"
     assert first.actions == ("remember", "recall")
+    assert first.active_modules == ("memory", "workspace")
     second = AutonomousAgent(FakeModel(), store, "s1", tmp_path)
     assert second.state.facts["answer"] == "42"
     assert second.store.path.exists()

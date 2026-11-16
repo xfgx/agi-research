@@ -13,6 +13,8 @@ safe continuation across turns.
 ## Product surface
 
 - `src/agent_service.py` — persistent user-facing autonomous session.
+- `src/adaptive_modules.py` — inspectable conditional activation of coloured
+  capability modules with deterministic or temperature-controlled routing.
 - `scripts/run_agent.py` — CLI entry point using Adaption as the policy model.
 - `src/agent.py` — lower-level model/tool loop and compatibility layer.
 - `src/agent_runtime.py` — world/policy runtime with deterministic transition checks.
@@ -50,3 +52,7 @@ PYTHONPATH=src python tests/test_dataflow_runtime.py
 The repository also contains research components for memory, evidence
 acquisition, continual learning, and compositional transfer. They are
 components of the runtime, not evidence that AGI has already been built.
+
+The coloured-module layer is an agent-level approximation of conditional
+computation. The current Adaption endpoint does not expose individual hidden
+neurons or prove that module routing changes internal representations.
