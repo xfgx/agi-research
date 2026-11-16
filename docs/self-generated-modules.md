@@ -1,4 +1,4 @@
-# Stage 33–35 — Self-generated modules from verified experience
+# Stage 33–36 — Self-generated modules from verified experience
 
 ## Background
 
