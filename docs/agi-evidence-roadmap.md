@@ -10,8 +10,8 @@ checklist of falsifiable gates, not a promise that the project will pass them.
 | --- | --- | --- |
 | 1. New capabilities outside hand-designed templates | Qwen admitted 7/8 bounded typed proposals after one diagnostic repair pass | Partial |
 | 2. Transfer across domains and representations | Same protocol admitted 9/9 proposals across `seq<int>`, `seq<pair<int,int>>`, and `text` in 11 bounded calls | Initial evidence |
-| 3. Self-generated falsifiable goals | Existing self-goal experiments are template-bound | Not demonstrated |
-| 4. Long-horizon planning and recovery | No independent long-horizon cross-domain gate yet | Not demonstrated |
+| 3. Self-generated falsifiable goals | On two withheld world mechanics and two seeds, Qwen self-selected goals succeeded 4/4 versus 3/4 for a seeded-random goal selector; the comparison is small and goals remain public candidates | Initial evidence |
+| 4. Long-horizon planning and recovery | The goal ablation is limited to 10-step episodes and contains no injected disturbances or recovery requirement | Not demonstrated |
 | 5. Persistent world model and honest memory | World/forward-model components exist, but no end-to-end capability gate | Not demonstrated |
 | 6. Self-improvement of search strategy | One suite improved from 2/8 to 7/8 with repair, but an independent no-repair run scored 9/9; causal gain is not established | Partial |
 | 7. Baseline superiority | Qwen scored 9/9 with and without repair on fresh stochastic runs versus heuristic 0/9 and seeded random 1/9; causal ablation evidence is still insufficient | Initial evidence |
@@ -82,5 +82,34 @@ name the narrower capability actually measured.
    heuristic/random result is only an initial local baseline.
 3. Move from one repair attempt to a precommitted bounded curriculum policy,
    then test whether the policy transfers without domain-specific prompts.
-4. Connect admitted capabilities to a persistent world-model episode and
-   measure long-horizon recovery.
+4. Replace the public candidate list with a structured, precommitted goal
+   contract: the model must state a falsifiable success criterion before
+   acting, then evaluate it without exposing hidden state.
+5. Add injected disturbances and recovery scoring to the goal comparison;
+   compare self-goal, random-goal, novelty-only, and fresh-copy conditions at
+   matched call and step budgets.
+
+## Goal-selection ablation (live Qwen)
+
+The first live ablation is deliberately narrow. It uses the same Qwen action
+policy, worlds, seeds, and ten-step limit in both conditions. Only the goal
+selector changes: Qwen selects from each world's public goal candidates in
+`self_goal`, while a seeded random selector chooses the target in
+`random_goal`. Hidden state is used only after an episode to score success; it
+is not sent to the model.
+
+The bounded run used Qwen model `stack:qwen3-5-397b-1` through the Adaption API
+for four episodes per condition on `MailboxWorld` and `BalanceWorld`, using
+seeds 127 and 139. Results were:
+
+| Condition | Successes | Episodes | API calls |
+| --- | ---: | ---: | ---: |
+| Qwen self-goal | 4 | 4 | 22 |
+| Seeded random goal | 3 | 4 | 19 |
+
+This is initial evidence, not a capability claim. The sample is too small for
+confidence intervals, the goal vocabulary is researcher-authored, and there
+is no disturbance/recovery phase. The result therefore does not pass Gate C
+or Gate D. The next experiment must remove the public-candidate shortcut by
+requiring a precommitted falsifiable criterion and must include matched
+random, novelty-only, and fresh-copy baselines.

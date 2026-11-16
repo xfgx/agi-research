@@ -1,0 +1,128 @@
+# Autonomous goal-selection ablation
+
+## Background
+
+An agent that merely follows a researcher-selected target has not shown
+autonomous curriculum formation. The existing withheld-world runtime exposes
+consequences but keeps the hidden state private. `MailboxWorld` and
+`BalanceWorld` each publish a small set of possible goals, while success is
+scored only by an evaluator after the episode.
+
+This experiment isolates one question: does allowing Qwen to choose among the
+public candidates help relative to choosing a target with a deterministic
+seeded-random baseline? It does not yet test open-ended goal invention.
+
+> **Boundary:** a goal-selection win is evidence about one policy decision, not
+> evidence of AGI. The vocabulary, worlds, and success predicates remain
+> researcher-authored.
+
+## Intuition
+
+Both conditions receive the same action interface and the same ten-step budget.
+The self-goal condition spends one model call to select a target and then acts
+towards it. The control condition selects a target randomly and uses the same
+Qwen action policy afterwards. If the self-goal condition wins repeatedly on
+withheld mechanics, that is evidence that the selector uses observable
+context rather than merely benefiting from a different action model.
+
+The comparison is intentionally not framed as “the agent knows the hidden
+state.” The evaluator may inspect the final state, but the model never sees
+that inspection.
+
+## Code
+
+`evals/live_qwen_goal_selection_ablation.py` runs:
+
+1. two conditions: `self_goal` and `random_goal`;
+2. two worlds: mailbox manipulation and numeric balancing;
+3. two fixed seeds per world;
+4. one shared Qwen action model and ten steps per episode;
+5. aggregate-only JSON output, with raw responses and API keys excluded.
+
+The self-goal path calls the existing proposal-only goal selector. The random
+path uses seeded selection, so the control is reproducible without granting
+the evaluator hidden information during action selection.
+
+## Verification
+
+Local verification passed:
+
+```text
+python -m py_compile evals/live_qwen_goal_selection_ablation.py
+all tests/test_*.py
+```
+
+The bounded live run used `stack:qwen3-5-397b-1` through the Adaption API.
+It completed 8 episodes:
+
+| Condition | Successes | Episodes | API calls |
+| --- | ---: | ---: | ---: |
+| Qwen self-goal | 4 | 4 | 22 |
+| Seeded random goal | 3 | 4 | 19 |
+
+The artifact records `raw_responses_saved: false` and
+`api_key_printed: false`. The result is reproducible as a smoke ablation, but
+the sample is too small to support a confidence interval or a Gate C claim.
+
+Manual QA:
+
+1. Run the evaluator with a permitted Adaption API key and a fresh output
+   path.
+2. Confirm the model identifier is the Qwen identifier above.
+3. Confirm both conditions use the same seeds, worlds, action set, and step
+   budget.
+4. Confirm the output contains only episode metadata and aggregate-safe
+   fields.
+5. Repeat with at least five preregistered seeds and add novelty-only and
+   fresh-copy controls before interpreting the result.
+
+## Alternatives
+
+| Approach | Pros | Cons |
+| --- | --- | --- |
+| Public-candidate ablation (this change) | Cheap, bounded, isolates goal selection, easy to reproduce | Does not test goal invention; small candidate list can encode the task |
+| Open-ended natural-language goal generation | Tests a broader capability and can expose novel targets | Requires a separate falsifiable-criterion parser and a fair evaluator; much easier to confuse verbosity with autonomy |
+
+## Suggested people to talk to
+
+The most useful reviewers are the owner of the withheld-world definitions and
+the owner of the model/runtime boundary. The first can check that the
+candidate goals do not leak hidden state; the second can check that goal
+selection cannot bypass the action and effect boundaries.
+
+## Quiz
+
+<details>
+<summary>1. What differs between the two conditions?</summary>
+
+The goal selector differs. The Qwen action policy, worlds, seeds, action
+sets, and ten-step limit are held fixed.
+</details>
+
+<details>
+<summary>2. Why is hidden state allowed in the evaluator?</summary>
+
+It is used only after an episode to score success. It is never provided to
+the model during goal selection or action execution.
+</details>
+
+<details>
+<summary>3. What did the live run show?</summary>
+
+Self-goal succeeded on 4/4 episodes and seeded-random on 3/4. This is initial
+evidence, not a statistically supported Gate C result.
+</details>
+
+<details>
+<summary>4. Why does this not demonstrate open-ended autonomy?</summary>
+
+The model chooses from a researcher-authored public list. It does not invent
+a new goal or commit to an independently parsed success criterion.
+</details>
+
+<details>
+<summary>5. What is the next methodological requirement?</summary>
+
+Use a precommitted falsifiable goal contract and compare against random,
+novelty-only, and fresh-copy baselines with matched budgets and more seeds.
+</details>
