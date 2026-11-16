@@ -58,6 +58,11 @@ safe continuation across turns.
   shuffled-history, and persistence baselines.
 - The stronger action-only gate currently fails in both worlds; this negative
   result is recorded and blocks promotion to synthesis or self-generated goals.
+- Relative freeze/reveal promotion now uses action-only as the required
+  alternative; beating persistence alone cannot produce a verified model.
+- A separate structured-probe ablation distinguishes uninformative random data
+  from probing data; it does not alter the strict random-data gate or count as
+  autonomous exploration.
 - `scripts/run_agent.py` — CLI entry point using Adaption as the policy model.
 - `src/agent.py` — lower-level model/tool loop and compatibility layer.
 - `src/agent_runtime.py` — world/policy runtime with deterministic transition checks.

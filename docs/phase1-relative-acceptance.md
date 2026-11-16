@@ -60,8 +60,8 @@ log-loss improvement and non-degraded calibration.
 
 ## Limitations
 
-The alternative in this first implementation is persistence, and the
-environment is still one relational domain. Relative superiority is not world
-truth, and a bad alternative can make a weak candidate look good. The next
-iteration must add a stronger independently implemented alternative and repeat
-the protocol across additional world mechanics and seeds.
+The promotion alternative is now the stronger action-only model, not
+persistence. The current history model is correctly rejected by this gate.
+Persistence remains a diagnostic baseline only. Relative superiority is not
+world truth, and a bad alternative can make a weak candidate look good. The
+protocol must still be repeated across additional world mechanics and seeds.

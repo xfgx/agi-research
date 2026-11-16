@@ -47,6 +47,34 @@ def test_relative_acceptance_is_verified_without_exact_match():
     assert result.events == ("freeze", "reveal")
 
 
+def test_current_history_model_is_rejected_against_action_only():
+    train, test = collect_phase1_data(
+        train_count=64, test_count=8, steps=40
+    )
+    model = HistoryForwardModel().fit(train)
+    action_only = HistoryForwardModel().fit(train, use_history=False)
+    inputs = []
+    outputs = []
+    for index, trajectory in enumerate(test[:2]):
+        future_inputs, future_outputs = future_batch_from_trajectory(
+            f"gate-{index}", 5000 + index,
+            trajectory.observations, trajectory.actions,
+        )
+        inputs.append(future_inputs)
+        outputs.append(future_outputs)
+    session = RelativeAcceptanceSession()
+    session.freeze(
+        model_version="history-v1",
+        candidate=model,
+        alternative=action_only,
+        batches=inputs,
+    )
+    result = session.reveal(outputs)
+    assert result.status == RelativeStatus.REJECTED
+    assert result.accepted is False
+    assert result.candidate.log_loss > result.alternative.log_loss
+
+
 def test_reveal_before_freeze_is_invalid():
     session = RelativeAcceptanceSession()
     result = session.reveal(
