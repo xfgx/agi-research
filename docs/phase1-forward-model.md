@@ -239,6 +239,27 @@ finite-prior ceiling is therefore a conditional diagnostic, not an
 open-world guarantee; a learned belief model must include uncertainty or
 novelty/OOD handling rather than treating a closed posterior as truth.
 
+## Prior/OOD contract
+
+The ceiling now exposes this distinction in executable status values:
+
+```text
+prior_conditional
+    the observation sequence has non-zero mass under the declared prior;
+    this is compatibility, not proof of prior membership
+
+out_of_prior_detected
+    an observed consequence has zero mass under the declared prior
+```
+
+Both statuses are fail-closed: `promotion_allowed` is always false. A
+non-zero posterior cannot become a trusted fact without an independent
+coverage certificate, because the protocol out-of-prior trap demonstrates that
+observational compatibility can persist while the true start is outside the
+enumerated support. Zero posterior mass is useful positive evidence of a
+missing prior state, but non-zero mass is not evidence that the prior is
+complete.
+
 ## Data-collection diagnostic
 
 The negative random-trace result does not by itself distinguish a weak model

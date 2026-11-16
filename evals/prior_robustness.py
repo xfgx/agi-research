@@ -101,6 +101,7 @@ def out_of_prior(factory, *, declared_size: int = 32) -> dict[str, object]:
     return {
         "declared_prior_size": declared_size,
         "outside_episode_count": len(test),
+        "finite_prior_promotion_allowed": False,
         "out_of_prior_detected_rate": len(detected) / len(misses),
         "mean_first_miss_step": (
             sum(row[0] for row in detected) / len(detected) if detected else None
