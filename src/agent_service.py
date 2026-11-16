@@ -140,6 +140,22 @@ def _session_tools(state: SessionState, workspace: Path) -> dict[str, Tool]:
             raise ValueError("values must be comma-separated integers")
         return ",".join(raw_values[::-1])
 
+    def unique_numbers(args: dict) -> str:
+        _exact(args, {"values": 512})
+        raw_values = [part.strip() for part in args["values"].split(",")]
+        if not raw_values or any(
+            not re.fullmatch(r"-?\d+", item) for item in raw_values
+        ):
+            raise ValueError("values must be comma-separated integers")
+        seen: set[int] = set()
+        unique: list[int] = []
+        for item in raw_values:
+            value = int(item)
+            if value not in seen:
+                seen.add(value)
+                unique.append(value)
+        return ",".join(str(value) for value in unique)
+
     return {
         "remember": Tool("remember", 'Persist a fact. Args: {"key":"...","value":"..."}', remember, validate_args=lambda a: _exact(a, {"key": 128, "value": 2000}), verify_output=lambda x: x.startswith("remembered:")),
         "recall": Tool("recall", 'Retrieve a fact. Args: {"key":"..."}', recall, validate_args=lambda a: _exact(a, {"key": 128}), verify_output=lambda x: x != "unknown"),
@@ -166,6 +182,17 @@ def _session_tools(state: SessionState, workspace: Path) -> dict[str, Tool]:
             input_type="delimited_integer_sequence",
             output_type="delimited_integer_sequence",
             semantic_tags=("reverse", "sequence"),
+        ),
+        "unique_numbers": Tool(
+            "unique_numbers",
+            'Remove duplicate comma-separated integers. Args: {"values":"1,1,2"}',
+            unique_numbers,
+            validate_args=lambda a: _exact(a, {"values": 512}),
+            verify_output=lambda x: bool(re.fullmatch(r"-?\d+(,-?\d+)*", x)),
+            operation_id="unique_sequence",
+            input_type="delimited_integer_sequence",
+            output_type="delimited_integer_sequence",
+            semantic_tags=("unique", "deduplicate", "sequence"),
         ),
     }
 

@@ -103,3 +103,4 @@ def test_runtime_records_generic_composed_capability(tmp_path):
     candidate = library.pending[result.generated_candidate]
     assert candidate.abstract_operations == ("sort_sequence", "reverse_sequence")
     assert candidate.operation_contracts[0].output_type == "delimited_integer_sequence"
+    assert [step.step_id for step in candidate.composition] == ["step_0", "step_1"]

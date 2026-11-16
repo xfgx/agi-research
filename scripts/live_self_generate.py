@@ -30,36 +30,63 @@ from self_generated_modules import (
 )
 
 
-GOAL = "Sort the comma-separated numbers 3,1,2 and then reverse the resulting sequence."
+GOAL = "Sort the comma-separated numbers 3,1,2,1, remove duplicates, then reverse the resulting sequence."
 CASES = (
     IndependentCase(
-        "Sort the pipe-delimited values 9|2|7 and then reverse the sequence.",
-        ("sort_numbers", "reverse_numbers"),
-        "9|2|7",
-        "9|7|2",
+        "Sort the pipe-delimited values 3|1|2|1, remove duplicates, then reverse.",
+        ("sort_numbers", "unique_numbers", "reverse_numbers"),
+        "3|1|2|1",
+        "3|2|1",
+        "pipe",
     ),
     IndependentCase(
-        "Order the pipe-delimited sequence 4|1|3 and then reverse it.",
-        ("sort_numbers", "reverse_numbers"),
-        "4|1|3",
-        "4|3|1",
+        "Sort the JSON array [5,2,5,1], remove duplicates, then reverse.",
+        ("sort_numbers", "unique_numbers", "reverse_numbers"),
+        "[5,2,5,1]",
+        "[5,2,1]",
+        "json",
+    ),
+    IndependentCase(
+        "Sort the whitespace sequence 4 3 4 1, remove duplicates, then reverse.",
+        ("sort_numbers", "unique_numbers", "reverse_numbers"),
+        "4 3 4 1",
+        "4 3 1",
+        "space",
     ),
 )
 
 
-def independent_pipe_runner(candidate, case):
-    # A separate implementation from the compiler: independent parser/renderer.
-    if candidate.abstract_operations != ("sort_sequence", "reverse_sequence"):
+def independent_representation_runner(candidate, case):
+    # A separate implementation from the compiler: distinct parser/renderer
+    # paths and a separate operation oracle.
+    if len(candidate.composition) < 2:
         return False
-    values = [int(value) for value in case.input_value.split("|")]
-    for operation in candidate.abstract_operations:
-        if operation == "sort_sequence":
-            values = sorted(values)
-        elif operation == "reverse_sequence":
-            values = list(reversed(values))
-        else:
+    if case.representation == "pipe":
+        values = [int(value) for value in case.input_value.split("|")]
+    elif case.representation == "json":
+        values = json.loads(case.input_value)
+    elif case.representation == "space":
+        values = [int(value) for value in case.input_value.split()]
+    else:
+        return False
+    if not isinstance(values, list) or not all(isinstance(value, int) for value in values):
+        return False
+    operation_registry = {
+        "sort_sequence": lambda items: sorted(items),
+        "unique_sequence": lambda items: list(dict.fromkeys(items)),
+        "reverse_sequence": lambda items: list(reversed(items)),
+    }
+    for step in candidate.composition:
+        operation = operation_registry.get(step.operation_id)
+        if operation is None:
             return False
-    output = "|".join(str(value) for value in values)
+        values = operation(values)
+    if case.representation == "pipe":
+        output = "|".join(str(value) for value in values)
+    elif case.representation == "json":
+        output = json.dumps(values, separators=(",", ":"))
+    else:
+        output = " ".join(str(value) for value in values)
     return output == case.expected_output
 
 
@@ -99,7 +126,9 @@ def main() -> int:
         admitted = False
         transfer_modules = []
         if candidate is not None:
-            verification = IndependentModuleVerifier(independent_pipe_runner).verify(candidate, CASES)
+            verification = IndependentModuleVerifier(
+                independent_representation_runner
+            ).verify(candidate, CASES)
             library = ModuleLibrary()
             admitted = library.verify_and_admit(candidate, verification)
             if admitted:
@@ -120,6 +149,8 @@ def main() -> int:
             "candidate_tool_scope": list(candidate.allowed_tools) if candidate else [],
             "abstract_operations": list(candidate.abstract_operations) if candidate else [],
             "independent_cases": len(CASES),
+            "representations": list(verification.representations) if verification else [],
+            "composition": list(candidate.abstract_operations) if candidate else [],
             "verification": verification.reason if verification else "no candidate",
             "admitted": admitted,
             "transfer_modules": transfer_modules,

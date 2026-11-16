@@ -19,6 +19,8 @@ safe continuation across turns.
   declarative skills, compose runtime-owned typed operations without a
   per-operation compiler map, independently verify them, and persist only
   admitted modules.
+- Stage 36 adds anonymous declarative composition steps and independent
+  verification across multiple input/output representations.
 - `scripts/run_agent.py` — CLI entry point using Adaption as the policy model.
 - `src/agent.py` — lower-level model/tool loop and compatibility layer.
 - `src/agent_runtime.py` — world/policy runtime with deterministic transition checks.

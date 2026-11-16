@@ -128,8 +128,63 @@ def test_compiler_builds_new_composition_without_operation_mapping():
         "ascending_transform",
         "reverse_transform",
     )
+    assert [step.step_id for step in candidate.composition] == ["step_0", "step_1"]
+    assert candidate.composition[1].depends_on == ("step_0",)
     assert candidate.operation_contracts[0].output_type == "numbers"
     assert candidate.operation_contracts[1].input_type == "numbers"
+
+
+def test_independent_oracle_checks_three_representations():
+    candidate = ModuleCompiler().compile(
+        Experience(
+            "sort, deduplicate, and reverse values",
+            ("tool_a", "tool_b", "tool_c"),
+            "done",
+            True,
+            (
+                OperationContract("sort_sequence", "numbers", "numbers", frozenset({"sort"})),
+                OperationContract("unique_sequence", "numbers", "numbers", frozenset({"unique"})),
+                OperationContract("reverse_sequence", "numbers", "numbers", frozenset({"reverse"})),
+            ),
+        )
+    )
+
+    def runner(module, case):
+        if case.representation == "pipe":
+            values = [int(value) for value in case.input_value.split("|")]
+        elif case.representation == "json":
+            import json
+            values = json.loads(case.input_value)
+        elif case.representation == "space":
+            values = [int(value) for value in case.input_value.split()]
+        else:
+            return False
+        for operation in module.abstract_operations:
+            if operation == "sort_sequence":
+                values = sorted(values)
+            elif operation == "unique_sequence":
+                values = list(dict.fromkeys(values))
+            elif operation == "reverse_sequence":
+                values = list(reversed(values))
+            else:
+                return False
+        if case.representation == "pipe":
+            return "|".join(map(str, values)) == case.expected_output
+        if case.representation == "json":
+            import json
+            return json.dumps(values, separators=(",", ":")) == case.expected_output
+        return " ".join(map(str, values)) == case.expected_output
+
+    verification = IndependentModuleVerifier(runner).verify(
+        candidate,
+        (
+            IndependentCase("pipe values", candidate.allowed_tools, "3|1|2|1", "3|2|1", "pipe"),
+            IndependentCase("json values", candidate.allowed_tools, "[5,2,5,1]", "[5,2,1]", "json"),
+            IndependentCase("space values", candidate.allowed_tools, "4 3 4 1", "4 3 1", "space"),
+        ),
+    )
+    assert verification.passed
+    assert verification.representations == ("pipe", "json", "space")
 
 
 def test_legacy_module_without_contracts_survives_reload(tmp_path):
@@ -144,7 +199,7 @@ def test_legacy_module_without_contracts_survives_reload(tmp_path):
     path.write_text(
         '{"pending":[],"verified":['
         + json.dumps(ModuleLibrary._encode(candidate))
-        .replace(',"operation_contracts":[]', "")
+        .replace(',"operation_contracts":[],"composition":[]', "")
         + '],"quarantined":{}}',
         encoding="utf-8",
     )

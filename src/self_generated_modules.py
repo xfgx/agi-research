@@ -74,6 +74,17 @@ class OperationContract:
 
 
 @dataclass(frozen=True)
+class CompositionStep:
+    """An anonymous declarative step in a generated composition."""
+
+    step_id: str
+    operation_id: str
+    input_type: str
+    output_type: str
+    depends_on: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
 class GeneratedModule:
     name: str
     color: str
@@ -84,6 +95,7 @@ class GeneratedModule:
     source_actions: tuple[str, ...]
     abstract_operations: tuple[str, ...] = ()
     operation_contracts: tuple[OperationContract, ...] = ()
+    composition: tuple[CompositionStep, ...] = ()
 
     def as_cognitive_module(self) -> CognitiveModule:
         return CognitiveModule(
@@ -100,6 +112,7 @@ class IndependentCase:
     expected_tools: tuple[str, ...]
     input_value: str = ""
     expected_output: str = ""
+    representation: str = "text"
 
 
 @dataclass(frozen=True)
@@ -107,6 +120,7 @@ class Verification:
     passed: bool
     checked: int
     reason: str
+    representations: tuple[str, ...] = ()
 
 
 class ModuleCompiler:
@@ -145,7 +159,17 @@ class ModuleCompiler:
         # This is deliberately generic: the compiler records the opaque
         # operation sequence supplied by the registered tools.  It does not
         # know the meaning of any particular operation ID.
-        abstract_operations = tuple(contract.operation_id for contract in contracts)
+        composition = tuple(
+            CompositionStep(
+                step_id=f"step_{index}",
+                operation_id=contract.operation_id,
+                input_type=contract.input_type,
+                output_type=contract.output_type,
+                depends_on=(f"step_{index - 1}",) if index else (),
+            )
+            for index, contract in enumerate(contracts)
+        )
+        abstract_operations = tuple(step.operation_id for step in composition)
         for contract in contracts:
             tags = frozenset(set(tags) | set(contract.semantic_tags))
         return GeneratedModule(
@@ -162,6 +186,7 @@ class ModuleCompiler:
             source_actions=experience.actions,
             abstract_operations=abstract_operations,
             operation_contracts=contracts,
+            composition=composition,
         )
 
 
@@ -183,6 +208,15 @@ class IndependentModuleVerifier:
     ) -> Verification:
         if not cases:
             return Verification(False, 0, "no independent cases")
+        if candidate.composition:
+            step_ids = [step.step_id for step in candidate.composition]
+            if len(step_ids) != len(set(step_ids)):
+                return Verification(False, 0, "composition has duplicate step IDs")
+            known_steps: set[str] = set()
+            for step in candidate.composition:
+                if not set(step.depends_on) <= known_steps:
+                    return Verification(False, 0, "composition has invalid dependency")
+                known_steps.add(step.step_id)
         router = ModuleRouter(
             modules=(
                 CognitiveModule(
@@ -204,7 +238,12 @@ class IndependentModuleVerifier:
                 return Verification(False, 0, "candidate did not transfer to held-out goal")
             if not self.runner(candidate, case):
                 return Verification(False, 0, "independent case failed")
-        return Verification(True, len(cases), "all independent cases passed")
+        return Verification(
+            True,
+            len(cases),
+            "all independent cases passed",
+            tuple(dict.fromkeys(case.representation for case in cases)),
+        )
 
 
 class ModuleLibrary:
@@ -237,6 +276,16 @@ class ModuleLibrary:
                 }
                 for contract in candidate.operation_contracts
             ],
+            "composition": [
+                {
+                    "step_id": step.step_id,
+                    "operation_id": step.operation_id,
+                    "input_type": step.input_type,
+                    "output_type": step.output_type,
+                    "depends_on": list(step.depends_on),
+                }
+                for step in candidate.composition
+            ],
         }
 
     @staticmethod
@@ -247,7 +296,9 @@ class ModuleLibrary:
             "name", "color", "tags", "instruction", "allowed_tools",
             "source_goal", "source_actions", "abstract_operations",
         }
-        if not required <= set(payload) or set(payload) - (required | {"operation_contracts"}):
+        if not required <= set(payload) or set(payload) - (
+            required | {"operation_contracts", "composition"}
+        ):
             raise ValueError("module has unexpected fields")
         string_fields = {"name", "color", "instruction", "source_goal"}
         list_fields = {"tags", "allowed_tools", "source_actions", "abstract_operations"}
@@ -287,6 +338,44 @@ class ModuleLibrary:
                     frozenset(raw_contract["semantic_tags"]),
                 )
             )
+        raw_composition = payload.get("composition", [])
+        if not isinstance(raw_composition, list):
+            raise ValueError("module has invalid composition")
+        composition: list[CompositionStep] = []
+        for raw_step in raw_composition:
+            if not isinstance(raw_step, dict) or set(raw_step) != {
+                "step_id", "operation_id", "input_type", "output_type", "depends_on"
+            }:
+                raise ValueError("module has malformed composition step")
+            if (
+                not isinstance(raw_step["step_id"], str)
+                or not isinstance(raw_step["operation_id"], str)
+                or not isinstance(raw_step["input_type"], str)
+                or not isinstance(raw_step["output_type"], str)
+                or not isinstance(raw_step["depends_on"], list)
+                or not all(isinstance(item, str) for item in raw_step["depends_on"])
+            ):
+                raise ValueError("module has invalid composition step fields")
+            composition.append(
+                CompositionStep(
+                    raw_step["step_id"],
+                    raw_step["operation_id"],
+                    raw_step["input_type"],
+                    raw_step["output_type"],
+                    tuple(raw_step["depends_on"]),
+                )
+            )
+        if not composition and contracts:
+            composition = [
+                CompositionStep(
+                    f"step_{index}",
+                    contract.operation_id,
+                    contract.input_type,
+                    contract.output_type,
+                    (f"step_{index - 1}",) if index else (),
+                )
+                for index, contract in enumerate(contracts)
+            ]
         return GeneratedModule(
             str(payload["name"]),
             str(payload["color"]),
@@ -297,6 +386,7 @@ class ModuleLibrary:
             tuple(str(item) for item in payload["source_actions"]),
             tuple(str(item) for item in payload["abstract_operations"]),
             tuple(contracts),
+            tuple(composition),
         )
 
     def _load(self) -> None:

@@ -189,6 +189,41 @@ supplied the trace only; they did not grade the transfer or install the
 module. The result is therefore evidence for repeatable composition capture
 across two model policies, not evidence of open-ended self-programming.
 
+## Stage 36 — anonymous compositions across multiple representations
+
+Stage 35 still described a particular two-step composition in the live
+experiment. Stage 36 removes that expectation from the verifier. The
+candidate now stores an anonymous declarative recipe:
+
+```text
+step_0 --(depends on nothing)--> sort_sequence
+step_1 --(depends on step_0)--> unique_sequence
+step_2 --(depends on step_1)--> reverse_sequence
+```
+
+The compiler assigns step IDs from the observed trace, validates only
+operation contracts and dependencies, and derives the candidate identity from
+the episode. It does not contain a pipeline name, a fixed step count, or a
+special branch for this recipe. The oracle receives the candidate's steps and
+executes them through its own independent operation registry.
+
+The same candidate was then checked through three distinct parsers and
+renderers:
+
+```text
+pipe:  3|1|2|1   → 3|2|1
+json:  [5,2,5,1] → [5,2,1]
+space: 4 3 4 1   → 4 3 1
+```
+
+Both bounded live model runs independently produced the same three-step
+trace, and the oracle passed all `3/3` representations for each model. The
+measurement is stronger than checking a predeclared pipeline because the
+verifier does not compare against an expected sequence; it validates the
+recipe emitted by the candidate itself. It remains bounded: the oracle's
+registry contains only the safe primitives used in this experiment, and no
+arbitrary algorithm was invented or executed.
+
 ## Alternatives
 
 ### Let the model generate executable code
