@@ -421,3 +421,29 @@ same runtime on withheld world implementations and goals, compare against a
 random/reactive policy, and require retained performance after removing the
 private evaluator from the execution path. The aggregate-only result is stored
 in `artifacts/live_qwen_world_loop_2seeds.json`.
+
+## Withheld-world transfer
+
+To test whether the action loop was merely memorizing the three Phase 0 world
+mechanics, the same Qwen runtime was run unchanged against a new `ParcelWorld`
+implementation. Its action vocabulary (`scan`, `travel`, `take`, `place`), hidden
+route, and consequence structure were not present in the previous worlds. Qwen
+had to inspect the environment, find the parcel, carry it, and stop after a
+confirmed delivery.
+
+| seed | episodes | successful | invalid actions | stopped after confirmation |
+| --- | ---: | ---: | ---: | ---: |
+| 101 | 1 | 1 | 0 | yes |
+| 113 | 1 | 1 | 0 | yes |
+
+The two episodes used 14 Qwen API calls in total and both completed in six
+world steps. This is the first transfer result in the branch where the same
+stepwise policy was applied to a new world implementation rather than another
+forecasting fixture.
+
+The result is still limited: two episodes are not a generalization study, the
+action vocabulary and natural-language goal are supplied by the runtime, and
+success is checked privately after the episode. The next gate is a family of
+withheld worlds with different affordances and generated goals, plus a
+reactive/random baseline and a no-memory ablation. The aggregate-only result is
+stored in `artifacts/live_qwen_withheld_world_2seeds.json`.

@@ -1,0 +1,23 @@
+{
+  "mode": "live_qwen_withheld_world",
+  "provider": "Adaption Responses API",
+  "model": "stack:qwen3-5-397b-1",
+  "world": "parcel_world",
+  "episodes": 2,
+  "api_calls": 14,
+  "successful": 2,
+  "invalid_actions": 0,
+  "step_budget_exhaustion": 0,
+  "raw_responses_saved": false,
+  "api_key_printed": false,
+  "results": [
+    {"seed": 101, "success": true, "steps": 6, "stopped_by_model": true},
+    {"seed": 113, "success": true, "steps": 6, "stopped_by_model": true}
+  ],
+  "limitations": [
+    "This is two episodes on one withheld world implementation.",
+    "The world action vocabulary and goal are supplied to the runtime.",
+    "Success is checked after the episode; it is not exposed as reward during execution.",
+    "This is transfer evidence for the action loop, not AGI evidence."
+  ]
+}
