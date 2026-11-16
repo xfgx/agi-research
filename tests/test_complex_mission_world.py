@@ -17,3 +17,14 @@ def test_complex_mission_enforces_ordered_subgoals():
     assert world.step(Action("read_receipt")).payload["accepted"]
     state = world._audit_hidden_state()
     assert state.delivered and state.receipt
+
+
+def test_complex_mission_disturbance_resets_progress_without_public_api():
+    world = ComplexMissionWorld(151)
+    world.step(Action("travel", "dock"))
+    world.step(Action("take"))
+    world.inject_disturbance()
+    state = world._audit_hidden_state()
+    assert not state.delivered
+    assert not state.carrying
+    assert state.parcel_location == "dock"

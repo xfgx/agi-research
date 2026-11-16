@@ -111,3 +111,29 @@ class ComplexMissionWorld:
 
     def _audit_hidden_state(self) -> _MissionState:
         return self._state
+
+    def inject_disturbance(self) -> None:
+        """Evaluator-only failure injection; never exposed to the model."""
+        state = self._state
+        if state.delivered:
+            self._state = _MissionState(
+                state.location,
+                state.parcel_location,
+                state.carrying,
+                state.delivered,
+                False,
+                "",
+                False,
+                False,
+            )
+        else:
+            self._state = _MissionState(
+                state.location,
+                "dock",
+                False,
+                False,
+                state.mailbox_open,
+                state.message,
+                state.sent,
+                state.receipt,
+            )

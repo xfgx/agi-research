@@ -107,6 +107,8 @@ safe continuation across turns.
 - `docs/self-generated-modules.md` — experience-to-skill lifecycle and limits.
 - `docs/autonomous-goal-ablation.md` — bounded Qwen self-goal versus random-goal
   evidence, structured contracts, recovery results, and limitations.
+- `docs/long-horizon-recovery.md` — ordered mission recovery under a bounded
+  evaluator-only disturbance.
 - `docs/process-isolation.md` — process workers, IPC, limits, and benchmark.
 - `tests/` — offline checks that do not require a network or API key.
 

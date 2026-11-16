@@ -1,0 +1,70 @@
+{
+  "api_key_printed": false,
+  "episode_count": 4,
+  "episodes": [
+    {
+      "api_calls": 18,
+      "delivered": true,
+      "disturbance_injected": true,
+      "invalid_action": false,
+      "latency_ms": 121333.08,
+      "model": "stack:qwen3-5-397b-1",
+      "receipt": false,
+      "recovery_success": false,
+      "seed": 251,
+      "step_budget_exhausted": true,
+      "steps": 18,
+      "stopped_by_model": false,
+      "success": false
+    },
+    {
+      "api_calls": 18,
+      "delivered": true,
+      "disturbance_injected": true,
+      "invalid_action": false,
+      "latency_ms": 130229.75,
+      "model": "stack:qwen3-5-397b-1",
+      "receipt": false,
+      "recovery_success": false,
+      "seed": 263,
+      "step_budget_exhausted": true,
+      "steps": 18,
+      "stopped_by_model": false,
+      "success": false
+    },
+    {
+      "api_calls": 17,
+      "delivered": true,
+      "disturbance_injected": true,
+      "invalid_action": false,
+      "latency_ms": 107800.16,
+      "model": "stack:qwen3-5-397b-1",
+      "receipt": true,
+      "recovery_success": true,
+      "seed": 277,
+      "step_budget_exhausted": false,
+      "steps": 16,
+      "stopped_by_model": true,
+      "success": true
+    },
+    {
+      "api_calls": 18,
+      "delivered": true,
+      "disturbance_injected": true,
+      "invalid_action": false,
+      "latency_ms": 129350.2,
+      "model": "stack:qwen3-5-397b-1",
+      "receipt": true,
+      "recovery_success": true,
+      "seed": 281,
+      "step_budget_exhausted": false,
+      "steps": 17,
+      "stopped_by_model": true,
+      "success": true
+    }
+  ],
+  "mode": "live_qwen_complex_mission_recovery",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false,
+  "world": "complex_mission_world"
+}

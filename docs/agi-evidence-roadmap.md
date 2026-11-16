@@ -11,7 +11,7 @@ checklist of falsifiable gates, not a promise that the project will pass them.
 | 1. New capabilities outside hand-designed templates | Qwen admitted 7/8 bounded typed proposals after one diagnostic repair pass | Partial |
 | 2. Transfer across domains and representations | Same protocol admitted 9/9 proposals across `seq<int>`, `seq<pair<int,int>>`, and `text` in 11 bounded calls | Initial evidence |
 | 3. Self-generated falsifiable goals | On two withheld world mechanics and two seeds, Qwen self-selected goals succeeded 4/4 versus 3/4 for a seeded-random goal selector; the comparison is small and goals remain public candidates | Initial evidence |
-| 4. Long-horizon planning and recovery | A bounded disturbance run produced valid contracts 4/4, but recovery was 1/3 for self-contract versus 4/4 for seeded-random; the sample is too small and the result is negative for a capability claim | Not demonstrated |
+| 4. Long-horizon planning and recovery | In a four-seed ordered mission with one disturbance, Qwen recovered 2/4; both failures exhausted 18 actions after delivery but before receipt, with no fresh-copy control yet | Not demonstrated |
 | 5. Persistent world model and honest memory | World/forward-model components exist, but no end-to-end capability gate | Not demonstrated |
 | 6. Self-improvement of search strategy | One suite improved from 2/8 to 7/8 with repair, but an independent no-repair run scored 9/9; causal gain is not established | Partial |
 | 7. Baseline superiority | Qwen scored 9/9 with and without repair on fresh stochastic runs versus heuristic 0/9 and seeded random 1/9; causal ablation evidence is still insufficient | Initial evidence |
@@ -140,3 +140,21 @@ the recovery denominator rather than counted as a success. This does not pass
 Gate D and does not establish autonomous planning. The next version must use
 a precommitted disturbance schedule, matched selector-call budgets, a
 novelty-only control, a fresh-copy control, and at least five seeds.
+
+## Long-horizon mission recovery (live Qwen)
+
+The next test used `ComplexMissionWorld`, where delivery must precede a
+mailbox protocol. Qwen received an 18-action budget. After the fourth action,
+the evaluator reset unfinished delivery progress or mailbox progress without
+exposing the reset operation to the model. Recovery requires the disturbance
+to be injected and the final private audit to show both delivery and receipt.
+
+The bounded run used Qwen `stack:qwen3-5-397b-1` on four seeds. The model
+recovered on **2/4** episodes using **71** API calls. The two failures
+delivered the parcel but exhausted the 18-action budget before reading a
+receipt. All four disturbances were injected, and no invalid actions occurred.
+
+This is initial long-horizon evidence but not a passed Gate D: there is no
+fresh-copy/no-disturbance control, only one world mechanism, and the mission
+and disturbance remain researcher-authored. The next run must compare the
+same budget against a fresh copy and add multiple disturbance schedules.
