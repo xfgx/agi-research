@@ -1,4 +1,4 @@
-# Stage 33–36 — Self-generated modules from verified experience
+# Stage 33–37 — Self-generated modules from verified experience
 
 ## Background
 
@@ -223,6 +223,48 @@ verifier does not compare against an expected sequence; it validates the
 recipe emitted by the candidate itself. It remains bounded: the oracle's
 registry contains only the safe primitives used in this experiment, and no
 arbitrary algorithm was invented or executed.
+
+## Stage 37 — typed branching and merging DAGs
+
+Stage 36 represented a linear recipe. Stage 37 lets the action protocol carry
+reserved graph metadata alongside ordinary tool arguments:
+
+```json
+{"__step_id":"step_2","__depends_on":["step_0"],"values":"1,2,3"}
+```
+
+The executor removes only these reserved fields before validating the tool
+arguments. The compiler converts the observed dependency indices into an
+anonymous typed graph, rejects cycles and unknown parents, and checks that
+every parent output type matches the child input type. A node may have
+multiple parents, so a merge operation can receive both branch outputs.
+
+The live episode produced this graph without a fixed pipeline schema:
+
+```text
+step_0: sort_sequence
+step_1: unique_sequence   depends on step_0
+step_2: reverse_sequence  depends on step_0
+step_3: merge_sequences   depends on step_1 and step_2
+```
+
+The verifier does not know this node count or this order beforehand. It
+validates only generic graph properties (a real fork and join), computes a
+topological order from the candidate's dependency edges, and executes the
+candidate through an independent operation registry. It then checks three
+independent representations:
+
+```text
+pipe:  3|1|2|1   → 1|2|3|3|2|1|1
+json:  [5,2,5,1] → [1,2,5,5,5,2,1]
+space: 4 3 4 1   → 1 3 4 4 4 3 1
+```
+
+Both bounded live models emitted the same fork/join dependencies and passed
+all `3/3` representations. This is evidence that the runtime can capture and
+verify a typed branching composition, not evidence of arbitrary graph
+invention: the safe primitive registry and the independent oracle are still
+provided by the experiment.
 
 ## Alternatives
 

@@ -156,6 +156,16 @@ def _session_tools(state: SessionState, workspace: Path) -> dict[str, Tool]:
                 unique.append(value)
         return ",".join(str(value) for value in unique)
 
+    def merge_numbers(args: dict) -> str:
+        _exact(args, {"left": 512, "right": 512})
+        values: list[str] = []
+        for key in ("left", "right"):
+            parts = [part.strip() for part in args[key].split(",")]
+            if not parts or any(not re.fullmatch(r"-?\d+", item) for item in parts):
+                raise ValueError(f"{key} must contain comma-separated integers")
+            values.extend(parts)
+        return ",".join(values)
+
     return {
         "remember": Tool("remember", 'Persist a fact. Args: {"key":"...","value":"..."}', remember, validate_args=lambda a: _exact(a, {"key": 128, "value": 2000}), verify_output=lambda x: x.startswith("remembered:")),
         "recall": Tool("recall", 'Retrieve a fact. Args: {"key":"..."}', recall, validate_args=lambda a: _exact(a, {"key": 128}), verify_output=lambda x: x != "unknown"),
@@ -194,6 +204,17 @@ def _session_tools(state: SessionState, workspace: Path) -> dict[str, Tool]:
             output_type="delimited_integer_sequence",
             semantic_tags=("unique", "deduplicate", "sequence"),
         ),
+        "merge_numbers": Tool(
+            "merge_numbers",
+            'Merge two comma-separated integer sequences. Args: {"left":"1,2","right":"3,4"}',
+            merge_numbers,
+            validate_args=lambda a: _exact(a, {"left": 512, "right": 512}),
+            verify_output=lambda x: bool(re.fullmatch(r"-?\d+(,-?\d+)*", x)),
+            operation_id="merge_sequences",
+            input_type="delimited_integer_sequence",
+            output_type="delimited_integer_sequence",
+            semantic_tags=("merge", "combine", "sequence"),
+        ),
     }
 
 
@@ -206,6 +227,7 @@ class ServiceResult:
     active_modules: tuple[str, ...] = ()
     routing_temperature: float = 0.0
     generated_candidate: str | None = None
+    operation_dependencies: tuple[tuple[int, ...], ...] = ()
 
 
 class AutonomousAgent:
@@ -230,10 +252,14 @@ class AutonomousAgent:
         actions: list[str],
         answer: str,
         operation_contracts: list[OperationContract],
+        operation_dependencies: list[tuple[int, ...]],
     ) -> str | None:
         if self.module_library is None or not actions:
             return None
-        if len(actions) != len(operation_contracts):
+        if (
+            len(actions) != len(operation_contracts)
+            or len(actions) != len(operation_dependencies)
+        ):
             return None
         try:
             candidate = self.module_compiler.compile(
@@ -243,6 +269,7 @@ class AutonomousAgent:
                     answer,
                     True,
                     tuple(operation_contracts),
+                    tuple(operation_dependencies),
                 )
             )
         except ValueError:
@@ -258,6 +285,10 @@ class AutonomousAgent:
             "needed. Never claim an action happened unless its observation confirms it. "
             "On every turn emit exactly one line in one of these forms:\n"
             "ACTION: <tool> <JSON object>\nFINAL: <answer>\n"
+            "For a declarative composition, an ACTION JSON may also include "
+            "reserved metadata fields __step_id (string) and __depends_on "
+            "(list of earlier step IDs). The executor removes these metadata "
+            "fields before validating tool arguments.\n"
             "Available tools:\n" + tools + "\n\n" + activation.prompt()
         )
 
@@ -270,17 +301,32 @@ class AutonomousAgent:
             messages.append({"role": "user", "content": f"SESSION_EVENT: {event['text']}"})
         actions: list[str] = []
         operation_contracts: list[OperationContract] = []
+        step_ids: list[str] = []
+        operation_dependencies: list[tuple[int, ...]] = []
         for _ in range(self.max_steps):
             raw = self.model.generate(self._instructions(activation), messages).strip()
             final = _FINAL.fullmatch(raw)
             if final:
                 answer = final.group(1).strip()
                 candidate_name = self._generate_candidate(
-                    goal, actions, answer, operation_contracts
+                    goal,
+                    actions,
+                    answer,
+                    operation_contracts,
+                    operation_dependencies,
                 )
                 self.state.events.append({"kind": "final", "text": answer[:2000]})
                 self.store.save(self.state)
-                return ServiceResult("completed", answer, tuple(actions), "model finished", activation.names, activation.temperature, candidate_name)
+                return ServiceResult(
+                    "completed",
+                    answer,
+                    tuple(actions),
+                    "model finished",
+                    activation.names,
+                    activation.temperature,
+                    candidate_name,
+                    tuple(operation_dependencies),
+                )
             match = _ACTION.fullmatch(raw)
             if not match:
                 self.state.events.append({"kind": "error", "text": "invalid model action"})
@@ -291,6 +337,34 @@ class AutonomousAgent:
                 args = json.loads(match.group(2) or "{}")
             except json.JSONDecodeError:
                 args = None
+            step_id = f"step_{len(actions)}"
+            dependency_ids = [step_ids[-1]] if step_ids else []
+            if isinstance(args, dict):
+                raw_step_id = args.pop("__step_id", step_id)
+                raw_dependencies = args.pop("__depends_on", dependency_ids)
+                if (
+                    not isinstance(raw_step_id, str)
+                    or not raw_step_id.strip()
+                    or raw_step_id in step_ids
+                    or not isinstance(raw_dependencies, list)
+                    or not all(isinstance(item, str) for item in raw_dependencies)
+                    or any(item not in step_ids for item in raw_dependencies)
+                ):
+                    self.state.events.append(
+                        {"kind": "error", "text": "invalid composition metadata"}
+                    )
+                    self.store.save(self.state)
+                    return ServiceResult(
+                        "abstained",
+                        None,
+                        tuple(actions),
+                        "invalid composition metadata",
+                        activation.names,
+                        activation.temperature,
+                    )
+                step_id = raw_step_id
+                dependency_ids = raw_dependencies
+            dependency_indices = tuple(step_ids.index(item) for item in dependency_ids)
             tool = self.tools.get(name)
             if tool is None or not isinstance(args, dict):
                 observation = "denied: unknown tool or invalid arguments"
@@ -308,6 +382,8 @@ class AutonomousAgent:
                 except (TypeError, ValueError, OSError) as exc:
                     observation = f"error: {exc}"
             actions.append(name)
+            step_ids.append(step_id)
+            operation_dependencies.append(dependency_indices)
             if tool is not None and tool.operation_id is not None:
                 operation_contracts.append(
                     OperationContract(

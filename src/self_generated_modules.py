@@ -56,6 +56,7 @@ class Experience:
     outcome: str
     success: bool
     operation_contracts: tuple["OperationContract", ...] = ()
+    operation_dependencies: tuple[tuple[int, ...], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -82,6 +83,37 @@ class CompositionStep:
     input_type: str
     output_type: str
     depends_on: tuple[str, ...] = ()
+
+
+def topological_steps(
+    composition: tuple[CompositionStep, ...],
+) -> tuple[CompositionStep, ...]:
+    """Return a deterministic topological order or reject a malformed DAG."""
+
+    by_id = {step.step_id: step for step in composition}
+    if len(by_id) != len(composition):
+        raise ValueError("composition has duplicate step IDs")
+    for step in composition:
+        if step.step_id in step.depends_on:
+            raise ValueError("composition has a self dependency")
+        if not set(step.depends_on) <= set(by_id):
+            raise ValueError("composition references an unknown step")
+    remaining = {step.step_id for step in composition}
+    ordered: list[CompositionStep] = []
+    while remaining:
+        ready = sorted(
+            step_id
+            for step_id in remaining
+            if set(by_id[step_id].depends_on) <= {
+                step.step_id for step in ordered
+            }
+        )
+        if not ready:
+            raise ValueError("composition contains a cycle")
+        for step_id in ready:
+            ordered.append(by_id[step_id])
+            remaining.remove(step_id)
+    return tuple(ordered)
 
 
 @dataclass(frozen=True)
@@ -134,7 +166,13 @@ class ModuleCompiler:
         if any(not re.fullmatch(r"[a-zA-Z0-9_]+", action) for action in experience.actions):
             raise ValueError("experience contains malformed action names")
         digest = hashlib.sha256(
-            (experience.goal + "\0" + ",".join(experience.actions)).encode()
+            (
+                experience.goal
+                + "\0"
+                + ",".join(experience.actions)
+                + "\0"
+                + repr(experience.operation_dependencies)
+            ).encode()
         ).hexdigest()[:10]
         concepts = _concepts(experience.goal, experience.actions)
         tags = frozenset(_words(experience.goal) | concepts | set(experience.actions))
@@ -145,6 +183,19 @@ class ModuleCompiler:
         contracts = experience.operation_contracts
         if contracts and len(contracts) != len(experience.actions):
             raise ValueError("one operation contract is required per action")
+        if experience.operation_dependencies and len(experience.operation_dependencies) != len(contracts):
+            raise ValueError("one dependency set is required per operation")
+        dependencies = experience.operation_dependencies
+        if contracts and not dependencies:
+            dependencies = tuple(
+                (index - 1,) if index else ()
+                for index in range(len(contracts))
+            )
+        if any(
+            any(parent < 0 or parent >= len(contracts) or parent == index for parent in parents)
+            for index, parents in enumerate(dependencies)
+        ):
+            raise ValueError("operation dependencies contain an invalid index")
         if any(
             not contract.operation_id
             or not re.fullmatch(r"[a-zA-Z0-9_.:-]+", contract.operation_id)
@@ -153,9 +204,10 @@ class ModuleCompiler:
             for contract in contracts
         ):
             raise ValueError("experience contains malformed operation contracts")
-        for previous, current in zip(contracts, contracts[1:]):
-            if previous.output_type != current.input_type:
-                raise ValueError("operation contracts are not composable")
+        for index, contract in enumerate(contracts):
+            for parent in dependencies[index]:
+                if contracts[parent].output_type != contract.input_type:
+                    raise ValueError("operation contracts are not composable")
         # This is deliberately generic: the compiler records the opaque
         # operation sequence supplied by the registered tools.  It does not
         # know the meaning of any particular operation ID.
@@ -165,10 +217,11 @@ class ModuleCompiler:
                 operation_id=contract.operation_id,
                 input_type=contract.input_type,
                 output_type=contract.output_type,
-                depends_on=(f"step_{index - 1}",) if index else (),
+                depends_on=tuple(f"step_{parent}" for parent in dependencies[index]),
             )
             for index, contract in enumerate(contracts)
         )
+        topological_steps(composition)
         abstract_operations = tuple(step.operation_id for step in composition)
         for contract in contracts:
             tags = frozenset(set(tags) | set(contract.semantic_tags))
@@ -209,14 +262,10 @@ class IndependentModuleVerifier:
         if not cases:
             return Verification(False, 0, "no independent cases")
         if candidate.composition:
-            step_ids = [step.step_id for step in candidate.composition]
-            if len(step_ids) != len(set(step_ids)):
-                return Verification(False, 0, "composition has duplicate step IDs")
-            known_steps: set[str] = set()
-            for step in candidate.composition:
-                if not set(step.depends_on) <= known_steps:
-                    return Verification(False, 0, "composition has invalid dependency")
-                known_steps.add(step.step_id)
+            try:
+                topological_steps(candidate.composition)
+            except ValueError as exc:
+                return Verification(False, 0, str(exc))
         router = ModuleRouter(
             modules=(
                 CognitiveModule(
@@ -376,6 +425,8 @@ class ModuleLibrary:
                 )
                 for index, contract in enumerate(contracts)
             ]
+        if composition:
+            topological_steps(tuple(composition))
         return GeneratedModule(
             str(payload["name"]),
             str(payload["color"]),

@@ -134,6 +134,49 @@ def test_compiler_builds_new_composition_without_operation_mapping():
     assert candidate.operation_contracts[1].input_type == "numbers"
 
 
+def test_compiler_builds_branch_and_merge_dag():
+    candidate = ModuleCompiler().compile(
+        Experience(
+            "sort values, derive unique and reverse branches, then merge",
+            ("sort_tool", "unique_tool", "reverse_tool", "merge_tool"),
+            "done",
+            True,
+            (
+                OperationContract("sort_sequence", "numbers", "numbers", frozenset({"sort"})),
+                OperationContract("unique_sequence", "numbers", "numbers", frozenset({"unique"})),
+                OperationContract("reverse_sequence", "numbers", "numbers", frozenset({"reverse"})),
+                OperationContract("merge_sequences", "numbers", "numbers", frozenset({"merge"})),
+            ),
+            ((), (0,), (0,), (1, 2)),
+        )
+    )
+    assert candidate.composition[1].depends_on == ("step_0",)
+    assert candidate.composition[2].depends_on == ("step_0",)
+    assert candidate.composition[3].depends_on == ("step_1", "step_2")
+    assert candidate.operation_contracts[3].input_type == "numbers"
+
+
+def test_compiler_rejects_dependency_cycle():
+    try:
+        ModuleCompiler().compile(
+            Experience(
+                "cyclic graph",
+                ("a", "b"),
+                "bad",
+                True,
+                (
+                    OperationContract("a_op", "numbers", "numbers"),
+                    OperationContract("b_op", "numbers", "numbers"),
+                ),
+                ((1,), (0,)),
+            )
+        )
+    except ValueError as exc:
+        assert "cycle" in str(exc)
+    else:
+        raise AssertionError("cyclic composition was accepted")
+
+
 def test_independent_oracle_checks_three_representations():
     candidate = ModuleCompiler().compile(
         Experience(

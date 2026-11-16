@@ -21,6 +21,8 @@ safe continuation across turns.
   admitted modules.
 - Stage 36 adds anonymous declarative composition steps and independent
   verification across multiple input/output representations.
+- Stage 37 adds typed fork/join dependencies, cycle rejection, and
+  topological execution of generated compositions.
 - `scripts/run_agent.py` — CLI entry point using Adaption as the policy model.
 - `src/agent.py` — lower-level model/tool loop and compatibility layer.
 - `src/agent_runtime.py` — world/policy runtime with deterministic transition checks.
