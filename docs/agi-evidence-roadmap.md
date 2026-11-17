@@ -12,7 +12,7 @@ checklist of falsifiable gates, not a promise that the project will pass them.
 | 2. Transfer across domains and representations | Same protocol admitted 9/9 proposals across `seq<int>`, `seq<pair<int,int>>`, and `text` in 11 bounded calls | Initial evidence |
 | 3. Self-generated falsifiable goals | On two withheld world mechanics and two seeds, Qwen self-selected goals succeeded 4/4 versus 3/4 for a seeded-random goal selector; the comparison is small and goals remain public candidates | Initial evidence |
 | 4. Long-horizon planning and recovery | Qwen recovered 2/4 in the fixed mission, 2/4 in its paired generated control, and 4/4 in both conditions on opaque affordance graphs; samples remain small and authored | Initial evidence |
-| 5. Persistent world model and honest memory | An auditable public-trace memory ablation produced 3/3 in fresh, ordered-memory, and shuffled-memory conditions; no transfer gain was detected | Not demonstrated |
+| 5. Persistent world model and honest memory | Qwen held-out public-history prediction beat the baseline on one valid numeric case but lost on relational/protocol cases; the result is mixed and incomplete | Not demonstrated |
 | 6. Self-improvement of search strategy | One suite improved from 2/8 to 7/8 with repair, but an independent no-repair run scored 9/9; causal gain is not established | Partial |
 | 7. Baseline superiority | Qwen scored 9/9 with and without repair on fresh stochastic runs versus heuristic 0/9 and seeded random 1/9; causal ablation evidence is still insufficient | Initial evidence |
 | 8. Continual learning without interference | Retention tests exist, but not for this capability path | Not demonstrated |
@@ -238,3 +238,23 @@ result: the current trace summary is not evidence of persistent world-model
 learning or continual self-improvement. A stronger memory representation,
 more held-out families, interference tests, and random-memory controls are
 still required.
+
+## Qwen held-out world-model prediction (live)
+
+The Qwen-only evaluator asked for one-step outcome distributions from public
+histories and the next action in relational, numeric-dynamics, and protocol
+worlds. It used four held-out cases per world and compared log-loss with the
+smoothed-history baseline.
+
+| World | Baseline log-loss | Qwen log-loss | Qwen top-1 | Valid cases |
+| --- | ---: | ---: | ---: | ---: |
+| Relational | 0.5774 | 1.1057 | 0.50 | 4/4 |
+| Protocol | 0.2538 | 0.4357 | 0.75 | 4/4 |
+| Numeric dynamics | 1.9358 | 0.3567 | 1.00 | 1/4 |
+
+The numeric result is based on one valid response because three provider
+requests were unavailable; it is not a reliable estimate. Qwen was worse than
+the baseline on both fully observed relational and protocol sets. Therefore
+the current live evidence does not support a persistent world-model claim.
+The next prediction run needs larger independent case sets, retries recorded
+as unavailable rather than hidden, and recursive-horizon/calibration tests.

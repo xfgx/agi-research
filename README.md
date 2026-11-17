@@ -115,6 +115,8 @@ safe continuation across turns.
   affordance graphs.
 - `docs/continual-memory-ablation.md` — ordered versus shuffled episodic-memory
   transfer on generated missions.
+- `docs/qwen-world-model-heldout.md` — Qwen-only held-out public-history
+  prediction against a smoothed baseline.
 - `docs/process-isolation.md` — process workers, IPC, limits, and benchmark.
 - `tests/` — offline checks that do not require a network or API key.
 
