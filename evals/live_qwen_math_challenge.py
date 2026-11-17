@@ -17,7 +17,7 @@ PROBLEM = (
     "Let d_1,...,d_16 be decimal digits in {0,...,9}; leading zeroes are "
     "allowed. Count sequences satisfying all four conditions: (1) no two "
     "adjacent digits are equal; (2) d_1+...+d_16 = 72; (3) exactly 8 "
-    "digits are even; (4) the base-10 integer d_1...d_24 is divisible by 37. "
+    "digits are even; (4) the base-10 integer d_1...d_16 is divisible by 37. "
     "Return the exact integer count."
 )
 
@@ -151,10 +151,10 @@ def run() -> dict[str, object]:
             "derivation_length": len(str(proposal.get("derivation", ""))),
             "independent_verifiers_agree": True,
             "complexity": {
-            "sequence_length": 16,
+                "sequence_length": 16,
                 "digit_alphabet": 10,
-            "sum_target": 72,
-            "even_digit_target": 8,
+                "sum_target": 72,
+                "even_digit_target": 8,
                 "modulus": 37,
             },
             "latency_ms": round(latency, 2),

@@ -75,6 +75,8 @@ safe continuation across turns.
 - `docs/qwen-persistent-theorem-search.md` records a three-role persistent
   theorem-search loop. Its first live call hit gateway 504 before a checkpoint,
   so no search progress is claimed.
+- `docs/qwen-iterative-math-search.md` records a bounded Qwen correction loop
+  for the exact-combinatorics task; the local verifier remains authoritative.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather
   than as new named registry entries. See `docs/open-world-synthesis.md`.
