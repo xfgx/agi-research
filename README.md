@@ -119,6 +119,8 @@ safe continuation across turns.
   prediction against a smoothed baseline.
 - `docs/qwen-recursive-world-model.md` — Qwen-only open-loop recursive
   prediction with calibration metrics.
+- `docs/representation-discovery.md` — causal representation discovery from
+  distinguishing interventions and Qwen transfer verification.
 - `docs/process-isolation.md` — process workers, IPC, limits, and benchmark.
 - `tests/` — offline checks that do not require a network or API key.
 

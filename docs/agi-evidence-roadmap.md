@@ -19,6 +19,22 @@ checklist of falsifiable gates, not a promise that the project will pass them.
 | 9. New worlds without task-specific repair rules | Third representation is now present, but the task families and repair prompts remain researcher-authored | Not demonstrated |
 | 10. Capability/effect boundary under autonomy | Typed interpreter, grants, and fail-closed execution are enforced | Partial |
 
+## Representation discovery through distinguishing interventions
+
+The first mechanism experiment targets the proposed #1+#2 combination:
+turning indistinguishability into a probe, then turning the probe consequence
+into a transferable variable. A local learner trained on door traces discovered
+`last_boolean_value(probe)` and transferred it to a power family with renamed
+actions and payload fields: 4/4, versus 2/4 for fixed and memory-only
+baselines. A one-call Qwen proposal independently selected the valid probe and
+the same generic expression, also scoring 4/4 on the held-out power family.
+
+This is evidence for a bounded representation-discovery mechanism, not
+open-ended concept invention. The expression language, world families, and
+two-branch task remain researcher-designed. The next test must use new causal
+families, hide the candidate mapping, and compare against larger-context and
+random-experiment baselines at matched budgets.
+
 ## Gates
 
 ### Gate A — Capability invention
