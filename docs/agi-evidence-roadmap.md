@@ -324,3 +324,24 @@ This is not monotonic evidence: relational is worse at horizon 4 but better at
 horizon 8 in the small sample, while protocol degrades sharply at horizon 8.
 The result supports measuring recursive calibration and error accumulation, but
 does not support a persistent world-model or AGI claim.
+
+## Five-seed open-world-like goal ablation (live)
+
+The bounded persistent-world runtime was expanded to five seeds
+(`127, 139, 151, 163, 173`) and rerun with Qwen self-goal versus seeded
+random-goal control. The evaluator now reports invalid structured model
+responses separately from provider unavailability.
+
+| Condition | World | Successes | Completed | Invalid response | Success rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Self-goal | Mailbox | 4 | 4 | 1 | 1.00 |
+| Self-goal | Balance | 5 | 5 | 0 | 1.00 |
+| Random-goal | Mailbox | 5 | 5 | 0 | 1.00 |
+| Random-goal | Balance | 3 | 5 | 0 | 0.60 |
+
+Self-goal completed 9/10 episodes and succeeded in all completed episodes;
+random-goal completed 10/10 and succeeded in 8. One self-goal episode returned
+an invalid structured response. This is stronger replication of the initial
+ablation, but it still uses researcher-authored worlds and public goal lists.
+It is open-world-like action-loop evidence, not open-world autonomy or AGI
+evidence.

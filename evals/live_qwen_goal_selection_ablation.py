@@ -26,7 +26,7 @@ from world_agent_runtime import (  # noqa: E402
 
 ENDPOINT = "https://api.prod.adaptionlabs.ai/api/v1/responses"
 MODEL = "stack:qwen3-5-397b-1"
-SEEDS = (127, 139)
+DEFAULT_SEEDS = (127, 139)
 
 
 def _mailbox(key: str, seed: int, condition: str) -> dict[str, object]:
@@ -72,6 +72,7 @@ def _mailbox(key: str, seed: int, condition: str) -> dict[str, object]:
         "condition": condition,
         "seed": seed,
         "model": MODEL,
+        "status": "completed",
         "selected_goal": goal.split(".", 1)[0],
         "success": bool(success),
         "steps": len(episode.actions),
@@ -130,6 +131,7 @@ def _balance(key: str, seed: int, condition: str) -> dict[str, object]:
         "condition": condition,
         "seed": seed,
         "model": MODEL,
+        "status": "completed",
         "selected_goal": goal.split(".", 1)[0],
         "success": bool(success),
         "steps": len(episode.actions),
@@ -145,33 +147,54 @@ def run() -> dict[str, object]:
     key = os.environ.get("ADAPTION_API_KEY")
     if not key:
         raise SystemExit("ADAPTION_API_KEY is not set")
+    raw_seeds = os.environ.get("LIVE_SEEDS")
+    seeds = (
+        tuple(int(item.strip()) for item in raw_seeds.split(",") if item.strip())
+        if raw_seeds
+        else DEFAULT_SEEDS
+    )
+    if not 1 <= len(seeds) <= 5 or len(set(seeds)) != len(seeds):
+        raise SystemExit("LIVE_SEEDS must contain 1-5 unique integer seeds")
     results = []
     for condition in ("self_goal", "random_goal"):
-        for seed in SEEDS:
-            for runner in (_mailbox, _balance):
+        for seed in seeds:
+            for world_name, runner in (("mailbox", _mailbox), ("balance", _balance)):
                 try:
                     results.append(runner(key, seed, condition))
                 except urllib.error.HTTPError as exc:
                     results.append(
                         {
+                            "world": world_name,
                             "condition": condition,
                             "seed": seed,
                             "status": "unavailable",
                             "http_status": exc.code,
                         }
                     )
-                except (TimeoutError, OSError, ValueError, json.JSONDecodeError) as exc:
+                except (TimeoutError, OSError) as exc:
                     results.append(
                         {
+                            "world": world_name,
                             "condition": condition,
                             "seed": seed,
                             "status": "unavailable",
                             "error_type": type(exc).__name__,
                         }
                     )
+                except (ValueError, json.JSONDecodeError) as exc:
+                    results.append(
+                        {
+                            "world": world_name,
+                            "condition": condition,
+                            "seed": seed,
+                            "status": "invalid_model_response",
+                            "error_type": type(exc).__name__,
+                        }
+                    )
     return {
         "mode": "live_qwen_goal_selection_ablation",
         "model": MODEL,
+        "seeds": list(seeds),
         "episodes": results,
         "episode_count": len(results),
         "raw_responses_saved": False,

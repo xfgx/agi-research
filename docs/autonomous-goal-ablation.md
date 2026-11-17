@@ -95,6 +95,30 @@ Manual QA:
 5. Repeat with at least five preregistered seeds and add novelty-only and
    fresh-copy controls before interpreting the result.
 
+## Five-seed Qwen ablation
+
+The public-candidate self-goal comparison was repeated on five seeds
+(`127, 139, 151, 163, 173`) across the same mailbox and balance worlds. The
+evaluator now distinguishes provider unavailability from an invalid structured
+model response.
+
+| Condition | World | Successes | Completed | Invalid response | Success rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Self-goal | Mailbox | 4 | 4 | 1 | 1.00 |
+| Self-goal | Balance | 5 | 5 | 0 | 1.00 |
+| Random-goal | Mailbox | 5 | 5 | 0 | 1.00 |
+| Random-goal | Balance | 3 | 5 | 0 | 0.60 |
+
+There were 97 Qwen API calls. Self-goal completed 9/10 episodes and succeeded
+in all 9; one mailbox episode produced an invalid model response. Random-goal
+completed 10/10 and succeeded in 8. The difference is suggestive only: the
+worlds and goal candidates are researcher-authored, the sample is small, and
+the self-goal advantage is confounded by one invalid episode. This does not
+establish open-ended goal invention or AGI.
+
+The evaluator is `evals/live_qwen_goal_selection_ablation.py`; the aggregate
+artifact is `artifacts/live_qwen_goal_selection_ablation_5seeds_classified.json`.
+
 ## Alternatives
 
 | Approach | Pros | Cons |
