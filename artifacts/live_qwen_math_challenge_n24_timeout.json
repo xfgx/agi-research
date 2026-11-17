@@ -1,0 +1,10 @@
+{
+  "api_calls": 1,
+  "api_key_printed": false,
+  "http_status": 504,
+  "independent_verifiers_agree": true,
+  "mode": "live_qwen_math_challenge",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false,
+  "status": "unavailable"
+}

@@ -66,6 +66,9 @@ safe continuation across turns.
   no-repair run also scored 9/9 in 9 calls; local heuristic and seeded-random
   baselines scored 0/9 and 1/9. The ablation report records this as initial
   evidence, not a causal repair claim.
+- `docs/qwen-math-challenge.md` records a bounded exact-combinatorics challenge
+  with two independent local DP verifiers. The current Qwen run returned a
+  structured but incorrect answer at length 16 and timed out at length 24.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather
   than as new named registry entries. See `docs/open-world-synthesis.md`.

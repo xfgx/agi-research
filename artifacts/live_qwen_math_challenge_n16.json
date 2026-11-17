@@ -1,0 +1,20 @@
+{
+  "answer_matches_independent_verifier": false,
+  "answer_type_valid": true,
+  "api_calls": 1,
+  "api_key_printed": false,
+  "complexity": {
+    "digit_alphabet": 10,
+    "even_digit_target": 8,
+    "modulus": 37,
+    "sequence_length": 16,
+    "sum_target": 72
+  },
+  "derivation_length": 323,
+  "independent_verifiers_agree": true,
+  "latency_ms": 26536.7,
+  "mode": "live_qwen_math_challenge",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false,
+  "status": "completed"
+}
