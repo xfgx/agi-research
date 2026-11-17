@@ -10,7 +10,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from representation_discovery import RepresentationLearner, collect_trace  # noqa: E402
+from representation_discovery import (  # noqa: E402
+    RepresentationLearner,
+    collect_composed_trace,
+    collect_trace,
+)
 
 
 def run() -> dict[str, object]:
@@ -42,6 +46,39 @@ def run() -> dict[str, object]:
             concept.choose_candidate(trace.probe)
         except ValueError:
             adversarial_abstained += 1
+    composition_training = tuple(
+        collect_composed_trace("composed_network", event, value)
+        for event, value in (
+            ("background", False), ("background", True),
+            ("intervention", False), ("intervention", True),
+        )
+    )
+    composition_test = tuple(
+        collect_composed_trace("composed_power", event, value)
+        for event, value in (
+            ("background", False), ("background", True),
+            ("intervention", False), ("intervention", True),
+        )
+    )
+    composition = RepresentationLearner().fit(composition_training)
+    composition_correct = sum(
+        trace.candidate_outcomes[composition.choose_candidate(trace.probe)]
+        for trace in composition_test
+    ) if composition else 0
+    # Each individual atom is a deliberately weak baseline on the factorial
+    # set; it cannot represent the conjunction.
+    field_only_correct = sum(
+        trace.candidate_outcomes[
+            0 if bool(trace.probe.get("energized")) else 1
+        ]
+        for trace in composition_test
+    )
+    event_only_correct = sum(
+        trace.candidate_outcomes[
+            0 if trace.probe.get("event") == "intervention" else 1
+        ]
+        for trace in composition_test
+    )
     return {
         "mode": "local_representation_discovery_benchmark",
         "train_family": "door",
@@ -56,6 +93,14 @@ def run() -> dict[str, object]:
         "concept": concept.expression.render() if concept else None,
         "concept_name": concept.name if concept else None,
         "concept_accuracy": concept.accuracy if concept else None,
+        "composition_expression": (
+            composition.expression.render() if composition else None
+        ),
+        "composition_accuracy": composition.accuracy if composition else None,
+        "composition_required_correct": composition_correct,
+        "composition_test_total": len(composition_test),
+        "composition_field_only_correct": field_only_correct,
+        "composition_event_only_correct": event_only_correct,
         "raw_responses_saved": False,
         "api_key_printed": False,
     }

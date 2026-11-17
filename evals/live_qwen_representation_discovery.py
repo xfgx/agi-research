@@ -19,7 +19,12 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from representation_discovery import ConceptExpr, collect_trace  # noqa: E402
+from representation_discovery import (  # noqa: E402
+    ConceptExpr,
+    collect_composed_trace,
+    collect_trace,
+    parse_concept,
+)
 
 ENDPOINT = "https://api.prod.adaptionlabs.ai/api/v1/responses"
 MODEL = "stack:qwen3-5-397b-1"
@@ -32,10 +37,14 @@ def _training_payload() -> list[dict[str, object]]:
             "candidate_outcomes": list(trace.candidate_outcomes),
         }
         for trace in (
-            collect_trace("door", False),
-            collect_trace("door", True),
-            collect_trace("door", False),
-            collect_trace("door", True),
+            collect_composed_trace("composed_network", "background", False),
+            collect_composed_trace("composed_network", "background", True),
+            collect_composed_trace("composed_network", "intervention", False),
+            collect_composed_trace("composed_network", "intervention", True),
+            collect_composed_trace("composed_network", "background", False),
+            collect_composed_trace("composed_network", "background", True),
+            collect_composed_trace("composed_network", "intervention", False),
+            collect_composed_trace("composed_network", "intervention", True),
         )
     ]
 
@@ -44,14 +53,14 @@ def _request(key: str) -> tuple[dict[str, object], float]:
     prompt = (
         "Infer a transferable causal variable from public intervention traces. "
         "The initial surface observation is identical across hidden regimes. "
-        "Choose the intervention that distinguishes the regimes and propose a "
-        "generic data-only concept that must transfer to a new network family "
-        "when action names and boolean field names are renamed. Do not use hidden state, prose, or "
+        "The correct variable may require composing observable predicates; do "
+        "not assume that one field or one event is sufficient. Propose one "
+        "generic data-only expression that must transfer to a new family when "
+        "the boolean field name is renamed. Do not use hidden state, prose, or "
         "code. Return exactly one proposal.\n\n"
-        "Allowed probe actions: pull_test, wait.\n"
-        "Propose a safe generic expression without depending on a concrete "
-        "world or field name. Unsupported expressions will be rejected by an "
-        "independent verifier.\n"
+        "Allowed probe actions: pull_test, wait. The independent verifier "
+        "accepts only a short declarative expression over the probe observation; "
+        "unsupported syntax is rejected. Do not depend on a concrete field name.\n"
         "Training probe traces:\n"
         + json.dumps(_training_payload(), sort_keys=True)
     )
@@ -75,16 +84,8 @@ def _request(key: str) -> tuple[dict[str, object], float]:
                         "properties": {
                             "name": {"type": "string", "maxLength": 64},
                             "expression": {
-                                "type": "object",
-                                "properties": {
-                                    "op": {
-                                        "type": "string",
-                                        "maxLength": 64,
-                                    },
-                                    "field": {"type": "string", "maxLength": 64},
-                                },
-                                "required": ["op", "field"],
-                                "additionalProperties": False,
+                                "type": "string",
+                                "maxLength": 256,
                             },
                             "true_candidate": {"type": "integer", "enum": [0, 1]},
                         },
@@ -124,10 +125,7 @@ def _request(key: str) -> tuple[dict[str, object], float]:
 
 def _concept(proposal: dict[str, object]) -> ConceptExpr:
     raw = proposal["concept"]
-    expression = raw["expression"]
-    if expression["op"] == "last_boolean_value":
-        return ConceptExpr("any_boolean")
-    return ConceptExpr("boolean_field", expression["field"])
+    return parse_concept(raw["expression"])
 
 
 def run() -> dict[str, object]:
@@ -138,27 +136,34 @@ def run() -> dict[str, object]:
         proposal, latency = _request(key)
         concept = _concept(proposal)
         concept_data = proposal["concept"]
+        true_candidate = concept_data["true_candidate"]
         training = tuple(
-            collect_trace("door", regime)
-            for regime in (False, True, False, True)
+            collect_composed_trace("composed_network", event, value)
+            for event, value in (
+                ("background", False), ("background", True),
+                ("intervention", False), ("intervention", True),
+            )
         )
         transfer = tuple(
-            collect_trace("network", regime)
-            for regime in (False, True, False, True)
+            collect_composed_trace("composed_power", event, value)
+            for event, value in (
+                ("background", False), ("background", True),
+                ("intervention", False), ("intervention", True),
+            )
         )
         training_correct = sum(
             trace.candidate_outcomes[
-                concept_data["true_candidate"]
+                true_candidate
                 if concept.evaluate(trace.probe)
-                else 1 - concept_data["true_candidate"]
+                else 1 - true_candidate
             ]
             for trace in training
         )
         transfer_correct = sum(
             trace.candidate_outcomes[
-                concept_data["true_candidate"]
+                true_candidate
                 if concept.evaluate(trace.probe)
-                else 1 - concept_data["true_candidate"]
+                else 1 - true_candidate
             ]
             for trace in transfer
         )
@@ -179,10 +184,13 @@ def run() -> dict[str, object]:
             "api_calls": 1,
             "probe_action_valid": proposal.get("probe_action") == "pull_test",
             "expression": concept.render(),
+            "expression_complexity": concept.complexity,
+            "composition_required": concept.complexity >= 2,
             "proposal_name_length": len(str(concept_data.get("name", ""))),
             "training_correct": training_correct,
             "training_total": len(training),
             "transfer_correct": transfer_correct,
+            "transfer_family": "composed_power",
             "transfer_total": len(transfer),
             "adversarial_abstained": adversarial_abstained,
             "adversarial_total": len(adversarial),

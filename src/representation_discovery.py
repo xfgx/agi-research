@@ -9,6 +9,7 @@ surface actions and payload field names.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import re
 from typing import Mapping
 
 
@@ -32,17 +33,35 @@ class ConceptExpr:
 
     kind: str
     field: str = ""
+    value: str = ""
+    children: tuple["ConceptExpr", ...] = ()
 
     def __post_init__(self) -> None:
-        if self.kind not in {"any_boolean", "boolean_field"}:
+        if self.kind not in {
+            "any_boolean", "boolean_field", "event_is", "not", "and", "or",
+        }:
             raise ValueError("unsupported concept expression")
         if self.kind == "boolean_field" and not self.field:
             raise ValueError("boolean_field requires a field")
+        if self.kind == "event_is" and not self.value:
+            raise ValueError("event_is requires a value")
+        if self.kind == "not" and len(self.children) != 1:
+            raise ValueError("not requires one child")
+        if self.kind in {"and", "or"} and len(self.children) != 2:
+            raise ValueError(f"{self.kind} requires two children")
+        if self.kind in {"any_boolean", "boolean_field", "event_is"} and self.children:
+            raise ValueError("leaf expressions cannot have children")
 
     def render(self) -> str:
         if self.kind == "any_boolean":
             return "last_boolean_value(probe)"
-        return f"last_boolean_field(probe, {self.field!r})"
+        if self.kind == "boolean_field":
+            return f"last_boolean_field(probe, {self.field!r})"
+        if self.kind == "event_is":
+            return f"event_is(probe, {self.value!r})"
+        if self.kind == "not":
+            return f"not({self.children[0].render()})"
+        return f"{self.kind}({self.children[0].render()}, {self.children[1].render()})"
 
     def evaluate(self, probe: Mapping[str, object]) -> bool:
         if self.kind == "any_boolean":
@@ -53,10 +72,134 @@ class ConceptExpr:
             if len(values) != 1:
                 raise ValueError("any_boolean is ambiguous for this observation")
             return values[0]
-        value = probe.get(self.field)
-        if not isinstance(value, bool):
-            raise ValueError("concept field is not a boolean")
+        if self.kind == "boolean_field":
+            value = probe.get(self.field)
+            if not isinstance(value, bool):
+                raise ValueError("concept field is not a boolean")
+            return value
+        if self.kind == "event_is":
+            event = probe.get("event")
+            if not isinstance(event, str):
+                raise ValueError("probe event is not a string")
+            return event == self.value
+        if self.kind == "not":
+            return not self.children[0].evaluate(probe)
+        if self.kind == "and":
+            return self.children[0].evaluate(probe) and self.children[1].evaluate(probe)
+        return self.children[0].evaluate(probe) or self.children[1].evaluate(probe)
+
+    @property
+    def complexity(self) -> int:
+        if not self.children:
+            return 0 if self.kind == "any_boolean" else 1
+        return 1 + sum(child.complexity for child in self.children)
+
+
+_IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
+
+
+def parse_concept(text: str, *, max_length: int = 256, max_depth: int = 4,
+                  max_nodes: int = 8) -> ConceptExpr:
+    """Parse only the bounded declarative concept language.
+
+    This parser intentionally does not evaluate Python syntax.  Model output is
+    data, and every token, literal, nesting level, and node count is checked
+    before a ConceptExpr is constructed.
+    """
+
+    if not isinstance(text, str) or not text.strip() or len(text) > max_length:
+        raise ValueError("concept expression is empty or too long")
+    source = text.strip()
+    position = 0
+    nodes = 0
+
+    def skip_space() -> None:
+        nonlocal position
+        while position < len(source) and source[position].isspace():
+            position += 1
+
+    def token(expected: str) -> None:
+        nonlocal position
+        skip_space()
+        if not source.startswith(expected, position):
+            raise ValueError(f"expected {expected!r}")
+        position += len(expected)
+
+    def identifier() -> str:
+        nonlocal position
+        skip_space()
+        start = position
+        while position < len(source) and (
+            source[position].isalnum() or source[position] == "_"
+        ):
+            position += 1
+        value = source[start:position]
+        if not _IDENTIFIER.fullmatch(value):
+            raise ValueError("invalid identifier")
         return value
+
+    def quoted() -> str:
+        nonlocal position
+        skip_space()
+        if position >= len(source) or source[position] not in {"'", '"'}:
+            raise ValueError("expected quoted literal")
+        quote = source[position]
+        position += 1
+        start = position
+        while position < len(source) and source[position] != quote:
+            if source[position] == "\\":
+                raise ValueError("escaped literals are not supported")
+            position += 1
+        if position >= len(source):
+            raise ValueError("unterminated literal")
+        value = source[start:position]
+        position += 1
+        if not value or len(value) > 64:
+            raise ValueError("literal is empty or too long")
+        return value
+
+    def expression(depth: int) -> ConceptExpr:
+        nonlocal nodes
+        if depth > max_depth:
+            raise ValueError("concept nesting is too deep")
+        nodes += 1
+        if nodes > max_nodes:
+            raise ValueError("concept has too many nodes")
+        op = identifier()
+        token("(")
+        if op == "last_boolean_value":
+            token("probe")
+            token(")")
+            return ConceptExpr("any_boolean")
+        if op == "last_boolean_field":
+            token("probe")
+            token(",")
+            field = quoted()
+            token(")")
+            return ConceptExpr("boolean_field", field=field)
+        if op == "event_is":
+            token("probe")
+            token(",")
+            value = quoted()
+            token(")")
+            return ConceptExpr("event_is", value=value)
+        if op == "not":
+            child = expression(depth + 1)
+            token(")")
+            return ConceptExpr("not", children=(child,))
+        if op in {"and", "or"}:
+            left = expression(depth + 1)
+            token(",")
+            right = expression(depth + 1)
+            token(")")
+            return ConceptExpr(op, children=(left, right))
+        raise ValueError("unsupported concept operator")
+
+    result = expression(0)
+    skip_space()
+    if position != len(source):
+        raise ValueError("trailing concept syntax")
+    return result
 
 
 @dataclass(frozen=True)
@@ -91,6 +234,21 @@ class RepresentationLearner:
         })
         expressions = [ConceptExpr("any_boolean")]
         expressions.extend(ConceptExpr("boolean_field", field) for field in fields)
+        events = sorted({
+            str(trace.probe["event"])
+            for trace in traces
+            if isinstance(trace.probe.get("event"), str)
+        })
+        expressions.extend(ConceptExpr("event_is", value=event) for event in events)
+        # Bounded composition is the mechanism under test: add conjunctions
+        # between generic atoms, but never let model text become executable.
+        atoms = tuple(expressions)
+        expressions.extend(
+            ConceptExpr("and", children=(left, right))
+            for left in atoms
+            for right in atoms
+            if left != right
+        )
         best: tuple[float, int, ConceptExpr] | None = None
         for expression in expressions:
             for true_candidate in (0, 1):
@@ -109,10 +267,10 @@ class RepresentationLearner:
                 score = correct / total
                 # Prefer the generic expression on ties: it is the candidate
                 # most likely to survive a surface-field rename.
-                complexity = 0 if expression.kind == "any_boolean" else 1
+                complexity = expression.complexity
                 rank = (score, -complexity, -true_candidate)
                 if best is None or rank > (best[0], -(
-                    0 if best[2].kind == "any_boolean" else 1
+                    best[2].complexity
                 ), -best[1]):
                     best = (score, true_candidate, expression)
         if best is None:
@@ -199,6 +357,34 @@ def collect_trace(family: str, regime: bool) -> ProbeTrace:
     return ProbeTrace(
         family=family,
         initial=world.initial_observation(),
+        probe=probe,
+        candidate_outcomes=outcomes,
+    )
+
+
+def collect_composed_trace(
+    family: str, event: str, boolean_value: bool
+) -> ProbeTrace:
+    """Create a trace whose target is an event/boolean conjunction.
+
+    The boolean field is renamed between families.  Neither event alone nor
+    the boolean alone predicts the follow-up action on the full factorial
+    training set; their conjunction does.
+    """
+
+    fields = {
+        "composed_network": "linked",
+        "composed_power": "energized",
+    }
+    if family not in fields:
+        raise ValueError("unknown composed family")
+    field = fields[family]
+    target = event == "intervention" and boolean_value
+    probe = {"event": event, field: boolean_value}
+    outcomes = (target, not target)
+    return ProbeTrace(
+        family=family,
+        initial={"event": "surface_state", "appearance": "unchanged"},
         probe=probe,
         candidate_outcomes=outcomes,
     )

@@ -7,7 +7,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from representation_discovery import (  # noqa: E402
     RepresentationLearner,
+    collect_composed_trace,
     collect_trace,
+    parse_concept,
     select_distinguishing_probe,
 )
 
@@ -61,3 +63,46 @@ def test_no_probe_is_reported_as_underdetermined():
         assert "distinguishing" in str(exc)
     else:
         raise AssertionError("underdetermined hypotheses were accepted")
+
+
+def test_safe_parser_supports_bounded_composition_without_python_execution():
+    expression = parse_concept(
+        "and(event_is(probe, 'intervention'), last_boolean_value(probe))"
+    )
+    assert expression.render() == (
+        "and(event_is(probe, 'intervention'), last_boolean_value(probe))"
+    )
+    assert expression.evaluate({"event": "intervention", "linked": True})
+    assert not expression.evaluate({"event": "background", "linked": True})
+    assert not expression.evaluate({"event": "intervention", "linked": False})
+    try:
+        parse_concept("__import__('os')")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("unsupported syntax was accepted")
+
+
+def test_composed_concept_is_required_and_transfers_after_field_rename():
+    training = tuple(
+        collect_composed_trace("composed_network", event, value)
+        for event, value in (
+            ("background", False), ("background", True),
+            ("intervention", False), ("intervention", True),
+        )
+    )
+    concept = RepresentationLearner().fit(training)
+    assert concept is not None
+    assert concept.expression.kind == "and"
+    assert concept.accuracy == 1.0
+    test = tuple(
+        collect_composed_trace("composed_power", event, value)
+        for event, value in (
+            ("background", False), ("background", True),
+            ("intervention", False), ("intervention", True),
+        )
+    )
+    assert sum(
+        trace.candidate_outcomes[concept.choose_candidate(trace.probe)]
+        for trace in test
+    ) == len(test)

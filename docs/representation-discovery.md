@@ -36,9 +36,15 @@ network test:     linked=false -> candidate 1; linked=true -> candidate 0
 The field names and action names differ. The generic variable is the same
 causal role, so it can transfer.
 
+The next adversarial family requires composition rather than a single atom.
+Its target is true only when the probe event is `intervention` **and** the
+single boolean consequence is true.  The held-out family renames `linked` to
+`energized`.  An event-only or boolean-only rule reaches 3/4 on the factorial
+test; the conjunction reaches 4/4.
+
 ## Code
 
-`src/representation_discovery.py` contains three parts:
+`src/representation_discovery.py` contains four parts:
 
 1. `HiddenRegimeWorld` creates two surface families with the same hidden
    causal structure.
@@ -46,6 +52,9 @@ causal role, so it can transfer.
    and selects a concept by predictive accuracy.
 3. `select_distinguishing_probe` chooses an action whose predicted
    consequences disagree across competing explanations.
+4. `parse_concept` accepts only a bounded data-only expression language
+   (`and`, `or`, `not`, event equality, and boolean observations).  It never
+   evaluates model-authored Python.
 
 The Qwen evaluator receives only door traces and proposes a structured
 concept plus probe. It is never allowed to submit executable code:
@@ -98,6 +107,22 @@ was not given an operator list and was tested on both a renamed family and an
 ambiguous observation. It is still one bounded proposal in a researcher-built
 concept language, not open-ended intelligence.
 
+The composition extension was then checked locally on the new factorial
+family:
+
+| Method | Composed held-out family |
+| --- | ---: |
+| Event-only atom | 3/4 |
+| Boolean-only atom | 3/4 |
+| Discovered conjunction | **4/4** |
+
+The bounded Qwen composition call did **not** produce a parseable proposal
+(`status=invalid_model_response`, one API call).  This is a negative live
+result, not a hidden success: the verifier kept the proposal out of the
+runtime because the model did not emit the accepted declarative form.  It
+shows that the current Qwen prompt/protocol does not yet support reliable
+open-ended composition, even though the independent local mechanism does.
+
 Run locally:
 
 ```bash
@@ -107,8 +132,8 @@ PYTHONPATH=src python tests/test_representation_discovery.py
 
 For live verification, supply the permitted API key only through the
 environment and inspect aggregate fields in
-`artifacts/live_qwen_representation_discovery.json`. Raw responses and keys
-must remain absent.
+`artifacts/live_qwen_representation_discovery_composition.json`. Raw
+responses and keys must remain absent.
 
 ## Alternatives
 
@@ -151,15 +176,17 @@ causal role of the intervention outcome.
 <details>
 <summary>4. What does the Qwen result establish?</summary>
 
-It establishes one bounded structured proposal that passed an independent
-held-out transfer check. It does not establish open-ended concept invention
-or AGI.
+The earlier Qwen run establishes one bounded structured proposal that passed
+an independent held-out transfer check. The composition follow-up did not
+produce a valid proposal, so it does not establish reliable open-ended
+composition or AGI.
 </details>
 
 <details>
 <summary>5. What would falsify the mechanism?</summary>
 
-If the generic concept failed on a new family, or if a fixed/history-only
+If the composed concept failed on a new family, or if a fixed/history-only
 baseline matched it at equal information and budget, the claimed mechanism
-would lack evidence.
+would lack evidence. The failed Qwen parse is already evidence that the live
+proposal interface needs another independently testable iteration.
 </details>

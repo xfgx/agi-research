@@ -46,6 +46,16 @@ training, 4/4 network transfer, and 4/4 abstentions on noisy-network
 observations. This is a useful falsification result for representation
 quality, but the grammar and families remain researcher-designed.
 
+The next local composition check used a factorial causal family: the correct
+state variable is `event_is(intervention) AND boolean_consequence`, and the
+held-out family renamed the boolean field. Event-only and boolean-only
+ablations each scored 3/4; the discovered conjunction scored 4/4. The
+corresponding one-call Qwen attempt returned an invalid/unparseable proposal,
+so no live capability claim is made. This negative result matters: local
+composition works inside the bounded language, but Qwen has not yet shown
+that it can reliably propose such a composition through the current
+interface.
+
 ## Gates
 
 ### Gate A — Capability invention
