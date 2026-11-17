@@ -1,0 +1,51 @@
+{
+  "api_calls": 8,
+  "api_key_printed": false,
+  "cases_per_world": 4,
+  "horizon": 2,
+  "mode": "live_qwen_recursive_world_model",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false,
+  "worlds": {
+    "protocol": {
+      "cases": 4,
+      "horizon": 2,
+      "qwen": {
+        "calibration_error": 0.21875,
+        "error": null,
+        "invalid_steps": 0,
+        "latency_ms": 68090.75,
+        "log_loss": 0.5313221760317105,
+        "top1_accuracy": 0.75,
+        "unavailable_requests": 0,
+        "valid_steps": 8
+      },
+      "smoothed_history_recursive": {
+        "calibration_error": 0.18129751340053013,
+        "log_loss": 0.3843715291082111,
+        "top1_accuracy": 0.75,
+        "valid_steps": 8
+      }
+    },
+    "relational": {
+      "cases": 4,
+      "horizon": 2,
+      "qwen": {
+        "calibration_error": 0.16249999999999998,
+        "error": null,
+        "invalid_steps": 0,
+        "latency_ms": 117053.37,
+        "log_loss": 0.6874675118394888,
+        "top1_accuracy": 0.625,
+        "unavailable_requests": 0,
+        "valid_steps": 8
+      },
+      "smoothed_history_recursive": {
+        "calibration_error": 0.4605051702990551,
+        "log_loss": 0.8547150202971434,
+        "top1_accuracy": 0.5,
+        "valid_steps": 8
+      }
+    }
+  }
+}

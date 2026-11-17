@@ -55,6 +55,21 @@ returned four HTTP 504 responses. These contradictory availability outcomes
 are provider instability, not evidence of a numeric capability; the retry
 artifacts retain both results separately.
 
+Additional Qwen horizon sweep on relational and protocol worlds (four cases per
+world, all requests available):
+
+| Horizon | World | Baseline NLL | Qwen NLL | Qwen top-1 | Qwen ECE |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | Relational | 1.1048 | **0.9018** | 0.50 | 0.3950 |
+| 1 | Protocol | 0.1828 | 0.4304 | 1.00 | 0.3250 |
+| 2 | Relational | 0.8547 | **0.6875** | 0.625 | 0.1625 |
+| 2 | Protocol | 0.3844 | 0.5313 | 0.75 | 0.2188 |
+
+The relational improvement is reproduced at horizons 1 and 2, while protocol
+remains worse than its baseline at both horizons. This is evidence about
+bounded prompt forecasting on two synthetic worlds, not generalization to
+unseen domains or AGI.
+
 Manual QA:
 
 1. Confirm no intermediate test observations enter the Qwen prompt.

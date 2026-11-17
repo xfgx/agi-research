@@ -290,3 +290,20 @@ numeric retry produced one valid Qwen response (NLL 2.0600 versus baseline
 four HTTP 504 responses. Because availability was not stable across retries,
 these numeric results are diagnostic only and do not support a capability
 claim.
+
+## Qwen recursive horizon sweep (live)
+
+To test whether the relational result was a single-horizon artifact, the same
+Qwen-only evaluator was run at horizons 1 and 2 on relational and protocol
+worlds, with four cases per world and no unavailable requests.
+
+| Horizon | World | Baseline NLL | Qwen NLL | Qwen top-1 | Qwen ECE |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | Relational | 1.1048 | **0.9018** | 0.50 | 0.3950 |
+| 1 | Protocol | 0.1828 | 0.4304 | 1.00 | 0.3250 |
+| 2 | Relational | 0.8547 | **0.6875** | 0.625 | 0.1625 |
+| 2 | Protocol | 0.3844 | 0.5313 | 0.75 | 0.2188 |
+
+Relational beats the smoothed recursive baseline at both tested horizons;
+protocol loses at both. This is a reproducible but narrow model-forecasting
+signal, not evidence of a persistent world model, open-ended transfer, or AGI.
