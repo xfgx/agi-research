@@ -282,3 +282,11 @@ prediction but loses on protocol, while numeric performance is unavailable.
 It does not establish a persistent world model, general intelligence, or AGI.
 The next run needs independent seeds, retries with a provider-availability
 budget, and a larger number of cases before any model claim can be made.
+
+The evaluator was then extended with bounded `LIVE_WORLDS`,
+`LIVE_CASES_PER_WORLD`, and `LIVE_HORIZON` filters. A one-case, horizon-one
+numeric retry produced one valid Qwen response (NLL 2.0600 versus baseline
+2.4575; top-1 0.0 for both). A separate four-case, horizon-one retry produced
+four HTTP 504 responses. Because availability was not stable across retries,
+these numeric results are diagnostic only and do not support a capability
+claim.

@@ -47,6 +47,14 @@ mixed live evidence, not an AGI result and not evidence for a persistent
 world model. The numeric unavailability is reported as missing data rather
 than imputed performance.
 
+The evaluator now accepts `LIVE_WORLDS`, `LIVE_CASES_PER_WORLD`, and
+`LIVE_HORIZON` for bounded diagnosis. A one-case, horizon-one numeric retry
+returned one valid Qwen response: log-loss 2.0600 versus baseline 2.4575,
+with top-1 accuracy 0.0 for both. A separate four-case horizon-one retry
+returned four HTTP 504 responses. These contradictory availability outcomes
+are provider instability, not evidence of a numeric capability; the retry
+artifacts retain both results separately.
+
 Manual QA:
 
 1. Confirm no intermediate test observations enter the Qwen prompt.

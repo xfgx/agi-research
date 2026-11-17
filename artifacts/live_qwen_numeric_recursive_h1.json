@@ -1,0 +1,48 @@
+{
+  "api_calls": 4,
+  "api_key_printed": false,
+  "cases_per_world": 4,
+  "horizon": 1,
+  "mode": "live_qwen_recursive_world_model",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false,
+  "worlds": {
+    "numeric_dynamics": {
+      "cases": 4,
+      "horizon": 1,
+      "qwen": {
+        "calibration_error": null,
+        "error": [
+          {
+            "http_status": 504,
+            "type": "HTTPError"
+          },
+          {
+            "http_status": 504,
+            "type": "HTTPError"
+          },
+          {
+            "http_status": 504,
+            "type": "HTTPError"
+          },
+          {
+            "http_status": 504,
+            "type": "HTTPError"
+          }
+        ],
+        "invalid_steps": 0,
+        "latency_ms": 0.0,
+        "log_loss": null,
+        "top1_accuracy": null,
+        "unavailable_requests": 4,
+        "valid_steps": 0
+      },
+      "smoothed_history_recursive": {
+        "calibration_error": 0.13724878295902043,
+        "log_loss": 2.860458764056488,
+        "top1_accuracy": 0.25,
+        "valid_steps": 4
+      }
+    }
+  }
+}

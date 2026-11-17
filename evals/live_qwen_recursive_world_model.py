@@ -23,7 +23,6 @@ from world import Observation, NumericDynamicsWorld, ProtocolWorld, RelationalWo
 
 ENDPOINT = "https://api.prod.adaptionlabs.ai/api/v1/responses"
 MODEL = "stack:qwen3-5-397b-1"
-HORIZON = 4
 WORLD_FACTORIES = (
     ("relational", RelationalWorld),
     ("numeric_dynamics", NumericDynamicsWorld),
@@ -89,7 +88,11 @@ def _request(key: str, prompt: str) -> tuple[list[dict[str, object]], float]:
     raise ValueError("provider returned no recursive predictions")
 
 
-def _make_cases(factory, count: int) -> tuple[list[dict[str, object]], object]:
+def _make_cases(
+    factory,
+    count: int,
+    horizon: int,
+) -> tuple[list[dict[str, object]], object]:
     prior = tuple(range(32))
     train = collect_finite_prior_data(
         factory, prior_seeds=prior, count=32, steps=12,
@@ -115,7 +118,7 @@ def _make_cases(factory, count: int) -> tuple[list[dict[str, object]], object]:
     cases = []
     for trajectory_index, trajectory in enumerate(test):
         history = trajectory.observations[:4]
-        future_actions = trajectory.actions[4 : 4 + HORIZON]
+        future_actions = trajectory.actions[4 : 4 + horizon]
         steps = []
         for step_index, action in enumerate(future_actions):
             options = [
@@ -254,10 +257,30 @@ def run() -> dict[str, object]:
     if not key:
         raise SystemExit("ADAPTION_API_KEY is not set")
     count = int(os.environ.get("LIVE_CASES_PER_WORLD", "4"))
+    horizon = int(os.environ.get("LIVE_HORIZON", "4"))
+    if not 1 <= count <= 8:
+        raise SystemExit("LIVE_CASES_PER_WORLD must be between 1 and 8")
+    if not 1 <= horizon <= 8:
+        raise SystemExit("LIVE_HORIZON must be between 1 and 8")
+    selected = os.environ.get("LIVE_WORLDS")
+    selected_worlds = (
+        set(selected.split(","))
+        if selected
+        else {name for name, _ in WORLD_FACTORIES}
+    )
+    known_worlds = {name for name, _ in WORLD_FACTORIES}
+    unknown_worlds = selected_worlds - known_worlds
+    if unknown_worlds:
+        raise SystemExit(
+            "LIVE_WORLDS contains unknown names: "
+            + ",".join(sorted(unknown_worlds))
+        )
     worlds = {}
     total_calls = 0
     for name, factory in WORLD_FACTORIES:
-        cases, _ = _make_cases(factory, count)
+        if name not in selected_worlds:
+            continue
+        cases, _ = _make_cases(factory, count, horizon)
         instruction = (
             "Forecast a hidden environment recursively. You receive only the "
             "initial public history, a sequence of future actions, and exhaustive "
@@ -304,7 +327,7 @@ def run() -> dict[str, object]:
         error = errors if errors else None
         worlds[name] = {
             "cases": len(cases),
-            "horizon": HORIZON,
+            "horizon": horizon,
             "qwen": {
                 "valid_steps": len(qwen_loss),
                 "invalid_steps": invalid,
@@ -326,7 +349,7 @@ def run() -> dict[str, object]:
         "mode": "live_qwen_recursive_world_model",
         "model": MODEL,
         "cases_per_world": count,
-        "horizon": HORIZON,
+        "horizon": horizon,
         "worlds": worlds,
         "api_calls": total_calls,
         "raw_responses_saved": False,
