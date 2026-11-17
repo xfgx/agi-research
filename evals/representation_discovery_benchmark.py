@@ -89,11 +89,22 @@ def run() -> dict[str, object]:
     )
     numeric_test = tuple(
         collect_numeric_composed_trace(family, event, magnitude)
-        for family in ("composed_meter", "composed_protocol")
-        for event, magnitude in (
-            ("background", 0.0), ("background", 1.0),
-            ("intervention", 0.0), ("intervention", 1.0),
+        for family, values in (
+            ("composed_meter", (
+                ("background", 0.0), ("background", 1.0),
+                ("intervention", 0.0), ("intervention", 1.0),
+            )),
+            ("composed_protocol", (
+                ("background", 0.0), ("background", 1.0),
+                ("intervention", 0.0), ("intervention", 1.0),
+            )),
+            ("composed_analog", (
+                ("background", -1.0), ("background", 1.0),
+                ("background", 3.0), ("intervention", -1.0),
+                ("intervention", 1.0), ("intervention", 3.0),
+            )),
         )
+        for event, magnitude in values
     )
     numeric_concept = RepresentationLearner().fit(numeric_training)
     numeric_composition_correct = sum(

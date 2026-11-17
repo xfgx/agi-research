@@ -141,15 +141,16 @@ first failed protocol and this repaired protocol both remain in the record.
 The next semantic-node experiment replaced the boolean consequence with a
 numeric observation. The target required `event_is(intervention)` together
 with a positive numeric magnitude, while the held-out families renamed
-`level` to `reading` and `availability`. Across both held-out families,
-event-only and numeric-only baselines each scored 6/8; the composed
-representation scored 8/8.
+`level` to `reading` and `availability`. A third `composed_analog` family
+also used unseen negative and positive magnitudes. Across all three held-out
+families, event-only scored 11/14, numeric-only scored 10/14, and the
+composed representation scored 14/14.
 
 A separate one-call Qwen run used the same typed-interface discipline and
 proposed `and(event_is(probe, 'intervention'), last_number_gt(probe, 0))`.
-It passed training 4/4, transfer 8/8 across both renamed families, and
-abstained on an ambiguous observation containing two numeric fields. The
-threshold `0` is
+It passed training 4/4, transfer 14/14 across all three held-out families
+including the unseen-value analog family, and abstained on an ambiguous
+observation containing two numeric fields. The threshold `0` is
 different from the local learner's midpoint `0.5` but is extensionally valid
 for the observed support. This is evidence that Qwen can compose a new
 numeric semantic node under a typed contract; it is not evidence that Qwen

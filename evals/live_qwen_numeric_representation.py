@@ -34,6 +34,14 @@ def _traces(family: str) -> tuple[ProbeTrace, ...]:
     )
 
 
+def _analog_traces() -> tuple[ProbeTrace, ...]:
+    return tuple(
+        collect_numeric_composed_trace("composed_analog", event, magnitude)
+        for event in ("background", "intervention")
+        for magnitude in (-1.0, 1.0, 3.0)
+    )
+
+
 def _request(key: str) -> tuple[dict[str, object], float]:
     training = [
         {
@@ -123,7 +131,11 @@ def run() -> dict[str, object]:
         concept_data = proposal["concept"]
         concept = parse_concept(concept_data["expression"])
         training = _traces("composed_sensor")
-        transfer = _traces("composed_meter") + _traces("composed_protocol")
+        transfer = (
+            _traces("composed_meter")
+            + _traces("composed_protocol")
+            + _analog_traces()
+        )
         def accuracy(traces: tuple[ProbeTrace, ...]) -> int:
             return sum(
                 trace.candidate_outcomes[
@@ -153,7 +165,9 @@ def run() -> dict[str, object]:
             "training_correct": accuracy(training),
             "training_total": len(training),
             "transfer_correct": accuracy(transfer),
-            "transfer_families": ["composed_meter", "composed_protocol"],
+            "transfer_families": [
+                "composed_meter", "composed_protocol", "composed_analog",
+            ],
             "transfer_total": len(transfer),
             "ambiguous_numeric_abstained": ambiguous_abstained,
             "latency_ms": round(latency, 2),

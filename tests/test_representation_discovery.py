@@ -141,6 +141,15 @@ def test_numeric_semantic_node_composes_and_transfers_after_field_rename():
         trace.candidate_outcomes[concept.choose_candidate(trace.probe)]
         for trace in protocol_test
     ) == len(protocol_test)
+    analog_test = tuple(
+        collect_numeric_composed_trace("composed_analog", event, magnitude)
+        for event in ("background", "intervention")
+        for magnitude in (-1.0, 1.0, 3.0)
+    )
+    assert sum(
+        trace.candidate_outcomes[concept.choose_candidate(trace.probe)]
+        for trace in analog_test
+    ) == len(analog_test)
 
 
 def test_numeric_parser_rejects_unbounded_or_non_numeric_syntax():
