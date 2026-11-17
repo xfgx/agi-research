@@ -36,6 +36,16 @@ two-branch task remain researcher-designed. The next test must use new causal
 families, hide the candidate mapping, and compare against larger-context and
 random-experiment baselines at matched budgets.
 
+The next adversarial iteration removes the operator list from the Qwen prompt
+and adds a noisy network family with two boolean probe fields. A safe generic
+concept must abstain on that ambiguous observation; a field-specific shortcut
+is rejected as non-transferable.
+
+The adversarial Qwen run did this in one bounded call: valid probe, 4/4 door
+training, 4/4 network transfer, and 4/4 abstentions on noisy-network
+observations. This is a useful falsification result for representation
+quality, but the grammar and families remain researcher-designed.
+
 ## Gates
 
 ### Gate A — Capability invention

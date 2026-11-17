@@ -139,7 +139,7 @@ class HiddenRegimeWorld:
     regime: bool
 
     def __post_init__(self) -> None:
-        if self.family not in {"door", "power", "network"}:
+        if self.family not in {"door", "power", "network", "noisy_network"}:
             raise ValueError("unknown family")
 
     @property
@@ -168,7 +168,10 @@ class HiddenRegimeWorld:
             field = "energized"
         else:
             field = "linked"
-        return {"event": "intervention", field: self.regime}
+        result = {"event": "intervention", field: self.regime}
+        if self.family == "noisy_network":
+            result["interference"] = not self.regime
+        return result
 
     def wait(self) -> dict[str, object]:
         """An uninformative action used by the random-experiment baseline."""

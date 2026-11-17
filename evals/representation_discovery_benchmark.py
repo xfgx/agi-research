@@ -32,6 +32,16 @@ def run() -> dict[str, object]:
         trace.candidate_outcomes[random_source.randrange(2)]
         for trace in test
     )
+    adversarial = tuple(
+        collect_trace("noisy_network", regime)
+        for regime in (False, True, False, True)
+    )
+    adversarial_abstained = 0
+    for trace in adversarial:
+        try:
+            concept.choose_candidate(trace.probe)
+        except ValueError:
+            adversarial_abstained += 1
     return {
         "mode": "local_representation_discovery_benchmark",
         "train_family": "door",
@@ -40,6 +50,8 @@ def run() -> dict[str, object]:
         "memory_only_correct": 2,
         "discovered_representation_correct": discovered,
         "random_experiment_correct": random_correct,
+        "adversarial_abstained": adversarial_abstained,
+        "adversarial_total": len(adversarial),
         "test_total": len(test),
         "concept": concept.expression.render() if concept else None,
         "concept_name": concept.name if concept else None,

@@ -49,9 +49,9 @@ def _request(key: str) -> tuple[dict[str, object], float]:
         "when action names and boolean field names are renamed. Do not use hidden state, prose, or "
         "code. Return exactly one proposal.\n\n"
         "Allowed probe actions: pull_test, wait.\n"
-        "Allowed expression operators: last_boolean_value, "
-        "last_boolean_field.\n"
-        "A generic expression must not depend on the field name.\n"
+        "Propose a safe generic expression without depending on a concrete "
+        "world or field name. Unsupported expressions will be rejected by an "
+        "independent verifier.\n"
         "Training probe traces:\n"
         + json.dumps(_training_payload(), sort_keys=True)
     )
@@ -79,10 +79,7 @@ def _request(key: str) -> tuple[dict[str, object], float]:
                                 "properties": {
                                     "op": {
                                         "type": "string",
-                                        "enum": [
-                                            "last_boolean_value",
-                                            "last_boolean_field",
-                                        ],
+                                        "maxLength": 64,
                                     },
                                     "field": {"type": "string", "maxLength": 64},
                                 },
@@ -165,6 +162,16 @@ def run() -> dict[str, object]:
             ]
             for trace in transfer
         )
+        adversarial = tuple(
+            collect_trace("noisy_network", regime)
+            for regime in (False, True, False, True)
+        )
+        adversarial_abstained = 0
+        for trace in adversarial:
+            try:
+                concept.evaluate(trace.probe)
+            except ValueError:
+                adversarial_abstained += 1
         return {
             "mode": "live_qwen_representation_discovery",
             "model": MODEL,
@@ -177,6 +184,8 @@ def run() -> dict[str, object]:
             "training_total": len(training),
             "transfer_correct": transfer_correct,
             "transfer_total": len(transfer),
+            "adversarial_abstained": adversarial_abstained,
+            "adversarial_total": len(adversarial),
             "fixed_representation_transfer_accuracy": 0.5,
             "latency_ms": round(latency, 2),
         }

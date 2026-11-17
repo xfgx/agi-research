@@ -1,0 +1,17 @@
+{
+  "adversarial_abstained": 4,
+  "adversarial_total": 4,
+  "api_key_printed": false,
+  "concept": "last_boolean_value(probe)",
+  "concept_accuracy": 1.0,
+  "concept_name": "probe_outcome_regime",
+  "discovered_representation_correct": 8,
+  "fixed_representation_correct": 2,
+  "memory_only_correct": 2,
+  "mode": "local_representation_discovery_benchmark",
+  "random_experiment_correct": 4,
+  "raw_responses_saved": false,
+  "test_family": "network",
+  "test_total": 8,
+  "train_family": "door"
+}

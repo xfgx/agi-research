@@ -78,6 +78,26 @@ proposed `last_boolean_value(probe)`. It achieved 4/4 on the door training
 traces and 4/4 on the renamed network family. This is one small structured
 proposal, not evidence of AGI or open-ended concept formation.
 
+The next adversarial check removes the operator list from the Qwen prompt and
+adds a noisy network family whose probe contains two boolean fields. The
+generic concept must abstain because the observation is ambiguous; a
+field-specific shortcut is not counted as a safe transfer. Unsupported
+operators are rejected by the independent parser rather than executed.
+
+Result of the adversarial Qwen run:
+
+| Check | Result |
+| --- | ---: |
+| Valid distinguishing probe | yes |
+| Door training | 4/4 |
+| Network transfer | 4/4 |
+| Noisy-network abstentions | 4/4 |
+
+This is stronger evidence than the first transfer run because the proposal
+was not given an operator list and was tested on both a renamed family and an
+ambiguous observation. It is still one bounded proposal in a researcher-built
+concept language, not open-ended intelligence.
+
 Run locally:
 
 ```bash
