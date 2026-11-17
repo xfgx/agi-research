@@ -123,6 +123,21 @@ runtime because the model did not emit the accepted declarative form.  It
 shows that the current Qwen prompt/protocol does not yet support reliable
 open-ended composition, even though the independent local mechanism does.
 
+As a controlled protocol ablation, a second one-call Qwen run exposed the
+syntax of the bounded expression type contract while withholding the answer
+and the concrete boolean field name. Qwen then proposed:
+
+```text
+and(event_is(probe, 'intervention'), last_boolean_value(probe))
+```
+
+It passed the independent checks: valid probe, training 4/4, renamed
+`composed_power` transfer 4/4, and noisy-network abstention 4/4. This recovers
+a live result, but the interpretation is deliberately narrower: because the
+verifier grammar was disclosed, this is evidence of model-guided composition
+under a typed interface, not evidence of open-ended operator invention. The
+first failed protocol and this repaired protocol both remain in the record.
+
 Run locally:
 
 ```bash
@@ -132,7 +147,8 @@ PYTHONPATH=src python tests/test_representation_discovery.py
 
 For live verification, supply the permitted API key only through the
 environment and inspect aggregate fields in
-`artifacts/live_qwen_representation_discovery_composition.json`. Raw
+`artifacts/live_qwen_representation_discovery_composition.json` and
+`artifacts/live_qwen_representation_discovery_composition_v2.json`. Raw
 responses and keys must remain absent.
 
 ## Alternatives
@@ -187,6 +203,7 @@ composition or AGI.
 
 If the composed concept failed on a new family, or if a fixed/history-only
 baseline matched it at equal information and budget, the claimed mechanism
-would lack evidence. The failed Qwen parse is already evidence that the live
-proposal interface needs another independently testable iteration.
+would lack evidence. The failed Qwen parse showed that the live interface
+needed a typed-contract iteration; the repaired run is stronger evidence for
+composition, but it does not test operator invention.
 </details>

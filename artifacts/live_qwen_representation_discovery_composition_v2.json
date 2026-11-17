@@ -1,0 +1,23 @@
+{
+  "adversarial_abstained": 4,
+  "adversarial_total": 4,
+  "api_calls": 1,
+  "api_key_printed": false,
+  "composition_required": true,
+  "expression": "and(event_is(probe, 'intervention'), last_boolean_value(probe))",
+  "expression_complexity": 2,
+  "fixed_representation_transfer_accuracy": 0.5,
+  "latency_ms": 22327.43,
+  "mode": "live_qwen_representation_discovery",
+  "model": "stack:qwen3-5-397b-1",
+  "probe_action_valid": true,
+  "proposal_name_length": 29,
+  "protocol": "typed_expression_contract_v2",
+  "raw_responses_saved": false,
+  "status": "completed",
+  "training_correct": 4,
+  "training_total": 4,
+  "transfer_correct": 4,
+  "transfer_family": "composed_power",
+  "transfer_total": 4
+}

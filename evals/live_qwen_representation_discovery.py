@@ -59,8 +59,13 @@ def _request(key: str) -> tuple[dict[str, object], float]:
         "the boolean field name is renamed. Do not use hidden state, prose, or "
         "code. Return exactly one proposal.\n\n"
         "Allowed probe actions: pull_test, wait. The independent verifier "
-        "accepts only a short declarative expression over the probe observation; "
-        "unsupported syntax is rejected. Do not depend on a concrete field name.\n"
+        "accepts only this short declarative expression type contract: "
+        "last_boolean_value(probe), event_is(probe, 'VALUE'), "
+        "last_boolean_field(probe, 'FIELD'), and(EXPR, EXPR), "
+        "or(EXPR, EXPR), or not(EXPR). Use a composition of observable "
+        "predicates, but infer the correct event value from the traces; the "
+        "verifier does not provide the answer. Unsupported syntax is rejected. "
+        "Do not depend on a concrete boolean field name.\n"
         "Training probe traces:\n"
         + json.dumps(_training_payload(), sort_keys=True)
     )
@@ -180,6 +185,7 @@ def run() -> dict[str, object]:
         return {
             "mode": "live_qwen_representation_discovery",
             "model": MODEL,
+            "protocol": "typed_expression_contract_v2",
             "status": "completed",
             "api_calls": 1,
             "probe_action_valid": proposal.get("probe_action") == "pull_test",

@@ -56,6 +56,14 @@ composition works inside the bounded language, but Qwen has not yet shown
 that it can reliably propose such a composition through the current
 interface.
 
+A protocol ablation then disclosed the bounded expression type contract
+without disclosing the answer or the renamed boolean field. In one Qwen call,
+the model proposed a conjunction, passed training 4/4, transferred to the
+renamed family 4/4, and abstained on the ambiguous family 4/4. This supports
+model-guided composition under a typed interface. It does not support a claim
+of open-ended operator invention, because the verifier grammar was supplied
+by the researcher.
+
 ## Gates
 
 ### Gate A — Capability invention
