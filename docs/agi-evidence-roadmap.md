@@ -258,3 +258,8 @@ the baseline on both fully observed relational and protocol sets. Therefore
 the current live evidence does not support a persistent world-model claim.
 The next prediction run needs larger independent case sets, retries recorded
 as unavailable rather than hidden, and recursive-horizon/calibration tests.
+
+A bounded numeric-only retry on a separate offset slice produced 2/2 valid
+responses: Qwen log-loss **0.4278** versus baseline **1.7643**, top-1 **1.00**.
+This is a useful availability/diagnostic result but only two cases; it does
+not overturn the mixed three-world conclusion.

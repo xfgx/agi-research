@@ -32,10 +32,22 @@ def run() -> dict[str, object]:
     if not key:
         raise SystemExit("ADAPTION_API_KEY is not set")
     case_limit = int(os.environ.get("LIVE_CASES_PER_WORLD", "4"))
+    case_offset = int(os.environ.get("LIVE_CASE_OFFSET", "0"))
+    requested_worlds = os.environ.get("LIVE_WORLDS")
+    selected_worlds = (
+        tuple(
+            item for item in WORLD_FACTORIES
+            if item[0] in {name.strip() for name in requested_worlds.split(",")}
+        )
+        if requested_worlds
+        else WORLD_FACTORIES
+    )
+    if not selected_worlds:
+        raise SystemExit("LIVE_WORLDS selected no known world")
     results = {}
     total_calls = 0
-    for name, factory in WORLD_FACTORIES:
-        cases = _make_cases(factory)[:case_limit]
+    for name, factory in selected_worlds:
+        cases = _make_cases(factory)[case_offset : case_offset + case_limit]
         baseline = sum(
             -__import__("math").log(max(case["baseline_probability"], 1e-12))
             for case in cases
@@ -50,7 +62,9 @@ def run() -> dict[str, object]:
     return {
         "mode": "live_qwen_world_model_heldout",
         "model": MODEL,
+        "requested_worlds": [name for name, _ in selected_worlds],
         "cases_per_world": case_limit,
+        "case_offset": case_offset,
         "worlds": results,
         "api_calls": total_calls,
         "raw_responses_saved": False,

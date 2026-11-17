@@ -26,6 +26,9 @@ relative and scored by log-loss and top-1 accuracy.
 `evals/live_qwen_world_model_heldout.py` reuses the public-case generator and
 scoring contract but runs only `stack:qwen3-5-397b-1`. It evaluates the same
 four held-out cases per world by default and stores aggregate scores only.
+Set `LIVE_WORLDS=numeric_dynamics` to retry one world without spending calls
+on the other mechanisms. `LIVE_CASE_OFFSET` selects a later contiguous slice
+of the held-out cases for bounded retries.
 
 ## Verification
 
@@ -59,6 +62,11 @@ but three requests were unavailable, so that number is not a stable estimate.
 The aggregate artifact is
 `artifacts/live_qwen_world_model_heldout.json`; raw responses and the API key
 are not stored.
+
+A separate numeric-only offset retry returned 2/2 valid responses with Qwen
+log-loss 0.4278 versus baseline 1.7643 and top-1 accuracy 1.0. It uses only
+two cases and is therefore diagnostic, not a promotion result. Its artifact
+is `artifacts/live_qwen_numeric_retry_offset2.json`.
 
 ## Alternatives
 
