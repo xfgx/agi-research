@@ -72,6 +72,9 @@ safe continuation across turns.
 - `docs/qwen-millennium-attempt.md` records a bounded Qwen attempt at the
   Riemann Hypothesis. Qwen honestly returned `cannot_solve`; no proof claim
   was accepted without formal verification.
+- `docs/qwen-persistent-theorem-search.md` records a three-role persistent
+  theorem-search loop. Its first live call hit gateway 504 before a checkpoint,
+  so no search progress is claimed.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather
   than as new named registry entries. See `docs/open-world-synthesis.md`.

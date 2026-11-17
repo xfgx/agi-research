@@ -1,0 +1,13 @@
+{
+  "api_calls": 1,
+  "api_key_printed": false,
+  "claim_accepted": false,
+  "formal_verification": "not_available",
+  "http_status": 504,
+  "iterations_completed": 0,
+  "mode": "live_qwen_persistent_theorem_search",
+  "model": "stack:qwen3-5-397b-1",
+  "problem": "Riemann Hypothesis",
+  "raw_responses_saved": false,
+  "status": "unavailable"
+}
