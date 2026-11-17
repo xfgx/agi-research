@@ -8,6 +8,7 @@ checker is required before any claim can be accepted.
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 import time
 import urllib.error
@@ -16,6 +17,7 @@ import urllib.request
 ENDPOINT = "https://api.prod.adaptionlabs.ai/api/v1/responses"
 MODEL = "stack:qwen3-5-397b-1"
 MAX_ITERATIONS = 3
+MAX_ATTEMPTS_PER_ITERATION = 3
 
 PROBLEM = (
     "Attempt the Riemann Hypothesis: every non-trivial zero of the analytically "
@@ -102,45 +104,70 @@ def run() -> dict[str, object]:
     prior = ""
     checkpoints: list[dict[str, object]] = []
     total_latency = 0.0
+    retry_counts: list[int] = []
     for index, role in enumerate(roles):
-        try:
-            result, latency = _call(key, role, prior)
-        except urllib.error.HTTPError as exc:
+        result = None
+        latency = 0.0
+        last_error: Exception | None = None
+        attempts = 0
+        for attempt in range(MAX_ATTEMPTS_PER_ITERATION):
+            attempts = attempt + 1
+            try:
+                result, latency = _call(key, role, prior)
+                last_error = None
+                break
+            except urllib.error.HTTPError as exc:
+                last_error = exc
+                if exc.code not in {408, 429, 500, 502, 503, 504}:
+                    break
+            except (TimeoutError, OSError) as exc:
+                last_error = exc
+            except (ValueError, json.JSONDecodeError) as exc:
+                last_error = exc
+            if attempt + 1 < MAX_ATTEMPTS_PER_ITERATION:
+                time.sleep(2 ** attempt)
+        retry_counts.append(attempts)
+        if last_error is not None or result is None:
+            exc = last_error or RuntimeError("no theorem checkpoint")
+            if isinstance(exc, (ValueError, json.JSONDecodeError)):
+                return {
+                    "mode": "live_qwen_persistent_theorem_search",
+                    "problem": "Riemann Hypothesis",
+                    "model": MODEL,
+                    "status": "invalid_model_response",
+                    "iterations_completed": index,
+                    "api_calls": sum(retry_counts),
+                    "retry_counts": retry_counts,
+                    "error_type": type(exc).__name__,
+                    "formal_verification": "not_available",
+                    "claim_accepted": False,
+                }
+            if isinstance(exc, urllib.error.HTTPError):
+                return {
+                    "mode": "live_qwen_persistent_theorem_search",
+                    "problem": "Riemann Hypothesis",
+                    "model": MODEL,
+                    "status": "unavailable",
+                    "iterations_completed": index,
+                    "api_calls": sum(retry_counts),
+                    "retry_counts": retry_counts,
+                    "http_status": exc.code,
+                    "formal_verification": "not_available",
+                    "claim_accepted": False,
+                }
             return {
                 "mode": "live_qwen_persistent_theorem_search",
                 "problem": "Riemann Hypothesis",
                 "model": MODEL,
                 "status": "unavailable",
                 "iterations_completed": index,
-                "api_calls": index + 1,
-                "http_status": exc.code,
-                "formal_verification": "not_available",
-                "claim_accepted": False,
-            }
-        except (TimeoutError, OSError) as exc:
-            return {
-                "mode": "live_qwen_persistent_theorem_search",
-                "problem": "Riemann Hypothesis",
-                "model": MODEL,
-                "status": "unavailable",
-                "iterations_completed": index,
-                "api_calls": index + 1,
+                "api_calls": sum(retry_counts),
+                "retry_counts": retry_counts,
                 "error_type": type(exc).__name__,
                 "formal_verification": "not_available",
                 "claim_accepted": False,
             }
-        except (ValueError, json.JSONDecodeError) as exc:
-            return {
-                "mode": "live_qwen_persistent_theorem_search",
-                "problem": "Riemann Hypothesis",
-                "model": MODEL,
-                "status": "invalid_model_response",
-                "iterations_completed": index,
-                "api_calls": index + 1,
-                "error_type": type(exc).__name__,
-                "formal_verification": "not_available",
-                "claim_accepted": False,
-            }
+        assert result is not None
         outcome = result.get("outcome")
         checkpoint = str(result.get("checkpoint", ""))
         next_hypothesis = str(result.get("next_hypothesis", ""))
@@ -150,6 +177,9 @@ def run() -> dict[str, object]:
             "outcome": outcome,
             "checkpoint_length": len(checkpoint),
             "next_hypothesis_length": len(next_hypothesis),
+            "checkpoint_sha256": hashlib.sha256(
+                (checkpoint + "\n" + next_hypothesis).encode()
+            ).hexdigest(),
         })
         # Raw model text stays transient and is passed only to the next stage.
         prior = checkpoint + "\nNext hypothesis:\n" + next_hypothesis
@@ -161,6 +191,7 @@ def run() -> dict[str, object]:
         "status": "completed",
         "iterations_completed": len(checkpoints),
         "api_calls": len(checkpoints),
+        "retry_counts": retry_counts,
         "checkpoints": checkpoints,
         "final_outcome": checkpoints[-1]["outcome"],
         "formal_verification": "not_available",

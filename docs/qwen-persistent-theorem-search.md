@@ -44,5 +44,24 @@ This is not evidence that Qwen searched indefinitely or solved anything. It
 shows that persistent theorem search needs a resumable transport/checkpoint
 layer before multi-stage reasoning can be evaluated fairly.
 
-Aggregate artifact:
-`artifacts/live_qwen_persistent_theorem_search.json`.
+## Retry/resume check
+
+The transport was then rerun with three bounded attempts for the first role
+and exponential backoff. All three attempts returned gateway `504`; zero
+checkpoints were produced and no raw checkpoint text was written. The retry
+aggregate is:
+
+| Metric | Result |
+| --- | ---: |
+| Attempts for first role | 3 |
+| Completed iterations | 0 |
+| Status | unavailable (`504`) |
+| Claim accepted | false |
+
+This distinguishes transport persistence from intelligence persistence:
+retries protect a run from transient failures, but they do not create
+research progress when the provider never returns a checkpoint.
+
+Aggregates:
+`artifacts/live_qwen_persistent_theorem_search.json` and
+`artifacts/live_qwen_persistent_theorem_search_retry.json`.
