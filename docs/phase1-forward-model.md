@@ -391,6 +391,25 @@ AGI, open-world autonomy, or an implementation of self-generated goals. The
 aggregate-only run is stored in `artifacts/live_open_world_matrix_6calls.json`;
 raw provider output was not retained.
 
+### Qwen-only operation-discovery rerun
+
+To get a current Qwen-only measurement on the same admission path, the
+five-operation suite was rerun with one bounded call per task. Qwen proposed
+programs for adjacent differences, adjacent sums, sorted unique values,
+positive sorting, and reverse unique values. All five passed the independent
+held-out example and the execution check:
+
+| Model | Accepted | Held-out matches | Execution matches | API calls |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen3 5 397B | 5/5 | 5/5 | 5/5 | 5 |
+
+This is a clean current result for model-guided composition inside the
+researcher's finite integer DSL. It is not an out-of-grammar result: every
+operation is expressible by the supplied grammar, and the verifier still
+uses an exact oracle. The aggregate is stored in
+`artifacts/live_qwen_operation_discovery_current.json`; raw provider output
+and the API key were not retained.
+
 ## Qwen-only action-by-action world runtime
 
 The next implementation moves the live model out of the batch planner path.

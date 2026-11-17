@@ -1,0 +1,80 @@
+{
+  "api_key_printed": false,
+  "mode": "live_qwen_operation_discovery",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false,
+  "results": [
+    {
+      "accepted": true,
+      "api_calls": 1,
+      "exact_held_out": 1,
+      "execution_output_matches": true,
+      "expression": "map_sub(pairwise(input))",
+      "latency_ms": 6180.46,
+      "model": "stack:qwen3-5-397b-1",
+      "reason": "admitted_after_held_out",
+      "registry_free": true,
+      "status": "completed",
+      "task": "adjacent_difference"
+    },
+    {
+      "accepted": true,
+      "api_calls": 1,
+      "exact_held_out": 1,
+      "execution_output_matches": true,
+      "expression": "map_add(pairwise(input))",
+      "latency_ms": 18127.58,
+      "model": "stack:qwen3-5-397b-1",
+      "reason": "admitted_after_held_out",
+      "registry_free": true,
+      "status": "completed",
+      "task": "adjacent_sum"
+    },
+    {
+      "accepted": true,
+      "api_calls": 1,
+      "exact_held_out": 1,
+      "execution_output_matches": true,
+      "expression": "unique(sort(input))",
+      "latency_ms": 6361.76,
+      "model": "stack:qwen3-5-397b-1",
+      "reason": "admitted_after_held_out",
+      "registry_free": true,
+      "status": "completed",
+      "task": "sorted_unique"
+    },
+    {
+      "accepted": true,
+      "api_calls": 1,
+      "exact_held_out": 1,
+      "execution_output_matches": true,
+      "expression": "sort(filter_sign(input))",
+      "latency_ms": 8702.34,
+      "model": "stack:qwen3-5-397b-1",
+      "reason": "admitted_after_held_out",
+      "registry_free": true,
+      "status": "completed",
+      "task": "positive_sorted"
+    },
+    {
+      "accepted": true,
+      "api_calls": 1,
+      "exact_held_out": 1,
+      "execution_output_matches": true,
+      "expression": "reverse(unique(input))",
+      "latency_ms": 9150.77,
+      "model": "stack:qwen3-5-397b-1",
+      "reason": "admitted_after_held_out",
+      "registry_free": true,
+      "status": "completed",
+      "task": "reverse_unique"
+    }
+  ],
+  "tasks": [
+    "adjacent_difference",
+    "adjacent_sum",
+    "sorted_unique",
+    "positive_sorted",
+    "reverse_unique"
+  ]
+}
