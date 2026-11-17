@@ -72,3 +72,28 @@ The aggregate is
 limitation more likely to be provider response availability or tool-call
 transport than the array schema, but it still does not establish a model
 capability failure.
+
+## Easier difficulty rung
+
+The source was then changed to a pre-registered easier rung: 12 vertices and
+lower edge density. The earlier 18-vertex results remain immutable historical
+controls; they are not mixed with this result. The local planted certificate
+again passed the parser and edge checker. The fresh Qwen run is stored in
+`artifacts/live_qwen_graph_certificate_v3.json`.
+
+The 12-vertex run also returned no structured certificate after two bounded
+API calls:
+
+| Metric | Easier-rung result |
+| --- | ---: |
+| Vertices / edges | `12 / 26` |
+| API calls | `2` |
+| Completed model attempts | `0` |
+| Status | `invalid_model_response` |
+| Certificate accepted | `false` |
+
+This is still not a capability failure: the Qwen smoke control on the same
+endpoint completed 5/5 simple declarative-operation tasks with exact held-out
+and execution checks. It shows that the certificate task needs a different
+interaction design or more diagnosis before it can measure graph reasoning
+rather than tool-call refusal.

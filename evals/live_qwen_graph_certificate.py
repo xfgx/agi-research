@@ -18,7 +18,7 @@ ENDPOINT = "https://api.prod.adaptionlabs.ai/api/v1/responses"
 MODEL = "stack:qwen3-5-397b-1"
 MAX_ATTEMPTS = 3
 MAX_TRANSPORT_RETRIES = 2
-VERTICES = 18
+VERTICES = 12
 
 
 def make_graph() -> tuple[list[tuple[int, int]], list[int]]:
@@ -27,7 +27,7 @@ def make_graph() -> tuple[list[tuple[int, int]], list[int]]:
     edges: set[tuple[int, int]] = set()
     for i in range(VERTICES):
         for j in range(i + 1, VERTICES):
-            if planted[i] != planted[j] and rng.random() < 0.58:
+            if planted[i] != planted[j] and rng.random() < 0.45:
                 edges.add((i, j))
     # Ensure every vertex participates and the instance is not a trivial
     # collection of isolated components.
@@ -74,9 +74,9 @@ def _request(
     )
     prompt = (
         "Find a proper 3-coloring of the undirected graph below. Vertices are "
-        "numbered 0 through 17 and colors must be exactly 0, 1, or 2. For "
-        "every edge (u,v), colors[u] must differ from colors[v]. Return all "
-        "18 colors in order as a comma-separated string. This is attempt "
+        f"numbered 0 through {VERTICES - 1} and colors must be exactly 0, 1, or 2. "
+        "For every edge (u,v), colors[u] must differ from colors[v]. Return all "
+        f"{VERTICES} colors in order as a comma-separated string. This is attempt "
         f"{attempt}/{MAX_ATTEMPTS}. {feedback}\n\n"
         "Edges:\n" + json.dumps(edges)
     )
