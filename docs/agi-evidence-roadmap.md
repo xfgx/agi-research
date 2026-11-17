@@ -307,3 +307,20 @@ worlds, with four cases per world and no unavailable requests.
 Relational beats the smoothed recursive baseline at both tested horizons;
 protocol loses at both. This is a reproducible but narrow model-forecasting
 signal, not evidence of a persistent world model, open-ended transfer, or AGI.
+
+## Longer-horizon recursive diagnostic (live)
+
+The evaluator was also run at horizons 4 and 8 with two held-out cases per
+world; all eight requests were available.
+
+| Horizon | World | Baseline NLL | Qwen NLL | Qwen top-1 | Qwen ECE |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 4 | Relational | 0.5683 | 0.7485 | 0.625 | 0.3500 |
+| 4 | Protocol | 0.6299 | 1.1401 | 0.500 | 0.3750 |
+| 8 | Relational | 0.7846 | **0.6361** | 0.750 | 0.2156 |
+| 8 | Protocol | 0.5702 | 7.2237 | 0.625 | 0.3719 |
+
+This is not monotonic evidence: relational is worse at horizon 4 but better at
+horizon 8 in the small sample, while protocol degrades sharply at horizon 8.
+The result supports measuring recursive calibration and error accumulation, but
+does not support a persistent world-model or AGI claim.

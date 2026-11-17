@@ -70,6 +70,20 @@ remains worse than its baseline at both horizons. This is evidence about
 bounded prompt forecasting on two synthetic worlds, not generalization to
 unseen domains or AGI.
 
+Longer-horizon diagnostic (two cases per world, all requests available):
+
+| Horizon | World | Baseline NLL | Qwen NLL | Qwen top-1 | Qwen ECE |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 4 | Relational | 0.5683 | 0.7485 | 0.625 | 0.3500 |
+| 4 | Protocol | 0.6299 | 1.1401 | 0.500 | 0.3750 |
+| 8 | Relational | 0.7846 | **0.6361** | 0.750 | 0.2156 |
+| 8 | Protocol | 0.5702 | 7.2237 | 0.625 | 0.3719 |
+
+The longer sweep is not monotonic: the small relational sample is better at
+horizon 8 but worse at horizon 4, while protocol degrades sharply at horizon
+8. These two-case results are diagnostics of compounding prompt-forecasting
+error and should not be treated as a capability estimate.
+
 Manual QA:
 
 1. Confirm no intermediate test observations enter the Qwen prompt.

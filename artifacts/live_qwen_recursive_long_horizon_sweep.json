@@ -1,0 +1,89 @@
+{
+  "api_key_printed": false,
+  "cases_per_world": 2,
+  "horizons": [
+    4,
+    8
+  ],
+  "mode": "live_qwen_recursive_long_horizon_sweep",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false,
+  "rows": [
+    {
+      "baseline": {
+        "calibration_error": 0.2506469723210694,
+        "log_loss": 0.6298503851046175,
+        "top1_accuracy": 0.625,
+        "valid_steps": 8
+      },
+      "cases": 2,
+      "horizon": 4,
+      "qwen": {
+        "calibration_error": 0.375,
+        "log_loss": 1.140091026660812,
+        "top1_accuracy": 0.5,
+        "unavailable_requests": 0,
+        "valid_steps": 8
+      },
+      "world": "protocol"
+    },
+    {
+      "baseline": {
+        "calibration_error": 0.23684943678999892,
+        "log_loss": 0.5682896376721082,
+        "top1_accuracy": 0.625,
+        "valid_steps": 8
+      },
+      "cases": 2,
+      "horizon": 4,
+      "qwen": {
+        "calibration_error": 0.35,
+        "log_loss": 0.7484514972240615,
+        "top1_accuracy": 0.625,
+        "unavailable_requests": 0,
+        "valid_steps": 8
+      },
+      "world": "relational"
+    },
+    {
+      "baseline": {
+        "calibration_error": 0.22865099565034847,
+        "log_loss": 0.5702225496257439,
+        "top1_accuracy": 0.6875,
+        "valid_steps": 16
+      },
+      "cases": 2,
+      "horizon": 8,
+      "qwen": {
+        "calibration_error": 0.371875,
+        "log_loss": 7.22371597822824,
+        "top1_accuracy": 0.625,
+        "unavailable_requests": 0,
+        "valid_steps": 16
+      },
+      "world": "protocol"
+    },
+    {
+      "baseline": {
+        "calibration_error": 0.23835177816821068,
+        "log_loss": 0.7845592668706188,
+        "top1_accuracy": 0.5625,
+        "valid_steps": 16
+      },
+      "cases": 2,
+      "horizon": 8,
+      "qwen": {
+        "calibration_error": 0.215625,
+        "log_loss": 0.6360835082737393,
+        "top1_accuracy": 0.75,
+        "unavailable_requests": 0,
+        "valid_steps": 16
+      },
+      "world": "relational"
+    }
+  ],
+  "worlds": [
+    "relational",
+    "protocol"
+  ]
+}
