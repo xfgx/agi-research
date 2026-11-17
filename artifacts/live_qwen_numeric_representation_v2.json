@@ -1,0 +1,23 @@
+{
+  "ambiguous_numeric_abstained": true,
+  "api_calls": 1,
+  "api_key_printed": false,
+  "expression": "and(event_is(probe, 'intervention'), last_number_gt(probe, 0))",
+  "expression_complexity": 3,
+  "latency_ms": 16634.41,
+  "mode": "live_qwen_numeric_representation",
+  "model": "stack:qwen3-5-397b-1",
+  "numeric_composition_required": true,
+  "probe_action_valid": true,
+  "protocol": "typed_numeric_expression_contract_v1",
+  "raw_responses_saved": false,
+  "status": "completed",
+  "training_correct": 4,
+  "training_total": 4,
+  "transfer_correct": 8,
+  "transfer_families": [
+    "composed_meter",
+    "composed_protocol"
+  ],
+  "transfer_total": 8
+}

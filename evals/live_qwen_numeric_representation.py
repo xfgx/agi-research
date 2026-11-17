@@ -123,7 +123,7 @@ def run() -> dict[str, object]:
         concept_data = proposal["concept"]
         concept = parse_concept(concept_data["expression"])
         training = _traces("composed_sensor")
-        transfer = _traces("composed_meter")
+        transfer = _traces("composed_meter") + _traces("composed_protocol")
         def accuracy(traces: tuple[ProbeTrace, ...]) -> int:
             return sum(
                 trace.candidate_outcomes[
@@ -153,6 +153,7 @@ def run() -> dict[str, object]:
             "training_correct": accuracy(training),
             "training_total": len(training),
             "transfer_correct": accuracy(transfer),
+            "transfer_families": ["composed_meter", "composed_protocol"],
             "transfer_total": len(transfer),
             "ambiguous_numeric_abstained": ambiguous_abstained,
             "latency_ms": round(latency, 2),

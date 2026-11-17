@@ -88,7 +88,8 @@ def run() -> dict[str, object]:
         )
     )
     numeric_test = tuple(
-        collect_numeric_composed_trace("composed_meter", event, magnitude)
+        collect_numeric_composed_trace(family, event, magnitude)
+        for family in ("composed_meter", "composed_protocol")
         for event, magnitude in (
             ("background", 0.0), ("background", 1.0),
             ("intervention", 0.0), ("intervention", 1.0),
@@ -107,7 +108,10 @@ def run() -> dict[str, object]:
     )
     numeric_value_only_correct = sum(
         trace.candidate_outcomes[
-            0 if float(trace.probe["reading"]) > 0.5 else 1
+            0 if next(
+                value for key, value in trace.probe.items()
+                if key != "event" and isinstance(value, (int, float))
+            ) > 0.5 else 1
         ]
         for trace in numeric_test
     )

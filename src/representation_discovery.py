@@ -451,6 +451,7 @@ def collect_numeric_composed_trace(
     fields = {
         "composed_sensor": "level",
         "composed_meter": "reading",
+        "composed_protocol": "availability",
     }
     if family not in fields:
         raise ValueError("unknown numeric composed family")

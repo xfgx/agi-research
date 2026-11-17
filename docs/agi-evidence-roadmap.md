@@ -66,10 +66,10 @@ by the researcher.
 
 The following semantic-node extension replaced the boolean consequence with
 an observation carrying a numeric magnitude. Event-only and numeric-only
-ablations each scored 3/4 locally, while the composed representation scored
-4/4 after the held-out family renamed the numeric field. A separate bounded
-Qwen call proposed a positive numeric threshold composed with the event
-predicate, transferred 4/4, and abstained on two-number ambiguity. This is
+ablations each scored 6/8 locally, while the composed representation scored
+8/8 across two held-out families with renamed numeric fields. A separate
+bounded Qwen call proposed a positive numeric threshold composed with the
+event predicate, transferred 8/8, and abstained on two-number ambiguity. This is
 evidence for composition across a new value type under a supplied typed
 contract; it is not open-ended operator invention or AGI evidence.
 

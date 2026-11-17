@@ -107,8 +107,6 @@ def test_composed_concept_is_required_and_transfers_after_field_rename():
         trace.candidate_outcomes[concept.choose_candidate(trace.probe)]
         for trace in test
     ) == len(test)
-
-
 def test_numeric_semantic_node_composes_and_transfers_after_field_rename():
     training = tuple(
         collect_numeric_composed_trace("composed_sensor", event, magnitude)
@@ -132,6 +130,17 @@ def test_numeric_semantic_node_composes_and_transfers_after_field_rename():
         trace.candidate_outcomes[concept.choose_candidate(trace.probe)]
         for trace in test
     ) == len(test)
+    protocol_test = tuple(
+        collect_numeric_composed_trace("composed_protocol", event, magnitude)
+        for event, magnitude in (
+            ("background", 0.0), ("background", 1.0),
+            ("intervention", 0.0), ("intervention", 1.0),
+        )
+    )
+    assert sum(
+        trace.candidate_outcomes[concept.choose_candidate(trace.probe)]
+        for trace in protocol_test
+    ) == len(protocol_test)
 
 
 def test_numeric_parser_rejects_unbounded_or_non_numeric_syntax():
