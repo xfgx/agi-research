@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Bounded Qwen search for a locally checkable graph-coloring certificate.
+
+The model receives only a graph and must return a proper 3-coloring.  The
+planted coloring is never sent to the model and is never used for acceptance.
+The only acceptance rule is the independent edge verifier.
+"""
+from __future__ import annotations
+
+import json
+import os
+import random
+import time
+import urllib.error
+import urllib.request
+
+ENDPOINT = "https://api.prod.adaptionlabs.ai/api/v1/responses"
+MODEL = "stack:qwen3-5-397b-1"
+MAX_ATTEMPTS = 3
+MAX_TRANSPORT_RETRIES = 2
+VERTICES = 18
+
+
+def make_graph() -> tuple[list[tuple[int, int]], list[int]]:
+    rng = random.Random(2027)
+    planted = [rng.randrange(3) for _ in range(VERTICES)]
+    edges: set[tuple[int, int]] = set()
+    for i in range(VERTICES):
+        for j in range(i + 1, VERTICES):
+            if planted[i] != planted[j] and rng.random() < 0.58:
+                edges.add((i, j))
+    # Ensure every vertex participates and the instance is not a trivial
+    # collection of isolated components.
+    for i in range(VERTICES - 1):
+        j = i + 1
+        if planted[i] != planted[j]:
+            edges.add((i, j))
+    return sorted(edges), planted
+
+
+def verify_coloring(colors: object, edges: list[tuple[int, int]]) -> bool:
+    if not isinstance(colors, list) or len(colors) != VERTICES:
+        return False
+    if any(not isinstance(c, int) or isinstance(c, bool) or c not in {0, 1, 2} for c in colors):
+        return False
+    return all(colors[a] != colors[b] for a, b in edges)
+
+
+def _request(
+    key: str,
+    edges: list[tuple[int, int]],
+    attempt: int,
+    prior_valid_shape: bool | None,
+) -> tuple[dict[str, object], float]:
+    feedback = (
+        "There is no prior candidate."
+        if prior_valid_shape is None
+        else "The prior candidate was rejected by an independent edge checker. "
+        "Re-solve the constraints; do not repeat it blindly."
+    )
+    prompt = (
+        "Find a proper 3-coloring of the undirected graph below. Vertices are "
+        "numbered 0 through 17 and colors must be exactly 0, 1, or 2. For "
+        "every edge (u,v), colors[u] must differ from colors[v]. Return all "
+        "18 colors in order. This is attempt "
+        f"{attempt}/{MAX_ATTEMPTS}. {feedback}\n\n"
+        "Edges:\n" + json.dumps(edges)
+    )
+    body = {
+        "model": MODEL,
+        "input": prompt,
+        "store": False,
+        "max_output_tokens": 500,
+        "tools": [{
+            "type": "function",
+            "name": "submit_coloring_certificate",
+            "description": "Submit exactly one candidate graph coloring.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "colors": {
+                        "type": "array",
+                        "items": {"type": "integer", "enum": [0, 1, 2]},
+                        "minItems": VERTICES,
+                        "maxItems": VERTICES,
+                    },
+                    "reasoning_summary": {"type": "string", "maxLength": 800},
+                },
+                "required": ["colors", "reasoning_summary"],
+                "additionalProperties": False,
+            },
+            "strict": True,
+        }],
+    }
+    request = urllib.request.Request(
+        ENDPOINT,
+        data=json.dumps(body).encode(),
+        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+        method="POST",
+    )
+    started = time.perf_counter()
+    with urllib.request.urlopen(request, timeout=120) as response:
+        payload = json.loads(response.read())
+    for item in payload.get("output", []):
+        if not isinstance(item, dict) or item.get("type") != "function_call":
+            continue
+        arguments = item.get("arguments")
+        if not isinstance(arguments, str):
+            continue
+        result = json.loads(arguments)
+        if isinstance(result, dict):
+            return result, (time.perf_counter() - started) * 1000
+    raise ValueError("provider returned no coloring certificate")
+
+
+def run() -> dict[str, object]:
+    edges, _planted = make_graph()
+    key = os.environ.get("ADAPTION_API_KEY")
+    if not key:
+        raise SystemExit("ADAPTION_API_KEY is not set")
+    attempts: list[dict[str, object]] = []
+    api_calls = 0
+    prior_valid_shape: bool | None = None
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        proposal: dict[str, object] | None = None
+        latency = 0.0
+        last_error: Exception | None = None
+        for retry in range(MAX_TRANSPORT_RETRIES):
+            api_calls += 1
+            try:
+                proposal, latency = _request(key, edges, attempt, prior_valid_shape)
+                last_error = None
+                break
+            except urllib.error.HTTPError as exc:
+                last_error = exc
+                if exc.code not in {408, 429, 500, 502, 503, 504}:
+                    break
+            except (TimeoutError, OSError, ValueError, json.JSONDecodeError) as exc:
+                last_error = exc
+            if retry + 1 < MAX_TRANSPORT_RETRIES:
+                time.sleep(2**retry)
+        if last_error is not None or proposal is None:
+            result: dict[str, object] = {
+                "mode": "live_qwen_graph_certificate",
+                "model": MODEL,
+                "status": "unavailable",
+                "attempts_completed": len(attempts),
+                "api_calls": api_calls,
+                "edge_count": len(edges),
+                "vertex_count": VERTICES,
+                "claim_accepted": False,
+                "raw_responses_saved": False,
+                "api_key_printed": False,
+            }
+            if isinstance(last_error, urllib.error.HTTPError):
+                result["http_status"] = last_error.code
+            elif isinstance(last_error, (ValueError, json.JSONDecodeError)):
+                result["status"] = "invalid_model_response"
+                result["error_type"] = type(last_error).__name__
+            elif last_error is not None:
+                result["error_type"] = type(last_error).__name__
+            return result
+        colors = proposal.get("colors")
+        valid_shape = isinstance(colors, list) and len(colors) == VERTICES
+        accepted = verify_coloring(colors, edges)
+        prior_valid_shape = valid_shape
+        attempts.append({
+            "attempt": attempt,
+            "valid_shape": valid_shape,
+            "certificate_accepted": accepted,
+            "summary_length": len(str(proposal.get("reasoning_summary", ""))),
+            "latency_ms": round(latency, 2),
+        })
+        if accepted:
+            return {
+                "mode": "live_qwen_graph_certificate",
+                "model": MODEL,
+                "status": "completed",
+                "attempts_completed": attempt,
+                "api_calls": api_calls,
+                "edge_count": len(edges),
+                "vertex_count": VERTICES,
+                "attempts": attempts,
+                "claim_accepted": True,
+                "raw_responses_saved": False,
+                "api_key_printed": False,
+            }
+    return {
+        "mode": "live_qwen_graph_certificate",
+        "model": MODEL,
+        "status": "completed",
+        "attempts_completed": len(attempts),
+        "api_calls": api_calls,
+        "edge_count": len(edges),
+        "vertex_count": VERTICES,
+        "attempts": attempts,
+        "claim_accepted": False,
+        "raw_responses_saved": False,
+        "api_key_printed": False,
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(run(), indent=2, sort_keys=True))

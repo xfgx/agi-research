@@ -77,6 +77,8 @@ safe continuation across turns.
   so no search progress is claimed.
 - `docs/qwen-iterative-math-search.md` records a bounded Qwen correction loop
   for the exact-combinatorics task; the local verifier remains authoritative.
+- `docs/qwen-graph-certificate.md` records a Qwen-only graph-coloring
+  certificate experiment with an independent edge checker.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather
   than as new named registry entries. See `docs/open-world-synthesis.md`.
