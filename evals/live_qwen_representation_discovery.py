@@ -45,8 +45,8 @@ def _request(key: str) -> tuple[dict[str, object], float]:
         "Infer a transferable causal variable from public intervention traces. "
         "The initial surface observation is identical across hidden regimes. "
         "Choose the intervention that distinguishes the regimes and propose a "
-        "generic data-only concept that must transfer when action names and "
-        "boolean field names are renamed. Do not use hidden state, prose, or "
+        "generic data-only concept that must transfer to a new network family "
+        "when action names and boolean field names are renamed. Do not use hidden state, prose, or "
         "code. Return exactly one proposal.\n\n"
         "Allowed probe actions: pull_test, wait.\n"
         "Allowed expression operators: last_boolean_value, "
@@ -146,7 +146,7 @@ def run() -> dict[str, object]:
             for regime in (False, True, False, True)
         )
         transfer = tuple(
-            collect_trace("power", regime)
+            collect_trace("network", regime)
             for regime in (False, True, False, True)
         )
         training_correct = sum(

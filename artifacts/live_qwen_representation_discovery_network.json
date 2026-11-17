@@ -1,0 +1,17 @@
+{
+  "api_calls": 1,
+  "api_key_printed": false,
+  "expression": "last_boolean_value(probe)",
+  "fixed_representation_transfer_accuracy": 0.5,
+  "latency_ms": 18284.5,
+  "mode": "live_qwen_representation_discovery",
+  "model": "stack:qwen3-5-397b-1",
+  "probe_action_valid": true,
+  "proposal_name_length": 32,
+  "raw_responses_saved": false,
+  "status": "completed",
+  "training_correct": 4,
+  "training_total": 4,
+  "transfer_correct": 4,
+  "transfer_total": 4
+}

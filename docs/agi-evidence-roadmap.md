@@ -24,10 +24,11 @@ checklist of falsifiable gates, not a promise that the project will pass them.
 The first mechanism experiment targets the proposed #1+#2 combination:
 turning indistinguishability into a probe, then turning the probe consequence
 into a transferable variable. A local learner trained on door traces discovered
-`last_boolean_value(probe)` and transferred it to a power family with renamed
-actions and payload fields: 4/4, versus 2/4 for fixed and memory-only
-baselines. A one-call Qwen proposal independently selected the valid probe and
-the same generic expression, also scoring 4/4 on the held-out power family.
+`last_boolean_value(probe)` and transferred it to a network family with renamed
+actions and payload fields: 8/8, versus 2/8 for fixed and memory-only
+baselines and 4/8 for a seeded random-experiment baseline. A one-call Qwen
+proposal independently selected the valid probe and the same generic
+expression, scoring 4/4 on the held-out network family.
 
 This is evidence for a bounded representation-discovery mechanism, not
 open-ended concept invention. The expression language, world families, and

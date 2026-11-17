@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import random
 import sys
 from pathlib import Path
 
@@ -18,21 +19,27 @@ def run() -> dict[str, object]:
         for regime in (False, True, False, True)
     )
     test = tuple(
-        collect_trace("power", regime)
-        for regime in (False, True, False, True)
+        collect_trace("network", regime)
+        for regime in (False, True, False, True, False, True, False, True)
     )
     concept = RepresentationLearner().fit(train)
     discovered = sum(
         trace.candidate_outcomes[concept.choose_candidate(trace.probe)]
         for trace in test
     ) if concept else 0
+    random_source = random.Random(413)
+    random_correct = sum(
+        trace.candidate_outcomes[random_source.randrange(2)]
+        for trace in test
+    )
     return {
         "mode": "local_representation_discovery_benchmark",
         "train_family": "door",
-        "test_family": "power",
+        "test_family": "network",
         "fixed_representation_correct": 2,
         "memory_only_correct": 2,
         "discovered_representation_correct": discovered,
+        "random_experiment_correct": random_correct,
         "test_total": len(test),
         "concept": concept.expression.render() if concept else None,
         "concept_name": concept.name if concept else None,

@@ -139,27 +139,41 @@ class HiddenRegimeWorld:
     regime: bool
 
     def __post_init__(self) -> None:
-        if self.family not in {"door", "power"}:
+        if self.family not in {"door", "power", "network"}:
             raise ValueError("unknown family")
 
     @property
     def probe_action(self) -> str:
-        return "pull_test" if self.family == "door" else "toggle_test"
+        if self.family == "door":
+            return "pull_test"
+        if self.family == "power":
+            return "toggle_test"
+        return "handshake_test"
 
     @property
     def candidates(self) -> tuple[str, str]:
-        return (
-            ("open", "seal")
-            if self.family == "door"
-            else ("activate", "deactivate")
-        )
+        if self.family == "door":
+            return ("open", "seal")
+        if self.family == "power":
+            return ("activate", "deactivate")
+        return ("connect", "disconnect")
 
     def initial_observation(self) -> dict[str, object]:
         return {"event": "surface_state", "appearance": "unchanged"}
 
     def probe(self) -> dict[str, object]:
-        field = "released" if self.family == "door" else "energized"
+        if self.family == "door":
+            field = "released"
+        elif self.family == "power":
+            field = "energized"
+        else:
+            field = "linked"
         return {"event": "intervention", field: self.regime}
+
+    def wait(self) -> dict[str, object]:
+        """An uninformative action used by the random-experiment baseline."""
+
+        return {"event": "tick", "noise": False}
 
     def follow_up(self, candidate: int) -> dict[str, object]:
         if candidate not in (0, 1):

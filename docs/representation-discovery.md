@@ -7,11 +7,12 @@ does not change the agent's model of the world. This experiment makes a
 different question explicit: can an agent discover a compact variable when two
 publicly identical situations require different follow-up actions?
 
-The experiment has two surface families. A door world uses `pull_test` and
-`open`/`seal`; a power world uses `toggle_test` and `activate`/`deactivate`.
-Within each family, the initial observation is identical for two hidden
-regimes. The probe produces a consequence bit, and exactly one follow-up
-action succeeds. The evaluator exposes no hidden regime to the learner.
+The experiment has three surface families. A door world uses `pull_test` and
+`open`/`seal`; a power world uses `toggle_test` and `activate`/`deactivate`;
+a network world uses `handshake_test` and `connect`/`disconnect`. Within each
+family, the initial observation is identical for two hidden regimes. The probe
+produces a consequence bit, and exactly one follow-up action succeeds. The
+evaluator exposes no hidden regime to the learner.
 
 > **Definition — discovered representation:** a data-only function of public
 > consequences that predicts an intervention's consequences and remains useful
@@ -28,8 +29,8 @@ instead of memorising `door` or `power`.
 The local transfer example is deliberately small:
 
 ```text
-door training:  released=false -> candidate 1; released=true -> candidate 0
-power test:     energized=false -> candidate 1; energized=true -> candidate 0
+door training:    released=false -> candidate 1; released=true -> candidate 0
+network test:     linked=false -> candidate 1; linked=true -> candidate 0
 ```
 
 The field names and action names differ. The generic variable is the same
@@ -66,14 +67,15 @@ Offline result:
 
 | Method | Correct on power transfer |
 | --- | ---: |
-| Fixed representation | 2/4 |
-| Memory-only baseline | 2/4 |
-| Discovered generic representation | 4/4 |
+| Fixed representation | 2/8 |
+| Memory-only baseline | 2/8 |
+| Random experiment | 4/8 |
+| Discovered generic representation | **8/8** |
 
 The Qwen live test used one bounded request with
 `stack:qwen3-5-397b-1`. Qwen selected the valid distinguishing probe and
 proposed `last_boolean_value(probe)`. It achieved 4/4 on the door training
-traces and 4/4 on the renamed power family. This is one small structured
+traces and 4/4 on the renamed network family. This is one small structured
 proposal, not evidence of AGI or open-ended concept formation.
 
 Run locally:

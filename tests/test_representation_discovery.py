@@ -23,6 +23,8 @@ def test_discovered_regime_transfers_across_surface_families():
     assert concept.accuracy == 1.0
     assert concept.choose_candidate(collect_trace("power", False).probe) == 1
     assert concept.choose_candidate(collect_trace("power", True).probe) == 0
+    assert concept.choose_candidate(collect_trace("network", False).probe) == 1
+    assert concept.choose_candidate(collect_trace("network", True).probe) == 0
 
 
 def test_fixed_surface_representation_does_not_transfer():
