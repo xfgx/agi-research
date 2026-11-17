@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import re
+import math
 from typing import Mapping
 
 
@@ -35,21 +36,27 @@ class ConceptExpr:
     field: str = ""
     value: str = ""
     children: tuple["ConceptExpr", ...] = ()
+    threshold: float = 0.0
 
     def __post_init__(self) -> None:
         if self.kind not in {
-            "any_boolean", "boolean_field", "event_is", "not", "and", "or",
+            "any_boolean", "boolean_field", "event_is", "number_gt",
+            "not", "and", "or",
         }:
             raise ValueError("unsupported concept expression")
         if self.kind == "boolean_field" and not self.field:
             raise ValueError("boolean_field requires a field")
         if self.kind == "event_is" and not self.value:
             raise ValueError("event_is requires a value")
+        if self.kind == "number_gt" and not math.isfinite(self.threshold):
+            raise ValueError("number_gt requires a finite threshold")
         if self.kind == "not" and len(self.children) != 1:
             raise ValueError("not requires one child")
         if self.kind in {"and", "or"} and len(self.children) != 2:
             raise ValueError(f"{self.kind} requires two children")
-        if self.kind in {"any_boolean", "boolean_field", "event_is"} and self.children:
+        if self.kind in {
+            "any_boolean", "boolean_field", "event_is", "number_gt",
+        } and self.children:
             raise ValueError("leaf expressions cannot have children")
 
     def render(self) -> str:
@@ -59,6 +66,8 @@ class ConceptExpr:
             return f"last_boolean_field(probe, {self.field!r})"
         if self.kind == "event_is":
             return f"event_is(probe, {self.value!r})"
+        if self.kind == "number_gt":
+            return f"last_number_gt(probe, {self.threshold:g})"
         if self.kind == "not":
             return f"not({self.children[0].render()})"
         return f"{self.kind}({self.children[0].render()}, {self.children[1].render()})"
@@ -82,6 +91,15 @@ class ConceptExpr:
             if not isinstance(event, str):
                 raise ValueError("probe event is not a string")
             return event == self.value
+        if self.kind == "number_gt":
+            values = [
+                value for key, value in sorted(probe.items())
+                if key != "event" and isinstance(value, (int, float))
+                and not isinstance(value, bool)
+            ]
+            if len(values) != 1:
+                raise ValueError("number_gt is ambiguous for this observation")
+            return values[0] > self.threshold
         if self.kind == "not":
             return not self.children[0].evaluate(probe)
         if self.kind == "and":
@@ -158,6 +176,18 @@ def parse_concept(text: str, *, max_length: int = 256, max_depth: int = 4,
             raise ValueError("literal is empty or too long")
         return value
 
+    def number_literal() -> float:
+        nonlocal position
+        skip_space()
+        match = re.match(r"(?:0|[1-9][0-9]*)(?:\.[0-9]+)?", source[position:])
+        if not match:
+            raise ValueError("expected finite number")
+        position += len(match.group(0))
+        result = float(match.group(0))
+        if not math.isfinite(result):
+            raise ValueError("number is not finite")
+        return result
+
     def expression(depth: int) -> ConceptExpr:
         nonlocal nodes
         if depth > max_depth:
@@ -183,6 +213,12 @@ def parse_concept(text: str, *, max_length: int = 256, max_depth: int = 4,
             value = quoted()
             token(")")
             return ConceptExpr("event_is", value=value)
+        if op == "last_number_gt":
+            token("probe")
+            token(",")
+            threshold = number_literal()
+            token(")")
+            return ConceptExpr("number_gt", threshold=threshold)
         if op == "not":
             child = expression(depth + 1)
             token(")")
@@ -234,6 +270,23 @@ class RepresentationLearner:
         })
         expressions = [ConceptExpr("any_boolean")]
         expressions.extend(ConceptExpr("boolean_field", field) for field in fields)
+        numbers = sorted({
+            float(value)
+            for trace in traces
+            for key, value in trace.probe.items()
+            if key != "event"
+            and isinstance(value, (int, float))
+            and not isinstance(value, bool)
+        })
+        thresholds = [
+            (left + right) / 2
+            for left, right in zip(numbers, numbers[1:])
+            if left < right
+        ]
+        expressions.extend(
+            ConceptExpr("number_gt", threshold=threshold)
+            for threshold in thresholds
+        )
         events = sorted({
             str(trace.probe["event"])
             for trace in traces
@@ -381,6 +434,29 @@ def collect_composed_trace(
     field = fields[family]
     target = event == "intervention" and boolean_value
     probe = {"event": event, field: boolean_value}
+    outcomes = (target, not target)
+    return ProbeTrace(
+        family=family,
+        initial={"event": "surface_state", "appearance": "unchanged"},
+        probe=probe,
+        candidate_outcomes=outcomes,
+    )
+
+
+def collect_numeric_composed_trace(
+    family: str, event: str, magnitude: float
+) -> ProbeTrace:
+    """Create a trace requiring an event predicate and a numeric threshold."""
+
+    fields = {
+        "composed_sensor": "level",
+        "composed_meter": "reading",
+    }
+    if family not in fields:
+        raise ValueError("unknown numeric composed family")
+    field = fields[family]
+    target = event == "intervention" and magnitude > 0.5
+    probe = {"event": event, field: magnitude}
     outcomes = (target, not target)
     return ProbeTrace(
         family=family,

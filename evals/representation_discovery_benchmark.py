@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from representation_discovery import (  # noqa: E402
     RepresentationLearner,
     collect_composed_trace,
+    collect_numeric_composed_trace,
     collect_trace,
 )
 
@@ -79,6 +80,37 @@ def run() -> dict[str, object]:
         ]
         for trace in composition_test
     )
+    numeric_training = tuple(
+        collect_numeric_composed_trace("composed_sensor", event, magnitude)
+        for event, magnitude in (
+            ("background", 0.0), ("background", 1.0),
+            ("intervention", 0.0), ("intervention", 1.0),
+        )
+    )
+    numeric_test = tuple(
+        collect_numeric_composed_trace("composed_meter", event, magnitude)
+        for event, magnitude in (
+            ("background", 0.0), ("background", 1.0),
+            ("intervention", 0.0), ("intervention", 1.0),
+        )
+    )
+    numeric_concept = RepresentationLearner().fit(numeric_training)
+    numeric_composition_correct = sum(
+        trace.candidate_outcomes[numeric_concept.choose_candidate(trace.probe)]
+        for trace in numeric_test
+    ) if numeric_concept else 0
+    numeric_event_only_correct = sum(
+        trace.candidate_outcomes[
+            0 if trace.probe.get("event") == "intervention" else 1
+        ]
+        for trace in numeric_test
+    )
+    numeric_value_only_correct = sum(
+        trace.candidate_outcomes[
+            0 if float(trace.probe["reading"]) > 0.5 else 1
+        ]
+        for trace in numeric_test
+    )
     return {
         "mode": "local_representation_discovery_benchmark",
         "train_family": "door",
@@ -101,6 +133,13 @@ def run() -> dict[str, object]:
         "composition_test_total": len(composition_test),
         "composition_field_only_correct": field_only_correct,
         "composition_event_only_correct": event_only_correct,
+        "numeric_composition_expression": (
+            numeric_concept.expression.render() if numeric_concept else None
+        ),
+        "numeric_event_only_correct": numeric_event_only_correct,
+        "numeric_value_only_correct": numeric_value_only_correct,
+        "numeric_composition_correct": numeric_composition_correct,
+        "numeric_test_total": len(numeric_test),
         "raw_responses_saved": False,
         "api_key_printed": False,
     }

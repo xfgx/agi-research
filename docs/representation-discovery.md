@@ -138,6 +138,21 @@ verifier grammar was disclosed, this is evidence of model-guided composition
 under a typed interface, not evidence of open-ended operator invention. The
 first failed protocol and this repaired protocol both remain in the record.
 
+The next semantic-node experiment replaced the boolean consequence with a
+numeric observation. The target required `event_is(intervention)` together
+with a positive numeric magnitude, while the held-out family renamed `level`
+to `reading`. Local event-only and numeric-only baselines each scored 3/4;
+the composed representation scored 4/4.
+
+A separate one-call Qwen run used the same typed-interface discipline and
+proposed `and(event_is(probe, 'intervention'), last_number_gt(probe, 0))`.
+It passed training 4/4, renamed-family transfer 4/4, and abstained on an
+ambiguous observation containing two numeric fields. The threshold `0` is
+different from the local learner's midpoint `0.5` but is extensionally valid
+for the observed support. This is evidence that Qwen can compose a new
+numeric semantic node under a typed contract; it is not evidence that Qwen
+invented an unrestricted operator or that the system is AGI.
+
 Run locally:
 
 ```bash
@@ -148,8 +163,9 @@ PYTHONPATH=src python tests/test_representation_discovery.py
 For live verification, supply the permitted API key only through the
 environment and inspect aggregate fields in
 `artifacts/live_qwen_representation_discovery_composition.json` and
-`artifacts/live_qwen_representation_discovery_composition_v2.json`. Raw
-responses and keys must remain absent.
+`artifacts/live_qwen_representation_discovery_composition_v2.json`, plus
+`artifacts/live_qwen_numeric_representation.json`. Raw responses and keys
+must remain absent.
 
 ## Alternatives
 

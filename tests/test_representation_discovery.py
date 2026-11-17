@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from representation_discovery import (  # noqa: E402
     RepresentationLearner,
     collect_composed_trace,
+    collect_numeric_composed_trace,
     collect_trace,
     parse_concept,
     select_distinguishing_probe,
@@ -106,3 +107,47 @@ def test_composed_concept_is_required_and_transfers_after_field_rename():
         trace.candidate_outcomes[concept.choose_candidate(trace.probe)]
         for trace in test
     ) == len(test)
+
+
+def test_numeric_semantic_node_composes_and_transfers_after_field_rename():
+    training = tuple(
+        collect_numeric_composed_trace("composed_sensor", event, magnitude)
+        for event, magnitude in (
+            ("background", 0.0), ("background", 1.0),
+            ("intervention", 0.0), ("intervention", 1.0),
+        )
+    )
+    concept = RepresentationLearner().fit(training)
+    assert concept is not None
+    assert concept.expression.kind == "and"
+    assert concept.accuracy == 1.0
+    test = tuple(
+        collect_numeric_composed_trace("composed_meter", event, magnitude)
+        for event, magnitude in (
+            ("background", 0.0), ("background", 1.0),
+            ("intervention", 0.0), ("intervention", 1.0),
+        )
+    )
+    assert sum(
+        trace.candidate_outcomes[concept.choose_candidate(trace.probe)]
+        for trace in test
+    ) == len(test)
+
+
+def test_numeric_parser_rejects_unbounded_or_non_numeric_syntax():
+    expression = parse_concept(
+        "and(event_is(probe, 'intervention'), last_number_gt(probe, 0.5))"
+    )
+    assert expression.evaluate({"event": "intervention", "level": 1.0})
+    assert not expression.evaluate({"event": "background", "level": 1.0})
+    for invalid in (
+        "last_number_gt(probe, nan)",
+        "last_number_gt(probe, 1e999)",
+        "last_number_gt(probe, 0.5) trailing",
+    ):
+        try:
+            parse_concept(invalid)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("invalid numeric syntax was accepted")
