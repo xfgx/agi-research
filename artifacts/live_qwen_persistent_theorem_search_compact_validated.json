@@ -1,0 +1,17 @@
+{
+  "api_calls": 1,
+  "api_key_printed": false,
+  "claim_accepted": false,
+  "formal_verification": "not_available",
+  "invalid_iteration": 1,
+  "invalid_reason": "empty_checkpoint_or_next_hypothesis",
+  "iterations_completed": 0,
+  "mode": "live_qwen_persistent_theorem_search",
+  "model": "stack:qwen3-5-397b-1",
+  "problem": "Riemann Hypothesis",
+  "raw_responses_saved": false,
+  "retry_counts": [
+    1
+  ],
+  "status": "invalid_model_response"
+}

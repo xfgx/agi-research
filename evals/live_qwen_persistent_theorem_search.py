@@ -34,13 +34,16 @@ def _call(key: str, role: str, prior: str) -> tuple[dict[str, object], float]:
         f"Problem: {PROBLEM}\n"
         "Return a structured research checkpoint. Be explicit about every "
         "unproved step. If the problem remains open, use cannot_solve rather "
-        "than inventing a proof. The next stage will receive your checkpoint.\n"
+        "than inventing a proof. The next stage will receive your checkpoint. "
+        "Keep checkpoint and next hypothesis concise: at most a few bullet "
+        "points.\n"
         "Previous checkpoint (possibly empty):\n" + prior
     )
     body = {
         "model": MODEL,
         "input": prompt,
         "store": False,
+        "max_output_tokens": 700,
         "tools": [{
             "type": "function",
             "name": "submit_theorem_checkpoint",
@@ -57,8 +60,8 @@ def _call(key: str, role: str, prior: str) -> tuple[dict[str, object], float]:
                             "cannot_solve",
                         ],
                     },
-                    "checkpoint": {"type": "string", "maxLength": 9000},
-                    "next_hypothesis": {"type": "string", "maxLength": 2000},
+                    "checkpoint": {"type": "string", "maxLength": 1800},
+                    "next_hypothesis": {"type": "string", "maxLength": 500},
                 },
                 "required": ["outcome", "checkpoint", "next_hypothesis"],
                 "additionalProperties": False,
@@ -171,6 +174,20 @@ def run() -> dict[str, object]:
         outcome = result.get("outcome")
         checkpoint = str(result.get("checkpoint", ""))
         next_hypothesis = str(result.get("next_hypothesis", ""))
+        if not checkpoint.strip() or not next_hypothesis.strip():
+            return {
+                "mode": "live_qwen_persistent_theorem_search",
+                "problem": "Riemann Hypothesis",
+                "model": MODEL,
+                "status": "invalid_model_response",
+                "iterations_completed": index,
+                "api_calls": sum(retry_counts),
+                "retry_counts": retry_counts,
+                "invalid_iteration": index + 1,
+                "invalid_reason": "empty_checkpoint_or_next_hypothesis",
+                "formal_verification": "not_available",
+                "claim_accepted": False,
+            }
         checkpoints.append({
             "iteration": index + 1,
             "role": role.split(".")[0],

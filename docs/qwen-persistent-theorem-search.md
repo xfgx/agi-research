@@ -65,3 +65,27 @@ research progress when the provider never returns a checkpoint.
 Aggregates:
 `artifacts/live_qwen_persistent_theorem_search.json` and
 `artifacts/live_qwen_persistent_theorem_search_retry.json`.
+
+## Compact-checkpoint transport
+
+To separate prompt-size pressure from provider availability, the loop was
+changed to a short typed checkpoint contract and bounded
+`max_output_tokens`. The first compact run reached three API calls, but only
+the first checkpoint contained text; the referee and synthesis calls returned
+empty checkpoint fields while labelling themselves `cannot_solve`. The
+evaluator was tightened to reject empty checkpoints rather than count them as
+reasoning progress.
+
+The validated rerun therefore ended fail-closed:
+
+| Metric | Result |
+| --- | ---: |
+| Status | `invalid_model_response` |
+| Completed iterations | 0 |
+| Invalid iteration | 1 |
+| Reason | empty checkpoint or next hypothesis |
+| Claim accepted | false |
+
+This is the first concrete protocol result showing that a persistent loop
+needs both transport retries and non-empty state validation. Neither the
+504 run nor the empty-checkpoint run is evidence of solving the theorem.
