@@ -117,6 +117,8 @@ safe continuation across turns.
   transfer on generated missions.
 - `docs/qwen-world-model-heldout.md` — Qwen-only held-out public-history
   prediction against a smoothed baseline.
+- `docs/qwen-recursive-world-model.md` — Qwen-only open-loop recursive
+  prediction with calibration metrics.
 - `docs/process-isolation.md` — process workers, IPC, limits, and benchmark.
 - `tests/` — offline checks that do not require a network or API key.
 

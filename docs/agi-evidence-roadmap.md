@@ -263,3 +263,22 @@ A bounded numeric-only retry on a separate offset slice produced 2/2 valid
 responses: Qwen log-loss **0.4278** versus baseline **1.7643**, top-1 **1.00**.
 This is a useful availability/diagnostic result but only two cases; it does
 not overturn the mixed three-world conclusion.
+
+## Qwen recursive world-model prediction (live)
+
+The recursive evaluator froze a public history and asked Qwen to predict four
+future steps without revealing intermediate observations. It used one request
+per case, four cases per world, and compared Qwen with the recursively rolled
+out smoothed-history baseline.
+
+| World | Baseline log-loss | Qwen log-loss | Qwen top-1 | Valid steps | Unavailable |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Relational | 1.1089 | 0.7854 | 0.6875 | 16/16 | 0/4 |
+| Protocol | 0.5778 | 0.6684 | 0.6250 | 16/16 | 0/4 |
+| Numeric dynamics | 2.6571 | unavailable | unavailable | 0/16 | 4/4 (HTTP 504) |
+
+This is a mixed result: Qwen beats the baseline on relational recursive
+prediction but loses on protocol, while numeric performance is unavailable.
+It does not establish a persistent world model, general intelligence, or AGI.
+The next run needs independent seeds, retries with a provider-availability
+budget, and a larger number of cases before any model claim can be made.
