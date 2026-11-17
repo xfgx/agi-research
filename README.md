@@ -69,6 +69,9 @@ safe continuation across turns.
 - `docs/qwen-math-challenge.md` records a bounded exact-combinatorics challenge
   with two independent local DP verifiers. The current Qwen run returned a
   structured but incorrect answer at length 16 and timed out at length 24.
+- `docs/qwen-millennium-attempt.md` records a bounded Qwen attempt at the
+  Riemann Hypothesis. Qwen honestly returned `cannot_solve`; no proof claim
+  was accepted without formal verification.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather
   than as new named registry entries. See `docs/open-world-synthesis.md`.

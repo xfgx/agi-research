@@ -1,0 +1,16 @@
+{
+  "api_calls": 1,
+  "api_key_printed": false,
+  "argument_length": 2059,
+  "claim_accepted": false,
+  "formal_verification": "not_available",
+  "latency_ms": 59059.27,
+  "mode": "live_qwen_millennium_attempt",
+  "model": "stack:qwen3-5-397b-1",
+  "outcome_label": "cannot_solve",
+  "outcome_label_valid": true,
+  "problem": "Riemann Hypothesis",
+  "raw_responses_saved": false,
+  "status": "completed",
+  "verification_obligations": 7
+}
