@@ -38,10 +38,24 @@ def make_graph() -> tuple[list[tuple[int, int]], list[int]]:
     return sorted(edges), planted
 
 
+def parse_colors(value: object) -> list[int] | None:
+    if not isinstance(value, str):
+        return None
+    parts = [part.strip() for part in value.split(",")]
+    if len(parts) != VERTICES:
+        return None
+    try:
+        colors = [int(part) for part in parts]
+    except ValueError:
+        return None
+    if any(color not in {0, 1, 2} for color in colors):
+        return None
+    return colors
+
+
 def verify_coloring(colors: object, edges: list[tuple[int, int]]) -> bool:
-    if not isinstance(colors, list) or len(colors) != VERTICES:
-        return False
-    if any(not isinstance(c, int) or isinstance(c, bool) or c not in {0, 1, 2} for c in colors):
+    colors = parse_colors(colors)
+    if colors is None:
         return False
     return all(colors[a] != colors[b] for a, b in edges)
 
@@ -62,7 +76,7 @@ def _request(
         "Find a proper 3-coloring of the undirected graph below. Vertices are "
         "numbered 0 through 17 and colors must be exactly 0, 1, or 2. For "
         "every edge (u,v), colors[u] must differ from colors[v]. Return all "
-        "18 colors in order. This is attempt "
+        "18 colors in order as a comma-separated string. This is attempt "
         f"{attempt}/{MAX_ATTEMPTS}. {feedback}\n\n"
         "Edges:\n" + json.dumps(edges)
     )
@@ -78,15 +92,9 @@ def _request(
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "colors": {
-                        "type": "array",
-                        "items": {"type": "integer", "enum": [0, 1, 2]},
-                        "minItems": VERTICES,
-                        "maxItems": VERTICES,
-                    },
-                    "reasoning_summary": {"type": "string", "maxLength": 800},
+                    "colors_csv": {"type": "string", "maxLength": 100},
                 },
-                "required": ["colors", "reasoning_summary"],
+                "required": ["colors_csv"],
                 "additionalProperties": False,
             },
             "strict": True,
@@ -160,15 +168,15 @@ def run() -> dict[str, object]:
             elif last_error is not None:
                 result["error_type"] = type(last_error).__name__
             return result
-        colors = proposal.get("colors")
-        valid_shape = isinstance(colors, list) and len(colors) == VERTICES
+        colors = proposal.get("colors_csv")
+        valid_shape = parse_colors(colors) is not None
         accepted = verify_coloring(colors, edges)
         prior_valid_shape = valid_shape
         attempts.append({
             "attempt": attempt,
             "valid_shape": valid_shape,
             "certificate_accepted": accepted,
-            "summary_length": len(str(proposal.get("reasoning_summary", ""))),
+            "certificate_length": len(str(colors)),
             "latency_ms": round(latency, 2),
         })
         if accepted:

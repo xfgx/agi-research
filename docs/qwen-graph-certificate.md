@@ -53,3 +53,22 @@ were not saved.
 This is a protocol/provider result, not evidence that Qwen can or cannot
 solve graph coloring. No capability or AGI claim is made. The important
 property is that an invalid response cannot pass the certificate boundary.
+
+To distinguish a schema issue from a model issue, the contract was simplified
+to one plain comma-separated string (`colors_csv`) and the same bounded
+experiment was repeated. The local parser again accepted the hidden planted
+certificate, but Qwen still returned no structured function call after two
+API calls:
+
+| Metric | Simplified-schema result |
+| --- | ---: |
+| API calls | `2` |
+| Completed model attempts | `0` |
+| Status | `invalid_model_response` |
+| Certificate accepted | `false` |
+
+The aggregate is
+`artifacts/live_qwen_graph_certificate_v2.json`. This makes the current
+limitation more likely to be provider response availability or tool-call
+transport than the array schema, but it still does not establish a model
+capability failure.
