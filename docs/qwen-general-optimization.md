@@ -49,3 +49,26 @@ optimization, autonomous goal formation, or AGI.
 A stronger claim would require more seeds, a fixed budget across domains,
 comparison against heuristic and random controls, and successful transfer to
 unseen optimization semantics without task-specific repairs.
+
+## Six-decision difficulty control
+
+The same three domains were rerun with six binary decisions instead of eight;
+the exact verifier and generic certificate protocol were unchanged.
+
+| Domain | Accepted | Exact optimum scores | Heuristic scores |
+| --- | ---: | --- | --- |
+| knapsack | 1/2 | `32, 0` | `29, 48` |
+| interval scheduling | 1/2 | `17, infeasible` | `14, 37` |
+| independent set | 2/2 | `4, 4` | `3, 2` |
+
+Overall acceptance rose to **4/6**. Accepted candidates were exact, and the
+independent-set domain reached 2/2. Random-optimal probabilities were
+1.5625% for the six-item knapsack and independent-set instances, and 1.5625%
+or 3.125% for the scheduling instances. Aggregate:
+`artifacts/live_qwen_general_optimization_size6.json`.
+
+This is stronger evidence for bounded cross-domain optimization at a small
+finite scale than the 8-decision run, but it is still not general
+optimization: two of six instances failed, the domains and generators are
+hand-designed, and no autonomous goal selection or open-world transfer has
+been shown.
