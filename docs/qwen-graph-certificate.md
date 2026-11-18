@@ -97,3 +97,27 @@ endpoint completed 5/5 simple declarative-operation tasks with exact held-out
 and execution checks. It shows that the certificate task needs a different
 interaction design or more diagnosis before it can measure graph reasoning
 rather than tool-call refusal.
+
+## Free-form response control
+
+The next interaction change keeps the verifier unchanged but accepts a normal
+Qwen message as a proposal source when no function call is present. The
+parser extracts only an exact-length comma-separated vector of 0/1/2 values;
+all prose, extra values, and malformed output remain rejected. Raw message
+text is not saved. This tests whether the previous failures were tool-call
+format failures rather than graph reasoning, without weakening the effect or
+certificate boundary.
+
+The free-form control also ended `invalid_model_response` after two bounded
+calls, with zero completed attempts. Thus the response did not contain either
+the requested tool call or an exact 12-value color vector. The strict parser
+did not admit anything.
+
+| Metric | Free-form control |
+| --- | ---: |
+| API calls | `2` |
+| Completed model attempts | `0` |
+| Status | `invalid_model_response` |
+| Certificate accepted | `false` |
+
+Aggregate: `artifacts/live_qwen_graph_certificate_v4.json`.

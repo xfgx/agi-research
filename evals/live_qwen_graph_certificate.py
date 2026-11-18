@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import os
 import random
+import re
 import time
 import urllib.error
 import urllib.request
@@ -118,6 +119,25 @@ def _request(
         result = json.loads(arguments)
         if isinstance(result, dict):
             return result, (time.perf_counter() - started) * 1000
+    # Some provider responses contain a normal message instead of invoking
+    # the tool.  Do not trust that message: extract only an exact-length,
+    # comma-separated color vector and run the same local verifier.
+    texts: list[str] = []
+    for item in payload.get("output", []):
+        if not isinstance(item, dict) or item.get("type") != "message":
+            continue
+        content = item.get("content")
+        if isinstance(content, list):
+            for part in content:
+                if isinstance(part, dict) and isinstance(part.get("text"), str):
+                    texts.append(part["text"])
+        elif isinstance(content, str):
+            texts.append(content)
+    pattern = r"(?<!\d)(?:[012]\s*,\s*){" + str(VERTICES - 1) + r"}[012](?!\d)"
+    for text in texts:
+        match = re.search(pattern, text)
+        if match:
+            return {"colors_csv": match.group(0)}, (time.perf_counter() - started) * 1000
     raise ValueError("provider returned no coloring certificate")
 
 
