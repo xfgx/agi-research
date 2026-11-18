@@ -42,7 +42,7 @@ def _best_binary(
     evaluate: Callable[[list[int]], int],
     feasible: Callable[[list[int]], bool],
 ) -> tuple[int, int]:
-    best = -1
+    best = -10**9
     optimal = 0
     for bits in itertools.product((0, 1), repeat=size):
         bits = list(bits)
@@ -171,13 +171,51 @@ def _max_cut(seed: int) -> Task:
     )
 
 
+def _set_cover(seed: int) -> Task:
+    rng = random.Random(seed)
+    universe = list(range(8))
+    sets = []
+    for _ in range(SIZE):
+        chosen = {element for element in universe if rng.random() < 0.45}
+        if not chosen:
+            chosen.add(rng.choice(universe))
+        sets.append(sorted(chosen))
+    # Ensure coverage is possible without revealing a solution.
+    for element in universe:
+        if not any(element in values for values in sets):
+            sets[element % SIZE].append(element)
+    def feasible(bits: list[int]) -> bool:
+        covered = {element for i, bit in enumerate(bits) if bit for element in sets[i]}
+        return covered == set(universe)
+    def evaluate(bits: list[int]) -> int:
+        return -sum(bits)
+    optimum, count = _best_binary(SIZE, evaluate, feasible)
+    order = sorted(range(SIZE), key=lambda i: len(sets[i]), reverse=True)
+    bits = [0] * SIZE
+    covered: set[int] = set()
+    for i in order:
+        if covered != set(universe):
+            bits[i] = 1
+            covered.update(sets[i])
+    return Task(
+        "set_cover", seed,
+        f"Cover universe {universe} using sets={sets}. Return {SIZE} bits; "
+        "all elements must be covered and the number of selected sets minimized.",
+        SIZE, optimum, evaluate, feasible,
+        evaluate(bits), count / 2**SIZE,
+    )
+
+
 def make_tasks() -> list[Task]:
-    return [
+    tasks = [
         _knapsack(5101), _knapsack(5102),
         _intervals(5201), _intervals(5202),
         _independent_set(5301), _independent_set(5302),
         _max_cut(5401), _max_cut(5402),
+        _set_cover(5501), _set_cover(5502),
     ]
+    only_domain = os.environ.get("ONLY_DOMAIN")
+    return [task for task in tasks if not only_domain or task.domain == only_domain]
 
 
 def _find_bits(value: object, pattern: re.Pattern[str]) -> str | None:

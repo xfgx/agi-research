@@ -101,3 +101,32 @@ This is evidence that the same certificate path can transfer to one new
 optimization semantics at a small finite scale. It is not yet general
 optimization: coverage is incomplete, the instances are hand-generated, and
 no self-generated objective or open-world domain transfer has been tested.
+
+## Corrected set-cover run
+
+The first set-cover integration exposed a verifier bug: `_best_binary`
+initialized the best score to `-1`, which is invalid for the negative score
+used to encode minimization. Those two set-cover rows are excluded from all
+claims. The initializer was corrected to a true lower bound and set-cover was
+rerun in isolation.
+
+| Seed | Exact selected-set minimum | Qwen |
+| ---: | ---: | --- |
+| 5501 | 3 | accepted |
+| 5502 | 2 | accepted |
+
+The corrected result is **2/2**. Random-optimal probabilities were 10.9375%
+and 4.6875%; the heuristic matched the optimum on both instances. Aggregate:
+`artifacts/live_qwen_general_optimization_setcover_fixed.json`.
+
+With the corrected set-cover run added to the valid 8-instance max-cut
+aggregate, the current combined evidence is **8/10** accepted certificates.
+This is still bounded evidence: one verifier defect was found and fixed, and
+the domain families remain researcher-defined.
+
+## Unseen set-cover objective
+
+The next control adds set cover, where feasibility requires covering an
+eight-element universe and the optimization direction is reversed: minimize
+the number of selected sets. The generic certificate remains a six-bit
+vector; the exact verifier compares the negative set count to the optimum.
