@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+"""Bounded cross-domain Qwen optimization evaluation.
+
+The model solves three different finite optimization semantics using one
+certificate protocol.  Each instance has an exact local verifier and local
+heuristic/random controls.  No model output is accepted on prose alone.
+"""
+from __future__ import annotations
+
+import itertools
+import json
+import os
+import random
+import re
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass
+from typing import Callable
+
+ENDPOINT = "https://api.prod.adaptionlabs.ai/api/v1/responses"
+MODEL = "stack:qwen3-5-397b-1"
+MAX_TRANSPORT_RETRIES = 2
+
+
+@dataclass(frozen=True)
+class Task:
+    domain: str
+    seed: int
+    prompt: str
+    size: int
+    optimum: int
+    evaluate: Callable[[list[int]], int]
+    feasible: Callable[[list[int]], bool]
+    heuristic_score: int
+    random_optimal_probability: float
+
+
+def _best_binary(
+    size: int,
+    evaluate: Callable[[list[int]], int],
+    feasible: Callable[[list[int]], bool],
+) -> tuple[int, int]:
+    best = -1
+    optimal = 0
+    for bits in itertools.product((0, 1), repeat=size):
+        bits = list(bits)
+        if feasible(bits):
+            score = evaluate(bits)
+            if score > best:
+                best, optimal = score, 1
+            elif score == best:
+                optimal += 1
+    return best, optimal
+
+
+def _knapsack(seed: int) -> Task:
+    rng = random.Random(seed)
+    weights = [rng.randrange(2, 10) for _ in range(8)]
+    values = [rng.randrange(3, 18) for _ in range(8)]
+    capacity = 22
+    def feasible(bits: list[int]) -> bool:
+        return sum(w * b for w, b in zip(weights, bits)) <= capacity
+    def evaluate(bits: list[int]) -> int:
+        return sum(v * b for v, b in zip(values, bits))
+    optimum, count = _best_binary(8, evaluate, feasible)
+    order = sorted(range(8), key=lambda i: values[i] / weights[i], reverse=True)
+    bits = [0] * 8
+    used = 0
+    for i in order:
+        if used + weights[i] <= capacity:
+            bits[i] = 1
+            used += weights[i]
+    return Task(
+        "knapsack", seed,
+        f"Choose a subset of 8 items. weights={weights}; values={values}; "
+        f"capacity={capacity}. Return 8 bits; maximize total value under capacity.",
+        8, optimum, evaluate, feasible,
+        evaluate(bits), count / 2**8,
+    )
+
+
+def _intervals(seed: int) -> Task:
+    rng = random.Random(seed)
+    intervals = []
+    for _ in range(8):
+        start = rng.randrange(0, 16)
+        end = start + rng.randrange(2, 7)
+        weight = rng.randrange(3, 20)
+        intervals.append((start, end, weight))
+    def feasible(bits: list[int]) -> bool:
+        selected = [intervals[i] for i, bit in enumerate(bits) if bit]
+        return all(
+            selected[i][1] <= selected[j][0] or selected[j][1] <= selected[i][0]
+            for i in range(len(selected)) for j in range(i + 1, len(selected))
+        )
+    def evaluate(bits: list[int]) -> int:
+        return sum(intervals[i][2] * bit for i, bit in enumerate(bits))
+    optimum, count = _best_binary(8, evaluate, feasible)
+    order = sorted(range(8), key=lambda i: intervals[i][1])
+    bits = [0] * 8
+    last_end = -1
+    for i in order:
+        if intervals[i][0] >= last_end:
+            bits[i] = 1
+            last_end = intervals[i][1]
+    return Task(
+        "interval_scheduling", seed,
+        f"Choose non-overlapping intervals. intervals={intervals}. "
+        "Return 8 bits; maximize total interval weight.",
+        8, optimum, evaluate, feasible,
+        evaluate(bits), count / 2**8,
+    )
+
+
+def _independent_set(seed: int) -> Task:
+    rng = random.Random(seed)
+    edges = [
+        (a, b) for a in range(8) for b in range(a + 1, 8)
+        if rng.random() < 0.35
+    ]
+    def feasible(bits: list[int]) -> bool:
+        return all(not (bits[a] and bits[b]) for a, b in edges)
+    def evaluate(bits: list[int]) -> int:
+        return sum(bits)
+    optimum, count = _best_binary(8, evaluate, feasible)
+    order = sorted(range(8), key=lambda i: sum(i in edge for edge in edges), reverse=True)
+    bits = [0] * 8
+    for i in order:
+        if all(not bits[j] for a, b in edges for j in ([b] if a == i else [a] if b == i else [])):
+            bits[i] = 1
+    return Task(
+        "independent_set", seed,
+        f"Choose an independent subset of 8 vertices. edges={edges}. "
+        "Return 8 bits; maximize the number of selected vertices.",
+        8, optimum, evaluate, feasible,
+        evaluate(bits), count / 2**8,
+    )
+
+
+def make_tasks() -> list[Task]:
+    return [
+        _knapsack(5101), _knapsack(5102),
+        _intervals(5201), _intervals(5202),
+        _independent_set(5301), _independent_set(5302),
+    ]
+
+
+def _find_bits(value: object, pattern: re.Pattern[str]) -> str | None:
+    if isinstance(value, str):
+        match = pattern.search(value)
+        return match.group(0) if match else None
+    if isinstance(value, dict):
+        for child in value.values():
+            found = _find_bits(child, pattern)
+            if found:
+                return found
+    elif isinstance(value, list):
+        for child in value:
+            found = _find_bits(child, pattern)
+            if found:
+                return found
+    return None
+
+
+def _request(key: str, task: Task) -> tuple[str, float]:
+    prompt = (
+        "Solve this finite optimization task. Return exactly one bit vector "
+        "with 8 bits in item/vertex order. It must be feasible and maximize "
+        "the stated objective. Do not return a guessed vector.\n\n" + task.prompt
+    )
+    body = {
+        "model": MODEL,
+        "input": prompt,
+        "store": False,
+        "max_output_tokens": 2000,
+        "tools": [{
+            "type": "function",
+            "name": "submit_optimization_certificate",
+            "description": "Submit one 8-bit optimization certificate.",
+            "parameters": {
+                "type": "object",
+                "properties": {"bits": {"type": "string", "maxLength": 8}},
+                "required": ["bits"],
+                "additionalProperties": False,
+            },
+            "strict": True,
+        }],
+    }
+    request = urllib.request.Request(
+        ENDPOINT, data=json.dumps(body).encode(),
+        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+        method="POST",
+    )
+    started = time.perf_counter()
+    with urllib.request.urlopen(request, timeout=120) as response:
+        payload = json.loads(response.read())
+    pattern = re.compile(r"(?<![01])[01]{8}(?![01])")
+    for item in payload.get("output", []):
+        if isinstance(item, dict) and item.get("type") == "function_call":
+            arguments = item.get("arguments")
+            if isinstance(arguments, str):
+                result = json.loads(arguments)
+                if isinstance(result, dict) and isinstance(result.get("bits"), str):
+                    return result["bits"], (time.perf_counter() - started) * 1000
+    found = _find_bits(payload.get("output", []), pattern)
+    if found:
+        return found, (time.perf_counter() - started) * 1000
+    raise ValueError("provider returned no optimization certificate")
+
+
+def run() -> dict[str, object]:
+    key = os.environ.get("ADAPTION_API_KEY")
+    if not key:
+        raise SystemExit("ADAPTION_API_KEY is not set")
+    results = []
+    for task in make_tasks():
+        proposal = None
+        latency = 0.0
+        last_error: Exception | None = None
+        calls = 0
+        for retry in range(MAX_TRANSPORT_RETRIES):
+            calls += 1
+            try:
+                proposal, latency = _request(key, task)
+                last_error = None
+                break
+            except urllib.error.HTTPError as exc:
+                last_error = exc
+                if exc.code not in {408, 429, 500, 502, 503, 504}:
+                    break
+            except (TimeoutError, OSError, ValueError, json.JSONDecodeError) as exc:
+                last_error = exc
+            if retry + 1 < MAX_TRANSPORT_RETRIES:
+                time.sleep(2**retry)
+        if proposal is None:
+            result: dict[str, object] = {
+                "domain": task.domain, "seed": task.seed,
+                "status": "invalid_model_response", "api_calls": calls,
+                "claim_accepted": False, "exact_optimum": task.optimum,
+                "heuristic_score": task.heuristic_score,
+                "random_optimal_probability": task.random_optimal_probability,
+            }
+            if isinstance(last_error, urllib.error.HTTPError):
+                result["status"] = "unavailable"
+                result["http_status"] = last_error.code
+            elif last_error is not None:
+                result["error_type"] = type(last_error).__name__
+            results.append(result)
+            continue
+        bits = [int(bit) for bit in proposal] if len(proposal) == 8 and set(proposal) <= {"0", "1"} else []
+        feasible = len(bits) == 8 and task.feasible(bits)
+        score = task.evaluate(bits) if feasible else None
+        accepted = feasible and score == task.optimum
+        results.append({
+            "domain": task.domain, "seed": task.seed, "status": "completed",
+            "api_calls": calls, "certificate_accepted": accepted,
+            "claim_accepted": accepted, "feasible": feasible,
+            "score": score, "exact_optimum": task.optimum,
+            "heuristic_score": task.heuristic_score,
+            "random_optimal_probability": task.random_optimal_probability,
+            "latency_ms": round(latency, 2),
+        })
+    return {
+        "mode": "live_qwen_general_optimization",
+        "model": MODEL,
+        "results": results,
+        "accepted": sum(bool(r["claim_accepted"]) for r in results),
+        "total": len(results),
+        "raw_responses_saved": False,
+        "api_key_printed": False,
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(run(), indent=2, sort_keys=True))
