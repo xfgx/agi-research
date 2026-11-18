@@ -1,0 +1,40 @@
+{
+  "api_key_printed": false,
+  "mode": "live_qwen_topological_certificate_transfer",
+  "model": "stack:qwen3-5-397b-1",
+  "qwen_accepted": 1,
+  "qwen_total": 3,
+  "raw_responses_saved": false,
+  "seeds": [
+    {
+      "edges": 17,
+      "qwen_api_calls": 3,
+      "qwen_claim_accepted": true,
+      "qwen_status": "completed",
+      "random_success_probability": 2.8e-07,
+      "seed": 3001,
+      "topological_orders": 1,
+      "vertices": 10
+    },
+    {
+      "edges": 26,
+      "qwen_api_calls": 2,
+      "qwen_claim_accepted": false,
+      "qwen_status": "invalid_model_response",
+      "random_success_probability": 2.8e-07,
+      "seed": 3002,
+      "topological_orders": 1,
+      "vertices": 10
+    },
+    {
+      "edges": 26,
+      "qwen_api_calls": 2,
+      "qwen_claim_accepted": false,
+      "qwen_status": "invalid_model_response",
+      "random_success_probability": 2.8e-07,
+      "seed": 3003,
+      "topological_orders": 1,
+      "vertices": 10
+    }
+  ]
+}

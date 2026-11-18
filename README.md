@@ -79,6 +79,8 @@ safe continuation across turns.
   for the exact-combinatorics task; the local verifier remains authoritative.
 - `docs/qwen-graph-certificate.md` records a Qwen-only graph-coloring
   certificate experiment with an independent edge checker.
+- `docs/qwen-topological-certificate.md` records transfer to a different DAG
+  certificate semantics with exact topological-order verification.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather
   than as new named registry entries. See `docs/open-world-synthesis.md`.
