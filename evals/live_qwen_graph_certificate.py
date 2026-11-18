@@ -20,6 +20,7 @@ MODEL = "stack:qwen3-5-397b-1"
 MAX_ATTEMPTS = 3
 MAX_TRANSPORT_RETRIES = 2
 VERTICES = 6
+DEFAULT_SEED = 2027
 
 
 class ResponseShapeError(ValueError):
@@ -29,8 +30,8 @@ class ResponseShapeError(ValueError):
         self.message_shapes = message_shapes
 
 
-def make_graph() -> tuple[list[tuple[int, int]], list[int]]:
-    rng = random.Random(2027)
+def make_graph(seed: int = DEFAULT_SEED) -> tuple[list[tuple[int, int]], list[int]]:
+    rng = random.Random(seed)
     planted = [rng.randrange(3) for _ in range(VERTICES)]
     edges: set[tuple[int, int]] = set()
     for i in range(VERTICES):
@@ -184,7 +185,11 @@ def _request(
 
 
 def run() -> dict[str, object]:
-    edges, _planted = make_graph()
+    try:
+        seed = int(os.environ.get("GRAPH_SEED", str(DEFAULT_SEED)))
+    except ValueError as exc:
+        raise SystemExit("GRAPH_SEED must be an integer") from exc
+    edges, _planted = make_graph(seed)
     key = os.environ.get("ADAPTION_API_KEY")
     if not key:
         raise SystemExit("ADAPTION_API_KEY is not set")
@@ -218,6 +223,7 @@ def run() -> dict[str, object]:
                 "api_calls": api_calls,
                 "edge_count": len(edges),
                 "vertex_count": VERTICES,
+                "seed": seed,
                 "claim_accepted": False,
                 "raw_responses_saved": False,
                 "api_key_printed": False,
@@ -254,6 +260,7 @@ def run() -> dict[str, object]:
                 "api_calls": api_calls,
                 "edge_count": len(edges),
                 "vertex_count": VERTICES,
+                "seed": seed,
                 "attempts": attempts,
                 "claim_accepted": True,
                 "raw_responses_saved": False,
@@ -267,6 +274,7 @@ def run() -> dict[str, object]:
         "api_calls": api_calls,
         "edge_count": len(edges),
         "vertex_count": VERTICES,
+        "seed": seed,
         "attempts": attempts,
         "claim_accepted": False,
         "raw_responses_saved": False,

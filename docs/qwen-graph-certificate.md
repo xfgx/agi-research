@@ -167,3 +167,24 @@ it is only evidence of bounded certificate production at the 6×8 rung. It is
 not evidence of open-ended graph reasoning or AGI.
 
 Aggregate: `artifacts/live_qwen_graph_certificate_v8.json`.
+
+## Three-seed transfer
+
+The 6×8 result was not left as a single seed. The same source and verifier
+were run on three independent graph seeds:
+
+| Seed | Edges | Valid colorings | Random success | Qwen accepted |
+| ---: | ---: | ---: | ---: | ---: |
+| 2027 | 8 | 12 | 1.646% | yes |
+| 2028 | 8 | 12 | 1.646% | yes |
+| 2029 | 9 | 24 | 3.292% | yes |
+
+Qwen accepted **3/3** certificates in one API call per seed. The random
+baseline is an exact enumeration of all `3^6 = 729` color vectors, not a
+model run. The aggregate is
+`artifacts/live_qwen_graph_certificate_3seeds.json`; raw Qwen responses were
+not stored.
+
+This is modest but real transfer across independently generated graph
+instances. It remains a bounded finite result: the 12×26 and 18×65 rungs are
+not solved, and this does not establish open-ended reasoning or AGI.
