@@ -188,3 +188,27 @@ not stored.
 This is modest but real transfer across independently generated graph
 instances. It remains a bounded finite result: the 12×26 and 18×65 rungs are
 not solved, and this does not establish open-ended reasoning or AGI.
+
+## Eight-vertex scaling rung
+
+The next pre-registered rung keeps the same certificate contract and raises
+the graph to 8 vertices with moderate edge density. Results from the 6-, 12-,
+and 18-vertex controls remain separate; no successful small-rung certificate
+is reused as an answer for a larger graph.
+
+Three new seeds produced:
+
+| Seed | Edges | Valid colorings | Random success | Qwen accepted |
+| ---: | ---: | ---: | ---: | ---: |
+| 2030 | 12 | 36 | 0.549% | yes |
+| 2031 | 16 | 12 | 0.183% | yes |
+| 2032 | 10 | 48 | 0.732% | yes |
+
+Qwen accepted **3/3** 8-vertex certificates. One seed used a retry
+(`2` API calls); the others completed in one call. The random baseline is
+again exact enumeration of all `3^8 = 6561` vectors. Aggregate:
+`artifacts/live_qwen_graph_certificate_scaling_8.json`.
+
+This is evidence of bounded scaling from 6 to 8 vertices on generated
+instances. It is still not evidence of unbounded graph reasoning: the larger
+12×26 and 18×65 rungs remain unresolved.
