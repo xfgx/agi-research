@@ -142,3 +142,28 @@ The v5, v6, and v7 aggregates therefore all remain fail-closed:
 Only types and shapes are retained; reasoning text is not stored. This
 isolates the current blocker as an interaction/provider response-shape issue,
 not a verified graph-solving failure.
+
+## Small-rung control
+
+To test whether the response shape is tied to task difficulty, the same
+verifier was rerun on a six-vertex, low-density graph. This is a separate
+control, not a replacement for the 12- and 18-vertex results. The source
+still accepts only a strict proper coloring; only the generated instance
+size changed.
+
+The small-rung live result succeeded:
+
+| Metric | Result |
+| --- | ---: |
+| Vertices / edges | `6 / 8` |
+| API calls | `1` |
+| Completed model attempts | `1` |
+| Certificate accepted | `true` |
+
+Qwen returned a valid six-color-vector certificate in 9.3 seconds. The
+independent edge verifier accepted it; the planted coloring was not needed
+for acceptance. This is the first positive result in this graph family, but
+it is only evidence of bounded certificate production at the 6×8 rung. It is
+not evidence of open-ended graph reasoning or AGI.
+
+Aggregate: `artifacts/live_qwen_graph_certificate_v8.json`.
