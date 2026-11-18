@@ -36,3 +36,25 @@ transfer from graph feasibility to exact graph optimization.
 
 The exact optimum was used only by the local verifier and was not included in
 the model prompt. Raw model responses and API keys were not stored.
+
+## Easier optimization rung
+
+To separate optimization difficulty from a protocol defect, the same
+acceptance contract is rerun on 8-vertex graphs. The exact optimum remains
+hidden from Qwen and is still computed by exhaustive local enumeration.
+
+Results:
+
+| Seed | Edges | Exact optimum | Qwen |
+| ---: | ---: | ---: | --- |
+| 4010 | 7 | 5 | accepted |
+| 4011 | 8 | 5 | accepted |
+| 4012 | 10 | 4 | rejected (`invalid_model_response`) |
+
+Qwen accepted **2/3** exact certificates. The first two completed in one
+bounded call; the third exhausted two calls without a parseable bit vector.
+Aggregate: `artifacts/live_qwen_independent_set_scaling_8.json`.
+
+This creates a finite optimization curve: 8 vertices `2/3`, 12 vertices
+`0/3`. It is evidence of a measurable difficulty boundary, not a claim of
+general optimization or AGI.

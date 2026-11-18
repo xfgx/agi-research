@@ -12,7 +12,7 @@ import urllib.request
 
 ENDPOINT = "https://api.prod.adaptionlabs.ai/api/v1/responses"
 MODEL = "stack:qwen3-5-397b-1"
-VERTICES = 12
+VERTICES = 8
 DEFAULT_SEED = 4001
 MAX_ATTEMPTS = 2
 MAX_TRANSPORT_RETRIES = 2
@@ -24,7 +24,7 @@ def make_graph(seed: int = DEFAULT_SEED) -> list[tuple[int, int]]:
         (a, b)
         for a in range(VERTICES)
         for b in range(a + 1, VERTICES)
-        if rng.random() < 0.30
+        if rng.random() < 0.35
     ]
 
 
