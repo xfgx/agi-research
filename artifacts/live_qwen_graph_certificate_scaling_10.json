@@ -1,0 +1,41 @@
+{
+  "api_key_printed": false,
+  "mode": "live_qwen_graph_certificate_scaling_10",
+  "model": "stack:qwen3-5-397b-1",
+  "qwen_accepted": 3,
+  "qwen_total": 3,
+  "raw_responses_saved": false,
+  "seeds": [
+    {
+      "edges": 17,
+      "qwen_api_calls": 2,
+      "qwen_claim_accepted": true,
+      "qwen_status": "completed",
+      "random_success_probability": 0.001626,
+      "seed": 2040,
+      "valid_colorings": 96,
+      "vertices": 10
+    },
+    {
+      "edges": 19,
+      "qwen_api_calls": 2,
+      "qwen_claim_accepted": true,
+      "qwen_status": "completed",
+      "random_success_probability": 0.000305,
+      "seed": 2041,
+      "valid_colorings": 18,
+      "vertices": 10
+    },
+    {
+      "edges": 22,
+      "qwen_api_calls": 1,
+      "qwen_claim_accepted": true,
+      "qwen_status": "completed",
+      "random_success_probability": 0.000305,
+      "seed": 2042,
+      "valid_colorings": 18,
+      "vertices": 10
+    }
+  ],
+  "vertices": 10
+}

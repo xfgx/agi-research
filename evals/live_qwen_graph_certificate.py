@@ -19,7 +19,7 @@ ENDPOINT = "https://api.prod.adaptionlabs.ai/api/v1/responses"
 MODEL = "stack:qwen3-5-397b-1"
 MAX_ATTEMPTS = 3
 MAX_TRANSPORT_RETRIES = 2
-VERTICES = 8
+VERTICES = 10
 DEFAULT_SEED = 2027
 
 
@@ -36,7 +36,7 @@ def make_graph(seed: int = DEFAULT_SEED) -> tuple[list[tuple[int, int]], list[in
     edges: set[tuple[int, int]] = set()
     for i in range(VERTICES):
         for j in range(i + 1, VERTICES):
-            if planted[i] != planted[j] and rng.random() < 0.55:
+            if planted[i] != planted[j] and rng.random() < 0.50:
                 edges.add((i, j))
     # Ensure every vertex participates and the instance is not a trivial
     # collection of isolated components.

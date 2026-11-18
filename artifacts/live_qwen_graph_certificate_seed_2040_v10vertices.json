@@ -1,0 +1,22 @@
+{
+  "api_calls": 2,
+  "api_key_printed": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "certificate_accepted": true,
+      "certificate_length": 28,
+      "latency_ms": 17404.68,
+      "valid_shape": true
+    }
+  ],
+  "attempts_completed": 1,
+  "claim_accepted": true,
+  "edge_count": 17,
+  "mode": "live_qwen_graph_certificate",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false,
+  "seed": 2040,
+  "status": "completed",
+  "vertex_count": 10
+}

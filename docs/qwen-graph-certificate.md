@@ -212,3 +212,26 @@ again exact enumeration of all `3^8 = 6561` vectors. Aggregate:
 This is evidence of bounded scaling from 6 to 8 vertices on generated
 instances. It is still not evidence of unbounded graph reasoning: the larger
 12×26 and 18×65 rungs remain unresolved.
+
+## Ten-vertex scaling rung
+
+The next rung raises the instance to 10 vertices while retaining the same
+strict certificate parser and independent edge verifier. Three new seeds are
+used; their results are measured separately from all earlier rungs.
+
+Results:
+
+| Seed | Edges | Valid colorings | Random success | Qwen accepted |
+| ---: | ---: | ---: | ---: | ---: |
+| 2040 | 17 | 96 | 0.163% | yes |
+| 2041 | 19 | 18 | 0.031% | yes |
+| 2042 | 22 | 18 | 0.031% | yes |
+
+Qwen accepted **3/3** 10-vertex certificates. Two seeds used one bounded
+retry and one completed in a single call. The random baseline enumerated all
+`3^10 = 59049` vectors exactly. Aggregate:
+`artifacts/live_qwen_graph_certificate_scaling_10.json`.
+
+This extends the finite scaling result from 6 to 8 to 10 vertices, with
+successful certificates on nine independent graphs total. It is still a
+bounded generated family, not open-world graph reasoning or AGI.
