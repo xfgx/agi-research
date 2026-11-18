@@ -1,0 +1,50 @@
+{
+  "api_key_printed": false,
+  "mode": "live_qwen_graph_certificate_scaling_14",
+  "model": "stack:qwen3-5-397b-1",
+  "qwen_accepted": 0,
+  "qwen_total": 3,
+  "raw_responses_saved": false,
+  "seeds": [
+    {
+      "edges": 25,
+      "qwen_api_calls": 2,
+      "qwen_claim_accepted": false,
+      "qwen_status": "invalid_model_response",
+      "random_success_probability": 2.25801e-05,
+      "response_output_types": [
+        "reasoning"
+      ],
+      "seed": 2060,
+      "valid_colorings": 108,
+      "vertices": 14
+    },
+    {
+      "edges": 31,
+      "qwen_api_calls": 2,
+      "qwen_claim_accepted": false,
+      "qwen_status": "invalid_model_response",
+      "random_success_probability": 2.5089e-06,
+      "response_output_types": [
+        "reasoning"
+      ],
+      "seed": 2061,
+      "valid_colorings": 12,
+      "vertices": 14
+    },
+    {
+      "edges": 27,
+      "qwen_api_calls": 2,
+      "qwen_claim_accepted": false,
+      "qwen_status": "invalid_model_response",
+      "random_success_probability": 1.00356e-05,
+      "response_output_types": [
+        "reasoning"
+      ],
+      "seed": 2062,
+      "valid_colorings": 48,
+      "vertices": 14
+    }
+  ],
+  "vertices": 14
+}

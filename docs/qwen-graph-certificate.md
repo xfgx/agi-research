@@ -261,3 +261,29 @@ This is the first positive 12-vertex result, but it also exposes a sharp
 reliability drop from 10 vertices (3/3) to 12 vertices (1/3). The result is
 evidence of a measurable difficulty boundary, not proof of general graph
 reasoning or AGI.
+
+## Fourteen-vertex scaling rung
+
+The next rung raises the graph to 14 vertices with lower edge density. Three
+new seeds are evaluated with the same strict certificate contract. Exact
+proper-coloring counts are computed locally by backtracking for the random
+baseline.
+
+Results:
+
+| Seed | Edges | Valid colorings | Random success | Qwen |
+| ---: | ---: | ---: | ---: | ---: |
+| 2060 | 25 | 108 | 0.00225801% | rejected (`reasoning` only) |
+| 2061 | 31 | 12 | 0.00025089% | rejected (`reasoning` only) |
+| 2062 | 27 | 48 | 0.00100356% | rejected (`reasoning` only) |
+
+Qwen accepted **0/3** 14-vertex certificates. All three bounded runs
+returned only `reasoning` items after two API calls. The exact local random
+baseline used backtracking over the `3^14 = 4,782,969` possible vectors.
+Aggregate:
+`artifacts/live_qwen_graph_certificate_scaling_14.json`.
+
+The finite scaling curve is now explicit: 6 vertices `3/3`, 8 vertices
+`3/3`, 10 vertices `3/3`, 12 vertices `1/3`, and 14 vertices `0/3`.
+This is a capability boundary for this interaction and model configuration,
+not evidence of an AGI-level generalization failure in general.
