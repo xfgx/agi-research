@@ -1,0 +1,61 @@
+{
+  "accepted": 1,
+  "api_key_printed": false,
+  "episodes": [
+    {
+      "api_calls": 1,
+      "claim_accepted": false,
+      "episode": 1,
+      "heuristic_task": "partition",
+      "heuristic_utility": 0.788696,
+      "latency_ms": 14406.36,
+      "oracle_bits": "001100",
+      "oracle_task": "partition",
+      "oracle_utility": 0.83,
+      "proposal_bits": "110100",
+      "proposal_task": "coverage",
+      "proposal_utility": 0.52,
+      "random_task": "coverage",
+      "random_utility": 0.42,
+      "status": "completed"
+    },
+    {
+      "api_calls": 1,
+      "claim_accepted": false,
+      "episode": 2,
+      "heuristic_task": "cut",
+      "heuristic_utility": 0.82,
+      "latency_ms": 20190.8,
+      "oracle_bits": "010001",
+      "oracle_task": "cut",
+      "oracle_utility": 0.82,
+      "proposal_bits": "110100",
+      "proposal_task": "coverage",
+      "proposal_utility": 0.6,
+      "random_task": "coverage",
+      "random_utility": 0.1,
+      "status": "completed"
+    },
+    {
+      "api_calls": 1,
+      "claim_accepted": true,
+      "episode": 3,
+      "heuristic_task": "coverage",
+      "heuristic_utility": 0.74,
+      "latency_ms": 20366.13,
+      "oracle_bits": "000111",
+      "oracle_task": "coverage",
+      "oracle_utility": 0.74,
+      "proposal_bits": "101000",
+      "proposal_task": "coverage",
+      "proposal_utility": 0.74,
+      "random_task": "coverage",
+      "random_utility": 0.51,
+      "status": "completed"
+    }
+  ],
+  "mode": "live_qwen_meta_objective_selection",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false,
+  "total": 3
+}

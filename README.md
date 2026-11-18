@@ -86,6 +86,9 @@ safe continuation across turns.
 - `docs/qwen-general-optimization.md` records a cross-domain optimization
   evaluation across multiple finite optimization semantics, including
   held-out coverage and partition objectives.
+- The same document records a bounded meta-objective experiment in which Qwen
+  selects one task from a portfolio and is checked against a joint exact
+  utility verifier.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather
   than as new named registry entries. See `docs/open-world-synthesis.md`.

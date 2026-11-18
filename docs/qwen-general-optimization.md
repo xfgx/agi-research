@@ -165,3 +165,36 @@ intelligence. The tasks remain researcher-generated, six decisions keep exact
 verification cheap, and the new domains were described explicitly in the
 prompt. No autonomous objective formation, open-world action, or transfer
 outside the supplied task representation has been demonstrated.
+
+## Bounded meta-objective selection
+
+The next experiment tests a stronger but still narrow capability: Qwen sees a
+portfolio containing one coverage, one partition, and one cut problem, then
+must choose a task and submit its six-bit certificate. The outer utility is
+explicitly `benefit * normalized_inner_quality - cost`. The local verifier
+enumerates every task/vector pair and accepts only a globally optimal utility;
+ties are allowed by utility, so the verifier does not require one arbitrary
+bit pattern.
+
+Controls are a generic one-bit coordinate-ascent heuristic and a deterministic
+random feasible choice. On three live Qwen episodes:
+
+| Measure | Result |
+| --- | ---: |
+| Qwen globally optimal joint certificates | 1/3 |
+| heuristic joint optimum | 1/3 |
+| random control joint optimum | 0/3 |
+
+The first bounded run produced no parseable `(task_id, bits)` pair. A strict
+fallback parser was added for the already-visible task identifiers and
+six-bit vector, then the same three-episode run was repeated. The fallback
+does not weaken acceptance: the exact local utility verifier remains
+authoritative. Aggregate:
+`artifacts/live_qwen_meta_objective_selection_fallback.json`.
+
+This is a small positive result for joint task-selection and optimization
+under an explicit utility, not autonomous goal formation. The portfolio,
+utility weights, and task semantics are researcher-defined; Qwen did not
+invent the objective or act in an open world. The result is therefore a
+candidate mechanism requiring larger held-out portfolios and independent
+utility generation, not an AGI claim.
