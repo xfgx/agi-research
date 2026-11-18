@@ -50,6 +50,13 @@ A stronger claim would require more seeds, a fixed budget across domains,
 comparison against heuristic and random controls, and successful transfer to
 unseen optimization semantics without task-specific repairs.
 
+## Unseen max-cut semantics
+
+The next transfer control adds maximum cut as a fourth domain. A bit vector
+partitions vertices into two sides; the objective is the number of crossing
+edges. It uses the same six-bit certificate protocol, exact enumeration, and
+heuristic/random accounting, without exposing the optimum to Qwen.
+
 ## Six-decision difficulty control
 
 The same three domains were rerun with six binary decisions instead of eight;
@@ -72,3 +79,25 @@ finite scale than the 8-decision run, but it is still not general
 optimization: two of six instances failed, the domains and generators are
 hand-designed, and no autonomous goal selection or open-world transfer has
 been shown.
+
+## Unseen max-cut transfer result
+
+The max-cut control used the same six-bit protocol but a fourth optimization
+semantics. On the combined eight-instance run:
+
+| Domain | Accepted | Exact score / heuristic score |
+| --- | ---: | --- |
+| knapsack | 2/2 | `32/29`, `48/48` |
+| interval scheduling | 1/2 | `17/14`, one invalid response |
+| independent set | 2/2 | `4/3`, `4/2` |
+| max-cut (unseen) | 1/2 | `4/4`, one invalid response |
+
+Overall acceptance was **6/8**. The max-cut domain produced one exact
+certificate and one invalid model response. Its exact random-optimal
+probabilities were 6.25% and 12.5%; these are controls, not model scores.
+Aggregate: `artifacts/live_qwen_general_optimization_with_maxcut.json`.
+
+This is evidence that the same certificate path can transfer to one new
+optimization semantics at a small finite scale. It is not yet general
+optimization: coverage is incomplete, the instances are hand-generated, and
+no self-generated objective or open-world domain transfer has been tested.

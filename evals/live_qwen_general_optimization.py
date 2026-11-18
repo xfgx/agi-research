@@ -139,11 +139,44 @@ def _independent_set(seed: int) -> Task:
     )
 
 
+def _max_cut(seed: int) -> Task:
+    rng = random.Random(seed)
+    edges = [
+        (a, b) for a in range(SIZE) for b in range(a + 1, SIZE)
+        if rng.random() < 0.45
+    ]
+    def feasible(bits: list[int]) -> bool:
+        return len(bits) == SIZE
+    def evaluate(bits: list[int]) -> int:
+        return sum(bits[a] != bits[b] for a, b in edges)
+    optimum, count = _best_binary(SIZE, evaluate, feasible)
+    bits = [0] * SIZE
+    improved = True
+    while improved:
+        improved = False
+        current = evaluate(bits)
+        for i in range(SIZE):
+            candidate = bits[:]
+            candidate[i] = 1 - candidate[i]
+            if evaluate(candidate) > current:
+                bits = candidate
+                improved = True
+                break
+    return Task(
+        "max_cut", seed,
+        f"Partition {SIZE} vertices into two sides. edges={edges}. "
+        f"Return {SIZE} bits; maximize the number of edges crossing sides.",
+        SIZE, optimum, evaluate, feasible,
+        evaluate(bits), count / 2**SIZE,
+    )
+
+
 def make_tasks() -> list[Task]:
     return [
         _knapsack(5101), _knapsack(5102),
         _intervals(5201), _intervals(5202),
         _independent_set(5301), _independent_set(5302),
+        _max_cut(5401), _max_cut(5402),
     ]
 
 
