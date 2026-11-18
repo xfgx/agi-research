@@ -84,7 +84,8 @@ safe continuation across turns.
 - `docs/qwen-independent-set-certificate.md` records a stricter exact
   optimization certificate with a locally computed maximum.
 - `docs/qwen-general-optimization.md` records a cross-domain optimization
-  evaluation across knapsack, scheduling, and independent-set semantics.
+  evaluation across multiple finite optimization semantics, including
+  held-out coverage and partition objectives.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather
   than as new named registry entries. See `docs/open-world-synthesis.md`.

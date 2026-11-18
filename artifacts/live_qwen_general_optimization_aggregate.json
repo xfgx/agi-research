@@ -1,0 +1,52 @@
+{
+  "api_key_printed": false,
+  "by_domain": {
+    "balanced_partition": {
+      "accepted": 1,
+      "heuristic_exact": 2,
+      "total": 2
+    },
+    "independent_set": {
+      "accepted": 2,
+      "heuristic_exact": 0,
+      "total": 2
+    },
+    "interval_scheduling": {
+      "accepted": 1,
+      "heuristic_exact": 0,
+      "total": 2
+    },
+    "knapsack": {
+      "accepted": 2,
+      "heuristic_exact": 1,
+      "total": 2
+    },
+    "max_cut": {
+      "accepted": 1,
+      "heuristic_exact": 2,
+      "total": 2
+    },
+    "maximum_coverage": {
+      "accepted": 2,
+      "heuristic_exact": 2,
+      "total": 2
+    },
+    "set_cover": {
+      "accepted": 2,
+      "heuristic_exact": 2,
+      "total": 2
+    }
+  },
+  "heuristic_exact": 9,
+  "mode": "local_aggregate_of_published_qwen_runs",
+  "model": "stack:qwen3-5-397b-1",
+  "qwen_accepted": 11,
+  "raw_responses_saved": false,
+  "rows": 14,
+  "source_runs": [
+    "artifacts/live_qwen_general_optimization_with_maxcut.json",
+    "artifacts/live_qwen_general_optimization_setcover_fixed.json",
+    "artifacts/live_qwen_general_optimization_unseen_domains.json",
+    "artifacts/live_qwen_general_optimization_partition.json"
+  ]
+}

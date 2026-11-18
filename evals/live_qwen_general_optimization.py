@@ -206,6 +206,88 @@ def _set_cover(seed: int) -> Task:
     )
 
 
+def _maximum_coverage(seed: int) -> Task:
+    rng = random.Random(seed)
+    universe = list(range(8))
+    sets = []
+    for _ in range(SIZE):
+        chosen = {element for element in universe if rng.random() < 0.45}
+        if not chosen:
+            chosen.add(rng.choice(universe))
+        sets.append(sorted(chosen))
+    budget = 3
+
+    def feasible(bits: list[int]) -> bool:
+        return sum(bits) <= budget
+
+    def evaluate(bits: list[int]) -> int:
+        covered = {
+            element
+            for i, bit in enumerate(bits)
+            if bit
+            for element in sets[i]
+        }
+        return len(covered)
+
+    optimum, count = _best_binary(SIZE, evaluate, feasible)
+    order = sorted(range(SIZE), key=lambda i: len(sets[i]), reverse=True)
+    bits = [0] * SIZE
+    covered: set[int] = set()
+    for _ in range(budget):
+        candidate = max(
+            (i for i in range(SIZE) if not bits[i]),
+            key=lambda i: len(set(sets[i]) - covered),
+        )
+        bits[candidate] = 1
+        covered.update(sets[candidate])
+    return Task(
+        "maximum_coverage", seed,
+        f"Choose at most {budget} of {SIZE} sets. universe={universe}; "
+        f"sets={sets}. Return {SIZE} bits; maximize the number of covered "
+        "elements.",
+        SIZE, optimum, evaluate, feasible,
+        evaluate(bits), count / 2**SIZE,
+    )
+
+
+def _balanced_partition(seed: int) -> Task:
+    rng = random.Random(seed)
+    weights = [rng.randrange(2, 18) for _ in range(SIZE)]
+    total = sum(weights)
+
+    def feasible(bits: list[int]) -> bool:
+        return len(bits) == SIZE
+
+    def evaluate(bits: list[int]) -> int:
+        left = sum(weight * bit for weight, bit in zip(weights, bits))
+        # Maximizing the negative imbalance is a minimization problem encoded
+        # in the same generic maximize-vector contract.
+        return -abs(total - 2 * left)
+
+    optimum, count = _best_binary(SIZE, evaluate, feasible)
+    bits = [0] * SIZE
+    current = evaluate(bits)
+    improved = True
+    while improved:
+        improved = False
+        for i in range(SIZE):
+            candidate = bits[:]
+            candidate[i] = 1 - candidate[i]
+            score = evaluate(candidate)
+            if score > current:
+                bits, current = candidate, score
+                improved = True
+                break
+    return Task(
+        "balanced_partition", seed,
+        f"Partition weights={weights} into two sides. Return {SIZE} bits; "
+        "maximize the negative absolute difference between side totals "
+        "(equivalently minimize the imbalance).",
+        SIZE, optimum, evaluate, feasible,
+        evaluate(bits), count / 2**SIZE,
+    )
+
+
 def make_tasks() -> list[Task]:
     tasks = [
         _knapsack(5101), _knapsack(5102),
@@ -213,6 +295,8 @@ def make_tasks() -> list[Task]:
         _independent_set(5301), _independent_set(5302),
         _max_cut(5401), _max_cut(5402),
         _set_cover(5501), _set_cover(5502),
+        _maximum_coverage(5601), _maximum_coverage(5602),
+        _balanced_partition(5701), _balanced_partition(5702),
     ]
     only_domain = os.environ.get("ONLY_DOMAIN")
     return [task for task in tasks if not only_domain or task.domain == only_domain]
