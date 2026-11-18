@@ -22,6 +22,13 @@ MAX_TRANSPORT_RETRIES = 2
 VERTICES = 12
 
 
+class ResponseShapeError(ValueError):
+    def __init__(self, output_types: list[str], message_shapes: list[str]):
+        super().__init__("provider returned no parseable certificate")
+        self.output_types = output_types
+        self.message_shapes = message_shapes
+
+
 def make_graph() -> tuple[list[tuple[int, int]], list[int]]:
     rng = random.Random(2027)
     planted = [rng.randrange(3) for _ in range(VERTICES)]
@@ -52,6 +59,23 @@ def parse_colors(value: object) -> list[int] | None:
     if any(color not in {0, 1, 2} for color in colors):
         return None
     return colors
+
+
+def find_vector_text(value: object, pattern: re.Pattern[str]) -> str | None:
+    if isinstance(value, str):
+        match = pattern.search(value)
+        return match.group(0) if match else None
+    if isinstance(value, dict):
+        for child in value.values():
+            found = find_vector_text(child, pattern)
+            if found:
+                return found
+    if isinstance(value, list):
+        for child in value:
+            found = find_vector_text(child, pattern)
+            if found:
+                return found
+    return None
 
 
 def verify_coloring(colors: object, edges: list[tuple[int, int]]) -> bool:
@@ -85,7 +109,7 @@ def _request(
         "model": MODEL,
         "input": prompt,
         "store": False,
-        "max_output_tokens": 500,
+        "max_output_tokens": 1200,
         "tools": [{
             "type": "function",
             "name": "submit_coloring_certificate",
@@ -123,22 +147,40 @@ def _request(
     # the tool.  Do not trust that message: extract only an exact-length,
     # comma-separated color vector and run the same local verifier.
     texts: list[str] = []
+    output_types: list[str] = []
+    message_shapes: list[str] = []
+    pattern = re.compile(
+        r"(?<!\d)(?:[012]\s*,\s*){" + str(VERTICES - 1) + r"}[012](?!\d)"
+    )
     for item in payload.get("output", []):
+        if isinstance(item, dict):
+            output_types.append(str(item.get("type", "missing_type")))
+        else:
+            output_types.append(type(item).__name__)
         if not isinstance(item, dict) or item.get("type") != "message":
             continue
         content = item.get("content")
         if isinstance(content, list):
+            message_shapes.append("list")
             for part in content:
                 if isinstance(part, dict) and isinstance(part.get("text"), str):
                     texts.append(part["text"])
         elif isinstance(content, str):
+            message_shapes.append("string")
             texts.append(content)
-    pattern = r"(?<!\d)(?:[012]\s*,\s*){" + str(VERTICES - 1) + r"}[012](?!\d)"
+        else:
+            message_shapes.append(type(content).__name__)
     for text in texts:
-        match = re.search(pattern, text)
+        match = pattern.search(text)
         if match:
             return {"colors_csv": match.group(0)}, (time.perf_counter() - started) * 1000
-    raise ValueError("provider returned no coloring certificate")
+    # Reasoning is still untrusted.  Search it transiently for the same exact
+    # certificate shape, without persisting or returning the surrounding text.
+    for item in payload.get("output", []):
+        found = find_vector_text(item, pattern)
+        if found:
+            return {"colors_csv": found}, (time.perf_counter() - started) * 1000
+    raise ResponseShapeError(output_types, message_shapes)
 
 
 def run() -> dict[str, object]:
@@ -182,6 +224,10 @@ def run() -> dict[str, object]:
             }
             if isinstance(last_error, urllib.error.HTTPError):
                 result["http_status"] = last_error.code
+            elif isinstance(last_error, ResponseShapeError):
+                result["status"] = "invalid_model_response"
+                result["response_output_types"] = last_error.output_types
+                result["response_message_shapes"] = last_error.message_shapes
             elif isinstance(last_error, (ValueError, json.JSONDecodeError)):
                 result["status"] = "invalid_model_response"
                 result["error_type"] = type(last_error).__name__

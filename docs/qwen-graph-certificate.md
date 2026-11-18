@@ -121,3 +121,24 @@ did not admit anything.
 | Certificate accepted | `false` |
 
 Aggregate: `artifacts/live_qwen_graph_certificate_v4.json`.
+
+## Response-shape diagnosis
+
+The next run recorded only sanitized response metadata. The provider returned
+two responses whose `output` item type was `reasoning`; there was no
+`function_call`, no `message`, and no parseable 12-value vector. Increasing
+the bounded output budget from 500 to 1200 tokens did not change this shape.
+Searching the reasoning item transiently for the exact certificate also found
+no vector.
+
+The v5, v6, and v7 aggregates therefore all remain fail-closed:
+
+| Control | API calls | Attempts | Accepted |
+| --- | ---: | ---: | ---: |
+| response-shape telemetry | 2 | 0 | false |
+| output budget 1200 | 2 | 0 | false |
+| reasoning-vector parser | 2 | 0 | false |
+
+Only types and shapes are retained; reasoning text is not stored. This
+isolates the current blocker as an interaction/provider response-shape issue,
+not a verified graph-solving failure.
