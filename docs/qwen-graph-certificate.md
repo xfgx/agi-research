@@ -235,3 +235,29 @@ retry and one completed in a single call. The random baseline enumerated all
 This extends the finite scaling result from 6 to 8 to 10 vertices, with
 successful certificates on nine independent graphs total. It is still a
 bounded generated family, not open-world graph reasoning or AGI.
+
+## Twelve-vertex recheck
+
+The 12-vertex rung previously returned only `reasoning` items and no
+certificate. After adding strict fallback parsing and response-shape
+telemetry, it is rerun on three new seeds. These results test whether the
+earlier failure was transient; the certificate verifier and acceptance rule
+remain unchanged.
+
+Results:
+
+| Seed | Edges | Valid colorings | Random success | Qwen |
+| ---: | ---: | ---: | ---: | ---: |
+| 2050 | 18 | 414 | 0.077901% | rejected (`reasoning` only) |
+| 2051 | 23 | 66 | 0.012419% | rejected (`reasoning` only) |
+| 2052 | 24 | 24 | 0.004516% | accepted |
+
+The recheck accepted **1/3** certificates. The first two again exhausted the
+bounded response path with only `reasoning`; the third produced a valid
+certificate in one call. Aggregate:
+`artifacts/live_qwen_graph_certificate_scaling_12_recheck.json`.
+
+This is the first positive 12-vertex result, but it also exposes a sharp
+reliability drop from 10 vertices (3/3) to 12 vertices (1/3). The result is
+evidence of a measurable difficulty boundary, not proof of general graph
+reasoning or AGI.

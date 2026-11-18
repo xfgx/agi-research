@@ -1,0 +1,17 @@
+{
+  "api_calls": 2,
+  "api_key_printed": false,
+  "attempts_completed": 0,
+  "claim_accepted": false,
+  "edge_count": 18,
+  "mode": "live_qwen_graph_certificate",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false,
+  "response_message_shapes": [],
+  "response_output_types": [
+    "reasoning"
+  ],
+  "seed": 2050,
+  "status": "invalid_model_response",
+  "vertex_count": 12
+}
