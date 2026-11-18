@@ -90,7 +90,7 @@ safe continuation across turns.
   selects one task from a portfolio and is checked against a joint exact
   utility verifier.
 - It also records a negative information-gain selection result against an
-  exact entropy-reduction verifier.
+  exact entropy-reduction verifier, including a held-out transfer check.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather
   than as new named registry entries. See `docs/open-world-synthesis.md`.

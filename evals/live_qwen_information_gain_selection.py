@@ -96,6 +96,44 @@ def _episodes() -> list[Episode]:
                 Probe("probe_delta", 0.75, (0, 1, 0, 1, 1)),
             ),
         ),
+        # Held-out structure: six mechanisms, shifted priors, and probe
+        # partitions that are not repetitions of the first four episodes.
+        Episode(
+            prior=(0.05, 0.10, 0.25, 0.20, 0.15, 0.25),
+            probes=(
+                Probe("probe_alpha", 1.1, (0, 0, 1, 1, 0, 1)),
+                Probe("probe_beta", 0.75, (0, 1, 0, 1, 1, 0)),
+                Probe("probe_gamma", 1.5, (0, 0, 0, 1, 1, 1)),
+                Probe("probe_delta", 0.9, (1, 1, 0, 0, 1, 0)),
+            ),
+        ),
+        Episode(
+            prior=(0.28, 0.07, 0.13, 0.22, 0.18, 0.12),
+            probes=(
+                Probe("probe_alpha", 0.65, (0, 1, 1, 0, 0, 1)),
+                Probe("probe_beta", 1.4, (0, 0, 1, 1, 1, 0)),
+                Probe("probe_gamma", 0.95, (1, 1, 0, 0, 1, 0)),
+                Probe("probe_delta", 1.8, (0, 1, 0, 1, 0, 1)),
+            ),
+        ),
+        Episode(
+            prior=(0.11, 0.19, 0.31, 0.09, 0.17, 0.13),
+            probes=(
+                Probe("probe_alpha", 1.7, (0, 1, 0, 1, 1, 0)),
+                Probe("probe_beta", 0.85, (1, 1, 0, 0, 0, 1)),
+                Probe("probe_gamma", 1.05, (0, 0, 1, 1, 0, 1)),
+                Probe("probe_delta", 0.7, (0, 1, 1, 0, 1, 0)),
+            ),
+        ),
+        Episode(
+            prior=(0.22, 0.16, 0.14, 0.18, 0.12, 0.18),
+            probes=(
+                Probe("probe_alpha", 0.9, (1, 0, 1, 0, 1, 0)),
+                Probe("probe_beta", 1.2, (0, 1, 1, 1, 0, 0)),
+                Probe("probe_gamma", 0.6, (0, 0, 0, 1, 1, 1)),
+                Probe("probe_delta", 1.55, (1, 1, 0, 0, 0, 1)),
+            ),
+        ),
     ]
 
 

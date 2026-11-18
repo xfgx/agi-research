@@ -219,3 +219,11 @@ meta-objective result did not show that Qwen can invent or pursue an
 information-seeking objective. The experiment and raw-response-free artifact
 are at `evals/live_qwen_information_gain_selection.py` and
 `artifacts/live_qwen_information_gain_selection.json`.
+
+The transfer check added four new episodes with six hidden mechanisms and new
+probe partitions. Qwen reached **1/8** across the combined eight episodes,
+while the same simple heuristic reached **8/8** and the deterministic random
+control reached **2/8**. Qwen again selected `probe_alpha` in seven of eight
+episodes. This held-out result makes the negative finding stronger: it is not
+just a single prior/table artifact. Aggregate:
+`artifacts/live_qwen_information_gain_selection_v2.json`.
