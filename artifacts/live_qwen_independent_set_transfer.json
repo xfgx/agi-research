@@ -1,0 +1,40 @@
+{
+  "api_key_printed": false,
+  "mode": "live_qwen_independent_set_transfer",
+  "model": "stack:qwen3-5-397b-1",
+  "qwen_accepted": 0,
+  "qwen_total": 3,
+  "raw_responses_saved": false,
+  "seeds": [
+    {
+      "api_calls": 2,
+      "attempts_completed": 0,
+      "claim_accepted": false,
+      "edge_count": 26,
+      "exact_optimum": 5,
+      "seed": 4001,
+      "status": "invalid_model_response",
+      "vertex_count": 12
+    },
+    {
+      "api_calls": 2,
+      "attempts_completed": 0,
+      "claim_accepted": false,
+      "edge_count": 22,
+      "exact_optimum": 5,
+      "seed": 4002,
+      "status": "invalid_model_response",
+      "vertex_count": 12
+    },
+    {
+      "api_calls": 2,
+      "attempts_completed": 0,
+      "claim_accepted": false,
+      "edge_count": 19,
+      "exact_optimum": 6,
+      "seed": 4003,
+      "status": "invalid_model_response",
+      "vertex_count": 12
+    }
+  ]
+}

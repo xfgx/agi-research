@@ -81,6 +81,8 @@ safe continuation across turns.
   certificate experiment with an independent edge checker.
 - `docs/qwen-topological-certificate.md` records transfer to a different DAG
   certificate semantics with exact topological-order verification.
+- `docs/qwen-independent-set-certificate.md` records a stricter exact
+  optimization certificate with a locally computed maximum.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather
   than as new named registry entries. See `docs/open-world-synthesis.md`.
