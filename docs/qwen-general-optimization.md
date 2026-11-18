@@ -198,3 +198,24 @@ utility weights, and task semantics are researcher-defined; Qwen did not
 invent the objective or act in an open world. The result is therefore a
 candidate mechanism requiring larger held-out portfolios and independent
 utility generation, not an AGI claim.
+
+## Information-gain selection: negative result
+
+To test whether the outer loop could choose an informative experiment rather
+than merely optimize a supplied task, a separate Qwen-only run exposed a
+finite prior over five hidden mechanisms and four binary probes. Each probe
+had a cost and a deterministic outcome for each hidden mechanism. The exact
+local verifier computed expected entropy reduction per cost.
+
+Qwen selected `probe_alpha` in all four episodes and reached **0/4** exact
+information-gain choices. The simple partition-count-per-cost heuristic
+reached **4/4**, while the deterministic random control reached **1/4**.
+This is a negative result for the current Qwen prompt/protocol on
+information-seeking selection, not evidence that Qwen cannot perform active
+learning generally.
+
+The result matters because it blocks an inflated autonomy claim: the previous
+meta-objective result did not show that Qwen can invent or pursue an
+information-seeking objective. The experiment and raw-response-free artifact
+are at `evals/live_qwen_information_gain_selection.py` and
+`artifacts/live_qwen_information_gain_selection.json`.
