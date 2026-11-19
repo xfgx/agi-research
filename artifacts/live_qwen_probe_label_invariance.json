@@ -1,0 +1,137 @@
+{
+  "accepted": 0,
+  "api_key_printed": false,
+  "episodes": [
+    {
+      "api_calls": 1,
+      "claim_accepted": false,
+      "episode": 1,
+      "heuristic_plan": [
+        "probe_gamma",
+        "probe_beta"
+      ],
+      "heuristic_utility": 1.383251,
+      "latency_ms": 12128.18,
+      "oracle_plan": [
+        "probe_beta",
+        "probe_gamma"
+      ],
+      "oracle_utility": 1.383251,
+      "presented_order": [
+        "probe_delta",
+        "probe_beta",
+        "probe_alpha",
+        "probe_gamma"
+      ],
+      "proposal_plan": [
+        "probe_alpha",
+        "probe_beta"
+      ],
+      "proposal_utility": 0.856823,
+      "random_plan": [
+        "probe_alpha",
+        "probe_beta"
+      ],
+      "random_utility": 0.856823,
+      "status": "completed"
+    },
+    {
+      "api_calls": 2,
+      "claim_accepted": false,
+      "episode": 2,
+      "heuristic_plan": [
+        "probe_beta",
+        "probe_delta"
+      ],
+      "heuristic_utility": 1.217208,
+      "latency_ms": 10479.75,
+      "oracle_plan": [
+        "probe_delta",
+        "probe_beta"
+      ],
+      "oracle_utility": 1.217208,
+      "presented_order": [
+        "probe_alpha",
+        "probe_gamma",
+        "probe_delta",
+        "probe_beta"
+      ],
+      "proposal_plan": [
+        "probe_alpha",
+        "probe_beta"
+      ],
+      "proposal_utility": 1.112876,
+      "random_plan": [
+        "probe_alpha",
+        "probe_delta"
+      ],
+      "random_utility": 0.512228,
+      "status": "completed"
+    },
+    {
+      "api_calls": 2,
+      "claim_accepted": false,
+      "episode": 3,
+      "error_type": "ValueError",
+      "heuristic_plan": [
+        "probe_gamma",
+        "probe_beta"
+      ],
+      "heuristic_utility": 1.2497,
+      "oracle_plan": [
+        "probe_beta",
+        "probe_gamma"
+      ],
+      "oracle_utility": 1.2497,
+      "presented_order": [
+        "probe_alpha",
+        "probe_beta",
+        "probe_delta",
+        "probe_gamma"
+      ],
+      "random_plan": [
+        "probe_delta",
+        "probe_gamma"
+      ],
+      "random_utility": 1.040513,
+      "status": "invalid_model_response"
+    },
+    {
+      "api_calls": 1,
+      "claim_accepted": false,
+      "episode": 4,
+      "heuristic_plan": [
+        "probe_beta",
+        "probe_gamma"
+      ],
+      "heuristic_utility": 1.270393,
+      "latency_ms": 12037.53,
+      "oracle_plan": [
+        "probe_beta",
+        "probe_gamma"
+      ],
+      "oracle_utility": 1.270393,
+      "presented_order": [
+        "probe_beta",
+        "probe_alpha",
+        "probe_gamma",
+        "probe_delta"
+      ],
+      "proposal_plan": [
+        "probe_beta",
+        "probe_alpha"
+      ],
+      "proposal_utility": 0.872741,
+      "random_plan": [
+        "probe_alpha",
+        "probe_gamma"
+      ],
+      "random_utility": 0.782347,
+      "status": "completed"
+    }
+  ],
+  "mode": "live_qwen_probe_label_invariance",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false,
+  "total": 4
+}
