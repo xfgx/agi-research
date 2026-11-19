@@ -91,8 +91,23 @@
     "domain_rows": 100.0,
     "general_rows": 100.0,
     "estimated_credits_consumed": 2.0,
-    "status_at_last_check": "running",
+    "status_at_last_check": "succeeded",
     "polls_completed": 30,
-    "result": "not_yet_succeeded; no row_count available; do not train on it yet"
+    "result": "completed successfully",
+    "row_count": 1900,
+    "progress_percent": 100,
+    "processed_rows": 1900,
+    "total_rows": 1900
+  },
+  "bounded_training_run": {
+    "experiment_id": "e4b80ee4-feb4-4c8f-94bd-f071651c7774",
+    "dataset_id": "a0347b8a-6818-4d13-9f15-4b6d8b566f60",
+    "model": "Qwen/Qwen3.5-4B",
+    "training_method": "instruction",
+    "max_iterations": 1,
+    "launch_http_status": 202,
+    "status_at_last_check": "running",
+    "best_win_rate": null,
+    "download_available": false
   }
 }
