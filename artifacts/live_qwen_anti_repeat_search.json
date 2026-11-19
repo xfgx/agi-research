@@ -1,0 +1,273 @@
+{
+  "accepted": 3,
+  "api_key_printed": false,
+  "controller": "block_duplicate_explore_requests_but_allow_explicit_revisit",
+  "mode": "live_qwen_anti_repeat_search",
+  "model": "stack:qwen3-5-397b-1",
+  "query_budget": 6,
+  "raw_responses_saved": false,
+  "results": [
+    {
+      "accepted_moves": 4,
+      "api_calls": 6,
+      "blocked_duplicates": 0,
+      "claim_accepted": true,
+      "deliberate_revisits": 0,
+      "episode": 1,
+      "hillclimb_best_score": 14,
+      "invalid_queries": 0,
+      "model_best_score": 14,
+      "model_best_vector": "111100",
+      "opaque_mapping": {
+        "op_mek": 1,
+        "op_nor": 4,
+        "op_rav": 3,
+        "op_siv": 2,
+        "op_tul": 0,
+        "op_zed": 5
+      },
+      "oracle_score": 14,
+      "oracle_vector": "111100",
+      "random_best_score": 12,
+      "rejected_moves": 2,
+      "status": "completed",
+      "trace": [
+        {
+          "candidate_score": 1,
+          "improved": true,
+          "incumbent": "000100",
+          "incumbent_score": 1,
+          "label": "op_rav",
+          "mode": "explore",
+          "outcome": "executed",
+          "step": 0
+        },
+        {
+          "candidate_score": 4,
+          "improved": true,
+          "incumbent": "100100",
+          "incumbent_score": 4,
+          "label": "op_tul",
+          "mode": "explore",
+          "outcome": "executed",
+          "step": 1
+        },
+        {
+          "candidate_score": 6,
+          "improved": true,
+          "incumbent": "110100",
+          "incumbent_score": 6,
+          "label": "op_mek",
+          "mode": "explore",
+          "outcome": "executed",
+          "step": 2
+        },
+        {
+          "candidate_score": 14,
+          "improved": true,
+          "incumbent": "111100",
+          "incumbent_score": 14,
+          "label": "op_siv",
+          "mode": "explore",
+          "outcome": "executed",
+          "step": 3
+        },
+        {
+          "candidate_score": 5,
+          "improved": false,
+          "incumbent": "111100",
+          "incumbent_score": 14,
+          "label": "op_nor",
+          "mode": "explore",
+          "outcome": "executed",
+          "step": 4
+        },
+        {
+          "candidate_score": 14,
+          "improved": false,
+          "incumbent": "111100",
+          "incumbent_score": 14,
+          "label": "op_zed",
+          "mode": "explore",
+          "outcome": "executed",
+          "step": 5
+        }
+      ]
+    },
+    {
+      "accepted_moves": 5,
+      "api_calls": 6,
+      "blocked_duplicates": 0,
+      "claim_accepted": true,
+      "deliberate_revisits": 0,
+      "episode": 2,
+      "hillclimb_best_score": 18,
+      "invalid_queries": 0,
+      "model_best_score": 18,
+      "model_best_vector": "111011",
+      "opaque_mapping": {
+        "op_mek": 4,
+        "op_nor": 1,
+        "op_rav": 5,
+        "op_siv": 0,
+        "op_tul": 2,
+        "op_zed": 3
+      },
+      "oracle_score": 18,
+      "oracle_vector": "111011",
+      "random_best_score": 8,
+      "rejected_moves": 1,
+      "status": "completed",
+      "trace": [
+        {
+          "candidate_score": 1,
+          "improved": true,
+          "incumbent": "000001",
+          "incumbent_score": 1,
+          "label": "op_rav",
+          "mode": "explore",
+          "outcome": "executed",
+          "step": 0
+        },
+        {
+          "candidate_score": 7,
+          "improved": true,
+          "incumbent": "001001",
+          "incumbent_score": 7,
+          "label": "op_tul",
+          "mode": "explore",
+          "outcome": "executed",
+          "step": 1
+        },
+        {
+          "candidate_score": 8,
+          "improved": true,
+          "incumbent": "001011",
+          "incumbent_score": 8,
+          "label": "op_mek",
+          "mode": "explore",
+          "outcome": "executed",
+          "step": 2
+        },
+        {
+          "candidate_score": 12,
+          "improved": true,
+          "incumbent": "101011",
+          "incumbent_score": 12,
+          "label": "op_siv",
+          "mode": "explore",
+          "outcome": "executed",
+          "step": 3
+        },
+        {
+          "candidate_score": 18,
+          "improved": true,
+          "incumbent": "111011",
+          "incumbent_score": 18,
+          "label": "op_nor",
+          "mode": "explore",
+          "outcome": "executed",
+          "step": 4
+        },
+        {
+          "candidate_score": 11,
+          "improved": false,
+          "incumbent": "111011",
+          "incumbent_score": 18,
+          "label": "op_zed",
+          "mode": "explore",
+          "outcome": "executed",
+          "step": 5
+        }
+      ]
+    },
+    {
+      "accepted_moves": 5,
+      "api_calls": 6,
+      "blocked_duplicates": 0,
+      "claim_accepted": true,
+      "deliberate_revisits": 0,
+      "episode": 3,
+      "hillclimb_best_score": 19,
+      "invalid_queries": 0,
+      "model_best_score": 19,
+      "model_best_vector": "110111",
+      "opaque_mapping": {
+        "op_mek": 4,
+        "op_nor": 5,
+        "op_rav": 2,
+        "op_siv": 0,
+        "op_tul": 1,
+        "op_zed": 3
+      },
+      "oracle_score": 19,
+      "oracle_vector": "101111",
+      "random_best_score": 11,
+      "rejected_moves": 1,
+      "status": "completed",
+      "trace": [
+        {
+          "candidate_score": -3,
+          "improved": false,
+          "incumbent": "000000",
+          "incumbent_score": 0,
+          "label": "op_rav",
+          "mode": "explore",
+          "outcome": "executed",
+          "step": 0
+        },
+        {
+          "candidate_score": 1,
+          "improved": true,
+          "incumbent": "010000",
+          "incumbent_score": 1,
+          "label": "op_tul",
+          "mode": "explore",
+          "outcome": "executed",
+          "step": 1
+        },
+        {
+          "candidate_score": 3,
+          "improved": true,
+          "incumbent": "010010",
+          "incumbent_score": 3,
+          "label": "op_mek",
+          "mode": "explore",
+          "outcome": "executed",
+          "step": 2
+        },
+        {
+          "candidate_score": 7,
+          "improved": true,
+          "incumbent": "110010",
+          "incumbent_score": 7,
+          "label": "op_siv",
+          "mode": "explore",
+          "outcome": "executed",
+          "step": 3
+        },
+        {
+          "candidate_score": 11,
+          "improved": true,
+          "incumbent": "110011",
+          "incumbent_score": 11,
+          "label": "op_nor",
+          "mode": "explore",
+          "outcome": "executed",
+          "step": 4
+        },
+        {
+          "candidate_score": 19,
+          "improved": true,
+          "incumbent": "110111",
+          "incumbent_score": 19,
+          "label": "op_zed",
+          "mode": "explore",
+          "outcome": "executed",
+          "step": 5
+        }
+      ]
+    }
+  ],
+  "total": 3
+}
