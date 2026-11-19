@@ -1,0 +1,21 @@
+{
+  "source": "Adaption API read-only inventory plus estimate endpoints",
+  "checked_at": "2026-11-19T21:00:00Z",
+  "account_dataset_count": 8,
+  "datasets": [
+    {"id":"9bf16ad3-9942-4d0f-9c94-db80cc3283d8","name":"agi-research-public-world-sft-v1","status":"succeeded","row_count":1700,"ready_for_training":true,"adapt_estimated_credits":17.0,"adapt_estimated_minutes":32.0,"augment_recommended_domain_rows":9150.0,"augment_recommended_general_rows":9150.0,"augment_estimated_credits":184.0,"recommended_model":"Qwen/Qwen3.5-4B","recommended_learning_rate":0.00005},
+    {"id":"85c8eb97-66c6-4d04-a92b-2f7a83da6873","name":"standardized_test_qa","status":"pending","row_count":null,"ready_for_training":false},
+    {"id":"e0772f1e-abfc-48d6-bf0a-f7863ef28c0d","name":"Invented dataset","status":"pending","row_count":null,"ready_for_training":false},
+    {"id":"5b32bb41-803d-48d7-957c-cb0f2469b310","name":"trading_analyst_preferences (augmented)","status":"succeeded","row_count":31795,"ready_for_training":true,"adapt_estimated_credits":318.0,"adapt_estimated_minutes":408.0,"augment_recommended_domain_rows":9539.0,"augment_recommended_general_rows":12718.0,"augment_estimated_credits":224.0,"recommended_model":"Qwen/Qwen3.5-4B","recommended_learning_rate":0.00001},
+    {"id":"89a3ec39-2890-449b-8711-00727a0e5778","name":"asterdex_futures_trading (augmented)","status":"succeeded","row_count":30242,"ready_for_training":true},
+    {"id":"30e2d92e-a256-4e12-8e87-59d8aa053bf4","name":"trading_analyst_preferences","status":"succeeded","row_count":4236,"ready_for_training":true,"augment_recommended_domain_rows":7882.0,"augment_recommended_general_rows":7882.0,"augment_estimated_credits":158.0,"recommended_model":"Qwen/Qwen3.5-4B","recommended_learning_rate":0.00001},
+    {"id":"8e76e577-e447-459a-a4f4-d00cd8d6274b","name":"Invented dataset","status":"pending","row_count":null,"ready_for_training":false},
+    {"id":"1adb24ba-80f2-4a90-a1d8-079af6d901bd","name":"asterdex_futures_trading","status":"succeeded","row_count":1,"ready_for_training":true}
+  ],
+  "interpretation": {
+    "training_contract": "A succeeded dataset can be passed to AutoScientist; a pending dataset cannot yet be used for training.",
+    "in_place_stack_update": "Not demonstrated. AutoScientist trains a Qwen base and returns a run/checkpoint; it does not mutate an existing inference stack in place.",
+    "estimate_contract": "adapt/augment/expand estimates were run without starting a dataset mutation.",
+    "next_safe_action": "Resolve the three pending datasets or explicitly select one succeeded dataset for one bounded max_iterations=1 training run."
+  }
+}

@@ -143,3 +143,33 @@ SDK `0.19.0` и актуальная документация были пров�
 | Random public candidate | 9/9 | **0/9** |
 
 Это первый реальный paired результат после появления stack. На этой маленькой выборке новый stack **не превзошёл** frozen baseline: разница `−1/9`. Следовательно, adaptation gain пока не подтверждён; результат следует считать отрицательным/нейтральным, пока не будет расширение до минимум 3 seeds × 3 мира и проверка того, какой checkpoint stack действительно использует.
+
+## Проверка загруженных датасетов и операций Adaptive Data
+
+Проверка аккаунта через официальный SDK/API была выполнена read-only. В аккаунте обнаружено 8 датасетов: 5 со статусом `succeeded` и 3 со статусом `pending`. В частности, `standardized_test_qa` и оба `Invented dataset` пока имеют `row_count=null` и не готовы для AutoScientist. Полный обезличенный inventory сохранён в `artifacts/adaption_dataset_inventory.json`.
+
+Для готовых датасетов были запрошены рекомендации AutoScientist под `Qwen/Qwen3.5-4B`, а также оценки без запуска изменений:
+
+| Датасет | Строки | Qwen LR | Adapt estimate | Augment estimate |
+|---|---:|---:|---:|---:|
+| `agi-research-public-world-sft-v1` | 1 700 | 5e-5 | 17 credits / 32 min | 18 300 rows / 184 credits |
+| `trading_analyst_preferences` | 4 236 | 1e-5 | — | 15 764 rows / 158 credits |
+| `trading_analyst_preferences (augmented)` | 31 795 | 1e-5 | 318 credits / 408 min | 22 257 rows / 224 credits |
+
+Оценки не создавали новые датасеты и не резервировали запуск. Для уже подготовленного SFT-датасета адаптация не обязательна: его можно передать в AutoScientist напрямую. Для `Invented dataset` SDK сообщает, что адаптация должна идти через отдельный launch-маршрут; это не означает, что pending-объект уже готов к обучению.
+
+> **Критическая граница:** Adaption обучает новый Qwen checkpoint/adapter через AutoScientist. Это не доказанный механизм загрузки датасета «в старую модель» и не in-place обновление существующего `stack:qwen3-5-397b-*`. Обучение и inference stack следует считать двумя отдельными объектами, пока платформа явно не предоставит deployment/checkpoint binding.
+
+Доступные функции имеют разные контракты: `adapt` улучшает существующие строки, `augment` создаёт новый датасет с дополнительными строками, `expand` расширяет retrieval/translation/localization, а `invent` создаёт новый датасет по taxonomy или prompt. Все они поддерживают estimate-режим, поэтому сначала нужно получить quote, затем явно выбрать датасет, объём и операцию. Это соответствует публичной документации [Adaptive Data overview](https://docs.adaptionlabs.ai/adaptive-data/overview/), [Invent a Dataset](https://docs.adaptionlabs.ai/adaptive-data/invent-a-dataset/) и [Expand Data](https://docs.adaptionlabs.ai/adaptive-data/expand-data/).
+
+### Фактический вывод
+
+Реально проверено, что:
+
+- датасет проекта успешно загружен и пригоден для повторного Qwen SFT;
+- платформа видит ещё несколько готовых датасетов, включая пользовательские trading-наборы;
+- три новых/pending объекта сейчас нельзя честно объявить готовыми к обучению;
+- готовый датасет можно обучить через AutoScientist, но это создаёт отдельный checkpoint, а не меняет старый inference stack;
+- estimate-контракт работает и позволяет оценивать стоимость до платной мутации.
+
+Это полезный инфраструктурный результат, но не capability/AGI результат. Следующий экспериментальный шаг — после явного выбора датасета запустить один bounded SFT и сравнить base/adapter/stack на независимом held-out наборе, а не считать статус `succeeded` доказательством улучшения.
