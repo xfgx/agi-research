@@ -1,0 +1,15 @@
+{
+  "experiment_id": "b55a77a7-93df-4b9d-bda3-0af1c1308011",
+  "status": "succeeded",
+  "model": "Qwen/Qwen3.5-4B",
+  "best_win_rate": 0.6523,
+  "checkpoint_format": "zstd-compressed tar PEFT adapter",
+  "checkpoint_bytes": 81590161,
+  "checkpoint_sha256": "47ae47d4e8ff338d7bf902167d08cc2dbbe3ed43b2ff2221045b2c671d980ce9",
+  "base_model": "togethercomputer/Qwen3.5-4B",
+  "global_step": 22,
+  "epoch": 1.0,
+  "heldout_post_training_evaluation": "not_yet_run",
+  "raw_model_outputs_saved": false,
+  "api_key_printed": false
+}

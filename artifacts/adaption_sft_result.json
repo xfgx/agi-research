@@ -1,0 +1,11 @@
+{
+  "experiment_id": "b55a77a7-93df-4b9d-bda3-0af1c1308011",
+  "status": "succeeded",
+  "model": "Qwen/Qwen3.5-4B",
+  "training_method": "instruction",
+  "best_win_rate": 0.6523,
+  "download_available": true,
+  "iterations": null,
+  "raw_model_outputs_saved": false,
+  "api_key_printed": false
+}

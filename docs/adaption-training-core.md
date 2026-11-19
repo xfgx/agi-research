@@ -40,7 +40,7 @@ ADAPTION_API_KEY=... python scripts/adaption_train_qwen.py \
   --download artifacts/qwen35-4b-sft.tgz
 ```
 
-Ключ передаётся только через окружение. В репозитории нет ключа, raw provider responses или hidden world state.
+Ключ передаётся только через окружение. В репозитории нет ключа, raw provider responses или hidden world state. Скачанный checkpoint — adapter, а не полный Qwen base: его model card указывает `togethercomputer/Qwen3.5-4B`, поэтому для post-training inference нужны базовые веса и PEFT-compatible runtime.
 
 ## Verification
 
@@ -52,7 +52,7 @@ ADAPTION_API_KEY=... python scripts/adaption_train_qwen.py \
 4. Adaption принял датасет: `row_count=1700`, status `succeeded`.
 5. Запущен bounded SFT run: `Qwen/Qwen3.5-4B`, instruction, `max_iterations=1`.
 6. До обучения выполнен Qwen inference контроль на 9 held-out cases. В текущем запуске baseline дал `valid_json=0/9` и `exact_target=0/9`; это наблюдение о конкретном output contract, не доказательство общего качества модели.
-7. Запущен polling обучения; итоговый status и `best_win_rate` должны быть сохранены после завершения в `artifacts/adaption_sft_result.json`.
+7. Обучение завершилось успешно: `status=succeeded`, `best_win_rate=0.6523`, `download_available=true`. Скачан 81.6 MB PEFT adapter checkpoint; trainer state содержит `epoch=1`, `global_step=22`. Это platform-reported training metric, а не held-out capability score.
 
 Для честного acceptance необходим следующий парный эксперимент: тот же held-out набор до/после checkpoint, одинаковая температура и token budget, минимум 3 seeds, плюс baselines random/heuristic/fresh-copy. Только совпадение с train-семействами не считается переносом.
 
