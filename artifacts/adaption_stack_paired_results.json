@@ -1,0 +1,25 @@
+{
+  "mode": "paired_stack_heldout",
+  "cases": 9,
+  "new_stack": {
+    "model": "stack:qwen3-5-397b-2",
+    "valid_function_call": 7,
+    "exact_target": 7
+  },
+  "frozen_stack": {
+    "model": "stack:qwen3-5-397b-1",
+    "valid_function_call": 8,
+    "exact_target": 8
+  },
+  "public_heuristic": {
+    "valid_function_call": 9,
+    "exact_target": 9
+  },
+  "random_public_candidate": {
+    "valid_function_call": 9,
+    "exact_target": 0
+  },
+  "raw_model_outputs_saved": false,
+  "api_key_printed": false,
+  "hidden_state_access": false
+}
