@@ -106,7 +106,21 @@
     "training_method": "instruction",
     "max_iterations": 1,
     "launch_http_status": 202,
+    "status_at_last_check": "failed",
+    "best_win_rate": null,
+    "download_available": false,
+    "error": "API returned no diagnostic message"
+  },
+  "bounded_training_retry": {
+    "experiment_id": "02a44a61-4da1-4c02-adb9-ed2e52dc2b6b",
+    "dataset_id": "a0347b8a-6818-4d13-9f15-4b6d8b566f60",
+    "model": "Qwen/Qwen3.5-4B",
+    "training_method": "instruction",
+    "data_format": "instruction",
+    "max_iterations": 1,
+    "launch_http_status": 202,
     "status_at_last_check": "running",
+    "iterations_completed": 0,
     "best_win_rate": null,
     "download_available": false
   }
