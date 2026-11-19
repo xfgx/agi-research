@@ -79,18 +79,6 @@ safe continuation across turns.
   for the exact-combinatorics task; the local verifier remains authoritative.
 - `docs/qwen-graph-certificate.md` records a Qwen-only graph-coloring
   certificate experiment with an independent edge checker.
-- `docs/qwen-topological-certificate.md` records transfer to a different DAG
-  certificate semantics with exact topological-order verification.
-- `docs/qwen-independent-set-certificate.md` records a stricter exact
-  optimization certificate with a locally computed maximum.
-- `docs/qwen-general-optimization.md` records a cross-domain optimization
-  evaluation across multiple finite optimization semantics, including
-  held-out coverage and partition objectives.
-- The same document records a bounded meta-objective experiment in which Qwen
-  selects one task from a portfolio and is checked against a joint exact
-  utility verifier.
-- It also records a negative information-gain selection result against an
-  exact entropy-reduction verifier, including a held-out transfer check.
 - Stage 40 adds bounded open-world program synthesis: new capabilities are
   represented as typed declarative programs discovered from examples rather
   than as new named registry entries. See `docs/open-world-synthesis.md`.
