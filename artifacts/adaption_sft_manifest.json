@@ -1,0 +1,31 @@
+{
+  "kind": "adaption_sft_initial_transfer",
+  "rows": 1700,
+  "columns": [
+    "prompt",
+    "completion"
+  ],
+  "train_families": [
+    "generated_graph",
+    "generated_semantic"
+  ],
+  "seed_ranges": {
+    "generated_graph": [
+      0,
+      99
+    ],
+    "generated_semantic": [
+      0,
+      99
+    ]
+  },
+  "expert": "public-observation-only deterministic frontier policy",
+  "hidden_state_access": false,
+  "heldout_families": [
+    "heldout_protocol",
+    "latent_affordance",
+    "parcel"
+  ],
+  "raw_model_outputs_saved": false,
+  "api_key_printed": false
+}

@@ -1,0 +1,106 @@
+# Реальный training path: Qwen через Adaption
+
+## Background
+
+До этого этапа проект измерял, что Qwen может или не может сделать в окружении, но базовые веса модели не менялись. Это полезно для проверки протоколов, однако само по себе остаётся экспериментальным harness. Платформа Adaption действительно поддерживает загрузку собственного датасета и AutoScientist SFT; прежнее утверждение об обратном было ошибочным.
+
+Этот этап вводит именно изменение весов: наблюдаемая история и допустимые действия превращаются в prompt/completion rows, датасет принимается Adaption, затем явная Qwen-модель проходит ограниченный instruction-training run. Датасет не содержит скрытого состояния миров.
+
+> **Ограничение:** обучение на экспертных траекториях — это adaptation/имитация поведения, а не AGI. Валидный результат здесь — измеримый перенос и/или отрицательный результат против baselines, не красивое название.
+
+Источники API: [Adaption AutoScientist overview](https://docs.adaptionlabs.ai/autoscientist/overview/), [running AutoScientist](https://docs.adaptionlabs.ai/autoscientist/running-autoscientist/), [raw dataset upload](https://docs.adaptionlabs.ai/autoscientist/run-on-non-adapted-data/), [training models](https://docs.adaptionlabs.ai/api/python/resources/training_models/).
+
+## Intuition
+
+В каждом training row агент видит только публичный task graph:
+
+```text
+observation = {tasks, completed flags, prerequisites, allowed actions}
+completion  = {"name": "perform", "argument": "task-3|packet"}
+```
+
+Эксперт выбирает минимальный доступный узел графа. Он не обращается к `_audit_hidden_state`, не видит seed и не получает reward. Мы обучаем Qwen воспроизводить контракт выбора действия, а затем проверяем held-out протоколы и новые семантики.
+
+Почему это важнее очередного prompt-controller: если после дообучения нет выигрыша на несамовыбранных семействах, значит изменение весов не создало общей способности. Если выигрыш есть только на тех же шаблонах, это обычная узкая адаптация.
+
+## Code
+
+- `evals/adaption_sft_dataset.py` создаёт 1 700 строк из двух процедурных train-семейств: обычные DAG и семантически типизированные DAG.
+- `scripts/adaption_train_qwen.py` реализует официальный SDK flow: `upload_file(..., processing_mode="raw")`, ожидание обработки, `autoscientist.create(...)`, bounded `max_iterations=1`, затем ожидание результата и опциональную загрузку checkpoint.
+- `evals/live_qwen_adaption_baseline.py` делает bounded pre-training контроль на held-out protocol world через Qwen inference stack. Provider text намеренно не сохраняется.
+
+Минимальный запуск:
+
+```bash
+python evals/adaption_sft_dataset.py
+ADAPTION_API_KEY=... python scripts/adaption_train_qwen.py \
+  --dataset artifacts/adaption_sft_train.csv \
+  --model Qwen/Qwen3.5-4B \
+  --iterations 1 \
+  --download artifacts/qwen35-4b-sft.tgz
+```
+
+Ключ передаётся только через окружение. В репозитории нет ключа, raw provider responses или hidden world state.
+
+## Verification
+
+Фактически выполнено:
+
+1. Установлен официальный `adaption==0.19.0`.
+2. Через API проверены доступные Qwen training IDs; найдено шесть, включая `Qwen/Qwen3.5-4B`.
+3. Сгенерирован датасет из 1 700 строк; локальная проверка подтвердила CSV с колонками `prompt,completion`.
+4. Adaption принял датасет: `row_count=1700`, status `succeeded`.
+5. Запущен bounded SFT run: `Qwen/Qwen3.5-4B`, instruction, `max_iterations=1`.
+6. До обучения выполнен Qwen inference контроль на 9 held-out cases. В текущем запуске baseline дал `valid_json=0/9` и `exact_target=0/9`; это наблюдение о конкретном output contract, не доказательство общего качества модели.
+7. Запущен polling обучения; итоговый status и `best_win_rate` должны быть сохранены после завершения в `artifacts/adaption_sft_result.json`.
+
+Для честного acceptance необходим следующий парный эксперимент: тот же held-out набор до/после checkpoint, одинаковая температура и token budget, минимум 3 seeds, плюс baselines random/heuristic/fresh-copy. Только совпадение с train-семействами не считается переносом.
+
+## Alternatives
+
+| Подход | Плюсы | Минусы |
+|---|---|---|
+| **SFT через Adaption (этот этап)** | Меняет веса; воспроизводим; использует реальный training API; можно скачать checkpoint | Имитирует заданного эксперта; риск узкого переноса; требует credit/time |
+| **Только prompt/controller** | Дешевле; быстрый цикл; сохраняет исходную модель | Не меняет представление модели; легко перепутать orchestration с обучением; перенос часто исчезает без scaffold |
+| **Локальный full fine-tune** | Полный контроль данных и loss; удобно для исследовательских ablations | Требует GPU/infra; отличается от production training path; сложнее честно сравнивать с Qwen stack |
+
+## Suggested people to talk to:
+
+Пока не добавляется: в текущем изменении нет подтверждённой авторской истории по затронутому SDK-коду, которую можно было бы надёжно атрибутировать.
+
+## Quiz
+
+<details><summary>1. Что именно меняется в этом эксперименте?</summary>
+
+A) Только текст system prompt. B) Веса Qwen через instruction SFT. C) Скрытое состояние мира. D) Правила effect boundary.
+
+**Ответ: B.** Остальные варианты либо не меняют веса, либо нарушили бы экспериментальный контракт.
+</details>
+
+<details><summary>2. Почему 1 700 строк не доказывают AGI?</summary>
+
+A) Потому что это expert imitation на конечных семействах. B) Потому что CSV всегда плох. C) Потому что SFT не бывает полезен. D) Потому что held-out не нужен.
+
+**Ответ: A.** Нужен перенос на новые семейства, seeds и задачи против ablations.
+</details>
+
+<details><summary>3. Что является честным held-out тестом?</summary>
+
+A) Те же seeds, что в train. B) Перемешанные строки train. C) Новая механика/семантика с тем же бюджетом. D) Проверка только loss на train.
+
+**Ответ: C.** Только семейство, не использованное при обучении, проверяет перенос механизма.
+</details>
+
+<details><summary>4. Что означает `valid_json=0/9` у baseline?</summary>
+
+A) AGI невозможен. B) Конкретный inference output contract не был выполнен в этом bounded запуске. C) Скрытое состояние протекло. D) SFT уже успешен.
+
+**Ответ: B.** Это ограниченный наблюдаемый факт, который требует диагностировать контракт и повторить парный тест.
+</details>
+
+<details><summary>5. Когда можно заявлять capability gain?</summary>
+
+A) После успешного upload. B) После любого `best_win_rate`. C) После paired held-out сравнения с fresh-copy, random, heuristic и ablations на нескольких seeds. D) После красивого JSON.
+
+**Ответ: C.** Training status — инфраструктурный факт; capability claim требует независимой оценки.
+</details>
