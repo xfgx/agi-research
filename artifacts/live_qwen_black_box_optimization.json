@@ -1,0 +1,53 @@
+{
+  "accepted": 0,
+  "api_key_printed": false,
+  "mode": "live_qwen_black_box_optimization",
+  "model": "stack:qwen3-5-397b-1",
+  "query_budget": 6,
+  "raw_responses_saved": false,
+  "results": [
+    {
+      "api_calls": 6,
+      "claim_accepted": false,
+      "episode": 1,
+      "hillclimb_best_score": 14,
+      "invalid_queries": 0,
+      "model_best_score": 10,
+      "model_best_vector": "111000",
+      "oracle_score": 14,
+      "oracle_vector": "111100",
+      "random_best_score": 12,
+      "status": "completed",
+      "unique_queries": 1
+    },
+    {
+      "api_calls": 6,
+      "claim_accepted": false,
+      "episode": 2,
+      "hillclimb_best_score": 18,
+      "invalid_queries": 0,
+      "model_best_score": 11,
+      "model_best_vector": "111111",
+      "oracle_score": 18,
+      "oracle_vector": "111011",
+      "random_best_score": 16,
+      "status": "completed",
+      "unique_queries": 1
+    },
+    {
+      "api_calls": 6,
+      "claim_accepted": false,
+      "episode": 3,
+      "hillclimb_best_score": 19,
+      "invalid_queries": 0,
+      "model_best_score": -3,
+      "model_best_vector": "111000",
+      "oracle_score": 19,
+      "oracle_vector": "101111",
+      "random_best_score": 11,
+      "status": "completed",
+      "unique_queries": 1
+    }
+  ],
+  "total": 3
+}
