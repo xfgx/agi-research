@@ -114,3 +114,17 @@ Therefore the current evidence boundary is explicit:
 - **Confirmed:** Adaption accepted 1,700 rows; Qwen SFT succeeded; platform reported `best_win_rate=0.6523`; PEFT adapter downloaded.
 - **Not confirmed:** post-training held-out improvement, transfer, autonomy, or AGI.
 - **Required next run:** serve the adapter with its exact base in a compatible Qwen/PEFT runtime, then run identical held-out cases against base, adapter, random and heuristic baselines for at least three seeds.
+
+## Проверка custom-checkpoint inference через Adaption
+
+SDK `0.19.0` и актуальная документация были проверены отдельно. В SDK есть `responses.create(...)` и `models.list(...)`, но нет ресурса `inference_stacks.create`, `checkpoint.deploy` или аналога загрузки собственного adapter-а. `responses.create` принимает hosted model ID либо `stack:<slug>`.
+
+Документация прямо говорит, что inference stacks создаются и управляются в Adaption app; API может только вызывать уже существующий stack. Сам stack сохраняет конфигурацию модели, tools, datasets и memory, но публичного пути привязать к нему скачанный AutoScientist PEFT checkpoint не описано. Проверка `models.list()` для предоставленного ключа показала 11 доступных platform/proteus entries и ни одного custom checkpoint ID.
+
+Итог: через текущий SDK самостоятельно зарегистрировать скачанный checkpoint для remote inference нельзя. Реальные варианты:
+
+1. попросить Adaption включить deployment/serving для AutoScientist checkpoint в аккаунте;
+2. создать stack в приложении, если UI поддерживает выбор этого checkpoint;
+3. запустить adapter локально или на отдельной GPU-машине с точной базовой моделью.
+
+Подмена provider base на похожую публичную Qwen-модель запрещена нашим acceptance contract до проверки идентичности весов.

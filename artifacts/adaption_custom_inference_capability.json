@@ -1,0 +1,14 @@
+{
+  "sdk_version": "0.19.0",
+  "checked_at": "2026-11-19",
+  "custom_checkpoint_inference_via_sdk": false,
+  "sdk_has_inference_stack_create_resource": false,
+  "sdk_has_checkpoint_deploy_resource": false,
+  "models_list_visible_custom_checkpoint": false,
+  "models_list_count": 11,
+  "models_list_custom_checkpoint_ids": [],
+  "documented_stack_management": "Adaption app only; API can call existing stacks but does not create or edit them",
+  "documented_checkpoint_flow": "download local compressed PEFT adapter archive",
+  "raw_provider_response_saved": false,
+  "api_key_printed": false
+}
