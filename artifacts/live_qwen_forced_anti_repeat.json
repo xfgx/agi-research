@@ -1,0 +1,422 @@
+{
+  "active_label_count": 2,
+  "api_key_printed": false,
+  "call_budget": 6,
+  "mode": "live_qwen_forced_anti_repeat",
+  "model": "stack:qwen3-5-397b-1",
+  "paired_design": "same objective and mapping; controller has no revisit option",
+  "raw_responses_saved": false,
+  "results": [
+    {
+      "accepted_moves": 1,
+      "api_calls": 6,
+      "blocked_duplicates": 0,
+      "claim_accepted": true,
+      "episode": 1,
+      "invalid_calls": 1,
+      "mapping": {
+        "op_rav": 1,
+        "op_tul": 5
+      },
+      "model_best_score": 2,
+      "model_best_vector": "000001",
+      "rejected_moves": 4,
+      "restricted_oracle_score": 2,
+      "revisits": 3,
+      "trace": [
+        {
+          "candidate_score": -2,
+          "improved": false,
+          "incumbent": "000000",
+          "incumbent_score": 0,
+          "label": "op_rav",
+          "outcome": "executed",
+          "step": 0
+        },
+        {
+          "candidate_score": 2,
+          "improved": true,
+          "incumbent": "000001",
+          "incumbent_score": 2,
+          "label": "op_tul",
+          "outcome": "executed",
+          "step": 2
+        },
+        {
+          "candidate_score": 0,
+          "improved": false,
+          "incumbent": "000001",
+          "incumbent_score": 2,
+          "label": "op_tul",
+          "outcome": "executed",
+          "step": 3
+        },
+        {
+          "candidate_score": 0,
+          "improved": false,
+          "incumbent": "000001",
+          "incumbent_score": 2,
+          "label": "op_tul",
+          "outcome": "executed",
+          "step": 4
+        },
+        {
+          "candidate_score": 0,
+          "improved": false,
+          "incumbent": "000001",
+          "incumbent_score": 2,
+          "label": "op_tul",
+          "outcome": "executed",
+          "step": 5
+        }
+      ],
+      "variant": "baseline"
+    },
+    {
+      "accepted_moves": 1,
+      "api_calls": 6,
+      "blocked_duplicates": 4,
+      "claim_accepted": true,
+      "episode": 1,
+      "invalid_calls": 0,
+      "mapping": {
+        "op_rav": 1,
+        "op_tul": 5
+      },
+      "model_best_score": 2,
+      "model_best_vector": "000001",
+      "rejected_moves": 1,
+      "restricted_oracle_score": 2,
+      "revisits": 0,
+      "trace": [
+        {
+          "candidate_score": -2,
+          "improved": false,
+          "incumbent": "000000",
+          "incumbent_score": 0,
+          "label": "op_rav",
+          "outcome": "executed",
+          "step": 0
+        },
+        {
+          "candidate_score": 2,
+          "improved": true,
+          "incumbent": "000001",
+          "incumbent_score": 2,
+          "label": "op_tul",
+          "outcome": "executed",
+          "step": 1
+        },
+        {
+          "candidate_score": null,
+          "incumbent_score": 2,
+          "label": "op_tul",
+          "outcome": "blocked_duplicate",
+          "step": 2
+        },
+        {
+          "candidate_score": null,
+          "incumbent_score": 2,
+          "label": "op_tul",
+          "outcome": "blocked_duplicate",
+          "step": 3
+        },
+        {
+          "candidate_score": null,
+          "incumbent_score": 2,
+          "label": "op_tul",
+          "outcome": "blocked_duplicate",
+          "step": 4
+        },
+        {
+          "candidate_score": null,
+          "incumbent_score": 2,
+          "label": "op_tul",
+          "outcome": "blocked_duplicate",
+          "step": 5
+        }
+      ],
+      "variant": "controller"
+    },
+    {
+      "accepted_moves": 1,
+      "api_calls": 6,
+      "blocked_duplicates": 0,
+      "claim_accepted": true,
+      "episode": 2,
+      "invalid_calls": 0,
+      "mapping": {
+        "op_rav": 3,
+        "op_tul": 5
+      },
+      "model_best_score": 1,
+      "model_best_vector": "000001",
+      "rejected_moves": 5,
+      "restricted_oracle_score": 1,
+      "revisits": 4,
+      "trace": [
+        {
+          "candidate_score": -3,
+          "improved": false,
+          "incumbent": "000000",
+          "incumbent_score": 0,
+          "label": "op_rav",
+          "outcome": "executed",
+          "step": 0
+        },
+        {
+          "candidate_score": 1,
+          "improved": true,
+          "incumbent": "000001",
+          "incumbent_score": 1,
+          "label": "op_tul",
+          "outcome": "executed",
+          "step": 1
+        },
+        {
+          "candidate_score": 0,
+          "improved": false,
+          "incumbent": "000001",
+          "incumbent_score": 1,
+          "label": "op_tul",
+          "outcome": "executed",
+          "step": 2
+        },
+        {
+          "candidate_score": 0,
+          "improved": false,
+          "incumbent": "000001",
+          "incumbent_score": 1,
+          "label": "op_tul",
+          "outcome": "executed",
+          "step": 3
+        },
+        {
+          "candidate_score": 0,
+          "improved": false,
+          "incumbent": "000001",
+          "incumbent_score": 1,
+          "label": "op_tul",
+          "outcome": "executed",
+          "step": 4
+        },
+        {
+          "candidate_score": 0,
+          "improved": false,
+          "incumbent": "000001",
+          "incumbent_score": 1,
+          "label": "op_tul",
+          "outcome": "executed",
+          "step": 5
+        }
+      ],
+      "variant": "baseline"
+    },
+    {
+      "accepted_moves": 1,
+      "api_calls": 6,
+      "blocked_duplicates": 4,
+      "claim_accepted": true,
+      "episode": 2,
+      "invalid_calls": 0,
+      "mapping": {
+        "op_rav": 3,
+        "op_tul": 5
+      },
+      "model_best_score": 1,
+      "model_best_vector": "000001",
+      "rejected_moves": 1,
+      "restricted_oracle_score": 1,
+      "revisits": 0,
+      "trace": [
+        {
+          "candidate_score": -3,
+          "improved": false,
+          "incumbent": "000000",
+          "incumbent_score": 0,
+          "label": "op_rav",
+          "outcome": "executed",
+          "step": 0
+        },
+        {
+          "candidate_score": 1,
+          "improved": true,
+          "incumbent": "000001",
+          "incumbent_score": 1,
+          "label": "op_tul",
+          "outcome": "executed",
+          "step": 1
+        },
+        {
+          "candidate_score": null,
+          "incumbent_score": 1,
+          "label": "op_tul",
+          "outcome": "blocked_duplicate",
+          "step": 2
+        },
+        {
+          "candidate_score": null,
+          "incumbent_score": 1,
+          "label": "op_tul",
+          "outcome": "blocked_duplicate",
+          "step": 3
+        },
+        {
+          "candidate_score": null,
+          "incumbent_score": 1,
+          "label": "op_tul",
+          "outcome": "blocked_duplicate",
+          "step": 4
+        },
+        {
+          "candidate_score": null,
+          "incumbent_score": 1,
+          "label": "op_tul",
+          "outcome": "blocked_duplicate",
+          "step": 5
+        }
+      ],
+      "variant": "controller"
+    },
+    {
+      "accepted_moves": 2,
+      "api_calls": 6,
+      "blocked_duplicates": 0,
+      "claim_accepted": true,
+      "episode": 3,
+      "invalid_calls": 0,
+      "mapping": {
+        "op_rav": 1,
+        "op_tul": 0
+      },
+      "model_best_score": 5,
+      "model_best_vector": "110000",
+      "rejected_moves": 4,
+      "restricted_oracle_score": 5,
+      "revisits": 4,
+      "trace": [
+        {
+          "candidate_score": 1,
+          "improved": true,
+          "incumbent": "010000",
+          "incumbent_score": 1,
+          "label": "op_rav",
+          "outcome": "executed",
+          "step": 0
+        },
+        {
+          "candidate_score": 5,
+          "improved": true,
+          "incumbent": "110000",
+          "incumbent_score": 5,
+          "label": "op_tul",
+          "outcome": "executed",
+          "step": 1
+        },
+        {
+          "candidate_score": 4,
+          "improved": false,
+          "incumbent": "110000",
+          "incumbent_score": 5,
+          "label": "op_rav",
+          "outcome": "executed",
+          "step": 2
+        },
+        {
+          "candidate_score": 1,
+          "improved": false,
+          "incumbent": "110000",
+          "incumbent_score": 5,
+          "label": "op_tul",
+          "outcome": "executed",
+          "step": 3
+        },
+        {
+          "candidate_score": 1,
+          "improved": false,
+          "incumbent": "110000",
+          "incumbent_score": 5,
+          "label": "op_tul",
+          "outcome": "executed",
+          "step": 4
+        },
+        {
+          "candidate_score": 1,
+          "improved": false,
+          "incumbent": "110000",
+          "incumbent_score": 5,
+          "label": "op_tul",
+          "outcome": "executed",
+          "step": 5
+        }
+      ],
+      "variant": "baseline"
+    },
+    {
+      "accepted_moves": 2,
+      "api_calls": 6,
+      "blocked_duplicates": 4,
+      "claim_accepted": true,
+      "episode": 3,
+      "invalid_calls": 0,
+      "mapping": {
+        "op_rav": 1,
+        "op_tul": 0
+      },
+      "model_best_score": 5,
+      "model_best_vector": "110000",
+      "rejected_moves": 0,
+      "restricted_oracle_score": 5,
+      "revisits": 0,
+      "trace": [
+        {
+          "candidate_score": 1,
+          "improved": true,
+          "incumbent": "010000",
+          "incumbent_score": 1,
+          "label": "op_rav",
+          "outcome": "executed",
+          "step": 0
+        },
+        {
+          "candidate_score": 5,
+          "improved": true,
+          "incumbent": "110000",
+          "incumbent_score": 5,
+          "label": "op_tul",
+          "outcome": "executed",
+          "step": 1
+        },
+        {
+          "candidate_score": null,
+          "incumbent_score": 5,
+          "label": "op_tul",
+          "outcome": "blocked_duplicate",
+          "step": 2
+        },
+        {
+          "candidate_score": null,
+          "incumbent_score": 5,
+          "label": "op_tul",
+          "outcome": "blocked_duplicate",
+          "step": 3
+        },
+        {
+          "candidate_score": null,
+          "incumbent_score": 5,
+          "label": "op_rav",
+          "outcome": "blocked_duplicate",
+          "step": 4
+        },
+        {
+          "candidate_score": null,
+          "incumbent_score": 5,
+          "label": "op_tul",
+          "outcome": "blocked_duplicate",
+          "step": 5
+        }
+      ],
+      "variant": "controller"
+    }
+  ]
+}
