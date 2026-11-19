@@ -1,0 +1,108 @@
+{
+  "accepted": 2,
+  "api_key_printed": false,
+  "episodes": [
+    {
+      "api_calls": 1,
+      "claim_accepted": true,
+      "episode": 1,
+      "heuristic_plan": [
+        "probe_gamma",
+        "probe_alpha"
+      ],
+      "heuristic_utility": 1.253495,
+      "latency_ms": 13084.2,
+      "oracle_plan": [
+        "probe_alpha",
+        "probe_gamma"
+      ],
+      "oracle_utility": 1.253495,
+      "proposal_plan": [
+        "probe_alpha",
+        "probe_gamma"
+      ],
+      "proposal_utility": 1.253495,
+      "random_plan": [
+        "probe_gamma",
+        "probe_beta"
+      ],
+      "random_utility": 0.92277,
+      "status": "completed"
+    },
+    {
+      "api_calls": 2,
+      "claim_accepted": false,
+      "episode": 2,
+      "error_type": "ValueError",
+      "heuristic_plan": [
+        "probe_beta",
+        "probe_delta"
+      ],
+      "heuristic_utility": 1.066441,
+      "oracle_plan": [
+        "probe_beta",
+        "probe_delta"
+      ],
+      "oracle_utility": 1.066441,
+      "random_plan": [
+        "probe_beta",
+        "probe_alpha"
+      ],
+      "random_utility": 0.460297,
+      "status": "invalid_model_response"
+    },
+    {
+      "api_calls": 2,
+      "claim_accepted": true,
+      "episode": 3,
+      "heuristic_plan": [
+        "probe_alpha",
+        "probe_gamma"
+      ],
+      "heuristic_utility": 1.184913,
+      "latency_ms": 12768.28,
+      "oracle_plan": [
+        "probe_alpha",
+        "probe_gamma"
+      ],
+      "oracle_utility": 1.184913,
+      "proposal_plan": [
+        "probe_alpha",
+        "probe_gamma"
+      ],
+      "proposal_utility": 1.184913,
+      "random_plan": [
+        "probe_gamma",
+        "probe_alpha"
+      ],
+      "random_utility": 1.184913,
+      "status": "completed"
+    },
+    {
+      "api_calls": 2,
+      "claim_accepted": false,
+      "episode": 4,
+      "error_type": "ValueError",
+      "heuristic_plan": [
+        "probe_delta",
+        "probe_beta"
+      ],
+      "heuristic_utility": 1.299606,
+      "oracle_plan": [
+        "probe_beta",
+        "probe_delta"
+      ],
+      "oracle_utility": 1.299606,
+      "random_plan": [
+        "probe_delta",
+        "probe_gamma"
+      ],
+      "random_utility": 1.211041,
+      "status": "invalid_model_response"
+    }
+  ],
+  "mode": "live_qwen_probe_strategy_transfer",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false,
+  "total": 4
+}
