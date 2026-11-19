@@ -1,0 +1,82 @@
+{
+  "accepted": 0,
+  "api_key_printed": false,
+  "episodes": [
+    {
+      "api_calls": 4,
+      "best_model_plan": [
+        "probe_alpha",
+        "probe_beta"
+      ],
+      "best_model_utility": 0.937945,
+      "claim_accepted": false,
+      "episode": 1,
+      "invalid_queries": 0,
+      "oracle_plan": [
+        "probe_alpha",
+        "probe_gamma"
+      ],
+      "oracle_utility": 1.326405,
+      "status": "completed",
+      "unique_queries": 4
+    },
+    {
+      "api_calls": 4,
+      "best_model_plan": [
+        "probe_alpha",
+        "probe_beta"
+      ],
+      "best_model_utility": 0.471739,
+      "claim_accepted": false,
+      "episode": 2,
+      "invalid_queries": 0,
+      "oracle_plan": [
+        "probe_beta",
+        "probe_delta"
+      ],
+      "oracle_utility": 1.211962,
+      "status": "completed",
+      "unique_queries": 4
+    },
+    {
+      "api_calls": 5,
+      "best_model_plan": [
+        "probe_alpha",
+        "probe_beta"
+      ],
+      "best_model_utility": 0.99744,
+      "claim_accepted": false,
+      "episode": 3,
+      "invalid_queries": 0,
+      "oracle_plan": [
+        "probe_alpha",
+        "probe_gamma"
+      ],
+      "oracle_utility": 1.192047,
+      "status": "completed",
+      "unique_queries": 4
+    },
+    {
+      "api_calls": 4,
+      "best_model_plan": [
+        "probe_alpha",
+        "probe_beta"
+      ],
+      "best_model_utility": 0.99816,
+      "claim_accepted": false,
+      "episode": 4,
+      "invalid_queries": 0,
+      "oracle_plan": [
+        "probe_beta",
+        "probe_delta"
+      ],
+      "oracle_utility": 1.381632,
+      "status": "completed",
+      "unique_queries": 4
+    }
+  ],
+  "mode": "live_qwen_adaptive_probe_tool_search",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false,
+  "total": 4
+}
