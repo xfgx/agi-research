@@ -104,3 +104,13 @@ A) После успешного upload. B) После любого `best_win_ra
 
 **Ответ: C.** Training status — инфраструктурный факт; capability claim требует независимой оценки.
 </details>
+
+## Post-training gate: why the held-out score is not fabricated
+
+A fail-closed evaluator was added as `evals/local_peft_heldout.py`. It attempts to load the exact base model named by the adapter and attach the PEFT weights; it emits no score if that gate fails. The run was attempted locally and produced `status=blocked`, `calls=0`: the adapter names the provider base `togethercomputer/Qwen3.5-4B`, which is not publicly resolvable from the sandbox, and the sandbox has only 4.2 GiB RAM with no GPU. A public `Qwen/Qwen3.5-4B` repository exists, but substituting it would invalidate the exact-base comparison until weight identity is verified.
+
+Therefore the current evidence boundary is explicit:
+
+- **Confirmed:** Adaption accepted 1,700 rows; Qwen SFT succeeded; platform reported `best_win_rate=0.6523`; PEFT adapter downloaded.
+- **Not confirmed:** post-training held-out improvement, transfer, autonomy, or AGI.
+- **Required next run:** serve the adapter with its exact base in a compatible Qwen/PEFT runtime, then run identical held-out cases against base, adapter, random and heuristic baselines for at least three seeds.

@@ -1,0 +1,12 @@
+{
+  "mode": "local_peft_heldout",
+  "adapter": "artifacts/qwen35-4b-sft.tgz",
+  "base_model": "togethercomputer/Qwen3.5-4B",
+  "status": "blocked",
+  "reason": "base_or_adapter_load_failed:OSError",
+  "calls": 0,
+  "valid_json": 0,
+  "exact_target": 0,
+  "raw_model_outputs_saved": false,
+  "hidden_state_access": false
+}
