@@ -1,7 +1,8 @@
 {
   "dataset_id": "9bf16ad3-9942-4d0f-9c94-db80cc3283d8",
-  "status": "pending",
+  "status": "succeeded",
   "name": null,
   "raw_model_outputs_saved": false,
-  "api_key_printed": false
+  "api_key_printed": false,
+  "row_count": 1700
 }

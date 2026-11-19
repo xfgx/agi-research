@@ -2,10 +2,12 @@
   "experiment_id": "b55a77a7-93df-4b9d-bda3-0af1c1308011",
   "dataset_id": "9bf16ad3-9942-4d0f-9c94-db80cc3283d8",
   "model": "Qwen/Qwen3.5-4B",
-  "status": "running",
+  "status": "succeeded",
   "training_method": "instruction",
   "max_iterations": 1.0,
   "target_win_rate": 0.5,
   "raw_model_outputs_saved": false,
-  "api_key_printed": false
+  "api_key_printed": false,
+  "best_win_rate": 0.6523,
+  "download_available": true
 }
