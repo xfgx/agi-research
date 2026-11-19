@@ -1,0 +1,249 @@
+{
+  "accepted": 1,
+  "api_key_printed": false,
+  "information_contract": "one chosen opaque action consequence per call; no neighbourhood table",
+  "mode": "live_qwen_opaque_score_only_search",
+  "model": "stack:qwen3-5-397b-1",
+  "query_budget": 6,
+  "raw_responses_saved": false,
+  "results": [
+    {
+      "accepted_moves": 5,
+      "api_calls": 6,
+      "claim_accepted": true,
+      "episode": 1,
+      "hillclimb_best_score": 14,
+      "invalid_queries": 0,
+      "model_best_score": 14,
+      "model_best_vector": "111101",
+      "opaque_mapping": {
+        "op_mek": 2,
+        "op_nor": 0,
+        "op_rav": 4,
+        "op_siv": 1,
+        "op_tul": 5,
+        "op_zed": 3
+      },
+      "oracle_score": 14,
+      "oracle_vector": "111100",
+      "random_best_score": 14,
+      "rejected_moves": 1,
+      "status": "completed",
+      "trace": [
+        {
+          "accepted": false,
+          "candidate": "000010",
+          "candidate_score": -4,
+          "incumbent": "000000",
+          "incumbent_score": 0,
+          "label": "op_rav",
+          "step": 0
+        },
+        {
+          "accepted": true,
+          "candidate": "000001",
+          "candidate_score": 2,
+          "incumbent": "000001",
+          "incumbent_score": 2,
+          "label": "op_tul",
+          "step": 1
+        },
+        {
+          "accepted": true,
+          "candidate": "001001",
+          "candidate_score": 7,
+          "incumbent": "001001",
+          "incumbent_score": 7,
+          "label": "op_mek",
+          "step": 2
+        },
+        {
+          "accepted": true,
+          "candidate": "101001",
+          "candidate_score": 10,
+          "incumbent": "101001",
+          "incumbent_score": 10,
+          "label": "op_nor",
+          "step": 3
+        },
+        {
+          "accepted": true,
+          "candidate": "111001",
+          "candidate_score": 12,
+          "incumbent": "111001",
+          "incumbent_score": 12,
+          "label": "op_siv",
+          "step": 4
+        },
+        {
+          "accepted": true,
+          "candidate": "111101",
+          "candidate_score": 14,
+          "incumbent": "111101",
+          "incumbent_score": 14,
+          "label": "op_zed",
+          "step": 5
+        }
+      ]
+    },
+    {
+      "accepted_moves": 3,
+      "api_calls": 6,
+      "claim_accepted": false,
+      "episode": 2,
+      "hillclimb_best_score": 18,
+      "invalid_queries": 0,
+      "model_best_score": 12,
+      "model_best_vector": "011010",
+      "opaque_mapping": {
+        "op_mek": 2,
+        "op_nor": 1,
+        "op_rav": 0,
+        "op_siv": 5,
+        "op_tul": 4,
+        "op_zed": 3
+      },
+      "oracle_score": 18,
+      "oracle_vector": "111011",
+      "random_best_score": 12,
+      "rejected_moves": 3,
+      "status": "completed",
+      "trace": [
+        {
+          "accepted": false,
+          "candidate": "100000",
+          "candidate_score": -1,
+          "incumbent": "000000",
+          "incumbent_score": 0,
+          "label": "op_rav",
+          "step": 0
+        },
+        {
+          "accepted": true,
+          "candidate": "000010",
+          "candidate_score": 4,
+          "incumbent": "000010",
+          "incumbent_score": 4,
+          "label": "op_tul",
+          "step": 1
+        },
+        {
+          "accepted": true,
+          "candidate": "010010",
+          "candidate_score": 10,
+          "incumbent": "010010",
+          "incumbent_score": 10,
+          "label": "op_nor",
+          "step": 2
+        },
+        {
+          "accepted": true,
+          "candidate": "011010",
+          "candidate_score": 12,
+          "incumbent": "011010",
+          "incumbent_score": 12,
+          "label": "op_mek",
+          "step": 3
+        },
+        {
+          "accepted": false,
+          "candidate": "001010",
+          "candidate_score": 6,
+          "incumbent": "011010",
+          "incumbent_score": 12,
+          "label": "op_nor",
+          "step": 4
+        },
+        {
+          "accepted": false,
+          "candidate": "001010",
+          "candidate_score": 6,
+          "incumbent": "011010",
+          "incumbent_score": 12,
+          "label": "op_nor",
+          "step": 5
+        }
+      ]
+    },
+    {
+      "accepted_moves": 3,
+      "api_calls": 6,
+      "claim_accepted": false,
+      "episode": 3,
+      "hillclimb_best_score": 19,
+      "invalid_queries": 0,
+      "model_best_score": 11,
+      "model_best_vector": "010110",
+      "opaque_mapping": {
+        "op_mek": 3,
+        "op_nor": 4,
+        "op_rav": 1,
+        "op_siv": 2,
+        "op_tul": 5,
+        "op_zed": 0
+      },
+      "oracle_score": 19,
+      "oracle_vector": "101111",
+      "random_best_score": 11,
+      "rejected_moves": 3,
+      "status": "completed",
+      "trace": [
+        {
+          "accepted": true,
+          "candidate": "010000",
+          "candidate_score": 1,
+          "incumbent": "010000",
+          "incumbent_score": 1,
+          "label": "op_rav",
+          "step": 0
+        },
+        {
+          "accepted": false,
+          "candidate": "010001",
+          "candidate_score": -1,
+          "incumbent": "010000",
+          "incumbent_score": 1,
+          "label": "op_tul",
+          "step": 1
+        },
+        {
+          "accepted": true,
+          "candidate": "010100",
+          "candidate_score": 6,
+          "incumbent": "010100",
+          "incumbent_score": 6,
+          "label": "op_mek",
+          "step": 2
+        },
+        {
+          "accepted": true,
+          "candidate": "010110",
+          "candidate_score": 11,
+          "incumbent": "010110",
+          "incumbent_score": 11,
+          "label": "op_nor",
+          "step": 3
+        },
+        {
+          "accepted": false,
+          "candidate": "010100",
+          "candidate_score": 6,
+          "incumbent": "010110",
+          "incumbent_score": 11,
+          "label": "op_nor",
+          "step": 4
+        },
+        {
+          "accepted": false,
+          "candidate": "010100",
+          "candidate_score": 6,
+          "incumbent": "010110",
+          "incumbent_score": 11,
+          "label": "op_nor",
+          "step": 5
+        }
+      ]
+    }
+  ],
+  "total": 3
+}
