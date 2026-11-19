@@ -1,0 +1,359 @@
+{
+  "accepted": 3,
+  "api_key_printed": false,
+  "label_contract": "per_episode_random opaque labels mapped by runtime",
+  "mode": "live_qwen_opaque_neighborhood_labels",
+  "model": "stack:qwen3-5-397b-1",
+  "query_budget": 6,
+  "raw_responses_saved": false,
+  "results": [
+    {
+      "accepted_moves": 4,
+      "api_calls": 6,
+      "claim_accepted": true,
+      "episode": 1,
+      "hillclimb_best_score": 14,
+      "invalid_queries": 2,
+      "model_best_score": 14,
+      "model_best_vector": "111100",
+      "opaque_mapping": {
+        "op_mek": 1,
+        "op_nor": 5,
+        "op_rav": 4,
+        "op_siv": 0,
+        "op_tul": 3,
+        "op_zed": 2
+      },
+      "oracle_score": 14,
+      "oracle_vector": "111100",
+      "random_best_score": 12,
+      "rejected_moves": 0,
+      "status": "completed",
+      "trace": [
+        {
+          "accepted": true,
+          "attempt": 0,
+          "candidate_score": 5,
+          "incumbent": "001000",
+          "incumbent_score": 5,
+          "label": "op_zed",
+          "mapped_index": 2,
+          "row_order": [
+            "op_zed",
+            "op_nor",
+            "op_tul",
+            "op_siv",
+            "op_rav",
+            "op_mek"
+          ]
+        },
+        {
+          "accepted": true,
+          "attempt": 3,
+          "candidate_score": 9,
+          "incumbent": "001100",
+          "incumbent_score": 9,
+          "label": "op_tul",
+          "mapped_index": 3,
+          "row_order": [
+            "op_mek",
+            "op_zed",
+            "op_rav",
+            "op_nor",
+            "op_tul",
+            "op_siv"
+          ]
+        },
+        {
+          "accepted": true,
+          "attempt": 4,
+          "candidate_score": 12,
+          "incumbent": "101100",
+          "incumbent_score": 12,
+          "label": "op_siv",
+          "mapped_index": 0,
+          "row_order": [
+            "op_rav",
+            "op_nor",
+            "op_mek",
+            "op_siv",
+            "op_zed",
+            "op_tul"
+          ]
+        },
+        {
+          "accepted": true,
+          "attempt": 5,
+          "candidate_score": 14,
+          "incumbent": "111100",
+          "incumbent_score": 14,
+          "label": "op_mek",
+          "mapped_index": 1,
+          "row_order": [
+            "op_tul",
+            "op_zed",
+            "op_mek",
+            "op_rav",
+            "op_siv",
+            "op_nor"
+          ]
+        }
+      ]
+    },
+    {
+      "accepted_moves": 5,
+      "api_calls": 6,
+      "claim_accepted": true,
+      "episode": 2,
+      "hillclimb_best_score": 18,
+      "invalid_queries": 0,
+      "model_best_score": 18,
+      "model_best_vector": "111011",
+      "opaque_mapping": {
+        "op_mek": 1,
+        "op_nor": 3,
+        "op_rav": 2,
+        "op_siv": 4,
+        "op_tul": 0,
+        "op_zed": 5
+      },
+      "oracle_score": 18,
+      "oracle_vector": "111011",
+      "random_best_score": 13,
+      "rejected_moves": 1,
+      "status": "completed",
+      "trace": [
+        {
+          "accepted": true,
+          "attempt": 0,
+          "candidate_score": 6,
+          "incumbent": "010000",
+          "incumbent_score": 6,
+          "label": "op_mek",
+          "mapped_index": 1,
+          "row_order": [
+            "op_mek",
+            "op_rav",
+            "op_tul",
+            "op_siv",
+            "op_zed",
+            "op_nor"
+          ]
+        },
+        {
+          "accepted": true,
+          "attempt": 1,
+          "candidate_score": 10,
+          "incumbent": "010010",
+          "incumbent_score": 10,
+          "label": "op_siv",
+          "mapped_index": 4,
+          "row_order": [
+            "op_rav",
+            "op_nor",
+            "op_siv",
+            "op_tul",
+            "op_zed",
+            "op_mek"
+          ]
+        },
+        {
+          "accepted": true,
+          "attempt": 2,
+          "candidate_score": 12,
+          "incumbent": "011010",
+          "incumbent_score": 12,
+          "label": "op_rav",
+          "mapped_index": 2,
+          "row_order": [
+            "op_mek",
+            "op_tul",
+            "op_zed",
+            "op_rav",
+            "op_siv",
+            "op_nor"
+          ]
+        },
+        {
+          "accepted": true,
+          "attempt": 3,
+          "candidate_score": 16,
+          "incumbent": "111010",
+          "incumbent_score": 16,
+          "label": "op_tul",
+          "mapped_index": 0,
+          "row_order": [
+            "op_rav",
+            "op_tul",
+            "op_nor",
+            "op_siv",
+            "op_zed",
+            "op_mek"
+          ]
+        },
+        {
+          "accepted": true,
+          "attempt": 4,
+          "candidate_score": 18,
+          "incumbent": "111011",
+          "incumbent_score": 18,
+          "label": "op_zed",
+          "mapped_index": 5,
+          "row_order": [
+            "op_mek",
+            "op_nor",
+            "op_rav",
+            "op_tul",
+            "op_siv",
+            "op_zed"
+          ]
+        },
+        {
+          "accepted": false,
+          "attempt": 5,
+          "candidate_score": 17,
+          "incumbent": "111011",
+          "incumbent_score": 18,
+          "label": "op_siv",
+          "mapped_index": 4,
+          "row_order": [
+            "op_nor",
+            "op_rav",
+            "op_tul",
+            "op_mek",
+            "op_zed",
+            "op_siv"
+          ]
+        }
+      ]
+    },
+    {
+      "accepted_moves": 5,
+      "api_calls": 6,
+      "claim_accepted": true,
+      "episode": 3,
+      "hillclimb_best_score": 19,
+      "invalid_queries": 0,
+      "model_best_score": 19,
+      "model_best_vector": "101111",
+      "opaque_mapping": {
+        "op_mek": 3,
+        "op_nor": 5,
+        "op_rav": 0,
+        "op_siv": 1,
+        "op_tul": 4,
+        "op_zed": 2
+      },
+      "oracle_score": 19,
+      "oracle_vector": "101111",
+      "random_best_score": 18,
+      "rejected_moves": 1,
+      "status": "completed",
+      "trace": [
+        {
+          "accepted": true,
+          "attempt": 0,
+          "candidate_score": 5,
+          "incumbent": "000100",
+          "incumbent_score": 5,
+          "label": "op_mek",
+          "mapped_index": 3,
+          "row_order": [
+            "op_zed",
+            "op_rav",
+            "op_tul",
+            "op_nor",
+            "op_mek",
+            "op_siv"
+          ]
+        },
+        {
+          "accepted": true,
+          "attempt": 1,
+          "candidate_score": 10,
+          "incumbent": "000110",
+          "incumbent_score": 10,
+          "label": "op_tul",
+          "mapped_index": 4,
+          "row_order": [
+            "op_zed",
+            "op_siv",
+            "op_mek",
+            "op_rav",
+            "op_tul",
+            "op_nor"
+          ]
+        },
+        {
+          "accepted": true,
+          "attempt": 2,
+          "candidate_score": 14,
+          "incumbent": "100110",
+          "incumbent_score": 14,
+          "label": "op_rav",
+          "mapped_index": 0,
+          "row_order": [
+            "op_tul",
+            "op_siv",
+            "op_mek",
+            "op_nor",
+            "op_zed",
+            "op_rav"
+          ]
+        },
+        {
+          "accepted": true,
+          "attempt": 3,
+          "candidate_score": 18,
+          "incumbent": "100111",
+          "incumbent_score": 18,
+          "label": "op_nor",
+          "mapped_index": 5,
+          "row_order": [
+            "op_tul",
+            "op_mek",
+            "op_nor",
+            "op_rav",
+            "op_zed",
+            "op_siv"
+          ]
+        },
+        {
+          "accepted": true,
+          "attempt": 4,
+          "candidate_score": 19,
+          "incumbent": "101111",
+          "incumbent_score": 19,
+          "label": "op_zed",
+          "mapped_index": 2,
+          "row_order": [
+            "op_zed",
+            "op_mek",
+            "op_siv",
+            "op_rav",
+            "op_nor",
+            "op_tul"
+          ]
+        },
+        {
+          "accepted": false,
+          "attempt": 5,
+          "candidate_score": 18,
+          "incumbent": "101111",
+          "incumbent_score": 19,
+          "label": "op_zed",
+          "mapped_index": 2,
+          "row_order": [
+            "op_nor",
+            "op_rav",
+            "op_siv",
+            "op_zed",
+            "op_mek",
+            "op_tul"
+          ]
+        }
+      ]
+    }
+  ],
+  "total": 3
+}
