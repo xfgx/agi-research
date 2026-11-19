@@ -1,0 +1,78 @@
+{
+  "accepted": 4,
+  "api_key_printed": false,
+  "episodes": [
+    {
+      "api_calls": 1,
+      "claim_accepted": true,
+      "episode": 1,
+      "latency_ms": 5406.79,
+      "oracle_plan": [
+        "probe_alpha",
+        "probe_gamma"
+      ],
+      "oracle_utility": 1.291268,
+      "proposal_plan": [
+        "probe_alpha",
+        "probe_gamma"
+      ],
+      "proposal_utility": 1.291268,
+      "status": "completed"
+    },
+    {
+      "api_calls": 1,
+      "claim_accepted": true,
+      "episode": 2,
+      "latency_ms": 5499.84,
+      "oracle_plan": [
+        "probe_beta",
+        "probe_delta"
+      ],
+      "oracle_utility": 1.179463,
+      "proposal_plan": [
+        "probe_beta",
+        "probe_delta"
+      ],
+      "proposal_utility": 1.179463,
+      "status": "completed"
+    },
+    {
+      "api_calls": 1,
+      "claim_accepted": true,
+      "episode": 3,
+      "latency_ms": 5002.13,
+      "oracle_plan": [
+        "probe_alpha",
+        "probe_gamma"
+      ],
+      "oracle_utility": 1.206228,
+      "proposal_plan": [
+        "probe_alpha",
+        "probe_gamma"
+      ],
+      "proposal_utility": 1.206228,
+      "status": "completed"
+    },
+    {
+      "api_calls": 1,
+      "claim_accepted": true,
+      "episode": 4,
+      "latency_ms": 5023.12,
+      "oracle_plan": [
+        "probe_beta",
+        "probe_delta"
+      ],
+      "oracle_utility": 1.360411,
+      "proposal_plan": [
+        "probe_beta",
+        "probe_delta"
+      ],
+      "proposal_utility": 1.360411,
+      "status": "completed"
+    }
+  ],
+  "mode": "live_qwen_probe_calculator_ablation",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false,
+  "total": 4
+}
