@@ -254,3 +254,22 @@ seeded-random контракт; после второго шага evaluator в�
 disturbance заданы исследователем; novelty-only и fresh-copy controls в этом
 прогоне отсутствуют. Следующая репликация должна отдельно считать invalid
 responses, добавить эти controls и удержать одинаковые call/step budgets.
+
+## Recursive world-model snapshot
+
+Отдельно выполнен bounded Qwen-only тест recursive prediction на четырёх
+held-out cases для каждого из трёх миров, с horizon=4. После initial public
+history модель видела последовательность будущих действий и полный список
+вариантов исхода, но не видела промежуточных observations. Сравнение шло с
+recursive smoothed-history baseline.
+
+| World | Qwen log-loss | Baseline log-loss | Qwen top-1 | Valid steps | Unavailable |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Relational | **0.7714** | 1.1089 | 0.6875 | 16/16 | 0/4 |
+| Protocol | 0.6519 | **0.5778** | 0.6875 | 16/16 | 0/4 |
+| Numeric dynamics | 2.0292 | 2.6571 | 0.5000 | 4/16 | 3/4 |
+
+Результат смешанный: Qwen выигрывает relational, проигрывает protocol по
+log-loss, а numeric-срез недостаточно доступен для надёжной оценки. Поэтому
+persistent world model не подтверждён; это диагностический результат,
+который ограничивает AGI-гипотезу, а не поддерживает её.

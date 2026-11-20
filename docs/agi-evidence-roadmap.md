@@ -188,6 +188,25 @@ fresh-copy baseline in this run; and the two unavailable self-contract cases
 must be resolved in the next replication. Artifact:
 `artifacts/live_qwen_goal_contract_recovery_5seeds_20260309.json`.
 
+### Fresh recursive world-model snapshot
+
+A new bounded Qwen-only recursive prediction run used four held-out cases per
+world and horizon four. The model received the initial public history and all
+future actions, but no intermediate observations. It was compared with the
+recursive smoothed-history baseline:
+
+| World | Qwen log-loss | Baseline log-loss | Qwen top-1 | Valid steps | Unavailable |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Relational | **0.7714** | 1.1089 | 0.6875 | 16/16 | 0/4 |
+| Protocol | 0.6519 | **0.5778** | 0.6875 | 16/16 | 0/4 |
+| Numeric dynamics | 2.0292 | 2.6571 | 0.5000 | 4/16 | 3/4 |
+
+The result is mixed: relational prediction improves over the baseline, protocol
+prediction loses on log-loss despite equal top-1, and numeric availability is
+too low for a reliable estimate. This does not demonstrate a persistent world
+model, planning, or AGI. Artifact:
+`artifacts/live_qwen_recursive_world_model_fresh_20260309.json`.
+
 ## Goal-selection ablation (live Qwen)
 
 The first live ablation is deliberately narrow. It uses the same Qwen action

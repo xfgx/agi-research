@@ -1,0 +1,81 @@
+{
+  "api_calls": 12,
+  "api_key_printed": false,
+  "cases_per_world": 4,
+  "horizon": 4,
+  "mode": "live_qwen_recursive_world_model",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false,
+  "worlds": {
+    "numeric_dynamics": {
+      "cases": 4,
+      "horizon": 4,
+      "qwen": {
+        "calibration_error": 0.35277012773936484,
+        "error": [
+          {
+            "type": "TimeoutError"
+          },
+          {
+            "type": "TimeoutError"
+          },
+          {
+            "type": "TimeoutError"
+          }
+        ],
+        "invalid_steps": 0,
+        "latency_ms": 26404.48,
+        "log_loss": 2.0291783534125694,
+        "top1_accuracy": 0.5,
+        "unavailable_requests": 3,
+        "valid_steps": 4
+      },
+      "smoothed_history_recursive": {
+        "calibration_error": 0.17116528983483373,
+        "log_loss": 2.657104515058029,
+        "top1_accuracy": 0.125,
+        "valid_steps": 16
+      }
+    },
+    "protocol": {
+      "cases": 4,
+      "horizon": 4,
+      "qwen": {
+        "calibration_error": 0.11249999999999999,
+        "error": null,
+        "invalid_steps": 0,
+        "latency_ms": 85731.94,
+        "log_loss": 0.6518788458293912,
+        "top1_accuracy": 0.6875,
+        "unavailable_requests": 0,
+        "valid_steps": 16
+      },
+      "smoothed_history_recursive": {
+        "calibration_error": 0.23949194347594874,
+        "log_loss": 0.5777752562372618,
+        "top1_accuracy": 0.6875,
+        "valid_steps": 16
+      }
+    },
+    "relational": {
+      "cases": 4,
+      "horizon": 4,
+      "qwen": {
+        "calibration_error": 0.18624999999999997,
+        "error": null,
+        "invalid_steps": 0,
+        "latency_ms": 121451.62,
+        "log_loss": 0.7713682713267979,
+        "top1_accuracy": 0.6875,
+        "unavailable_requests": 0,
+        "valid_steps": 16
+      },
+      "smoothed_history_recursive": {
+        "calibration_error": 0.2877473261266481,
+        "log_loss": 1.108906729892646,
+        "top1_accuracy": 0.375,
+        "valid_steps": 16
+      }
+    }
+  }
+}
