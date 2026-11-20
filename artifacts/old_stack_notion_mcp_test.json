@@ -1,0 +1,10 @@
+{
+  "model": "stack:qwen3-5-397b-1",
+  "operation": "notion-create-pages",
+  "status": "completed",
+  "page_id": "41ebb6f8-fb1d-8194-be62-c0077144f317",
+  "page_created_by_stack": true,
+  "agent_readback": "blocked_by_notion_permission",
+  "raw_provider_text_saved": false,
+  "interpretation": "Old stack has operational Notion MCP access, but persistent self-trigger behavior is not enabled."
+}
