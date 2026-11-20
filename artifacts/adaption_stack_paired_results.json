@@ -48,5 +48,37 @@
       }
     },
     "interpretation": "No gain demonstrated. New stack is 20/27 vs old stack 21/27; stack-to-dataset binding is not exposed by API."
+  },
+  "old_stack_current_repeats": {
+    "model": "stack:qwen3-5-397b-1",
+    "calls_per_run": 27,
+    "runs": [
+      {
+        "exact_target": 25,
+        "valid_function_call": 25
+      },
+      {
+        "exact_target": 22,
+        "valid_function_call": 22
+      },
+      {
+        "exact_target": 23,
+        "valid_function_call": 23
+      }
+    ],
+    "mean_exact_target": 23.3333333333,
+    "mean_rate": 0.8641975309,
+    "interpretation": "Compared with prior 8/9=88.9% frozen result, no stable post-upload gain is demonstrated."
+  },
+  "old_stack_metadata_after_upload": {
+    "id": "a30ec068-8861-4ab9-a95c-d20dee2fe2d8",
+    "model_id": "stack:qwen3-5-397b-1",
+    "status": "active",
+    "updated_at": "2026-11-20T12:01:44.528Z",
+    "dataset_list_exposed": false,
+    "tools": [
+      "notion:enabled",
+      "adaption:enabled"
+    ]
   }
 }
