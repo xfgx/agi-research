@@ -1,0 +1,109 @@
+{
+  "api_calls": 9,
+  "api_key_printed": false,
+  "fresh_runtime_per_task": true,
+  "mode": "live_qwen_cross_domain_no_repair",
+  "model": "stack:qwen3-5-397b-1",
+  "raw_responses_saved": false,
+  "results": [
+    {
+      "accepted": true,
+      "api_calls": 1,
+      "domain": "seq<int>",
+      "execution_matches": true,
+      "held_out_passed": 1,
+      "latency_ms": 8782.32,
+      "model": "stack:qwen3-5-397b-1",
+      "reason": "admitted_cross_domain_capability",
+      "task": "integer_absolute"
+    },
+    {
+      "accepted": true,
+      "api_calls": 1,
+      "domain": "seq<int>",
+      "execution_matches": true,
+      "held_out_passed": 1,
+      "latency_ms": 8672.99,
+      "model": "stack:qwen3-5-397b-1",
+      "reason": "admitted_cross_domain_capability",
+      "task": "integer_sorted_unique"
+    },
+    {
+      "accepted": true,
+      "api_calls": 1,
+      "domain": "seq<int>",
+      "execution_matches": true,
+      "held_out_passed": 1,
+      "latency_ms": 7950.11,
+      "model": "stack:qwen3-5-397b-1",
+      "reason": "admitted_cross_domain_capability",
+      "task": "integer_reversed"
+    },
+    {
+      "accepted": true,
+      "api_calls": 1,
+      "domain": "seq<pair<int,int>>",
+      "execution_matches": true,
+      "held_out_passed": 1,
+      "latency_ms": 10303.27,
+      "model": "stack:qwen3-5-397b-1",
+      "reason": "admitted_cross_domain_capability",
+      "task": "pair_swapped"
+    },
+    {
+      "accepted": true,
+      "api_calls": 1,
+      "domain": "seq<pair<int,int>>",
+      "execution_matches": true,
+      "held_out_passed": 1,
+      "latency_ms": 12862.96,
+      "model": "stack:qwen3-5-397b-1",
+      "reason": "admitted_cross_domain_capability",
+      "task": "pair_sorted_left"
+    },
+    {
+      "accepted": true,
+      "api_calls": 1,
+      "domain": "seq<pair<int,int>>",
+      "execution_matches": true,
+      "held_out_passed": 1,
+      "latency_ms": 58552.92,
+      "model": "stack:qwen3-5-397b-1",
+      "reason": "admitted_cross_domain_capability",
+      "task": "pair_sorted_right"
+    },
+    {
+      "accepted": true,
+      "api_calls": 1,
+      "domain": "text",
+      "execution_matches": true,
+      "held_out_passed": 1,
+      "latency_ms": 10969.2,
+      "model": "stack:qwen3-5-397b-1",
+      "reason": "admitted_cross_domain_capability",
+      "task": "text_trim_upper"
+    },
+    {
+      "accepted": true,
+      "api_calls": 1,
+      "domain": "text",
+      "execution_matches": true,
+      "held_out_passed": 1,
+      "latency_ms": 10788.09,
+      "model": "stack:qwen3-5-397b-1",
+      "reason": "admitted_cross_domain_capability",
+      "task": "text_reverse_lower"
+    },
+    {
+      "accepted": true,
+      "api_calls": 1,
+      "domain": "text",
+      "execution_matches": true,
+      "held_out_passed": 1,
+      "latency_ms": 8227.49,
+      "model": "stack:qwen3-5-397b-1",
+      "reason": "admitted_cross_domain_capability",
+      "task": "text_replace_spaces"
+    }
+  ]
+}

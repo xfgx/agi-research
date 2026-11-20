@@ -144,6 +144,24 @@ name the narrower capability actually measured.
    compare self-goal, random-goal, novelty-only, and fresh-copy conditions at
    matched call and step budgets.
 
+### Fresh three-domain transfer snapshot
+
+A new bounded live snapshot used the existing `stack:qwen3-5-397b-1`
+evaluator on nine tasks spanning integer sequences, pair sequences, and text.
+The admission checker withheld one example and independently checked execution.
+The repair-enabled condition accepted **8/9** proposals; the no-repair
+ablation accepted **9/9**. Held-out and execution-match counts were identical
+to acceptance in both conditions. One repair-enabled text request was
+unavailable by timeout. This is evidence that the typed proposal protocol can
+cross three representations in this snapshot, and simultaneously evidence
+against treating repair as an automatic capability gain.
+
+The result does **not** close Gate B: the task family is still authored, the
+fresh-copy and domain-specific heuristic controls are not included in this
+snapshot, and the run has no independent seed variable. The next valid step
+remains disjoint task families with matched controls and preregistered
+repetitions.
+
 ## Goal-selection ablation (live Qwen)
 
 The first live ablation is deliberately narrow. It uses the same Qwen action

@@ -215,3 +215,16 @@ Fail-closed held-out gate был запущен с этой точной баз�
 ### Фактическая проверка Notion MCP старого stack
 
 Старый `stack:qwen3-5-397b-1` получил bounded-инструкцию создать одну тестовую страницу через подключённый Notion MCP. В ответе API зафиксирован `mcp_call` с именем `notion-create-pages` и статусом `completed`; возвращён page ID `41ebb6f8-fb1d-8194-be62-c0077144f317`. Read-back этой страницы нашим агентом отдельно заблокирован Notion permission check, поэтому содержимое не считается независимо проверенным. Это подтверждает operational MCP access старого stack, но не активирует постоянный self-trigger: draft изменения Custom Agent всё ещё не опубликованы из-за конфликта с существующим status-trigger.
+
+## Свежая live-проверка переноса между доменами
+
+Чтобы проверить не только наличие datasets, а фактическую generalization-способность callable Qwen stack, выполнены два новых bounded-прогона на одном и том же наборе из девяти задач: три `seq<int>`, три `seq<pair<int,int>>` и три текстовые задачи. Для каждой задачи модель должна была предложить typed capability; локальный admission checker скрывал третий пример и проверял выполнение на отдельном входе. Сырые ответы модели не сохранялись.
+
+| Условие | Accepted | Held-out | Execution match | API calls |
+| --- | ---: | ---: | ---: | ---: |
+| Repair-enabled | 8/9 | 8/9 | 8/9 | 9 |
+| No-repair ablation | **9/9** | **9/9** | **9/9** | 9 |
+
+В repair-enabled прогоне один вызов завершился `TimeoutError` на текстовой задаче; остальные восемь прошли без repair. В no-repair абляции все девять задач прошли за один вызов, включая все три текстовых задачи. Это важная отрицательная оговорка: в этом срезе дополнительный repair не дал прироста и даже добавил один недоступный случай. Следовательно, результат поддерживает узкий факт о переносе typed-proposal protocol между тремя доменами, но не подтверждает обучение, самосовершенствование или AGI.
+
+Артефакты: `artifacts/live_qwen_cross_domain_transfer_fresh_20260309.json` и `artifacts/live_qwen_cross_domain_no_repair_fresh_20260309.json`. Это один новый stochastic snapshot на старом stack, а не пять независимых seeds; для Gate B всё ещё нужны disjoint task families, fresh-copy baseline, matched heuristics и повторение на заранее фиксированном числе seeds.
