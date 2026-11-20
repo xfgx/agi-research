@@ -22,12 +22,31 @@
   "raw_model_outputs_saved": false,
   "api_key_printed": false,
   "hidden_state_access": false,
-  "old_stack_after_user_upload": {
-    "model": "stack:qwen3-5-397b-1",
-    "calls": 9,
-    "valid_function_call": 7,
-    "exact_target": 7,
-    "evaluation": "same 3 seeds x 3 steps strict tool contract",
-    "interpretation": "no gain demonstrated; one fewer exact case than prior 8/9 frozen measurement"
+  "post_upload_sweep": {
+    "seeds": [
+      700,
+      701,
+      702,
+      703,
+      704,
+      705,
+      706,
+      707,
+      708
+    ],
+    "steps_per_seed": 3,
+    "models": {
+      "stack:qwen3-5-397b-1": {
+        "calls": 27,
+        "valid_function_call": 21,
+        "exact_target": 21
+      },
+      "stack:qwen3-5-397b-2": {
+        "calls": 27,
+        "valid_function_call": 20,
+        "exact_target": 20
+      }
+    },
+    "interpretation": "No gain demonstrated. New stack is 20/27 vs old stack 21/27; stack-to-dataset binding is not exposed by API."
   }
 }
