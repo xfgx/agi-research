@@ -123,5 +123,35 @@
     "iterations_completed": 0,
     "best_win_rate": null,
     "download_available": false
+  },
+  "dataset_quality_check": {
+    "download_format": "CSV",
+    "columns": [
+      "original_prompt",
+      "original_completion",
+      "enhanced_prompt",
+      "enhanced_completion"
+    ],
+    "augmented_rows": 1900,
+    "empty_rows": 0,
+    "duplicate_rows": 0,
+    "note": "AutoScientist must use a server-recognized column mapping; enhanced_* was rejected by API, original_* mapping was accepted"
+  },
+  "bounded_training_retry_2": {
+    "experiment_id": "480b2316-b608-4d15-947a-b584976e2128",
+    "dataset_id": "a0347b8a-6818-4d13-9f15-4b6d8b566f60",
+    "model": "Qwen/Qwen3.5-4B",
+    "training_method": "instruction",
+    "data_format": "instruction",
+    "column_mapping": {
+      "prompt": "original_prompt",
+      "completion": "original_completion"
+    },
+    "max_iterations": 1,
+    "launch_http_status": 202,
+    "status_at_last_check": "running",
+    "iterations_completed": 0,
+    "best_win_rate": null,
+    "download_available": false
   }
 }

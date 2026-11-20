@@ -188,3 +188,8 @@ SDK `0.19.0` и актуальная документация были пров�
 ### Диагностика SFT после расширения
 
 Первый bounded AutoScientist run `e4b80ee4-feb4-4c8f-94bd-f071651c7774` завершился `failed`; API не вернул диагностического `error` или `message`. Сравнение с предыдущим успешным скриптом выявило различие в явном `data_format=instruction`. Выполнен ровно один retry `02a44a61-4da1-4c02-adb9-ed2e52dc2b6b` с этим параметром; на последней проверке он всё ещё `running`, `iterations_completed=0`, checkpoint недоступен. Новые параллельные запуски не создаются.
+
+
+### Проверка качества augmented CSV и mapping
+
+Приватная загрузка результата показала CSV с колонками `original_prompt`, `original_completion`, `enhanced_prompt`, `enhanced_completion`, 1 900 строками, без пустых строк и дубликатов. Это не является capability-оценкой; это только проверка целостности данных. AutoScientist отклонил mapping на `enhanced_*` сообщением, что выбранная колонка отсутствует в серверной схеме, хотя она есть в export. Mapping на `original_prompt/original_completion` был принят, и последний bounded run `480b2316-b608-4d15-947a-b584976e2128` остаётся `running` с `iterations_completed=0`. Новых запусков не создаётся.
