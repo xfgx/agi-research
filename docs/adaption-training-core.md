@@ -200,3 +200,8 @@ SDK `0.19.0` и актуальная документация были пров�
 Mapping-aware run `480b2316-b608-4d15-947a-b584976e2128` завершился успешно: `iterations_completed=1`, platform-reported `best_win_rate=0.5714`, `download_available=true`. Adapter скачан; metadata указывает точную базу `togethercomputer/Qwen3.5-4B`, LoRA rank 16 и target modules Q/K/V/O/Gate/Up/Down.
 
 Fail-closed held-out gate был запущен с этой точной базой. Он вернул `status=blocked`, `calls=0`, причина — отсутствует локальный PEFT/Transformers runtime (`ModuleNotFoundError`). Даже если бы runtime был установлен, публичная подмена базы на похожую `Qwen/Qwen3.5-4B` нарушила бы сравнение: provider base не был подтверждён идентичным. Поэтому `best_win_rate=0.5714` остаётся platform training metric; held-out capability improvement, transfer и AGI не подтверждены.
+
+
+### Проверка старого Qwen stack после загрузки данных
+
+После сообщения о загрузке данных старый endpoint `stack:qwen3-5-397b-1` был повторно проверен тем же строгим function-call evaluator на тех же 9 held-out кейсах (`3 seeds × 3 steps`). Получено **7/9 exact** и **7/9 valid function calls**. Предыдущий замер этого же frozen stack давал **8/9 exact** и **8/9 valid**. Следовательно, измеримого улучшения после загрузки не обнаружено; на этой малой выборке результат ниже на один кейс. API не возвращает metadata, доказывающую привязку конкретного dataset к stack, поэтому callable endpoint не является доказательством факта загрузки.

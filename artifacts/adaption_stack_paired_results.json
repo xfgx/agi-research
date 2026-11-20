@@ -21,5 +21,13 @@
   },
   "raw_model_outputs_saved": false,
   "api_key_printed": false,
-  "hidden_state_access": false
+  "hidden_state_access": false,
+  "old_stack_after_user_upload": {
+    "model": "stack:qwen3-5-397b-1",
+    "calls": 9,
+    "valid_function_call": 7,
+    "exact_target": 7,
+    "evaluation": "same 3 seeds x 3 steps strict tool contract",
+    "interpretation": "no gain demonstrated; one fewer exact case than prior 8/9 frozen measurement"
+  }
 }
