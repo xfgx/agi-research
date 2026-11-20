@@ -1,0 +1,28 @@
+{
+  "best_hyperparams": {
+    "batch_size": "max",
+    "learning_rate": 5e-05,
+    "lora_alpha": 32,
+    "lora_dropout": 0,
+    "lora_r": 16,
+    "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj",
+    "lr_scheduler_type": "cosine",
+    "max_grad_norm": 2,
+    "min_lr_ratio": 0.1,
+    "n_epochs": 1,
+    "scheduler_num_cycles": 0.5,
+    "train_on_inputs": false,
+    "training_type": "lora",
+    "warmup_ratio": 0.03,
+    "weight_decay": 0
+  },
+  "best_win_rate": 0.5714,
+  "completed_at": "2026-11-20T07:27:39.363Z",
+  "dataset_id": "a0347b8a-6818-4d13-9f15-4b6d8b566f60",
+  "download_available": true,
+  "id": "480b2316-b608-4d15-947a-b584976e2128",
+  "iterations_completed": 1,
+  "max_iterations": 1,
+  "model": "Qwen/Qwen3.5-4B",
+  "status": "succeeded"
+}

@@ -193,3 +193,10 @@ SDK `0.19.0` и актуальная документация были пров�
 ### Проверка качества augmented CSV и mapping
 
 Приватная загрузка результата показала CSV с колонками `original_prompt`, `original_completion`, `enhanced_prompt`, `enhanced_completion`, 1 900 строками, без пустых строк и дубликатов. Это не является capability-оценкой; это только проверка целостности данных. AutoScientist отклонил mapping на `enhanced_*` сообщением, что выбранная колонка отсутствует в серверной схеме, хотя она есть в export. Mapping на `original_prompt/original_completion` был принят, и последний bounded run `480b2316-b608-4d15-947a-b584976e2128` остаётся `running` с `iterations_completed=0`. Новых запусков не создаётся.
+
+
+### Финал SFT и граница проверки capability
+
+Mapping-aware run `480b2316-b608-4d15-947a-b584976e2128` завершился успешно: `iterations_completed=1`, platform-reported `best_win_rate=0.5714`, `download_available=true`. Adapter скачан; metadata указывает точную базу `togethercomputer/Qwen3.5-4B`, LoRA rank 16 и target modules Q/K/V/O/Gate/Up/Down.
+
+Fail-closed held-out gate был запущен с этой точной базой. Он вернул `status=blocked`, `calls=0`, причина — отсутствует локальный PEFT/Transformers runtime (`ModuleNotFoundError`). Даже если бы runtime был установлен, публичная подмена базы на похожую `Qwen/Qwen3.5-4B` нарушила бы сравнение: provider base не был подтверждён идентичным. Поэтому `best_win_rate=0.5714` остаётся platform training metric; held-out capability improvement, transfer и AGI не подтверждены.

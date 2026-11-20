@@ -149,9 +149,22 @@
     },
     "max_iterations": 1,
     "launch_http_status": 202,
-    "status_at_last_check": "running",
-    "iterations_completed": 0,
-    "best_win_rate": null,
-    "download_available": false
+    "status_at_last_check": "succeeded",
+    "iterations_completed": 1,
+    "best_win_rate": 0.5714,
+    "download_available": true,
+    "checkpoint_downloaded": true,
+    "checkpoint_bytes": 81923627,
+    "checkpoint_sha256": "c3044816103fd932c5dd7b7216d85d9d68afca2dae2174b6aafbd17f6fb54893",
+    "adapter_base_model": "togethercomputer/Qwen3.5-4B"
+  },
+  "heldout_gate": {
+    "status": "blocked",
+    "calls": 0,
+    "valid_json": 0,
+    "exact_target": 0,
+    "reason": "missing_runtime:ModuleNotFoundError",
+    "base_model": "togethercomputer/Qwen3.5-4B",
+    "substitution_allowed": false
   }
 }

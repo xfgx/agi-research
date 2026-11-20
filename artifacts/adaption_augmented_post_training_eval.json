@@ -1,0 +1,12 @@
+{
+  "mode": "local_peft_heldout",
+  "adapter": "/tmp/adaption_augmented_ckpt",
+  "base_model": "togethercomputer/Qwen3.5-4B",
+  "status": "blocked",
+  "reason": "missing_runtime:ModuleNotFoundError",
+  "calls": 0,
+  "valid_json": 0,
+  "exact_target": 0,
+  "raw_model_outputs_saved": false,
+  "hidden_state_access": false
+}
