@@ -162,6 +162,32 @@ snapshot, and the run has no independent seed variable. The next valid step
 remains disjoint task families with matched controls and preregistered
 repetitions.
 
+### Five-seed goal-contract recovery snapshot
+
+A bounded live run extended the existing goal-contract evaluator to five seeds
+(`211, 223, 235, 247, 259`), two authored worlds (`mailbox`, `balance`), two
+conditions (`self_contract`, `random_contract`), and one hidden disturbance
+after step two. Raw model responses were not saved.
+
+| Condition | Episodes | Available | Success / recovery |
+| --- | ---: | ---: | ---: |
+| Self-selected contract | 10 | 8 | 7/8 |
+| Seeded random contract | 10 | 10 | 6/10 |
+
+All available contracts were structurally valid. The two unavailable
+self-contract episodes were `ValueError` cases from the evaluator and are
+not counted as success. By world, self-contract succeeded 3/4 in mailbox and
+4/4 in balance; random succeeded 1/5 in mailbox and 5/5 in balance. The
+pattern is therefore suggestive but heterogeneous: the aggregate advantage
+comes from mailbox, while random was perfect on the available balance cases.
+
+This is initial evidence for a narrow self-goal/recovery capability, not a
+Gate C or D pass. The worlds, candidate targets, criterion vocabulary, and
+disturbance schedule remain researcher-authored; there is no novelty-only or
+fresh-copy baseline in this run; and the two unavailable self-contract cases
+must be resolved in the next replication. Artifact:
+`artifacts/live_qwen_goal_contract_recovery_5seeds_20260309.json`.
+
 ## Goal-selection ablation (live Qwen)
 
 The first live ablation is deliberately narrow. It uses the same Qwen action
