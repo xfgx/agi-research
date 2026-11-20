@@ -1,0 +1,111 @@
+{
+  "adapter_base_model": "togethercomputer/Qwen3.5-4B",
+  "adapter_files": [
+    {
+      "bytes": 0,
+      "path": "./"
+    },
+    {
+      "bytes": 5101,
+      "path": "./README.md"
+    },
+    {
+      "bytes": 10253,
+      "path": "./adapter_config.json"
+    },
+    {
+      "bytes": 84972248,
+      "path": "./adapter_model.safetensors"
+    },
+    {
+      "bytes": 7651,
+      "path": "./chat_template.jinja"
+    },
+    {
+      "bytes": 2939,
+      "path": "./config.json"
+    },
+    {
+      "bytes": 443,
+      "path": "./preprocessor_config.json"
+    },
+    {
+      "bytes": 1191,
+      "path": "./processor_config.json"
+    },
+    {
+      "bytes": 325,
+      "path": "./special_tokens_map.json"
+    },
+    {
+      "bytes": 19989325,
+      "path": "./tokenizer.json"
+    },
+    {
+      "bytes": 1192,
+      "path": "./tokenizer_config.json"
+    },
+    {
+      "bytes": 6569,
+      "path": "./trainer_state.json"
+    }
+  ],
+  "adapter_type": "LORA",
+  "api_key_printed": false,
+  "autoscientist_metadata_fields": [
+    "id",
+    "status",
+    "model",
+    "download_available",
+    "iterations_completed",
+    "training_method",
+    "best_hyperparams",
+    "column_mapping"
+  ],
+  "conclusion": "No supported checkpoint-to-remote-inference binding was found. The artifact is a PEFT adapter whose exact base is not anonymously resolvable; substituting another Qwen base is invalid.",
+  "hf_read_only_status": [
+    {
+      "repo": "togethercomputer/Qwen3.5-4B",
+      "status": 401
+    },
+    {
+      "repo": "Qwen/Qwen3.5-4B",
+      "status": 200
+    }
+  ],
+  "openapi_probes": [
+    {
+      "path": "/openapi.json",
+      "status": 404
+    },
+    {
+      "path": "/api/openapi.json",
+      "status": 404
+    },
+    {
+      "path": "/api/v1/openapi.json",
+      "status": 404
+    },
+    {
+      "path": "/docs/openapi.json",
+      "status": 404
+    },
+    {
+      "path": "/api/v1/docs",
+      "status": 404
+    }
+  ],
+  "raw_provider_text_saved": false,
+  "run_metadata_has_deployment_id": false,
+  "sdk_has_checkpoint_deploy": false,
+  "sdk_has_stack_create_or_update": false,
+  "sdk_resources": [
+    "autoscientist",
+    "datasets",
+    "models",
+    "responses",
+    "tools",
+    "training_models"
+  ],
+  "sdk_version": "0.19.0"
+}

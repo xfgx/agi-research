@@ -273,3 +273,33 @@ recursive smoothed-history baseline.
 log-loss, а numeric-срез недостаточно доступен для надёжной оценки. Поэтому
 persistent world model не подтверждён; это диагностический результат,
 который ограничивает AGI-гипотезу, а не поддерживает её.
+
+## Повторная проверка пути checkpoint → inference
+
+После остановки повторяющихся evaluator-прогонов был отдельно проверен
+практический путь запуска обученной модели. В изолированное окружение
+установлен официальный `adaption==0.19.0`. Его клиент предоставляет только
+`autoscientist`, `datasets`, `models`, `responses`, `tools` и
+`training_models`; ресурсов `checkpoint.deploy`, `inference_stacks.create`,
+`stack.update` или эквивалента нет.
+
+Read-only metadata конкретного успешного run
+`480b2316-b608-4d15-947a-b584976e2128` также не содержит deployment ID:
+только статус обучения, выбранную training model, hyperparameters, mapping и
+флаг доступности download. Проверка нескольких стандартных OpenAPI paths
+вернула `404`; это не доказывает отсутствие внутренних сервисов, но не даёт
+разрешённого API-контракта для deployment.
+
+Документация AutoScientist описывает скачанный archive как LoRA checkpoint и
+показывает его ручную публикацию; archive содержит `adapter_model.safetensors`
+и `adapter_config.json`, но не base weights. В нашем archive metadata указывает
+base `togethercomputer/Qwen3.5-4B`. Read-only проверка Hugging Face вернула
+`401` для этого exact repo, тогда как `Qwen/Qwen3.5-4B` доступен, но является
+другим base и не может использоваться для честной оценки. Поэтому подмена
+base запрещена.
+
+Итог: самостоятельно включить exact checkpoint в remote stack сейчас нельзя
+без platform-side deployment или доступа к exact base weights. Мы не стали
+перебирать догадочные model IDs и не запускали платные training/deployment
+операции без явного разрешения. Полный обезличенный результат:
+`artifacts/adaption_custom_checkpoint_serving_recheck.json`.
