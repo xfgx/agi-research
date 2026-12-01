@@ -32,6 +32,10 @@ real base model is **not yet verified** (needs a bounded live run).
 **Build:** a broad, rotating suite of held-out task families.
 **Measure:** transfer / OOD performance; the in-distribution vs OOD gap.
 **Exit:** competent performance on task families introduced after build.
+**Status:** Stage 4a (`src/curriculum.py`) lets the agent invent new families after build;
+live run: OOD 59% -> 100% on 6 self-invented + 2 built-in families (see
+`docs/results-stage4a-curriculum.md`). Limited to algorithmic, programmatically checkable
+tasks, so the exit criterion for *broad* generality is **not** met.
 
 ## Cross-cutting: Safety & alignment (every stage)
 - Approval gates on all externally-effective actions; sandbox generated code.

@@ -95,6 +95,26 @@ Sandbox caveat: AST allowlist + isolated subprocess (empty env, rlimits,
 timeout). Research-grade, not a hardened boundary; use a container/nsjail
 without network for untrusted code at scale.
 
+## Stage 4a — open-ended curriculum (implemented)
+
+The agent proposes its **own** task families as generator programs
+(`src/curriculum.py`). A family is admitted only if it is valid (sandboxed,
+deterministic), diverse, novel (new template, not covered by existing skills) and
+**grounded**: the model's independent direct answers must agree with the
+generator's labels on >= 60% of easy instances. The Stage 3b loop then learns skills.
+
+```bash
+python evals/open_curriculum.py                                   # offline mock
+python evals/open_curriculum.py --model adaption --state state/cur --workers 16
+python evals/audit_labels.py state/cur/families.json               # independent label audit
+```
+
+Live, `deepseek-v4-flash` ([details](docs/results-stage4a-curriculum.md)): the model invented
+6 admitted families (LCS, inversions, coin change, palindromic substrings, distinct
+permutations, primes in range) and 3 were rejected. The audit found 0 label errors in 1,800 tasks.
+On 8 families, harder OOD accuracy went 59% -> 100% (lenient), with no regression. An ablation with
+4x the reasoning budget lifts the baseline only partly (e.g., LCS stays at 0%).
+
 ## Security notes
 
 - Secrets live only in `.env`, which is gitignored. Never commit a `pt_live_...` key.

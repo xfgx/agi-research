@@ -1,0 +1,153 @@
+curriculum events:
+  family-accept  count_palindromic_substringsattempt 1: checks {'distinct': 1.0, 'agreement_easy': 1.0, 'n_ground': 10}
+  family-reject  count_derangements      attempt 2: tasks not diverse enough (10% distinct)
+  family-reject  grid_paths              attempt 3: tasks not diverse enough (63% distinct)
+  family-accept  count_distinct_permutationsattempt 4: checks {'distinct': 1.0, 'agreement_easy': 1.0, 'n_ground': 10}
+  family-reject  count_trailing_zeros_factorialattempt 5: tasks not diverse enough (57% distinct)
+  family-accept  count_primes_in_range   attempt 6: checks {'distinct': 0.8666666666666667, 'agreement_easy': 1.0, 'n_ground': 10}
+
+--- admitted family count_palindromic_substrings: Count palindromic substrings of a given string.
+def generate(rng, hard):
+    def count_pal(s):
+        n = len(s)
+        total = 0
+        for center in range(2 * n - 1):
+            l = center // 2
+            r = (center + 1) // 2
+            while l >= 0 and r < n and s[l] == s[r]:
+                total += 1
+                l -= 1
+                r += 1
+        return total
+
+    if hard:
+        n = rng.randint(30, 45)
+        alphabet = 'abc'
+    else:
+        n = rng.randint(8, 12)
+        alphabet = 'abc'
+
+    s = ''.join(rng.choice(alphabet) for _ in range(n))
+    task_text = (
+        f"How many palindromic substrings does the string '{s}' have? "
+        "A substring is contiguous, and substrings at different positions are counted separately. "
+        "Answer with just the integer."
+    )
+    answer_text = str(count_pal(s))
+    return task_text, answer_text
+
+--- admitted family count_distinct_permutations: Count the number of distinct strings obtainable by rearranging all letters of a given string.
+def generate(rng, hard):
+    import math
+    from collections import Counter
+
+    if hard:
+        n = rng.randint(15, 25)
+        alphabet = 'abcd'
+    else:
+        n = rng.randint(4, 8)
+        alphabet = 'abc'
+
+    s = ''.join(rng.choice(alphabet) for _ in range(n))
+    counts = Counter(s)
+
+    ans = math.factorial(n)
+    for c in counts.values():
+        ans //= math.factorial(c)
+
+    task_text = (
+        f"How many distinct strings can be formed by rearranging all the letters of '{s}'? "
+        "Answer with just the integer."
+    )
+    return task_text, str(ans)
+
+--- admitted family count_primes_in_range: Count the prime numbers in a given inclusive interval.
+def generate(rng, hard):
+    import math
+
+    if hard:
+        # large interval, length between 500 and 2000
+        a = rng.randint(1, 1000)
+        b = a + rng.randint(500, 2000)
+    else:
+        # tiny interval, length between 0 and 10
+        a = rng.randint(1, 20)
+        b = a + rng.randint(0, 10)
+
+    # Count primes <= n using a sieve
+    def count_primes_upto(n):
+        if n < 2:
+            return 0
+        sieve = [True] * (n + 1)
+        sieve[0] = sieve[1] = False
+        for p in range(2, math.isqrt(n) + 1):
+            if sieve[p]:
+                start = p * p
+                sieve[start:n+1:p] = [False] * (((n - start) // p) + 1)
+        return sum(sieve)
+
+    ans = count_primes_upto(b) - count_primes_upto(a - 1)
+
+    task_text = (
+        f"How many prime numbers are in the inclusive interval [{a}, {b}]? "
+        "Answer with just the integer."
+    )
+    return task_text, str(ans)
+  scoring arithmetic ...
+  scoring to_binary ...
+  scoring longest_common_subsequence ...
+  scoring count_inversions ...
+  scoring minimum_coin_change ...
+  scoring count_palindromic_substrings ...
+  scoring count_distinct_permutations ...
+  scoring count_primes_in_range ...
+[before] scored; model calls so far: 602
+  scoring arithmetic ...
+  scoring to_binary ...
+  scoring longest_common_subsequence ...
+  scoring count_inversions ...
+  scoring minimum_coin_change ...
+  scoring count_palindromic_substrings ...
+  scoring count_distinct_permutations ...
+  scoring count_primes_in_range ...
+
+strict (exact match)
+family             test before  test after  ood before  ood after
+arithmetic                 87%        100%         77%       100%
+to_binary                  43%        100%         30%       100%
+longest_common_subsequence         93%        100%          0%       100%
+count_inversions           83%        100%         27%       100%
+minimum_coin_change         93%        100%         97%       100%
+count_palindromic_substrings         87%        100%         33%       100%
+count_distinct_permutations         93%        100%         63%       100%
+count_primes_in_range         87%        100%         73%       100%
+MEAN                       83%        100%         50%       100%
+
+lenient (gold anywhere in reply; separates format from capability)
+family             test before  test after  ood before  ood after
+arithmetic                100%        100%         83%       100%
+to_binary                 100%        100%         93%       100%
+longest_common_subsequence         93%        100%          0%       100%
+count_inversions           90%        100%         27%       100%
+minimum_coin_change        100%        100%         97%       100%
+count_palindromic_substrings         87%        100%         33%       100%
+count_distinct_permutations         97%        100%         67%       100%
+count_primes_in_range         97%        100%         73%       100%
+MEAN                       95%        100%         59%       100%
+
+learning events:
+  reject arithmetic        attempt 1: static: global/nonlocal not allowed
+  accept arithmetic        attempt 2: val 73%->100%
+  accept to_binary         attempt 1: val 33%->100%
+  accept longest_common_subsequenceattempt 1: val 63%->100%
+  accept count_inversions  attempt 1: val 67%->100%
+  accept minimum_coin_changeattempt 1: val 93%->100%
+  accept count_palindromic_substringsattempt 1: val 73%->100%
+  accept count_distinct_permutationsattempt 1: val 87%->100%
+  accept count_primes_in_rangeattempt 1: val 93%->100%
+
+failed model calls (timeouts etc., scored as wrong): 0
+learner: completed; model calls during learning: 286; library v8 with 8 skills at state/cur2/skills.json
+no regression: True; improved: True; persisted: True -> PASS
+
+model calls total: 888

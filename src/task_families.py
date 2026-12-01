@@ -101,6 +101,24 @@ FAMILIES: dict[str, Gen] = {
 }
 
 
+# Model-proposed families (Stage 4a): name -> generator source, run in the sandbox.
+DYNAMIC: dict[str, str] = {}
+_DYN_CACHE: dict = {}
+
+
+def register_family(name: str, code: str) -> None:
+    DYNAMIC[name] = code
+
+
 def sample(family: str, n: int, seed: int, hard: bool = False) -> list[tuple[str, str]]:
-    rng = random.Random(f"{family}:{seed}:{hard}")
-    return [FAMILIES[family](rng, hard) for _ in range(n)]
+    key = f"{family}:{seed}:{hard}"
+    if family in FAMILIES:
+        rng = random.Random(key)
+        return [FAMILIES[family](rng, hard) for _ in range(n)]
+    if (key, n) not in _DYN_CACHE:
+        from sandbox import run_generator
+        res = run_generator(DYNAMIC[family], [(key, hard, n)])
+        if res["jobs"] is None:
+            raise RuntimeError(f"family {family!r} generator failed: {res['error']}")
+        _DYN_CACHE[(key, n)] = res["jobs"][0]
+    return list(_DYN_CACHE[(key, n)])

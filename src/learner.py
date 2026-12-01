@@ -61,6 +61,15 @@ def accuracy(answers, gold) -> float:
     return sum((a or "").strip() == g for a, g in zip(answers, gold)) / max(len(gold), 1)
 
 
+def lenient(answers, gold) -> float:
+    """Generous to the baseline: correct if the gold answer appears as a whole
+    token anywhere in the reply (ignores quotes, markdown, extra prose). Used to
+    separate real capability gains from mere output-format compliance."""
+    def hit(a, g):
+        return a is not None and re.search(r"(?<![\w,])" + re.escape(g) + r"(?![\w,])", a) is not None
+    return sum(hit(a, g) for a, g in zip(answers, gold)) / max(len(gold), 1)
+
+
 @dataclass
 class LearnerConfig:
     n_train: int = 8

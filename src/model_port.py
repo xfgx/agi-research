@@ -26,9 +26,17 @@ class ModelPort(Protocol):
 class AdaptionModel:
     """Real base model via the Adaption Responses API. The SDK reads
     ADAPTION_API_KEY from the environment; we validate it is present. The key
-    is never logged.
+    is never logged. A call that still fails after the SDK's retries returns an
+    "ERROR: ..." string (scored as wrong) and is counted in `failures`, so one
+    slow request cannot crash a long evaluation; report failures alongside scores.
     """
     model: str = field(default_factory=lambda: os.getenv("ADAPTION_MODEL", "deepseek-v4-flash"))
+    timeout: float = field(default_factory=lambda: float(os.getenv("ADAPTION_TIMEOUT", "300")))
+    max_output_tokens: int | None = field(
+        default_factory=lambda: int(os.getenv("ADAPTION_MAX_OUTPUT_TOKENS", "0")) or None)
+    incomplete: int = 0  # replies cut off by max_output_tokens
+    failures: int = 0
+    _client: object = field(default=None, repr=False)
 
     def generate(self, instructions: str, messages: list[Message]) -> str:
         if not os.environ.get("ADAPTION_API_KEY"):
@@ -36,15 +44,24 @@ class AdaptionModel:
                 "ADAPTION_API_KEY is not set. Put it in .env (gitignored) or your "
                 "shell/CI secret store before using AdaptionModel."
             )
-        from adaption import Adaption  # lazy import; SDK optional for offline use
+        import adaption  # lazy import; SDK optional for offline use
 
-        client = Adaption()  # reads ADAPTION_API_KEY
-        response = client.responses.create(
-            model=self.model,
-            instructions=instructions,
-            input=messages,
-        )
-        return response.output_text
+        if self._client is None:
+            self._client = adaption.Adaption(timeout=self.timeout, max_retries=3)  # reads ADAPTION_API_KEY
+        try:
+            extra = {"max_output_tokens": self.max_output_tokens} if self.max_output_tokens else {}
+            response = self._client.responses.create(
+                model=self.model,
+                instructions=instructions,
+                input=messages,
+                **extra,
+            )
+            if getattr(response, "status", None) == "incomplete":
+                self.incomplete += 1
+            return response.output_text
+        except (adaption.APITimeoutError, adaption.APIConnectionError, adaption.InternalServerError) as e:
+            self.failures += 1
+            return f"ERROR: model call failed ({type(e).__name__})"
 
 
 @dataclass
@@ -195,6 +212,28 @@ def solve(task):
 '''
 
 
+_FAM_DUP = '''def generate(rng, hard):
+    s = "".join(rng.choice("abcdef") for _ in range(rng.randint(4, 9)))
+    return "Reverse the string '%s'." % s, s[::-1]
+'''
+_FAM_CONST = '''def generate(rng, hard):
+    return "What colour is the clear daytime sky?" + (" Be precise." if hard else ""), "blue"
+'''
+_FAM_RV = '''def generate(rng, hard):
+    n = rng.randint(20, 40) if hard else rng.randint(4, 8)
+    s = "".join(rng.choice("abcdefghijklmnopqrstuvwxyz") for _ in range(n))
+    out = "".join(c for c in s if c not in "aeiou")
+    return "Remove all vowels from '%s' and reply with the remaining letters." % s, out
+'''
+_RV = r'''import re
+P = re.compile(r"Remove all vowels from '([a-z]*)'")
+def applies(task):
+    return bool(P.search(task))
+def solve(task):
+    return "".join(c for c in P.search(task).group(1) if c not in "aeiou")
+'''
+
+
 @dataclass
 class MockLearnerModel:
     """Offline stand-in for a base model that can write skill programs.
@@ -213,10 +252,24 @@ class MockLearnerModel:
         "reverse_string": [_REV],
         "sort_numbers": [_SORT_BUGGY, _SORT],
         "to_binary": [_BIN_BROAD, _BIN],
+        "remove_vowels": [_RV],
     })
+    proposals: list = field(default_factory=lambda: [
+        ("reverse_text", _FAM_DUP), ("sky_colour", _FAM_CONST), ("remove_vowels", _FAM_RV)])
 
     def generate(self, instructions: str, messages: list[Message]) -> str:
+        if instructions.startswith("You design new practice task families"):
+            k = sum(1 for m in messages if m["role"] == "assistant")
+            if k >= len(self.proposals):
+                return "I have no more ideas."
+            name, code = self.proposals[k]
+            return f"NAME: {name}\nDESCRIPTION: scripted mock proposal\n```python\n{code}```"
         if not instructions.startswith("You write small, general Python programs"):
+            # Simulated LLM weakness: fine on short inputs, sloppy on long ones.
+            rv = re.search(r"Remove all vowels from '([a-z]*)'", messages[-1]["content"])
+            if rv and messages[-1]["role"] == "user" and not messages[-1]["content"].startswith("OBSERVATION"):
+                s = rv.group(1)
+                return "FINAL: " + ("".join(c for c in s if c not in "aeiou") if len(s) <= 10 else s)
             return self.solver.generate(instructions, messages)
         first = messages[0]["content"]
         fam = re.search(r"Family: (\w+)", first).group(1)

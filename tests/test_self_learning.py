@@ -102,6 +102,44 @@ def test_budget_hard_stop():
         pass
 
 
+# --- Stage 4a: open-ended curriculum -----------------------------------------
+
+def test_generator_sandbox_and_dynamic_sampling():
+    from sandbox import run_generator
+    from task_families import register_family
+    from model_port import _FAM_RV
+    res = run_generator(_FAM_RV, [("s", False, 3), ("s", False, 3)])
+    assert res["error"] is None and res["jobs"][0] == res["jobs"][1]
+    assert run_generator("import os\ndef generate(rng, hard):\n    return 'a', 'b'\n", [("s", False, 1)])["jobs"] is None
+    register_family("remove_vowels_t", _FAM_RV)
+    a, b = sample("remove_vowels_t", 5, 7), sample("remove_vowels_t", 5, 7)
+    assert a == b and len(a) == 5
+
+
+def test_curriculum_admits_only_valid_novel_grounded_families():
+    from curriculum import Curriculum
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "families.json")
+        cur = Curriculum(agent=Agent(model=MockLearnerModel()), path=path)
+        new = cur.propose(target=1, max_attempts=5)
+        assert [f.name for f in new] == ["remove_vowels"]
+        reasons = [e["reason"] for e in cur.events if e["event"] == "family-reject"]
+        assert any("duplicates existing family 'reverse_string'" in r for r in reasons)
+        assert any("not diverse" in r for r in reasons)
+        again = Curriculum(agent=Agent(model=MockLearnerModel()), path=path).load()
+        assert [f.name for f in again.families] == ["remove_vowels"]
+
+
+def test_curriculum_rejects_ungrounded_labels():
+    from curriculum import Curriculum, FamilySpec
+    wrong = ("def generate(rng, hard):\n    n = rng.randint(20, 40) if hard else rng.randint(4, 8)\n"
+             "    s = ''.join(rng.choice('abcdefghij') for _ in range(n))\n"
+             "    return \"Uppercase the letters of '%s'.\" % s, s.lower()\n")  # wrong labels
+    cur = Curriculum(agent=Agent(model=MockLearnerModel()))
+    reason = cur.validate(FamilySpec(name="bad_labels", description="", code=wrong))
+    assert reason is not None and "agreement" in reason
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

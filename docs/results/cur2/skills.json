@@ -1,0 +1,167 @@
+{
+  "version": 8,
+  "skills": [
+    {
+      "name": "arithmetic@v1",
+      "family": "arithmetic",
+      "code": "def applies(task):\n    if not task.startswith(\"What is \") or not task.endswith(\"?\"):\n        return False\n    expr = task[len(\"What is \"):-1]\n    if not expr.strip():\n        return False\n    if any(c not in \"0123456789+-*() \" for c in expr):\n        return False\n    try:\n        evaluate_expression(expr)\n        return True\n    except Exception:\n        return False\n\n\ndef solve(task):\n    expr = task[len(\"What is \"):-1]\n    return str(evaluate_expression(expr))\n\n\ndef evaluate_expression(s):\n    s = s.strip()\n\n    def skip_spaces(s, i):\n        while i < len(s) and s[i] == \" \":\n            i += 1\n        return i\n\n    def parse_factor(s, i):\n        i = skip_spaces(s, i)\n        sign = 1\n        while i < len(s) and s[i] in \"+-\":\n            if s[i] == \"-\":\n                sign = -sign\n            i += 1\n            i = skip_spaces(s, i)\n        if i < len(s) and s[i] == \"(\":\n            i += 1\n            val, i = parse_expr(s, i)\n            i = skip_spaces(s, i)\n            if i < len(s) and s[i] == \")\":\n                i += 1\n            else:\n                raise ValueError(\"missing closing parenthesis\")\n            return sign * val, i\n        start = i\n        while i < len(s) and s[i].isdigit():\n            i += 1\n        if start == i:\n            raise ValueError(\"expected number\")\n        return sign * int(s[start:i]), i\n\n    def parse_term(s, i):\n        val, i = parse_factor(s, i)\n        while True:\n            i = skip_spaces(s, i)\n            if i < len(s) and s[i] == \"*\":\n                i += 1\n                rhs, i = parse_factor(s, i)\n                val *= rhs\n            else:\n                break\n        return val, i\n\n    def parse_expr(s, i):\n        val, i = parse_term(s, i)\n        while True:\n            i = skip_spaces(s, i)\n            if i < len(s) and s[i] in \"+-\":\n                op = s[i]\n                i += 1\n                rhs, i = parse_term(s, i)\n                if op == \"+\":\n                    val += rhs\n                else:\n                    val -= rhs\n            else:\n                break\n        return val, i\n\n    val, i = parse_expr(s, 0)\n    i = skip_spaces(s, i)\n    if i != len(s):\n        raise ValueError(\"unexpected trailing characters\")\n    return val",
+      "val_acc": 1.0,
+      "ood_acc": null,
+      "provenance": {
+        "model": "deepseek-v4-flash",
+        "epoch": 0,
+        "attempt": 2,
+        "code_sha256": "37d1392b26183a8a"
+      }
+    },
+    {
+      "name": "to_binary@v2",
+      "family": "to_binary",
+      "code": "import re\n\ndef applies(task: str) -> bool:\n    return bool(re.fullmatch(r\"Convert\\s+\\d+\\s+to\\s+binary\\.?\", task))\n\ndef solve(task: str) -> str:\n    num = int(re.search(r\"\\d+\", task).group())\n    return bin(num)[2:]",
+      "val_acc": 1.0,
+      "ood_acc": null,
+      "provenance": {
+        "model": "deepseek-v4-flash",
+        "epoch": 0,
+        "attempt": 1,
+        "code_sha256": "de9eb3127c1d4641"
+      }
+    },
+    {
+      "name": "longest_common_subsequence@v3",
+      "family": "longest_common_subsequence",
+      "code": "import re\n\n_PATTERN = re.compile(\n    r\"What is the length of the longest common subsequence \\(a subsequence can skip characters\\) of '([^']*)' and '([^']*)'\\? Answer with just the integer length\\.\"\n)\n\ndef applies(task: str) -> bool:\n    return _PATTERN.fullmatch(task) is not None\n\ndef solve(task: str) -> str:\n    m = _PATTERN.fullmatch(task)\n    if m is None:\n        return \"\"\n    a, b = m.group(1), m.group(2)\n\n    prev = [0] * (len(b) + 1)\n    for ch_a in a:\n        curr = [0] * (len(b) + 1)\n        for j, ch_b in enumerate(b, 1):\n            if ch_a == ch_b:\n                curr[j] = prev[j - 1] + 1\n            else:\n                curr[j] = max(prev[j], curr[j - 1])\n        prev = curr\n\n    return str(prev[-1])",
+      "val_acc": 1.0,
+      "ood_acc": null,
+      "provenance": {
+        "model": "deepseek-v4-flash",
+        "epoch": 0,
+        "attempt": 1,
+        "code_sha256": "d20a587407c59857"
+      }
+    },
+    {
+      "name": "count_inversions@v4",
+      "family": "count_inversions",
+      "code": "import re\n\ndef applies(task):\n    return task.startswith(\n        \"How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List:\"\n    )\n\ndef solve(task):\n    start = task.find(\"List:\")\n    part = task[start + 5:]\n    nums = [int(x) for x in re.findall(r\"-?\\d+\", part)]\n\n    def sort_count(arr):\n        n = len(arr)\n        if n <= 1:\n            return arr, 0\n        mid = n // 2\n        left, inv_left = sort_count(arr[:mid])\n        right, inv_right = sort_count(arr[mid:])\n        merged = []\n        i = 0\n        j = 0\n        inv = inv_left + inv_right\n        while i < len(left) and j < len(right):\n            if left[i] <= right[j]:\n                merged.append(left[i])\n                i += 1\n            else:\n                merged.append(right[j])\n                inv += len(left) - i\n                j += 1\n        merged.extend(left[i:])\n        merged.extend(right[j:])\n        return merged, inv\n\n    _, result = sort_count(nums)\n    return str(result)",
+      "val_acc": 1.0,
+      "ood_acc": null,
+      "provenance": {
+        "model": "deepseek-v4-flash",
+        "epoch": 0,
+        "attempt": 1,
+        "code_sha256": "4e6c880d55a3cd78"
+      }
+    },
+    {
+      "name": "minimum_coin_change@v5",
+      "family": "minimum_coin_change",
+      "code": "import re\n\ndef applies(task: str) -> bool:\n    return (\n        \"coin denominations:\" in task\n        and \"minimum number of coins needed to make exactly\" in task\n        and \"each denomination any number of times\" in task\n    )\n\ndef solve(task: str) -> str:\n    denom_match = re.search(r\"denominations:\\s*([\\d,\\s]+?)\\s*what\", task)\n    target_match = re.search(r\"exactly\\s+(\\d+)\\?\", task)\n\n    if denom_match is None or target_match is None:\n        return \"\"\n\n    coins = [int(x) for x in denom_match.group(1).replace(\",\", \" \").split()]\n    target = int(target_match.group(1))\n\n    INF = 10**9\n    dp = [INF] * (target + 1)\n    dp[0] = 0\n\n    for coin in coins:\n        for amount in range(coin, target + 1):\n            if dp[amount - coin] + 1 < dp[amount]:\n                dp[amount] = dp[amount - coin] + 1\n\n    return str(dp[target])",
+      "val_acc": 1.0,
+      "ood_acc": null,
+      "provenance": {
+        "model": "deepseek-v4-flash",
+        "epoch": 0,
+        "attempt": 1,
+        "code_sha256": "b1dfce200ef0ac02"
+      }
+    },
+    {
+      "name": "count_palindromic_substrings@v6",
+      "family": "count_palindromic_substrings",
+      "code": "import re\n\n_PATTERN = re.compile(\n    r\"How many palindromic substrings does the string '([^']*)' have\\? \"\n    r\"A substring is contiguous, and substrings at different positions are counted separately\\. \"\n    r\"Answer with just the integer\\.\"\n)\n\ndef applies(task: str) -> bool:\n    return bool(_PATTERN.fullmatch(task.strip()))\n\ndef solve(task: str) -> str:\n    m = _PATTERN.search(task)\n    s = m.group(1)\n    n = len(s)\n\n    total = 0\n    for center in range(n):\n        # Odd-length palindromes\n        l = r = center\n        while l >= 0 and r < n and s[l] == s[r]:\n            total += 1\n            l -= 1\n            r += 1\n\n        # Even-length palindromes\n        l = center\n        r = center + 1\n        while l >= 0 and r < n and s[l] == s[r]:\n            total += 1\n            l -= 1\n            r += 1\n\n    return str(total)",
+      "val_acc": 1.0,
+      "ood_acc": null,
+      "provenance": {
+        "model": "deepseek-v4-flash",
+        "epoch": 0,
+        "attempt": 1,
+        "code_sha256": "06ea237df2fac01f"
+      }
+    },
+    {
+      "name": "count_distinct_permutations@v7",
+      "family": "count_distinct_permutations",
+      "code": "import re\nimport math\nfrom collections import Counter\n\n_PATTERN = re.compile(\n    r\"^How many distinct strings can be formed by rearranging all the letters of '([a-zA-Z]+)'\\? Answer with just the integer\\.$\"\n)\n\ndef applies(task: str) -> bool:\n    return bool(_PATTERN.match(task.strip()))\n\ndef solve(task: str) -> str:\n    m = _PATTERN.match(task.strip())\n    letters = m.group(1)\n    total = math.factorial(len(letters))\n    for count in Counter(letters).values():\n        total //= math.factorial(count)\n    return str(total)",
+      "val_acc": 1.0,
+      "ood_acc": null,
+      "provenance": {
+        "model": "deepseek-v4-flash",
+        "epoch": 0,
+        "attempt": 1,
+        "code_sha256": "42c27814e8e2c3f4"
+      }
+    },
+    {
+      "name": "count_primes_in_range@v8",
+      "family": "count_primes_in_range",
+      "code": "import re\nimport math\n\ninterval_re = re.compile(\n    r'How many prime numbers are in the inclusive interval \\[\\s*(-?\\d+)\\s*,\\s*(-?\\d+)\\s*\\]\\? Answer with just the integer\\.'\n)\n\ndef primes_up_to(n):\n    if n < 2:\n        return []\n    sieve = bytearray(b'\\x01') * (n + 1)\n    sieve[0] = 0\n    sieve[1] = 0\n    for i in range(2, math.isqrt(n) + 1):\n        if sieve[i]:\n            sieve[i*i:n+1:i] = b'\\x00' * (((n - i*i) // i) + 1)\n    return [i for i in range(2, n + 1) if sieve[i]]\n\ndef applies(task: str) -> bool:\n    return interval_re.fullmatch(task) is not None\n\ndef solve(task: str) -> str:\n    m = interval_re.fullmatch(task)\n    if m is None:\n        return ''\n\n    a = int(m.group(1))\n    b = int(m.group(2))\n\n    if b < 2:\n        return '0'\n\n    lo = max(a, 2)\n    if lo > b:\n        return '0'\n\n    base_primes = primes_up_to(math.isqrt(b))\n\n    total = 0\n    chunk_size = 1_000_000\n\n    for start in range(lo, b + 1, chunk_size):\n        end = min(start + chunk_size - 1, b)\n        segment = bytearray(b'\\x01') * (end - start + 1)\n\n        for p in base_primes:\n            first = max(p * p, ((start + p - 1) // p) * p)\n            for x in range(first, end + 1, p):\n                segment[x - start] = 0\n\n        total += sum(segment)\n\n    return str(total)",
+      "val_acc": 1.0,
+      "ood_acc": null,
+      "provenance": {
+        "model": "deepseek-v4-flash",
+        "epoch": 0,
+        "attempt": 1,
+        "code_sha256": "4d6bc3391cf9994d"
+      }
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "action": "add",
+      "skill": "arithmetic@v1",
+      "family": "arithmetic",
+      "note": "val 0.73->1.00"
+    },
+    {
+      "version": 2,
+      "action": "add",
+      "skill": "to_binary@v2",
+      "family": "to_binary",
+      "note": "val 0.33->1.00"
+    },
+    {
+      "version": 3,
+      "action": "add",
+      "skill": "longest_common_subsequence@v3",
+      "family": "longest_common_subsequence",
+      "note": "val 0.63->1.00"
+    },
+    {
+      "version": 4,
+      "action": "add",
+      "skill": "count_inversions@v4",
+      "family": "count_inversions",
+      "note": "val 0.67->1.00"
+    },
+    {
+      "version": 5,
+      "action": "add",
+      "skill": "minimum_coin_change@v5",
+      "family": "minimum_coin_change",
+      "note": "val 0.93->1.00"
+    },
+    {
+      "version": 6,
+      "action": "add",
+      "skill": "count_palindromic_substrings@v6",
+      "family": "count_palindromic_substrings",
+      "note": "val 0.73->1.00"
+    },
+    {
+      "version": 7,
+      "action": "add",
+      "skill": "count_distinct_permutations@v7",
+      "family": "count_distinct_permutations",
+      "note": "val 0.87->1.00"
+    },
+    {
+      "version": 8,
+      "action": "add",
+      "skill": "count_primes_in_range@v8",
+      "family": "count_primes_in_range",
+      "note": "val 0.93->1.00"
+    }
+  ]
+}

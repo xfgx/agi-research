@@ -39,7 +39,7 @@ class CheckResult:
     reason: str = ""
 
 
-def static_check(code: str) -> CheckResult:
+def static_check(code: str, required: tuple[str, ...] = ("applies", "solve")) -> CheckResult:
     if len(code) > MAX_CODE_CHARS:
         return CheckResult(False, "code too long")
     try:
@@ -63,9 +63,9 @@ def static_check(code: str) -> CheckResult:
             return CheckResult(False, "global/nonlocal not allowed")
         if isinstance(node, ast.FunctionDef):
             defined.add(node.name)
-    for fn in ("applies", "solve"):
+    for fn in required:
         if fn not in defined:
-            return CheckResult(False, f"missing function: {fn}(task)")
+            return CheckResult(False, f"missing function: {fn}()")
     return CheckResult(True, "ok")
 
 
@@ -122,18 +122,58 @@ def run_skills(codes: list[str], tasks: list[str], timeout: float = 10.0) -> lis
         else:
             results[i] = {"error": "static: " + chk.reason, "rows": None}
     if runnable:
-        payload = json.dumps({"skills": runnable, "tasks": tasks})
-        with tempfile.TemporaryDirectory() as cwd:
-            try:
-                p = subprocess.run(
-                    [sys.executable, "-I", "-S", "-c", _RUNNER],
-                    input=payload, capture_output=True, text=True,
-                    timeout=timeout, cwd=cwd, env={},
-                    preexec_fn=_limits if os.name == "posix" else None,
-                )
-                parsed = json.loads(p.stdout) if p.returncode == 0 else None
-            except (subprocess.TimeoutExpired, json.JSONDecodeError):
-                parsed = None
+        parsed = _spawn(_RUNNER, {"skills": runnable, "tasks": tasks}, timeout)
         for j, i in enumerate(idx):
             results[i] = parsed[j] if parsed else {"error": "runtime: crash/timeout", "rows": None}
     return results  # type: ignore[return-value]
+
+
+def _spawn(runner: str, request: dict, timeout: float):
+    """Run `runner` in an isolated child; return its parsed JSON stdout or None."""
+    with tempfile.TemporaryDirectory() as cwd:
+        try:
+            p = subprocess.run(
+                [sys.executable, "-I", "-S", "-c", runner],
+                input=json.dumps(request), capture_output=True, text=True,
+                timeout=timeout, cwd=cwd, env={},
+                preexec_fn=_limits if os.name == "posix" else None,
+            )
+            return json.loads(p.stdout) if p.returncode == 0 else None
+        except (subprocess.TimeoutExpired, json.JSONDecodeError):
+            return None
+
+
+# Runs a model-written task generator: generate(rng, hard) -> (task, answer).
+_GEN_RUNNER = r'''
+import json, sys, random
+req = json.loads(sys.stdin.read())
+try:
+    ns = {}
+    exec(compile(req["code"], "<family>", "exec"), ns)
+    gen = ns["generate"]
+    jobs = []
+    for seed, hard, n in req["jobs"]:
+        rng = random.Random(seed)
+        rows = []
+        for _ in range(n):
+            t, a = gen(rng, hard)
+            rows.append([str(t)[:600], str(a)[:300]])
+        jobs.append(rows)
+    sys.stdout.write(json.dumps({"error": None, "jobs": jobs}))
+except Exception as e:
+    sys.stdout.write(json.dumps({"error": "%s: %s" % (type(e).__name__, str(e)[:200]), "jobs": None}))
+'''
+
+
+def run_generator(code: str, jobs: list[tuple[str, bool, int]], timeout: float = 10.0) -> dict:
+    """Run a family generator for each (seed, hard, n) job in one isolated
+    process. Returns {"error", "jobs": [[(task, answer), ...], ...]}."""
+    chk = static_check(code, required=("generate",))
+    if not chk.ok:
+        return {"error": "static: " + chk.reason, "jobs": None}
+    res = _spawn(_GEN_RUNNER, {"code": code, "jobs": [list(j) for j in jobs]}, timeout)
+    if res is None:
+        return {"error": "runtime: crash/timeout", "jobs": None}
+    if res["jobs"] is not None:
+        res["jobs"] = [[tuple(r) for r in rows] for rows in res["jobs"]]
+    return res
