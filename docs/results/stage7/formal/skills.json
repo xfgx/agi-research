@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "skills": [
+    {
+      "name": "arithmetic@v1",
+      "family": "arithmetic",
+      "code": "import re\n\n_ARITH_PATTERN = re.compile(r\"\\d+(?: [+*\\-] \\d+)+\")\n\ndef applies(task: str) -> bool:\n    if not isinstance(task, str):\n        return False\n    if not (task.startswith(\"What is \") and task.endswith(\"?\")):\n        return False\n    expr = task[len(\"What is \"):-1]\n    return bool(_ARITH_PATTERN.fullmatch(expr))\n\ndef solve(task: str) -> str:\n    expr = task[len(\"What is \"):-1]\n    tokens = re.findall(r\"\\d+|[+*\\-]\", expr)\n    values = []\n    ops = []\n\n    def apply_op():\n        op = ops.pop()\n        b = values.pop()\n        a = values.pop()\n        if op == \"+\":\n            values.append(a + b)\n        elif op == \"-\":\n            values.append(a - b)\n        else:\n            values.append(a * b)\n\n    for token in tokens:\n        if token.isdigit():\n            values.append(int(token))\n        else:\n            while ops and (ops[-1] == \"*\" or token in \"+-\"):\n                apply_op()\n            ops.append(token)\n\n    while ops:\n        apply_op()\n\n    return str(values[0])",
+      "val_acc": 1.0,
+      "ood_acc": null,
+      "provenance": {
+        "model": "deepseek-v4-flash",
+        "epoch": 0,
+        "attempt": 1,
+        "code_sha256": "33ad5177162ff802"
+      }
+    },
+    {
+      "name": "lean_linear@v2",
+      "family": "lean_linear",
+      "code": "import re\n\ndef applies(task: str) -> bool:\n    prefix = \"Prove in Lean 4: theorem t \"\n    marker = \". Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.\"\n    if not task.startswith(prefix) or not task.endswith(marker):\n        return False\n\n    statement = task[len(prefix):-len(marker)]\n    pattern = re.compile(\n        r\"^\\([a-zA-Z]+(?: [a-zA-Z]+)* : Int\\)\"\n        r\"(?: \\(h\\d+ : [a-zA-Z]+ ≥ -?\\d+\\))+\"\n        r\" : \\d+ \\* [a-zA-Z]+(?: \\+ \\d+ \\* [a-zA-Z]+)* ≥ -?\\d+$\"\n    )\n    return bool(pattern.fullmatch(statement))\n\ndef solve(task: str) -> str:\n    return \"by omega\"",
+      "val_acc": 1.0,
+      "ood_acc": null,
+      "provenance": {
+        "model": "deepseek-v4-flash",
+        "epoch": 0,
+        "attempt": 2,
+        "code_sha256": "4e4acf0f3c5ff9a1"
+      }
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "action": "add",
+      "skill": "arithmetic@v1",
+      "family": "arithmetic",
+      "note": "val 0.77->1.00"
+    },
+    {
+      "version": 2,
+      "action": "add",
+      "skill": "lean_linear@v2",
+      "family": "lean_linear",
+      "note": "val 0.27->1.00"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Optional: local evaluation of distilled LoRA adapters (evals/distill.py eval)
+torch  # CPU build: pip install torch --index-url https://download.pytorch.org/whl/cpu
+transformers>=5.0
+peft
+safetensors
+zstandard
+# Optional oracles: Lean 4 via elan (https://github.com/leanprover/elan), Docker daemon for SANDBOX_BACKEND=docker

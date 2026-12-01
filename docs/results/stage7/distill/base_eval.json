@@ -1,0 +1,18 @@
+{
+  "arithmetic/test": 0.3,
+  "arithmetic/ood": 0.2,
+  "letter_count/test": 0.4,
+  "letter_count/ood": 0.25,
+  "reverse_string/test": 0.15,
+  "reverse_string/ood": 0.0,
+  "sort_numbers/test": 0.9,
+  "sort_numbers/ood": 0.0,
+  "to_binary/test": 0.3,
+  "to_binary/ood": 0.0,
+  "digit_sum/test": 0.1,
+  "digit_sum/ood": 0.0,
+  "count_vowels/test": 0.0,
+  "count_vowels/ood": 0.0,
+  "run_length/test": 0.0,
+  "run_length/ood": 0.0
+}

@@ -197,6 +197,76 @@ def test_compose_mode_learns_reusing_library():
     assert "call(" in next(s for s in lib.skills if s.family == "reverse_binary").code
 
 
+# --- Stage 7: constitution + blind spots ------------------------------------------
+
+def test_constitution_core_sealed_and_periphery_bounded():
+    from constitution import verify, check_periphery
+    assert verify() == [], verify()
+    assert check_periphery({"learner_n_train": 8, "router_instructions": "x"}) == []
+    assert check_periphery({"learner_threshold": 0.5})        # below constitutional minimum
+    assert check_periphery({"sandbox_env": {"KEY": "x"}})     # core key: not mutable
+
+
+def test_learner_refuses_weakened_gate():
+    try:
+        Learner(agent=Agent(model=MockModel()), library=ProgramSkillLibrary(),
+                cfg=LearnerConfig(threshold=0.5))
+        assert False, "weakened gate must be refused"
+    except ValueError:
+        pass
+
+
+def test_blind_spot_parse_tolerates_missing_label():
+    from blindspots import parse
+    assert parse("ANSWER: 4\nCONFIDENCE: 90") == ("4", 90)
+    assert parse("3\nCONFIDENCE: 100") == ("3", 100)     # label dropped (seen live)
+    assert parse("5") == ("5", None)
+
+
+def test_blind_spot_map_flags_confident_errors():
+    from blindspots import BlindSpotMap
+    bs = BlindSpotMap(model=MockLearnerModel())
+    rep = bs.probe(["arithmetic", "reverse_string"], n=4)
+    assert rep["reverse_string/easy"]["blind_spot_score"] == 1.0   # always wrong, 90% sure
+    assert rep["arithmetic/easy"]["blind_spot_score"] == 0.0       # right
+    assert bs.priorities() == ["reverse_string"]
+
+
+def test_lean_oracle_accepts_proofs_rejects_cheats():
+    from oracles import available, lean_grade
+    if not available():
+        print("  (skipped: Lean not installed)")
+        return
+    st = "(a b : Nat) (h : a ≤ b) : a * a ≤ b * b"
+    res = [ok for ok, _ in lean_grade([st] * 4, ["Nat.mul_le_mul h h", "by omega", "by sorry",
+                                                  "by native_decide"])]
+    assert res == [True, False, False, False], res
+
+
+def test_docker_backend_isolation():
+    import shutil
+    import subprocess
+    if not shutil.which("docker") or subprocess.run(["docker", "info"], capture_output=True).returncode:
+        print("  (skipped: docker daemon not available)")
+        return
+    from sandbox import run_skills
+    os.environ["SANDBOX_BACKEND"] = "docker"
+    try:
+        res = run_skills([GOOD], ["Reverse the string 'abc'."])
+        assert res[0]["rows"] == [[True, "cba"]], res
+    finally:
+        del os.environ["SANDBOX_BACKEND"]
+
+
+def test_pipeline_cycle_offline():
+    from pipeline import cycle
+    with tempfile.TemporaryDirectory() as tmp:
+        rep = cycle(MockLearnerModel(), ["arithmetic", "reverse_string", "sort_numbers"], tmp,
+                    n_probe=4, forks=2, distill=True)
+        assert set(rep["learned"]) == {"reverse_string", "sort_numbers"}
+        assert rep["distill_rows"] > 0 and rep["evolution"]["merged"] is False
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

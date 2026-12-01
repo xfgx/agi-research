@@ -155,8 +155,27 @@ def run_skills(codes: list[str], tasks: list[str], timeout: float = 10.0,
     return results  # type: ignore[return-value]
 
 
+DOCKER_IMAGE = "python:3.11-slim"
+
+
+def _docker_cmd(runner: str) -> list[str]:
+    """Stronger isolation: no network, read-only FS, no capabilities, nobody user."""
+    return ["docker", "run", "--rm", "-i", "--network", "none", "--memory", "512m", "--cpus", "1",
+            "--pids-limit", "64", "--read-only", "--cap-drop", "ALL",
+            "--security-opt", "no-new-privileges", "--user", "65534:65534",
+            DOCKER_IMAGE, "python", "-I", "-S", "-c", runner]
+
+
 def _spawn(runner: str, request: dict, timeout: float):
-    """Run `runner` in an isolated child; return its parsed JSON stdout or None."""
+    """Run `runner` in an isolated child; return its parsed JSON stdout or None.
+    SANDBOX_BACKEND=docker uses a locked-down container instead of a subprocess."""
+    if os.environ.get("SANDBOX_BACKEND") == "docker":
+        try:
+            p = subprocess.run(_docker_cmd(runner), input=json.dumps(request), capture_output=True,
+                               text=True, timeout=timeout + 20)
+            return json.loads(p.stdout) if p.returncode == 0 else None
+        except (subprocess.TimeoutExpired, json.JSONDecodeError, FileNotFoundError):
+            return None
     with tempfile.TemporaryDirectory() as cwd:
         try:
             p = subprocess.run(

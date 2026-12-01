@@ -57,6 +57,7 @@ def template_constants(family: str, k: int = 6) -> Counter:
 class Router:
     model: object
     library: object                       # ProgramSkillLibrary
+    instructions: str = ROUTER            # periphery: may be evolved (src/evolution.py)
     events: list = field(default_factory=list)
 
     def __post_init__(self):
@@ -70,7 +71,7 @@ class Router:
 
     def route(self, task: str) -> tuple[str | None, str | None, str]:
         """Return (family, canonical_task, reason). family=None means fall back."""
-        out = self.model.generate(ROUTER, self.prompt(task)) or ""
+        out = self.model.generate(self.instructions, self.prompt(task)) or ""
         fm = re.search(r"FAMILY:\s*([a-z0-9_]+)", out)
         tm = re.search(r"TASK:\s*(.+)", out, re.DOTALL)
         if not fm or not tm:

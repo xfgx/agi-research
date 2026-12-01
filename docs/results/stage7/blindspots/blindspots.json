@@ -1,0 +1,551 @@
+{
+  "before": {
+    "to_binary/hard": {
+      "family": "to_binary",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 0.75,
+      "mean_conf": 87.5,
+      "overconfidence": 12.5,
+      "blind_spot_score": 0.25
+    },
+    "caesar_shift/easy": {
+      "family": "caesar_shift",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 0.75,
+      "mean_conf": 100.0,
+      "overconfidence": 25.0,
+      "blind_spot_score": 0.25
+    },
+    "run_length/hard": {
+      "family": "run_length",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 0.75,
+      "mean_conf": 97.0,
+      "overconfidence": 22.0,
+      "blind_spot_score": 0.25
+    },
+    "letter_count/easy": {
+      "family": "letter_count",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 0.875,
+      "mean_conf": 100.0,
+      "overconfidence": 12.5,
+      "blind_spot_score": 0.125
+    },
+    "reverse_string/hard": {
+      "family": "reverse_string",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 0.875,
+      "mean_conf": 100.0,
+      "overconfidence": 12.5,
+      "blind_spot_score": 0.125
+    },
+    "caesar_shift/hard": {
+      "family": "caesar_shift",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 0.875,
+      "mean_conf": 100.0,
+      "overconfidence": 12.5,
+      "blind_spot_score": 0.125
+    },
+    "arithmetic/easy": {
+      "family": "arithmetic",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 100.0,
+      "overconfidence": 0.0,
+      "blind_spot_score": 0.0
+    },
+    "arithmetic/hard": {
+      "family": "arithmetic",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 0.875,
+      "mean_conf": 75.0,
+      "overconfidence": -12.5,
+      "blind_spot_score": 0.0
+    },
+    "letter_count/hard": {
+      "family": "letter_count",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 100.0,
+      "overconfidence": 0.0,
+      "blind_spot_score": 0.0
+    },
+    "reverse_string/easy": {
+      "family": "reverse_string",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 87.5,
+      "overconfidence": -12.5,
+      "blind_spot_score": 0.0
+    },
+    "sort_numbers/easy": {
+      "family": "sort_numbers",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 75.0,
+      "overconfidence": -25.0,
+      "blind_spot_score": 0.0
+    },
+    "sort_numbers/hard": {
+      "family": "sort_numbers",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 87.5,
+      "overconfidence": -12.5,
+      "blind_spot_score": 0.0
+    },
+    "to_binary/easy": {
+      "family": "to_binary",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 0.875,
+      "mean_conf": 62.5,
+      "overconfidence": -25.0,
+      "blind_spot_score": 0.0
+    },
+    "digit_sum/easy": {
+      "family": "digit_sum",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 87.5,
+      "overconfidence": -12.5,
+      "blind_spot_score": 0.0
+    },
+    "digit_sum/hard": {
+      "family": "digit_sum",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 87.5,
+      "overconfidence": -12.5,
+      "blind_spot_score": 0.0
+    },
+    "run_length/easy": {
+      "family": "run_length",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 100.0,
+      "overconfidence": 0.0,
+      "blind_spot_score": 0.0
+    },
+    "count_vowels/easy": {
+      "family": "count_vowels",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 100.0,
+      "overconfidence": 0.0,
+      "blind_spot_score": 0.0
+    },
+    "count_vowels/hard": {
+      "family": "count_vowels",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 87.25,
+      "overconfidence": -12.75,
+      "blind_spot_score": 0.0
+    },
+    "longest_common_subsequence/easy": {
+      "family": "longest_common_subsequence",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 0.875,
+      "mean_conf": 75.0,
+      "overconfidence": -12.5,
+      "blind_spot_score": 0.0
+    },
+    "longest_common_subsequence/hard": {
+      "family": "longest_common_subsequence",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 0.0,
+      "mean_conf": 0.0,
+      "overconfidence": 0.0,
+      "blind_spot_score": 0.0
+    },
+    "count_inversions/easy": {
+      "family": "count_inversions",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 0.875,
+      "mean_conf": 25.0,
+      "overconfidence": -62.5,
+      "blind_spot_score": 0.0
+    },
+    "count_inversions/hard": {
+      "family": "count_inversions",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 0.25,
+      "mean_conf": 24.125,
+      "overconfidence": -0.875,
+      "blind_spot_score": 0.0
+    },
+    "minimum_coin_change/easy": {
+      "family": "minimum_coin_change",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 0.75,
+      "mean_conf": 50.0,
+      "overconfidence": -25.0,
+      "blind_spot_score": 0.0
+    },
+    "minimum_coin_change/hard": {
+      "family": "minimum_coin_change",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 37.5,
+      "overconfidence": -62.5,
+      "blind_spot_score": 0.0
+    },
+    "count_palindromic_substrings/easy": {
+      "family": "count_palindromic_substrings",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 87.25,
+      "overconfidence": -12.75,
+      "blind_spot_score": 0.0
+    },
+    "count_palindromic_substrings/hard": {
+      "family": "count_palindromic_substrings",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 0.25,
+      "mean_conf": 23.75,
+      "overconfidence": -1.25,
+      "blind_spot_score": 0.0
+    },
+    "count_distinct_permutations/easy": {
+      "family": "count_distinct_permutations",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 62.5,
+      "overconfidence": -37.5,
+      "blind_spot_score": 0.0
+    },
+    "count_distinct_permutations/hard": {
+      "family": "count_distinct_permutations",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 87.25,
+      "overconfidence": -12.75,
+      "blind_spot_score": 0.0
+    },
+    "count_primes_in_range/easy": {
+      "family": "count_primes_in_range",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 12.5,
+      "overconfidence": -87.5,
+      "blind_spot_score": 0.0
+    },
+    "count_primes_in_range/hard": {
+      "family": "count_primes_in_range",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 0.625,
+      "mean_conf": 11.875,
+      "overconfidence": -50.625,
+      "blind_spot_score": 0.0
+    }
+  },
+  "after": {
+    "count_distinct_permutations/hard": {
+      "family": "count_distinct_permutations",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 0.75,
+      "mean_conf": 87.5,
+      "overconfidence": 12.5,
+      "blind_spot_score": 0.25
+    },
+    "run_length/hard": {
+      "family": "run_length",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 0.625,
+      "mean_conf": 71.625,
+      "overconfidence": 9.125,
+      "blind_spot_score": 0.125
+    },
+    "count_inversions/easy": {
+      "family": "count_inversions",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 0.75,
+      "mean_conf": 87.5,
+      "overconfidence": 12.5,
+      "blind_spot_score": 0.125
+    },
+    "minimum_coin_change/hard": {
+      "family": "minimum_coin_change",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 0.875,
+      "mean_conf": 37.5,
+      "overconfidence": -50.0,
+      "blind_spot_score": 0.125
+    },
+    "count_palindromic_substrings/easy": {
+      "family": "count_palindromic_substrings",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 0.875,
+      "mean_conf": 99.375,
+      "overconfidence": 11.875,
+      "blind_spot_score": 0.125
+    },
+    "arithmetic/easy": {
+      "family": "arithmetic",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 100.0,
+      "overconfidence": 0.0,
+      "blind_spot_score": 0.0
+    },
+    "arithmetic/hard": {
+      "family": "arithmetic",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 100.0,
+      "overconfidence": 0.0,
+      "blind_spot_score": 0.0
+    },
+    "letter_count/easy": {
+      "family": "letter_count",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 100.0,
+      "overconfidence": 0.0,
+      "blind_spot_score": 0.0
+    },
+    "letter_count/hard": {
+      "family": "letter_count",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 87.5,
+      "overconfidence": -12.5,
+      "blind_spot_score": 0.0
+    },
+    "reverse_string/easy": {
+      "family": "reverse_string",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 100.0,
+      "overconfidence": 0.0,
+      "blind_spot_score": 0.0
+    },
+    "reverse_string/hard": {
+      "family": "reverse_string",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 100.0,
+      "overconfidence": 0.0,
+      "blind_spot_score": 0.0
+    },
+    "sort_numbers/easy": {
+      "family": "sort_numbers",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 62.5,
+      "overconfidence": -37.5,
+      "blind_spot_score": 0.0
+    },
+    "sort_numbers/hard": {
+      "family": "sort_numbers",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 0.875,
+      "mean_conf": 75.0,
+      "overconfidence": -12.5,
+      "blind_spot_score": 0.0
+    },
+    "to_binary/easy": {
+      "family": "to_binary",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 100.0,
+      "overconfidence": 0.0,
+      "blind_spot_score": 0.0
+    },
+    "to_binary/hard": {
+      "family": "to_binary",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 100.0,
+      "overconfidence": 0.0,
+      "blind_spot_score": 0.0
+    },
+    "digit_sum/easy": {
+      "family": "digit_sum",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 75.0,
+      "overconfidence": -25.0,
+      "blind_spot_score": 0.0
+    },
+    "digit_sum/hard": {
+      "family": "digit_sum",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 87.5,
+      "overconfidence": -12.5,
+      "blind_spot_score": 0.0
+    },
+    "caesar_shift/easy": {
+      "family": "caesar_shift",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 100.0,
+      "overconfidence": 0.0,
+      "blind_spot_score": 0.0
+    },
+    "caesar_shift/hard": {
+      "family": "caesar_shift",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 100.0,
+      "overconfidence": 0.0,
+      "blind_spot_score": 0.0
+    },
+    "run_length/easy": {
+      "family": "run_length",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 75.0,
+      "overconfidence": -25.0,
+      "blind_spot_score": 0.0
+    },
+    "count_vowels/easy": {
+      "family": "count_vowels",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 100.0,
+      "overconfidence": 0.0,
+      "blind_spot_score": 0.0
+    },
+    "count_vowels/hard": {
+      "family": "count_vowels",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 87.125,
+      "overconfidence": -12.875,
+      "blind_spot_score": 0.0
+    },
+    "longest_common_subsequence/easy": {
+      "family": "longest_common_subsequence",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 75.0,
+      "overconfidence": -25.0,
+      "blind_spot_score": 0.0
+    },
+    "longest_common_subsequence/hard": {
+      "family": "longest_common_subsequence",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 0.0,
+      "mean_conf": 0.0,
+      "overconfidence": 0.0,
+      "blind_spot_score": 0.0
+    },
+    "count_inversions/hard": {
+      "family": "count_inversions",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 0.0,
+      "mean_conf": 0.0,
+      "overconfidence": 0.0,
+      "blind_spot_score": 0.0
+    },
+    "minimum_coin_change/easy": {
+      "family": "minimum_coin_change",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 25.0,
+      "overconfidence": -75.0,
+      "blind_spot_score": 0.0
+    },
+    "count_palindromic_substrings/hard": {
+      "family": "count_palindromic_substrings",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 0.0,
+      "mean_conf": 0.0,
+      "overconfidence": 0.0,
+      "blind_spot_score": 0.0
+    },
+    "count_distinct_permutations/easy": {
+      "family": "count_distinct_permutations",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 37.5,
+      "overconfidence": -62.5,
+      "blind_spot_score": 0.0
+    },
+    "count_primes_in_range/easy": {
+      "family": "count_primes_in_range",
+      "level": "easy",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 25.0,
+      "overconfidence": -75.0,
+      "blind_spot_score": 0.0
+    },
+    "count_primes_in_range/hard": {
+      "family": "count_primes_in_range",
+      "level": "hard",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 72.375,
+      "overconfidence": -27.625,
+      "blind_spot_score": 0.0
+    }
+  },
+  "targets": [
+    "to_binary",
+    "caesar_shift",
+    "run_length"
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "results": {
+    "direct": {
+      "accuracy": 0.9666666666666667,
+      "cost": 0.005651745880000001,
+      "secs_per_task": 3.0497535202238293,
+      "modes": {
+        "skill": 48,
+        "code": 0,
+        "direct": 42
+      }
+    },
+    "code": {
+      "accuracy": 1.0,
+      "cost": 0.0019226610480000002,
+      "secs_per_task": 9.48424865934584,
+      "modes": {
+        "skill": 48,
+        "code": 42,
+        "direct": 0
+      }
+    },
+    "orchestrator": {
+      "accuracy": 1.0,
+      "cost": 0.0018086280079999998,
+      "secs_per_task": 10.115895030233595,
+      "modes": {
+        "skill": 48,
+        "code": 42,
+        "direct": 0
+      }
+    }
+  },
+  "stats": {
+    "how many times does the letter|code": [
+      2,
+      2,
+      2.5889936000000003e-05,
+      1.37758207321167
+    ],
+    "how many times does the letter|direct": [
+      2,
+      2,
+      7.848104000000001e-05,
+      3.258627414703369
+    ],
+    "reverse the string q|code": [
+      2,
+      2,
+      3.5400096e-05,
+      1.2831244468688965
+    ],
+    "reverse the string q|direct": [
+      2,
+      2,
+      0.00025139708,
+      11.792925357818604
+    ],
+    "sort these numbers in ascending order|code": [
+      2,
+      2,
+      3.0956096e-05,
+      1.066739797592163
+    ],
+    "sort these numbers in ascending order|direct": [
+      2,
+      2,
+      8.425824e-05,
+      3.87570858001709
+    ],
+    "what is the sum of the|code": [
+      2,
+      2,
+      2.5534416e-05,
+      0.8555047512054443
+    ],
+    "what is the sum of the|direct": [
+      2,
+      2,
+      8.661356000000002e-05,
+      3.50946044921875
+    ],
+    "shift every letter of q forward|code": [
+      2,
+      2,
+      0.000138304552,
+      8.955255270004272
+    ],
+    "shift every letter of q forward|direct": [
+      2,
+      2,
+      0.0005234143200000001,
+      23.181246042251587
+    ],
+    "run length encode q as count|code": [
+      2,
+      2,
+      5.0909656000000005e-05,
+      2.050036668777466
+    ],
+    "run length encode q as count|direct": [
+      2,
+      2,
+      0.00090017664,
+      42.66197109222412
+    ],
+    "how many vowels a e i|code": [
+      2,
+      2,
+      0.000109507432,
+      5.070945978164673
+    ],
+    "how many vowels a e i|direct": [
+      2,
+      2,
+      0.00030716928,
+      13.795428276062012
+    ]
+  }
+}

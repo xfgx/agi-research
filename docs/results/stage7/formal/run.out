@@ -1,0 +1,36 @@
+  scoring arithmetic ...
+  scoring lean_linear ...
+  scoring lean_monotone ...
+[before] scored; model calls so far: 151
+  scoring arithmetic ...
+  scoring lean_linear ...
+  scoring lean_monotone ...
+
+strict (exact match)
+family             test before  test after  ood before  ood after
+arithmetic                 95%        100%         75%       100%
+lean_linear                15%        100%         30%       100%
+lean_monotone              65%         65%         85%        85%
+MEAN                       58%         88%         63%        95%
+
+lenient (gold anywhere in reply; separates format from capability)
+family             test before  test after  ood before  ood after
+arithmetic                100%        100%         95%       100%
+lean_linear                15%        100%         30%       100%
+lean_monotone              65%         65%         85%        85%
+MEAN                       60%         88%         70%        95%
+
+learning events:
+  accept arithmetic        attempt 1: val 77%->100%
+  reject lean_linear       attempt 1: train mismatch 10/10
+  accept lean_linear       attempt 2: val 27%->100%
+  reject lean_monotone     attempt 1: train mismatch 10/10
+  reject lean_monotone     attempt 2: no code block
+  reject lean_monotone     attempt 3: train mismatch 10/10
+  reject lean_monotone     attempt 1: no code block
+  reject lean_monotone     attempt 2: train mismatch 10/10
+  reject lean_monotone     attempt 3: train mismatch 8/10
+
+failed model calls (timeouts etc., scored as wrong): 0
+learner: completed; model calls during learning: 121; library v2 with 2 skills at state/formal/skills.json
+no regression: True; improved: True; persisted: True -> PASS

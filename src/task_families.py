@@ -159,6 +159,41 @@ COMPOSITE: dict[str, Gen] = {
 }
 
 
+# --- Stage 7: formally verified families (graded by the Lean kernel) -----------
+
+_LEAN_SUFFIX = (" Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), "
+                "e.g. `by omega` or a term.")
+
+
+def lean_linear(rng, hard):
+    k = rng.randint(3, 5) if hard else 2
+    vs = rng.sample("xyzuvw", k)
+    lows = [rng.randint(-20, 20) for _ in vs]
+    coef = [rng.randint(1, 9) for _ in vs]
+    hyps = " ".join(f"(h{i} : {v} ≥ {lo})" for i, (v, lo) in enumerate(zip(vs, lows)))
+    lhs = " + ".join(f"{c} * {v}" for c, v in zip(coef, vs))
+    stmt = f"({' '.join(vs)} : Int) {hyps} : {lhs} ≥ {sum(c * lo for c, lo in zip(coef, lows))}"
+    return f"Prove in Lean 4: theorem t {stmt}." + _LEAN_SUFFIX, stmt
+
+
+def lean_monotone(rng, hard):
+    n = rng.randint(3, 4) if hard else rng.randint(1, 2)    # number of factor pairs
+    names = rng.sample("abcdefghjkmnpq", 2 * n)
+    lo, hi = names[:n], names[n:]
+    hyps = " ".join(f"(h{i} : {l} ≤ {h})" for i, (l, h) in enumerate(zip(lo, hi)))
+    k = rng.randint(1, 9)
+    left, right = " * ".join(lo), " * ".join(hi)
+    if rng.random() < 0.5:
+        left, right = f"{k} * {left}", f"{k} * {right}"
+    if rng.random() < 0.5:
+        left, right = f"{left} + {k}", f"{right} + {k}"
+    stmt = f"({' '.join(names)} : Nat) {hyps} : {left} ≤ {right}"
+    return f"Prove in Lean 4: theorem t {stmt}." + _LEAN_SUFFIX, stmt
+
+
+FORMAL: dict[str, Gen] = {"lean_linear": lean_linear, "lean_monotone": lean_monotone}
+
+
 # Model-proposed families (Stage 4a): name -> generator source, run in the sandbox.
 DYNAMIC: dict[str, str] = {}
 _DYN_CACHE: dict = {}
@@ -170,8 +205,8 @@ def register_family(name: str, code: str) -> None:
 
 def sample(family: str, n: int, seed: int, hard: bool = False) -> list[tuple[str, str]]:
     key = f"{family}:{seed}:{hard}"
-    if family in FAMILIES or family in COMPOSITE:
-        gen = FAMILIES.get(family) or COMPOSITE[family]
+    if family in FAMILIES or family in COMPOSITE or family in FORMAL:
+        gen = FAMILIES.get(family) or COMPOSITE.get(family) or FORMAL[family]
         rng = random.Random(key)
         return [gen(rng, hard) for _ in range(n)]
     if (key, n) not in _DYN_CACHE:

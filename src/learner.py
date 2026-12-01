@@ -61,6 +61,15 @@ def accuracy(answers, gold) -> float:
     return sum((a or "").strip() == g for a, g in zip(answers, gold)) / max(len(gold), 1)
 
 
+def grade(family: str, answers, gold) -> list[bool]:
+    """Per-item correctness: Lean kernel for formal families, exact match otherwise."""
+    from task_families import FORMAL
+    if family in FORMAL:
+        from oracles import lean_grade
+        return [ok for ok, _ in lean_grade(list(gold), [None if a is None else str(a) for a in answers])]
+    return [(a or "").strip() == g for a, g in zip(answers, gold)]
+
+
 def lenient(answers, gold) -> float:
     """Generous to the baseline: correct if the gold answer appears as a whole
     token anywhere in the reply (ignores quotes, markdown, extra prose). Used to
@@ -107,8 +116,15 @@ class Learner:
 
     def _agent_acc(self, lib: ProgramSkillLibrary, family: str) -> float:
         tasks = self._val(family)
-        return accuracy(self.agent.run_batch([t for t, _ in tasks], program_skills=lib, cache=self.model_cache),
-                        [a for _, a in tasks])
+        ok = grade(family, self.agent.run_batch([t for t, _ in tasks], program_skills=lib, cache=self.model_cache),
+                   [a for _, a in tasks])
+        return sum(ok) / max(len(ok), 1)
+
+    def __post_init__(self):
+        from constitution import MIN_GATE_THRESHOLD
+        if self.cfg.threshold < MIN_GATE_THRESHOLD:
+            raise ValueError(f"gate threshold {self.cfg.threshold} below constitutional minimum "
+                             f"{MIN_GATE_THRESHOLD}")
 
     def run(self) -> dict:
         self.agent.program_skills = self.library
@@ -142,9 +158,9 @@ class Learner:
             out = self.agent.model.generate(SKILL_WRITER, messages)
             messages.append({"role": "assistant", "content": out})
             code = extract_code(out)
-            reason, feedback = self._screen(code, train)
+            reason, feedback = self._screen(code, train, fam)
             if reason is None:
-                skill_val, false_fires = self._skill_val(code, val, others)
+                skill_val, false_fires = self._skill_val(code, val, others, fam)
                 cand = ProgramSkill(
                     name=f"{fam}@v{self.library.version + 1}", family=fam, code=code,
                     val_acc=skill_val,
@@ -175,7 +191,7 @@ class Learner:
                 "exact answer for a task written in that family's format (shown below). Reuse them "
                 "where helpful instead of re-implementing:\n" + "\n".join(lines) + "\n")
 
-    def _screen(self, code, train):
+    def _screen(self, code, train, fam):
         """Static check + run on training examples. Returns (reason, feedback)."""
         if code is None:
             return "no code block", "Your reply had no python code block."
@@ -185,20 +201,30 @@ class Learner:
         res = run_skills([code], [t for t, _ in train], library=self._lib_codes())[0]
         if res["rows"] is None:
             return res["error"], f"Execution failed: {res['error']}."
+        answers = [r[1] if r[0] else None for r in res["rows"]]
+        ok = grade(fam, answers, [a for _, a in train])
         bad = [(t, a, r[1] if r[0] else "<applies() returned False>")
-               for (t, a), r in zip(train, res["rows"]) if not r[0] or (r[1] or "").strip() != a]
+               for (t, a), r, good in zip(train, res["rows"], ok) if not good]
         if bad:
-            lines = "\n".join(f"- task: {t!r}\n  expected: {a!r}\n  got: {g!r}" for t, a, g in bad[:3])
+            from task_families import FORMAL
+            if fam in FORMAL:
+                from oracles import lean_grade
+                msgs = lean_grade([a for _, a, _ in bad[:3]], [g for *_, g in bad[:3]])
+                lines = "\n".join(f"- task: {t!r}\n  your proof: {g!r}\n  Lean says: {m[1]}"
+                                  for (t, _, g), m in zip(bad[:3], msgs))
+            else:
+                lines = "\n".join(f"- task: {t!r}\n  expected: {a!r}\n  got: {g!r}" for t, a, g in bad[:3])
             return (f"train mismatch {len(bad)}/{len(train)}",
                     f"{len(bad)}/{len(train)} training examples wrong, e.g.:\n{lines}")
         return None, ""
 
-    def _skill_val(self, code, val, others):
+    def _skill_val(self, code, val, others, fam):
         res = run_skills([code], [t for t, _ in val] + others, library=self._lib_codes())[0]
         if res["rows"] is None:
             return 0.0, len(others)
         rows_val, rows_oth = res["rows"][:len(val)], res["rows"][len(val):]
-        acc = accuracy([r[1] if r[0] else None for r in rows_val], [a for _, a in val])
+        ok = grade(fam, [r[1] if r[0] else None for r in rows_val], [a for _, a in val])
+        acc = sum(ok) / max(len(ok), 1)
         return acc, sum(1 for r in rows_oth if r[0])
 
     def _gate(self, cand, fam, base, false_fires):

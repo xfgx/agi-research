@@ -142,6 +142,20 @@ Live: on 3 composite families x 3 trials, offering the library changed nothing m
 either way; library reused 1/9). The model re-implements short algorithms rather than reusing them
 ([details](docs/results-stage6-composition.md)).
 
+## Stage 7 — multi-layer evolution system (implemented)
+
+Immutable sealed core (`src/constitution.py`); external oracles (Lean kernel `src/oracles.py`, Docker
+sandbox); blind-spot map (`src/blindspots.py`); thinking-mode orchestrator (`src/orchestrator.py`);
+fork evolution of the periphery (`src/evolution.py`); System 2 -> System 1 distillation into a LoRA via
+AutoScientist (`evals/distill.py`); one bounded cycle (`src/pipeline.py`). Live results, including
+negative and within-noise ones: [docs/results-stage7-evolution-system.md](docs/results-stage7-evolution-system.md).
+
+```bash
+python src/constitution.py verify
+python src/pipeline.py --model mock --state state/cycle --distill
+python evals/self_learning.py --families arithmetic,lean_linear,lean_monotone   # needs Lean (elan)
+```
+
 ## Security notes
 
 - Secrets live only in `.env`, which is gitignored. Never commit a `pt_live_...` key.

@@ -249,6 +249,33 @@ def solve(task):
     return call("reverse_string", "Reverse the string '%s'." % b)
 '''
 
+_LEAN_OMEGA = r'''def applies(task):
+    return task.startswith("Prove in Lean 4: theorem t (") and ": Int)" in task
+def solve(task):
+    return "by omega"
+'''
+_LEAN_MONO_NAIVE = r'''def applies(task):
+    return task.startswith("Prove in Lean 4: theorem t (") and ": Nat)" in task
+def solve(task):
+    return "by omega"
+'''
+_LEAN_MONO = r'''import re
+def applies(task):
+    return task.startswith("Prove in Lean 4: theorem t (") and ": Nat)" in task
+def solve(task):
+    hyps = re.findall(r"\((h\d+) : \w+ ≤ \w+\)", task)
+    term = hyps[0]
+    for h in hyps[1:]:
+        term = "Nat.mul_le_mul (%s) %s" % (term, h)
+    lines = ["by", "  have hm := %s" % term]
+    k = re.search(r": (\d+) \* ", task)
+    if k:
+        lines.append("  have hk := Nat.mul_le_mul_left %s hm" % k.group(1))
+    lines.append("  try simp only [Nat.mul_assoc] at *")
+    lines.append("  omega")
+    return "\n".join(lines)
+'''
+
 
 @dataclass
 class MockLearnerModel:
@@ -269,6 +296,8 @@ class MockLearnerModel:
         "sort_numbers": [_SORT_BUGGY, _SORT],
         "to_binary": [_BIN_BROAD, _BIN],
         "remove_vowels": [_RV],
+        "lean_linear": [_LEAN_OMEGA],
+        "lean_monotone": [_LEAN_MONO_NAIVE, _LEAN_MONO],
     })
     proposals: list = field(default_factory=lambda: [
         ("reverse_text", _FAM_DUP), ("sky_colour", _FAM_CONST), ("remove_vowels", _FAM_RV)])
@@ -280,6 +309,15 @@ class MockLearnerModel:
     })
 
     def generate(self, instructions: str, messages: list[Message]) -> str:
+        if instructions.startswith("Solve the task. Then rate"):
+            # Simulated overconfident model: answers like the solver, always 90% sure.
+            out = self.solver.generate("", messages)
+            if out.startswith("ACTION:"):   # one tool round-trip, as the agent would
+                from agent import Agent
+                out = "FINAL: " + str(Agent(model=self.solver).run(messages[-1]["content"]).answer)
+            return f"ANSWER: {out.replace('FINAL:', '').strip()}\nCONFIDENCE: 90"
+        if instructions.startswith("You improve the instructions of a request router"):
+            return "You route user requests to verified skills.\n(mock variant: unchanged policy)"
         if instructions.startswith("Rewrite the following task"):
             t = messages[-1]["content"]
             for a, b in self.rephrase.items():

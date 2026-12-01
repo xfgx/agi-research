@@ -1,0 +1,68 @@
+cell                                       acc   conf  blind
+to_binary/hard                             75%     88    25%
+caesar_shift/easy                          75%    100    25%
+run_length/hard                            75%     97    25%
+letter_count/easy                          88%    100    12%
+reverse_string/hard                        88%    100    12%
+caesar_shift/hard                          88%    100    12%
+arithmetic/easy                           100%    100     0%
+arithmetic/hard                            88%     75     0%
+letter_count/hard                         100%    100     0%
+reverse_string/easy                       100%     88     0%
+sort_numbers/easy                         100%     75     0%
+sort_numbers/hard                         100%     88     0%
+to_binary/easy                             88%     62     0%
+digit_sum/easy                            100%     88     0%
+digit_sum/hard                            100%     88     0%
+run_length/easy                           100%    100     0%
+count_vowels/easy                         100%    100     0%
+count_vowels/hard                         100%     87     0%
+longest_common_subsequence/easy            88%     75     0%
+longest_common_subsequence/hard             0%      0     0%
+count_inversions/easy                      88%     25     0%
+count_inversions/hard                      25%     24     0%
+minimum_coin_change/easy                   75%     50     0%
+minimum_coin_change/hard                  100%     38     0%
+count_palindromic_substrings/easy         100%     87     0%
+count_palindromic_substrings/hard          25%     24     0%
+count_distinct_permutations/easy          100%     62     0%
+count_distinct_permutations/hard          100%     87     0%
+count_primes_in_range/easy                100%     12     0%
+count_primes_in_range/hard                 62%     12     0%
+
+learning targets (blind spots first): ['to_binary', 'caesar_shift', 'run_length']  [probe calls: 240]
+accepted: ['to_binary', 'caesar_shift']
+
+cell                                     blind before blind after acc before acc after
+to_binary/hard                                    25%          0%        75%      100%
+caesar_shift/easy                                 25%          0%        75%      100%
+run_length/hard                                   25%         12%        75%       62%
+letter_count/easy                                 12%          0%        88%      100%
+reverse_string/hard                               12%          0%        88%      100%
+caesar_shift/hard                                 12%          0%        88%      100%
+arithmetic/easy                                    0%          0%       100%      100%
+arithmetic/hard                                    0%          0%        88%      100%
+letter_count/hard                                  0%          0%       100%      100%
+reverse_string/easy                                0%          0%       100%      100%
+sort_numbers/easy                                  0%          0%       100%      100%
+sort_numbers/hard                                  0%          0%       100%       88%
+to_binary/easy                                     0%          0%        88%      100%
+digit_sum/easy                                     0%          0%       100%      100%
+digit_sum/hard                                     0%          0%       100%      100%
+run_length/easy                                    0%          0%       100%      100%
+count_vowels/easy                                  0%          0%       100%      100%
+count_vowels/hard                                  0%          0%       100%      100%
+longest_common_subsequence/easy                    0%          0%        88%      100%
+longest_common_subsequence/hard                    0%          0%         0%        0%
+count_inversions/easy                              0%         12%        88%       75%
+count_inversions/hard                              0%          0%        25%        0%
+minimum_coin_change/easy                           0%          0%        75%      100%
+minimum_coin_change/hard                           0%         12%       100%       88%
+count_palindromic_substrings/easy                  0%         12%       100%       88%
+count_palindromic_substrings/hard                  0%          0%        25%        0%
+count_distinct_permutations/easy                   0%          0%       100%      100%
+count_distinct_permutations/hard                   0%         25%       100%       75%
+count_primes_in_range/easy                         0%          0%       100%      100%
+count_primes_in_range/hard                         0%          0%        62%      100%
+MEAN                                               4%          2%        84%       86%
+total model calls: 542

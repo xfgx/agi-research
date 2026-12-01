@@ -26,10 +26,10 @@ import tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from agent import Agent                                    # noqa: E402
-from learner import Learner, LearnerConfig, accuracy, lenient  # noqa: E402
+from learner import Learner, LearnerConfig, grade, lenient  # noqa: E402
 from model_port import BudgetedModel, BudgetExceeded, MockLearnerModel, AdaptionModel  # noqa: E402
 from program_skills import ProgramSkillLibrary             # noqa: E402
-from task_families import FAMILIES, sample                 # noqa: E402
+from task_families import FAMILIES, FORMAL, sample         # noqa: E402
 
 TEST_SEED, OOD_SEED = 1000, 2000  # never used by the Learner
 
@@ -42,8 +42,10 @@ def score(agent, lib, families, n, cache):
         for split, tasks in (("test", sample(f, n, TEST_SEED)), ("ood", sample(f, n, OOD_SEED, hard=True))):
             ans = agent.run_batch([t for t, _ in tasks], program_skills=lib, cache=cache)
             gold = [a for _, a in tasks]
-            out[f][split] = accuracy(ans, gold)
-            out[f][split + "_lenient"] = lenient(ans, gold)
+            ok = grade(f, ans, gold)
+            out[f][split] = sum(ok) / max(len(ok), 1)
+            # formal families: the Lean kernel is the only grader (lenient == strict)
+            out[f][split + "_lenient"] = out[f][split] if f in FORMAL else lenient(ans, gold)
     return out
 
 
