@@ -61,6 +61,7 @@ class Agent:
     use_critic: bool = False  # Stage 1: independent self-evaluation + recovery
     skills: Optional[SkillLibrary] = None  # Stage 3: reuse verified solutions
     program_skills: Optional[ProgramSkillLibrary] = None  # Stage 3b: learned programs
+    router: Optional[object] = None  # Stage 5: route paraphrased tasks to skills
 
     def run(self, task: str) -> Trace:
         # Stage 3: reuse a cached, previously-verified answer if we have one.
@@ -77,6 +78,11 @@ class Agent:
             if ans is not None:
                 trace = Trace(answer=ans, from_skill=True)
                 trace.steps.append({"type": "program-skill", "skill": name, "answer": ans})
+        if trace is None and self.router is not None:
+            ans = self.router.solve_batch([task])[0]
+            if ans is not None:
+                trace = Trace(answer=ans, from_skill=True)
+                trace.steps.append({"type": "routed-skill", "event": self.router.events[-1]})
         if trace is None:
             trace = self._loop(task)
         if self.use_critic:
@@ -107,6 +113,11 @@ class Agent:
         answers per task so repeated gate evaluations don't re-pay model calls."""
         lib = program_skills if program_skills is not None else self.program_skills
         picks = lib.solve_batch(tasks) if lib is not None else [(None, None)] * len(tasks)
+        if self.router is not None:
+            miss = [i for i, (a, _) in enumerate(picks) if a is None]
+            for i, a in zip(miss, self.router.solve_batch([tasks[i] for i in miss], self.workers)):
+                if a is not None:
+                    picks[i] = (a, "routed")
         todo = [t for t, (ans, _) in zip(tasks, picks)
                 if ans is None and not (cache is not None and t in cache)]
         todo = list(dict.fromkeys(todo))

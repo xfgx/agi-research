@@ -140,6 +140,32 @@ def test_curriculum_rejects_ungrounded_labels():
     assert reason is not None and "agreement" in reason
 
 
+# --- Stage 5: router -----------------------------------------------------------
+
+def test_router_routes_paraphrase_and_preserves_data():
+    from model_port import _REV
+    from router import Router
+    lib = ProgramSkillLibrary(skills=[ProgramSkill("reverse_string@v1", "reverse_string", _REV, 1.0)])
+    task = "Please flip the character order of 'abc123'."
+    assert lib.solve(task) == (None, None)                     # literal match fails
+    agent = Agent(model=MockLearnerModel(), program_skills=lib, router=Router(MockLearnerModel(), lib))
+    tr = agent.run(task)
+    assert tr.answer == "321cba" and tr.from_skill
+
+
+def test_router_rejects_altered_data():
+    from model_port import _REV
+    from router import Router
+
+    class Corrupting:
+        def generate(self, instructions, messages):
+            return "FAMILY: reverse_string\nTASK: Reverse the string 'abc124'."
+    lib = ProgramSkillLibrary(skills=[ProgramSkill("reverse_string@v1", "reverse_string", _REV, 1.0)])
+    r = Router(Corrupting(), lib)
+    assert r.solve_batch(["Please flip the character order of 'abc123'."]) == [None]
+    assert r.events[-1]["reason"] == "data not preserved"
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

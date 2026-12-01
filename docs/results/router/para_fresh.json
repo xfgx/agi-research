@@ -1,0 +1,1167 @@
+{
+  "kept": [
+    [
+      "arithmetic",
+      "What is 916 * 613 + 881?",
+      "Can you calculate 916 times 613, and then add 881 to the result?",
+      "562389"
+    ],
+    [
+      "arithmetic",
+      "What is 938 - 170 + 272?",
+      "Can you work out 938 minus 170 plus 272?",
+      "1040"
+    ],
+    [
+      "arithmetic",
+      "What is 410 * 358 + 237?",
+      "Can you calculate 410 times 358 plus 237?",
+      "147017"
+    ],
+    [
+      "arithmetic",
+      "What is 927 * 128 - 860?",
+      "Can you compute 927 times 128, then subtract 860?",
+      "117796"
+    ],
+    [
+      "arithmetic",
+      "What is 640 * 508 + 899?",
+      "Can you compute 640 multiplied by 508, then add 899?",
+      "326019"
+    ],
+    [
+      "arithmetic",
+      "What is 983 + 810 - 932?",
+      "Can you calculate 983 + 810 - 932?",
+      "861"
+    ],
+    [
+      "arithmetic",
+      "What is 94 * 208 - 272?",
+      "Can you figure out 94 times 208 minus 272?",
+      "19280"
+    ],
+    [
+      "arithmetic",
+      "What is 837 - 79 - 669?",
+      "Could you work out 837 minus 79 minus 669?",
+      "89"
+    ],
+    [
+      "arithmetic",
+      "What is 688 * 842 - 518?",
+      "Can you figure out 688 * 842 - 518 and tell me the result?",
+      "578778"
+    ],
+    [
+      "count_distinct_permutations",
+      "How many distinct strings can be formed by rearranging all the letters of 'cbdccbddccabadca'? Answer with just the integer.",
+      "What is the number of unique permutations of all letters in the string 'cbdccbddccabadca'? Give only the integer as your answer.",
+      "33633600"
+    ],
+    [
+      "count_distinct_permutations",
+      "How many distinct strings can be formed by rearranging all the letters of 'cccdddbbbbbaaaccad'? Answer with just the integer.",
+      "What is the total number of unique ways to arrange every letter in the string 'cccdddbbbbbaaaccad'? Give only the integer.",
+      "771891120"
+    ],
+    [
+      "count_distinct_permutations",
+      "How many distinct strings can be formed by rearranging all the letters of 'acbbdbddadcdabdbbcaddba'? Answer with just the integer.",
+      "How many unique permutations can be made from all the characters in 'acbbdbddadcdabdbbcaddba'? Respond with only the integer.",
+      "176689553040"
+    ],
+    [
+      "count_distinct_permutations",
+      "How many distinct strings can be formed by rearranging all the letters of 'bdadbdcabcadbaa'? Answer with just the integer.",
+      "How many unique arrangements of all the letters in 'bdadbdcabcadbaa' are possible? Give only the number.",
+      "9459450"
+    ],
+    [
+      "count_distinct_permutations",
+      "How many distinct strings can be formed by rearranging all the letters of 'dabddabdbacdbadccacbc'? Answer with just the integer.",
+      "How many unique strings can you get by rearranging all the letters in 'dabddabdbacdbadccacbc'? Answer with only the integer.",
+      "41064607584"
+    ],
+    [
+      "count_distinct_permutations",
+      "How many distinct strings can be formed by rearranging all the letters of 'cdbbcacccdaaabbc'? Answer with just the integer.",
+      "How many unique permutations can be made using every letter of 'cdbbcacccdaaabbc'? Return only the number.",
+      "25225200"
+    ],
+    [
+      "count_distinct_permutations",
+      "How many distinct strings can be formed by rearranging all the letters of 'dddaabdccbbbdbbdcab'? Answer with just the integer.",
+      "How many unique rearrangements of all the letters in 'dddaabdccbbbdbbdcab' are possible? Answer with just the integer.",
+      "931170240"
+    ],
+    [
+      "count_distinct_permutations",
+      "How many distinct strings can be formed by rearranging all the letters of 'babbbadcadbdbdbbbddbc'? Answer with just the integer.",
+      "What is the number of unique permutations of all letters in 'babbbadcadbdbdbbbddbc'? Give only the integer.",
+      "1629547920"
+    ],
+    [
+      "count_distinct_permutations",
+      "How many distinct strings can be formed by rearranging all the letters of 'ddccddaaddccbadaddcccacd'? Answer with just the integer.",
+      "Count all different arrangements of every letter in 'ddccddaaddccbadaddcccacd' — how many are there? Reply with just the integer.",
+      "35337910608"
+    ],
+    [
+      "count_distinct_permutations",
+      "How many distinct strings can be formed by rearranging all the letters of 'dcbdaccddcdbccaa'? Answer with just the integer.",
+      "Count the unique permutations of the letters in 'dcbdaccddcdbccaa'. Give only the number.",
+      "20180160"
+    ],
+    [
+      "count_inversions",
+      "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 3, 4, 4, 2, 5, 7, 2, 9, 0, 0, 6, 3, 1, 2, 8, 0, 9, 5, 3, 7, 6, 6, 1, 6, 4, 1, 0, 9, 9, 9, 5, 0, 1, 0, 4, 9, 8, 1, 4, 6, 1",
+      "How many inversions does this list have? An inversion is a pair of indices (i,j) where i<j and list[i]>list[j]. Give your answer as just the number. List: 3, 4, 4, 2, 5, 7, 2, 9, 0, 0, 6, 3, 1, 2, 8, 0, 9, 5, 3, 7, 6, 6, 1, 6, 4, 1, 0, 9, 9, 9, 5, 0, 1, 0, 4, 9, 8, 1, 4, 6, 1",
+      "363"
+    ],
+    [
+      "count_inversions",
+      "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 6, 7, 1, 7, 4, 0, 3, 8, 2, 5, 2, 4, 3, 2, 2, 6, 2, 8, 5, 6, 6, 0, 9, 9, 1, 4, 0, 9, 3, 8, 7, 6, 6, 5, 4, 1, 2, 0, 7, 1, 8, 1, 7, 5, 5, 2, 1, 4, 9, 7, 5, 8, 1, 8, 0, 8, 5, 2",
+      "Count the inversion pairs in this sequence. An inversion is any pair of indices (i, j) where i < j and list[i] > list[j]. Output only the integer result. List: 6, 7, 1, 7, 4, 0, 3, 8, 2, 5, 2, 4, 3, 2, 2, 6, 2, 8, 5, 6, 6, 0, 9, 9, 1, 4, 0, 9, 3, 8, 7, 6, 6, 5, 4, 1, 2, 0, 7, 1, 8, 1, 7, 5, 5, 2, 1, 4, 9, 7, 5, 8, 1, 8, 0, 8, 5, 2",
+      "730"
+    ],
+    [
+      "count_inversions",
+      "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 7, 9, 5, 8, 9, 8, 8, 1, 6, 9, 1, 2, 4, 8, 9, 8, 0, 0, 8, 7, 1, 0, 9, 2, 1, 8, 1, 7, 8, 0, 5, 6, 3, 6, 5, 5, 9, 3, 2, 4, 1, 8, 4, 7, 7, 8, 7, 2, 7, 3, 8, 9, 0, 1, 3, 6, 2, 1, 5, 1",
+      "Could you count the inversions for this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 7, 9, 5, 8, 9, 8, 8, 1, 6, 9, 1, 2, 4, 8, 9, 8, 0, 0, 8, 7, 1, 0, 9, 2, 1, 8, 1, 7, 8, 0, 5, 6, 3, 6, 5, 5, 9, 3, 2, 4, 1, 8, 4, 7, 7, 8, 7, 2, 7, 3, 8, 9, 0, 1, 3, 6, 2, 1, 5, 1",
+      "933"
+    ],
+    [
+      "count_inversions",
+      "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 9, 6, 5, 1, 8, 8, 5, 8, 6, 1, 6, 9, 7, 3, 9, 1, 3, 6, 2, 6, 9, 7, 3, 0, 9, 9, 9, 9, 1, 0, 0, 3, 0, 8, 5, 9, 6, 9, 8, 3, 1, 6, 9, 3, 4, 9, 9, 5, 0, 0, 6, 1, 4, 5, 0, 8, 2, 4, 5, 7, 2, 9",
+      "Can you count the inversions in this list? An inversion is a pair of positions (i,j) such that i<j and list[i]>list[j]. Reply with only the integer. List: 9, 6, 5, 1, 8, 8, 5, 8, 6, 1, 6, 9, 7, 3, 9, 1, 3, 6, 2, 6, 9, 7, 3, 0, 9, 9, 9, 9, 1, 0, 0, 3, 0, 8, 5, 9, 6, 9, 8, 3, 1, 6, 9, 3, 4, 9, 9, 5, 0, 0, 6, 1, 4, 5, 0, 8, 2, 4, 5, 7, 2, 9",
+      "922"
+    ],
+    [
+      "count_inversions",
+      "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 8, 7, 8, 7, 8, 6, 7, 8, 6, 9, 7, 3, 0, 8, 5, 6, 3, 4, 6, 8, 2, 5, 4, 6, 2, 0, 5, 7, 4, 7, 1, 0, 4, 0, 1, 5, 7, 8, 5, 6, 8, 0, 0, 4, 2, 6, 9, 4, 6, 6, 1, 9, 3, 3, 4",
+      "Count the number of inversions in this list: 8, 7, 8, 7, 8, 6, 7, 8, 6, 9, 7, 3, 0, 8, 5, 6, 3, 4, 6, 8, 2, 5, 4, 6, 2, 0, 5, 7, 4, 7, 1, 0, 4, 0, 1, 5, 7, 8, 5, 6, 8, 0, 0, 4, 2, 6, 9, 4, 6, 6, 1, 9, 3, 3, 4. An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer.",
+      "829"
+    ],
+    [
+      "count_inversions",
+      "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 5, 1, 4, 3, 5, 6, 0, 7, 8, 8, 8, 6, 8, 9, 2, 7, 9, 6, 8, 8, 1, 6, 8, 0, 5, 1, 6, 7, 1, 1, 0, 9, 9, 0, 6, 6, 7, 5, 8, 1, 3, 0, 1, 0, 8, 4, 9, 0, 3, 6, 0, 0, 1, 9, 5, 4, 1",
+      "Can you count the inversions in this list? An inversion is defined as a pair of positions (i,j) where i<j and list[i]>list[j]. Give only the integer as your answer. List: 5, 1, 4, 3, 5, 6, 0, 7, 8, 8, 8, 6, 8, 9, 2, 7, 9, 6, 8, 8, 1, 6, 8, 0, 5, 1, 6, 7, 1, 1, 0, 9, 9, 0, 6, 6, 7, 5, 8, 1, 3, 0, 1, 0, 8, 4, 9, 0, 3, 6, 0, 0, 1, 9, 5, 4, 1",
+      "826"
+    ],
+    [
+      "count_palindromic_substrings",
+      "How many palindromic substrings does the string 'bacbacabaababccccaacabcaccabcbbcbbbcaacabcbac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+      "Count all palindromic substrings in the string 'bacbacabaababccccaacabcaccabcbbcbbbcaacabcbac'. Remember that substrings are contiguous and identical substrings appearing at different positions are counted as distinct. Output only the integer.",
+      "81"
+    ],
+    [
+      "count_palindromic_substrings",
+      "How many palindromic substrings does the string 'accaabcccccbacabbabaacbbcbabbc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+      "Count all palindromic substrings in the string 'accaabcccccbacabbabaacbbcbabbc'. Remember that a substring is contiguous and different occurrences count separately. Output only the integer.",
+      "57"
+    ],
+    [
+      "count_palindromic_substrings",
+      "How many palindromic substrings does the string 'baaccbccbbaaababbaabcbaaaacacbccbbaa' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+      "Could you tell me how many palindromic substrings are in the string 'baaccbccbbaaababbaabcbaaaacacbccbbaa'? A substring is contiguous, and substrings at different positions count separately. Just give the integer answer.",
+      "69"
+    ],
+    [
+      "count_palindromic_substrings",
+      "How many palindromic substrings does the string 'ccccabccabcabacababcabacaabacbcac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+      "What is the number of palindromic substrings in the string 'ccccabccabcabacababcabacaabacbcac'? A substring is a contiguous block of characters, and substrings starting at different positions are counted separately. Please answer with just the integer.",
+      "55"
+    ],
+    [
+      "count_palindromic_substrings",
+      "How many palindromic substrings does the string 'ccbabbcbbaabcaacacbccbcbaaabcaac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+      "Could you tell me how many palindromic substrings are in the string 'ccbabbcbbaabcaacacbccbcbaaabcaac'? Remember, substrings are contiguous and different positions count separately. Just give the integer.",
+      "58"
+    ],
+    [
+      "count_palindromic_substrings",
+      "How many palindromic substrings does the string 'cbabbabbabbabacbababaabccccacaaa' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+      "How many palindromic substrings are there in the string 'cbabbabbabbabacbababaabccccacaaa'? Count each contiguous occurrence separately, including identical substrings at different positions. Output only the integer.",
+      "74"
+    ],
+    [
+      "count_palindromic_substrings",
+      "How many palindromic substrings does the string 'baabcabbcaaacbabacabbabaabbaabbb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+      "In the string 'baabcabbcaaacbabacabbabaabbaabbb', how many palindromic substrings are there? Note that substrings are contiguous and different occurrences are counted separately. Answer with just the integer.",
+      "60"
+    ],
+    [
+      "count_palindromic_substrings",
+      "How many palindromic substrings does the string 'cabcbbccccbbbacccabaabcacaaabcc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+      "Can you count the palindromic substrings in the string 'cabcbbccccbbbacccabaabcacaaabcc'? Remember, substrings are contiguous and different positions count separately. Output only the number.",
+      "59"
+    ],
+    [
+      "count_palindromic_substrings",
+      "How many palindromic substrings does the string 'cbaaaaccaabacabababacbbbcbbaabccacabbbb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+      "How many palindromic substrings are there in the string 'cbaaaaccaabacabababacbbbcbbaabccacabbbb'? Remember that a substring must be contiguous, and substrings at different starting positions count as separate. Reply with just the integer.",
+      "81"
+    ],
+    [
+      "count_primes_in_range",
+      "How many prime numbers are in the inclusive interval [477, 1584]? Answer with just the integer.",
+      "Count the primes in the inclusive range from 477 to 1584. Give only the integer answer.",
+      "159"
+    ],
+    [
+      "count_primes_in_range",
+      "How many prime numbers are in the inclusive interval [542, 1304]? Answer with just the integer.",
+      "Count the primes from 542 through 1304 inclusive. Reply with only the integer.",
+      "113"
+    ],
+    [
+      "count_primes_in_range",
+      "How many prime numbers are in the inclusive interval [972, 1894]? Answer with just the integer.",
+      "Count all prime numbers from 972 to 1894, including both endpoints. Reply with only that count.",
+      "126"
+    ],
+    [
+      "count_primes_in_range",
+      "How many prime numbers are in the inclusive interval [852, 2786]? Answer with just the integer.",
+      "Count the primes from 852 to 2786, including both endpoints. Reply only with the number.",
+      "258"
+    ],
+    [
+      "count_primes_in_range",
+      "How many prime numbers are in the inclusive interval [557, 1388]? Answer with just the integer.",
+      "How many primes are there between 557 and 1388, inclusive? Answer with just the integer.",
+      "120"
+    ],
+    [
+      "count_primes_in_range",
+      "How many prime numbers are in the inclusive interval [626, 1941]? Answer with just the integer.",
+      "How many primes are there from 626 up to 1941, inclusive? Answer with just the integer.",
+      "181"
+    ],
+    [
+      "count_primes_in_range",
+      "How many prime numbers are in the inclusive interval [569, 2389]? Answer with just the integer.",
+      "How many primes are there from 569 to 2389 inclusive? Answer with just the integer.",
+      "252"
+    ],
+    [
+      "count_primes_in_range",
+      "How many prime numbers are in the inclusive interval [762, 2248]? Answer with just the integer.",
+      "Can you tell me how many primes fall between 762 and 2248, including both endpoints? Give only the number.",
+      "199"
+    ],
+    [
+      "count_primes_in_range",
+      "How many prime numbers are in the inclusive interval [50, 1940]? Answer with just the integer.",
+      "Count all prime numbers from 50 through 1940, inclusive. Output only the integer.",
+      "280"
+    ],
+    [
+      "count_primes_in_range",
+      "How many prime numbers are in the inclusive interval [65, 863]? Answer with just the integer.",
+      "How many prime numbers are contained in the interval from 65 to 863, inclusive? Answer with just the integer.",
+      "132"
+    ],
+    [
+      "longest_common_subsequence",
+      "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbbbbbababaabaaaaabaaabbabbabbaaabbbaabbaaaababbbbbaaaaabaabbabababaabbbababbaaabbbbbbbabababaaba' and 'bbbbbaaabaaaaabaababaababbbbaabaabaabaaaabbaababbbbbbaabbababababababaaabbbbbaabbababaaaaabbbabbbabba'? Answer with just the integer length.",
+      "What is the length of the longest common subsequence (skipping characters is allowed) between 'bbbbbbbababaabaaaaabaaabbabbabbaaabbbaabbaaaababbbbbaaaaabaabbabababaabbbababbaaabbbbbbbabababaaba' and 'bbbbbaaabaaaaabaababaababbbbaabaabaabaaaabbaababbbbbbaabbababababababaaabbbbbaabbababaaaaabbbabbbabba'? Give only the integer.",
+      "80"
+    ],
+    [
+      "longest_common_subsequence",
+      "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aaababbababbababbaaaabbbaaaaabbabbbbabbababaaababaaaabaabbabbabbbbaaabaabaababaabbabbaaaabab' and 'abbabbbbaababbbaabbabababbbbbaababaaabaaaabbbbaaababaabaabbabbabaaaabbbaabbaabaaaababbbbaaaabbbbbaaabababbabbbbaaab'? Answer with just the integer length.",
+      "Find the length of the longest common subsequence (where characters can be skipped) of the two strings\n'aaababbababbababbaaaabbbaaaaabbabbbbabbababaaababaaaabaabbabbabbbbaaabaabaababaabbabbaaaabab'\nand\n'abbabbbbaababbbaabbabababbbbbaababaaabaaaabbbbaaababaabaabbabbabaaaabbbaabbaabaaaababbbbaaaabbbbbaaabababbabbbbaaab'.\nAnswer with just the integer length.",
+      "80"
+    ],
+    [
+      "longest_common_subsequence",
+      "What is the length of the longest common subsequence (a subsequence can skip characters) of 'babaabbbaaabbbaabbabaaababbbbabaabababbabbbaaaababaabaabaabbbbaabbaababaabbababbababbbbabbabbaabbbaabaaabb' and 'babaaabbbabababbaabbbabbbababbbbaaaabababbbbaababaabbbaabbbbaabaaabbaabaabbbaaabaaaaabbabaaaaabbaa'? Answer with just the integer length.",
+      "What is the length of the longest common subsequence (allowing skips) between the string 'babaabbbaaabbbaabbabaaababbbbabaabababbabbbaaaababaabaabaabbbbaabbaababaabbababbababbbbabbabbaabbbaabaaabb' and the string 'babaaabbbabababbaabbbabbbababbbbaaaabababbbbaababaabbbaabbbbaabaaabbaabaabbbaaabaaaaabbabaaaaabbaa'? Give only the integer value.",
+      "83"
+    ],
+    [
+      "longest_common_subsequence",
+      "What is the length of the longest common subsequence (a subsequence can skip characters) of 'abbaaababbbbbbbbbbbbbbbaababbbbaaababbabaabaaaaababaabaaaaaaaaabbababbaaabbabbaabaababbbaaaaababbaabbbbbbabbabbabbababab' and 'baabaabbbbabbabbbbbabaababaaababbaaababaaabababaabbabbbaaabbaababbbbbbbabbbbbbbaaaabaaabaababbabbbabbabbbbbababbbabbbaa'? Answer with just the integer length.",
+      "Find the length of the longest common subsequence (you may skip characters) between these two strings: 'abbaaababbbbbbbbbbbbbbbaababbbbaaababbabaabaaaaababaabaaaaaaaaabbababbaaabbabbaabaababbbaaaaababbaabbbbbbabbabbabbababab' and 'baabaabbbbabbabbbbbabaababaaababbaaababaaabababaabbabbbaaabbaababbbbbbbabbbbbbbaaaabaaabaababbabbbabbabbbbbababbbabbbaa'. Answer with just the integer length.",
+      "95"
+    ],
+    [
+      "longest_common_subsequence",
+      "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbbbaaaabaabaababbbbbbaaaabbabbabbbaaaabaaabbabbaaaabaaababaaaaaabaaaabbaaababaabbabbabbba' and 'baaabbbaaabaabbbaaabaabaabbbaaabbbabbbaaaaabaaabababaaaababbbbbaaaabbbaaabababbabaabbbbbbaaaabbabbabaababbbabaa'? Answer with just the integer length.",
+      "Find the length of the longest common subsequence (you may skip characters) between 'bbbbbaaaabaabaababbbbbbaaaabbabbabbbaaaabaaabbabbaaaabaaababaaaaaabaaaabbaaababaabbabbabbba' and 'baaabbbaaabaabbbaaabaabaabbbaaabbbabbbaaaaabaaabababaaaababbbbbaaaabbbaaabababbabaabbbbbbaaaabbabbabaababbbabaa'. Answer with just the integer length.",
+      "78"
+    ],
+    [
+      "longest_common_subsequence",
+      "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbabaabbbaaabaaaaaaabbababbbbaaaabbabaaaaaabbbabbaababaabbbaaabaabbaabbbbababbbaabbabbabaabbbabaabbaaabaababbaa' and 'bbababbababbaaabbabababaabaaabbaaabaabbabaaabbbbbbababbbbabbbaaaaaaaaaaaaabbbbbbaabbabbabbbbabaaabaaaaabbabb'? Answer with just the integer length.",
+      "What is the longest common subsequence length (you may skip characters in the sequences) between 'bbabaabbbaaabaaaaaaabbababbbbaaaabbabaaaaaabbbabbaababaabbbaaabaabbaabbbbababbbaabbabbabaabbbabaabbaaabaababbaa' and 'bbababbababbaaabbabababaabaaabbaaabaabbabaaabbbbbbababbbbabbbaaaaaaaaaaaaabbbbbbaabbabbabbbbabaaabaaaaabbabb'? Return just the integer.",
+      "86"
+    ],
+    [
+      "longest_common_subsequence",
+      "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aababbababbaabbaaaabaaababbbabbaaabbbabbbbabaaaaaaaaababbbaababbbbababbaabaaabbbaa' and 'bbabaaaaabbaaababbbbabbaabaabbabbbababaaabaabbbbaaaaaabbbbbaaabaabbabbaaabbaaaaaabbbbaaabbabbabbbabbabaaaaababbababbabbb'? Answer with just the integer length.",
+      "What is the length of the longest common subsequence (allowing skips) between \"aababbababbaabbaaaabaaababbbabbaaabbbabbbbabaaaaaaaaababbbaababbbbababbaabaaabbbaa\" and \"bbabaaaaabbaaababbbbabbaabaabbabbbababaaabaabbbbaaaaaabbbbbaaabaabbabbaaabbaaaaaabbbbaaabbabbabbbabbabaaaaababbababbabbb\"? Output only the integer.",
+      "75"
+    ],
+    [
+      "longest_common_subsequence",
+      "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aaaabbbaabbbaaaababbaaaabaaaabbaaabababbabbbbaaaababaaababbababaabaabaaaabaaababbabbaaa' and 'baabbabaaaaababbababbabbabaaaababaaaaabababbabababbaaabababbbbaabbbbbaaabbbbaabaabbbaaabbaabbaaababbaabbabbbbbbbabababb'? Answer with just the integer length.",
+      "What is the length of the longest common subsequence (where a subsequence may skip characters) between these two strings?\n\n'aaaabbbaabbbaaaababbaaaabaaaabbaaabababbabbbbaaaababaaababbababaabaabaaaabaaababbabbaaa'\n\nand\n\n'baabbabaaaaababbababbabbabaaaababaaaaabababbabababbaaabababbbbaabbbbbaaabbbbaabaabbbaaabbaabbaaababbaabbabbbbbbbabababb'\n\nPlease answer with only the integer length.",
+      "79"
+    ],
+    [
+      "minimum_coin_change",
+      "Given coin denominations: 1, 95, 23, 54, 33, 51, 9, 30, what is the minimum number of coins needed to make exactly 141? You may use each denomination any number of times. Answer with just the integer.",
+      "Given coin values 1, 95, 23, 54, 33, 51, 9, 30, find the fewest coins needed to make exactly 141, with unlimited use of any denomination. Answer with only the integer.",
+      "3"
+    ],
+    [
+      "minimum_coin_change",
+      "Given coin denominations: 1, 26, 29, 69, 61, 47, 75, 32, 17, 56, 52, 64, 4, 37, 54, what is the minimum number of coins needed to make exactly 438? You may use each denomination any number of times. Answer with just the integer.",
+      "Suppose you have coin denominations: 1, 26, 29, 69, 61, 47, 75, 32, 17, 56, 52, 64, 4, 37, 54. What's the fewest number of coins needed to make exactly 438, assuming you can use each denomination as many times as you want? Answer with just the integer.",
+      "6"
+    ],
+    [
+      "minimum_coin_change",
+      "Given coin denominations: 1, 56, 32, 58, 77, 94, 34, 10, 84, 42, 48, what is the minimum number of coins needed to make exactly 288? You may use each denomination any number of times. Answer with just the integer.",
+      "Using coin denominations 1, 56, 32, 58, 77, 94, 34, 10, 84, 42, 48 with unlimited supply of each, what is the fewest number of coins required to make exactly 288? Answer with just the integer.",
+      "4"
+    ],
+    [
+      "minimum_coin_change",
+      "Given coin denominations: 1, 22, 25, 89, 19, 84, 83, 35, 96, 53, 55, 61, what is the minimum number of coins needed to make exactly 328? You may use each denomination any number of times. Answer with just the integer.",
+      "Using coin values 1, 22, 25, 89, 19, 84, 83, 35, 96, 53, 55, 61, find the fewest coins required to sum to exactly 328. Each denomination can be reused as many times as you like. Answer with just the integer.",
+      "4"
+    ],
+    [
+      "minimum_coin_change",
+      "Given coin denominations: 1, 46, 59, 18, 100, 34, 16, 45, 73, what is the minimum number of coins needed to make exactly 440? You may use each denomination any number of times. Answer with just the integer.",
+      "You can use coins of values 1, 46, 59, 18, 100, 34, 16, 45, 73 as many times as you need. What is the minimum number of coins required to reach exactly 440? Answer with just the integer.",
+      "7"
+    ],
+    [
+      "minimum_coin_change",
+      "Given coin denominations: 1, 81, 95, 33, 20, 46, 54, 74, 34, 91, 86, 53, 26, 58, 93, what is the minimum number of coins needed to make exactly 364? You may use each denomination any number of times. Answer with just the integer.",
+      "What is the least number of coins needed to total exactly 364, given coin values 1, 81, 95, 33, 20, 46, 54, 74, 34, 91, 86, 53, 26, 58, 93, with unlimited coins of each type? Return only the integer.",
+      "4"
+    ],
+    [
+      "minimum_coin_change",
+      "Given coin denominations: 1, 61, 15, 69, 78, 56, 84, 87, what is the minimum number of coins needed to make exactly 485? You may use each denomination any number of times. Answer with just the integer.",
+      "With coin values 1, 61, 15, 69, 78, 56, 84, 87, what's the fewest coins required to total exactly 485? You can use each value as many times as needed. Reply with only the integer.",
+      "6"
+    ],
+    [
+      "minimum_coin_change",
+      "Given coin denominations: 1, 89, 11, 23, 51, 43, 84, 15, 42, 78, 91, 52, 27, 5, 19, what is the minimum number of coins needed to make exactly 333? You may use each denomination any number of times. Answer with just the integer.",
+      "You have unlimited coins of values 1, 89, 11, 23, 51, 43, 84, 15, 42, 78, 91, 52, 27, 5, and 19. What is the fewest coins required to total exactly 333? Reply with only the integer.",
+      "5"
+    ],
+    [
+      "minimum_coin_change",
+      "Given coin denominations: 1, 74, 50, 10, 60, 36, 61, 94, 78, 54, 3, what is the minimum number of coins needed to make exactly 157? You may use each denomination any number of times. Answer with just the integer.",
+      "I have coin values 1, 74, 50, 10, 60, 36, 61, 94, 78, 54, 3. What’s the fewest coins I need to reach exactly 157, assuming unlimited coins of each value? Reply with only the number.",
+      "3"
+    ],
+    [
+      "minimum_coin_change",
+      "Given coin denominations: 1, 45, 36, 41, 8, 4, 70, 89, 97, 34, 9, what is the minimum number of coins needed to make exactly 432? You may use each denomination any number of times. Answer with just the integer.",
+      "Using unlimited coins of denominations 1, 45, 36, 41, 8, 4, 70, 89, 97, 34, 9, find the minimum number of coins required to make 432. Answer with just the integer.",
+      "6"
+    ],
+    [
+      "to_binary",
+      "Convert 886615 to binary.",
+      "Please convert the number 886615 into binary format.",
+      "11011000011101010111"
+    ],
+    [
+      "to_binary",
+      "Convert 966886 to binary.",
+      "Convert the number 966886 into binary form.",
+      "11101100000011100110"
+    ],
+    [
+      "to_binary",
+      "Convert 14664 to binary.",
+      "What is 14664 in binary?",
+      "11100101001000"
+    ],
+    [
+      "to_binary",
+      "Convert 847299 to binary.",
+      "Please express the number 847299 in binary form.",
+      "11001110110111000011"
+    ],
+    [
+      "to_binary",
+      "Convert 959436 to binary.",
+      "What is 959436 in binary? Please show the conversion.",
+      "11101010001111001100"
+    ],
+    [
+      "to_binary",
+      "Convert 851498 to binary.",
+      "What is 851498 in binary?",
+      "11001111111000101010"
+    ],
+    [
+      "to_binary",
+      "Convert 566515 to binary.",
+      "Could you convert 566515 into binary for me?",
+      "10001010010011110011"
+    ],
+    [
+      "to_binary",
+      "Convert 903860 to binary.",
+      "Please convert the decimal number 903860 into binary and show the result.",
+      "11011100101010110100"
+    ],
+    [
+      "to_binary",
+      "Convert 744092 to binary.",
+      "Can you tell me how to write 744092 in binary?",
+      "10110101101010011100"
+    ],
+    [
+      "to_binary",
+      "Convert 437173 to binary.",
+      "What is 437173 in binary?",
+      "1101010101110110101"
+    ]
+  ],
+  "answers": {
+    "base": [
+      "562389",
+      "1040",
+      "147017",
+      "117796",
+      "The result of 640 multiplied by 508, then adding 899, is 326019.",
+      "861",
+      "19280",
+      "89",
+      "The result is 578,778.",
+      "33633600",
+      "771891120",
+      "598659000120",
+      "9,459,450",
+      "41064607584",
+      "25225200",
+      "931170240",
+      "1,629,547,920",
+      "35,337,910,608",
+      "20,180,160",
+      "363",
+      "",
+      "938",
+      "",
+      "",
+      "",
+      "",
+      "57",
+      "",
+      "",
+      "58",
+      "",
+      "",
+      "",
+      "",
+      "159",
+      "113",
+      "126",
+      "",
+      "120",
+      "181",
+      "252",
+      "199",
+      "280",
+      "132",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "3",
+      "6",
+      "4",
+      "4",
+      "7",
+      "4",
+      "6",
+      "5",
+      "3",
+      "6",
+      "886615 in binary is 11011000011101010111.",
+      "ACTION: calculator {\"expression\": \"2^19 + 2^18 + 2^17 + 2^15 + 2^14 + 2^7 + 2^6 + 2^5 + 2^2 + 2^1\"}Let's verify: 966886 = 524288 + 262144 + 131072 + 32768 + 16384 + 128 + 64 + 32 + 4 + 2 = 966886.",
+      "14664 in binary is **11100101001000**.",
+      "11001110110111000011",
+      "959436 in binary is **11101010001111001100**.\n\nHere's the conversion using the subtraction-of-powers method:\n\n**Largest power of 2 ≤ 959436 is 2¹⁹ = 524288**\n\n- 959436 − 524288 = 435148 → bit 19 = **1**\n- 435148 − 262144 = 173004 → bit 18 = **1**\n- 173004 − 131072 = 41932 → bit 17 = **1**\n- 41932 − 65536? No → bit 16 = **0**\n- 41932 − 32768 = 9164 → bit 15 = **1**\n- 9164 − 16384? No → bit 14 = **0**\n- 9164 − 8192 = 972 → bit 13 = **1**\n- 972 − 4096? No → bit 12 = **0**\n- 972 − 2048? No → bit 11 = **0**\n- 972 − 1024? No → bit 10 = **0**\n- 972 − 512 = 460 → bit 9 = **1**\n- 460 − 256 = 204 → bit 8 = **1**\n- 204 − 128 = 76 → bit 7 = **1**\n- 76 − 64 = 12 → bit 6 = **1**\n- 12 − 32? No → bit 5 = **0**\n- 12 − 16? No → bit 4 = **0**\n- 12 − 8 = 4 → bit 3 = **1**\n- 4 − 4 = 0 → bit 2 = **1**\n- 0 − 2? No → bit 1 = **0**\n- 0 − 1? No → bit 0 = **0**\n\nSo:  \n**Bits (19→0): 1 1 1 0 1 0 1 0 0 0 1 1 1 1 0 0 1 1 0 0**  \n= **11101010001111001100**\n\nVerification:  \n11101010001111001100₂ = 0xEA3CC = 959436₁₀ ✓",
+      "851498 in binary is 11001111111000101010₂.",
+      "566515 in binary is:\n\n**10001010010011110011**",
+      "The binary representation of 903860 is **11011100101010110100**₂.",
+      "",
+      "437173 in binary is:\n\n1101010101110110101"
+    ],
+    "skills": [
+      "562389",
+      "1040",
+      "147017",
+      "117796",
+      "The result of 640 multiplied by 508, then adding 899, is 326019.",
+      "861",
+      "19280",
+      "89",
+      "The result is 578,778.",
+      "33633600",
+      "771891120",
+      "598659000120",
+      "9,459,450",
+      "41064607584",
+      "25225200",
+      "931170240",
+      "1,629,547,920",
+      "35,337,910,608",
+      "20,180,160",
+      "363",
+      "",
+      "938",
+      "",
+      "",
+      "",
+      "",
+      "57",
+      "",
+      "",
+      "58",
+      "",
+      "",
+      "",
+      "",
+      "159",
+      "113",
+      "126",
+      "",
+      "120",
+      "181",
+      "252",
+      "199",
+      "280",
+      "132",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "3",
+      "6",
+      "4",
+      "4",
+      "7",
+      "4",
+      "6",
+      "5",
+      "3",
+      "6",
+      "886615 in binary is 11011000011101010111.",
+      "ACTION: calculator {\"expression\": \"2^19 + 2^18 + 2^17 + 2^15 + 2^14 + 2^7 + 2^6 + 2^5 + 2^2 + 2^1\"}Let's verify: 966886 = 524288 + 262144 + 131072 + 32768 + 16384 + 128 + 64 + 32 + 4 + 2 = 966886.",
+      "14664 in binary is **11100101001000**.",
+      "11001110110111000011",
+      "959436 in binary is **11101010001111001100**.\n\nHere's the conversion using the subtraction-of-powers method:\n\n**Largest power of 2 ≤ 959436 is 2¹⁹ = 524288**\n\n- 959436 − 524288 = 435148 → bit 19 = **1**\n- 435148 − 262144 = 173004 → bit 18 = **1**\n- 173004 − 131072 = 41932 → bit 17 = **1**\n- 41932 − 65536? No → bit 16 = **0**\n- 41932 − 32768 = 9164 → bit 15 = **1**\n- 9164 − 16384? No → bit 14 = **0**\n- 9164 − 8192 = 972 → bit 13 = **1**\n- 972 − 4096? No → bit 12 = **0**\n- 972 − 2048? No → bit 11 = **0**\n- 972 − 1024? No → bit 10 = **0**\n- 972 − 512 = 460 → bit 9 = **1**\n- 460 − 256 = 204 → bit 8 = **1**\n- 204 − 128 = 76 → bit 7 = **1**\n- 76 − 64 = 12 → bit 6 = **1**\n- 12 − 32? No → bit 5 = **0**\n- 12 − 16? No → bit 4 = **0**\n- 12 − 8 = 4 → bit 3 = **1**\n- 4 − 4 = 0 → bit 2 = **1**\n- 0 − 2? No → bit 1 = **0**\n- 0 − 1? No → bit 0 = **0**\n\nSo:  \n**Bits (19→0): 1 1 1 0 1 0 1 0 0 0 1 1 1 1 0 0 1 1 0 0**  \n= **11101010001111001100**\n\nVerification:  \n11101010001111001100₂ = 0xEA3CC = 959436₁₀ ✓",
+      "851498 in binary is 11001111111000101010₂.",
+      "566515 in binary is:\n\n**10001010010011110011**",
+      "The binary representation of 903860 is **11011100101010110100**₂.",
+      "",
+      "437173 in binary is:\n\n1101010101110110101"
+    ],
+    "skills+route": [
+      "562389",
+      "1040",
+      "147017",
+      "117796",
+      "326019",
+      "861",
+      "19280",
+      "89",
+      "578778",
+      "33633600",
+      "771891120",
+      "176689553040",
+      "9459450",
+      "41064607584",
+      "25225200",
+      "931170240",
+      "1629547920",
+      "35337910608",
+      "20180160",
+      "363",
+      "",
+      "933",
+      "922",
+      "829",
+      "826",
+      "81",
+      "57",
+      "69",
+      "55",
+      "58",
+      "74",
+      "60",
+      "59",
+      "81",
+      "159",
+      "113",
+      "126",
+      "258",
+      "120",
+      "181",
+      "252",
+      "199",
+      "280",
+      "132",
+      "80",
+      "80",
+      "83",
+      "95",
+      "78",
+      "86",
+      "75",
+      "79",
+      "3",
+      "6",
+      "4",
+      "4",
+      "7",
+      "4",
+      "6",
+      "5",
+      "3",
+      "6",
+      "11011000011101010111",
+      "11101100000011100110",
+      "11100101001000",
+      "11001110110111000011",
+      "11101010001111001100",
+      "11001111111000101010",
+      "10001010010011110011",
+      "11011100101010110100",
+      "10110101101010011100",
+      "1101010101110110101"
+    ]
+  },
+  "router_events": [
+    {
+      "task": "Can you calculate 916 times 613, and then add 881 to the result?",
+      "family": "arithmetic",
+      "canonical": "What is 916 * 613 + 881?",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Can you work out 938 minus 170 plus 272?",
+      "family": "arithmetic",
+      "canonical": "What is 938 - 170 + 272?",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Can you calculate 410 times 358 plus 237?",
+      "family": "arithmetic",
+      "canonical": "What is 410 * 358 + 237?",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Can you compute 927 times 128, then subtract 860?",
+      "family": "arithmetic",
+      "canonical": "What is 927 * 128 - 860?",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Can you compute 640 multiplied by 508, then add 899?",
+      "family": "arithmetic",
+      "canonical": "What is 640 * 508 + 899?",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Can you calculate 983 + 810 - 932?",
+      "family": "arithmetic",
+      "canonical": "What is 983 + 810 - 932?",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Can you figure out 94 times 208 minus 272?",
+      "family": "arithmetic",
+      "canonical": "What is 94 * 208 - 272?",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Could you work out 837 minus 79 minus 669?",
+      "family": "arithmetic",
+      "canonical": "What is 837 - 79 - 669?",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Can you figure out 688 * 842 - 518 and tell me the result?",
+      "family": "arithmetic",
+      "canonical": "What is 688 * 842 - 518?",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "What is the number of unique permutations of all letters in the string 'cbdccbddccabadca'? Give only the integer as your answer.",
+      "family": "count_distinct_permutations",
+      "canonical": "How many distinct strings can be formed by rearranging all the letters of 'cbdccbddccabadca'? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "What is the total number of unique ways to arrange every letter in the string 'cccdddbbbbbaaaccad'? Give only the integer.",
+      "family": "count_distinct_permutations",
+      "canonical": "How many distinct strings can be formed by rearranging all the letters of 'cccdddbbbbbaaaccad'? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "How many unique permutations can be made from all the characters in 'acbbdbddadcdabdbbcaddba'? Respond with only the integer.",
+      "family": "count_distinct_permutations",
+      "canonical": "How many distinct strings can be formed by rearranging all the letters of 'acbbdbddadcdabdbbcaddba'? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "How many unique arrangements of all the letters in 'bdadbdcabcadbaa' are possible? Give only the number.",
+      "family": "count_distinct_permutations",
+      "canonical": "How many distinct strings can be formed by rearranging all the letters of 'bdadbdcabcadbaa'? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "How many unique strings can you get by rearranging all the letters in 'dabddabdbacdbadccacbc'? Answer with only the integer.",
+      "family": "count_distinct_permutations",
+      "canonical": "How many distinct strings can be formed by rearranging all the letters of 'dabddabdbacdbadccacbc'? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "How many unique permutations can be made using every letter of 'cdbbcacccdaaabbc'? Return only the number.",
+      "family": "count_distinct_permutations",
+      "canonical": "How many distinct strings can be formed by rearranging all the letters of 'cdbbcacccdaaabbc'? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "How many unique rearrangements of all the letters in 'dddaabdccbbbdbbdcab' are possible? Answer with just the integer.",
+      "family": "count_distinct_permutations",
+      "canonical": "How many distinct strings can be formed by rearranging all the letters of 'dddaabdccbbbdbbdcab'? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "What is the number of unique permutations of all letters in 'babbbadcadbdbdbbbddbc'? Give only the integer.",
+      "family": "count_distinct_permutations",
+      "canonical": "How many distinct strings can be formed by rearranging all the letters of 'babbbadcadbdbdbbbddbc'? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Count all different arrangements of every letter in 'ddccddaaddccbadaddcccacd' — how many are there? Reply with just the integer.",
+      "family": "count_distinct_permutations",
+      "canonical": "How many distinct strings can be formed by rearranging all the letters of 'ddccddaaddccbadaddcccacd'? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Count the unique permutations of the letters in 'dcbdaccddcdbccaa'. Give only the number.",
+      "family": "count_distinct_permutations",
+      "canonical": "How many distinct strings can be formed by rearranging all the letters of 'dcbdaccddcdbccaa'? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "How many inversions does this list have? An inversion is a pair of indices (i,j) where i<j and list[i]>list[j]. Give your answer as just the number. List: 3, 4, 4, 2, 5, 7, 2, 9, 0, 0, 6, 3, 1, 2, 8, 0, 9, 5, 3, 7, 6, 6, 1, 6, 4, 1, 0, 9, 9, 9, 5, 0, 1, 0, 4, 9, 8, 1, 4, 6, 1",
+      "family": "count_inversions",
+      "canonical": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 3, 4, 4, 2, 5, 7, 2, 9, 0, 0, 6, 3, 1, 2, 8, 0, 9, 5, 3, 7, 6, 6, 1, 6, 4, 1, 0, 9, 9, 9, 5, 0, 1, 0, 4, 9, 8, 1, 4, 6, 1",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Count the inversion pairs in this sequence. An inversion is any pair of indices (i, j) where i < j and list[i] > list[j]. Output only the integer result. List: 6, 7, 1, 7, 4, 0, 3, 8, 2, 5, 2, 4, 3, 2, 2, 6, 2, 8, 5, 6, 6, 0, 9, 9, 1, 4, 0, 9, 3, 8, 7, 6, 6, 5, 4, 1, 2, 0, 7, 1, 8, 1, 7, 5, 5, 2, 1, 4, 9, 7, 5, 8, 1, 8, 0, 8, 5, 2",
+      "family": null,
+      "canonical": null,
+      "reason": "router: none",
+      "answered": false
+    },
+    {
+      "task": "Could you count the inversions for this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 7, 9, 5, 8, 9, 8, 8, 1, 6, 9, 1, 2, 4, 8, 9, 8, 0, 0, 8, 7, 1, 0, 9, 2, 1, 8, 1, 7, 8, 0, 5, 6, 3, 6, 5, 5, 9, 3, 2, 4, 1, 8, 4, 7, 7, 8, 7, 2, 7, 3, 8, 9, 0, 1, 3, 6, 2, 1, 5, 1",
+      "family": "count_inversions",
+      "canonical": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 7, 9, 5, 8, 9, 8, 8, 1, 6, 9, 1, 2, 4, 8, 9, 8, 0, 0, 8, 7, 1, 0, 9, 2, 1, 8, 1, 7, 8, 0, 5, 6, 3, 6, 5, 5, 9, 3, 2, 4, 1, 8, 4, 7, 7, 8, 7, 2, 7, 3, 8, 9, 0, 1, 3, 6, 2, 1, 5, 1",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Can you count the inversions in this list? An inversion is a pair of positions (i,j) such that i<j and list[i]>list[j]. Reply with only the integer. List: 9, 6, 5, 1, 8, 8, 5, 8, 6, 1, 6, 9, 7, 3, 9, 1, 3, 6, 2, 6, 9, 7, 3, 0, 9, 9, 9, 9, 1, 0, 0, 3, 0, 8, 5, 9, 6, 9, 8, 3, 1, 6, 9, 3, 4, 9, 9, 5, 0, 0, 6, 1, 4, 5, 0, 8, 2, 4, 5, 7, 2, 9",
+      "family": "count_inversions",
+      "canonical": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 9, 6, 5, 1, 8, 8, 5, 8, 6, 1, 6, 9, 7, 3, 9, 1, 3, 6, 2, 6, 9, 7, 3, 0, 9, 9, 9, 9, 1, 0, 0, 3, 0, 8, 5, 9, 6, 9, 8, 3, 1, 6, 9, 3, 4, 9, 9, 5, 0, 0, 6, 1, 4, 5, 0, 8, 2, 4, 5, 7, 2, 9",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Count the number of inversions in this list: 8, 7, 8, 7, 8, 6, 7, 8, 6, 9, 7, 3, 0, 8, 5, 6, 3, 4, 6, 8, 2, 5, 4, 6, 2, 0, 5, 7, 4, 7, 1, 0, 4, 0, 1, 5, 7, 8, 5, 6, 8, 0, 0, 4, 2, 6, 9, 4, 6, 6, 1, 9, 3, 3, 4. An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer.",
+      "family": "count_inversions",
+      "canonical": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 8, 7, 8, 7, 8, 6, 7, 8, 6, 9, 7, 3, 0, 8, 5, 6, 3, 4, 6, 8, 2, 5, 4, 6, 2, 0, 5, 7, 4, 7, 1, 0, 4, 0, 1, 5, 7, 8, 5, 6, 8, 0, 0, 4, 2, 6, 9, 4, 6, 6, 1, 9, 3, 3, 4",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Can you count the inversions in this list? An inversion is defined as a pair of positions (i,j) where i<j and list[i]>list[j]. Give only the integer as your answer. List: 5, 1, 4, 3, 5, 6, 0, 7, 8, 8, 8, 6, 8, 9, 2, 7, 9, 6, 8, 8, 1, 6, 8, 0, 5, 1, 6, 7, 1, 1, 0, 9, 9, 0, 6, 6, 7, 5, 8, 1, 3, 0, 1, 0, 8, 4, 9, 0, 3, 6, 0, 0, 1, 9, 5, 4, 1",
+      "family": "count_inversions",
+      "canonical": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 5, 1, 4, 3, 5, 6, 0, 7, 8, 8, 8, 6, 8, 9, 2, 7, 9, 6, 8, 8, 1, 6, 8, 0, 5, 1, 6, 7, 1, 1, 0, 9, 9, 0, 6, 6, 7, 5, 8, 1, 3, 0, 1, 0, 8, 4, 9, 0, 3, 6, 0, 0, 1, 9, 5, 4, 1",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Count all palindromic substrings in the string 'bacbacabaababccccaacabcaccabcbbcbbbcaacabcbac'. Remember that substrings are contiguous and identical substrings appearing at different positions are counted as distinct. Output only the integer.",
+      "family": "count_palindromic_substrings",
+      "canonical": "How many palindromic substrings does the string 'bacbacabaababccccaacabcaccabcbbcbbbcaacabcbac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Count all palindromic substrings in the string 'accaabcccccbacabbabaacbbcbabbc'. Remember that a substring is contiguous and different occurrences count separately. Output only the integer.",
+      "family": "count_palindromic_substrings",
+      "canonical": "How many palindromic substrings does the string 'accaabcccccbacabbabaacbbcbabbc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Could you tell me how many palindromic substrings are in the string 'baaccbccbbaaababbaabcbaaaacacbccbbaa'? A substring is contiguous, and substrings at different positions count separately. Just give the integer answer.",
+      "family": "count_palindromic_substrings",
+      "canonical": "How many palindromic substrings does the string 'baaccbccbbaaababbaabcbaaaacacbccbbaa' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "What is the number of palindromic substrings in the string 'ccccabccabcabacababcabacaabacbcac'? A substring is a contiguous block of characters, and substrings starting at different positions are counted separately. Please answer with just the integer.",
+      "family": "count_palindromic_substrings",
+      "canonical": "How many palindromic substrings does the string 'ccccabccabcabacababcabacaabacbcac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Could you tell me how many palindromic substrings are in the string 'ccbabbcbbaabcaacacbccbcbaaabcaac'? Remember, substrings are contiguous and different positions count separately. Just give the integer.",
+      "family": "count_palindromic_substrings",
+      "canonical": "How many palindromic substrings does the string 'ccbabbcbbaabcaacacbccbcbaaabcaac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "How many palindromic substrings are there in the string 'cbabbabbabbabacbababaabccccacaaa'? Count each contiguous occurrence separately, including identical substrings at different positions. Output only the integer.",
+      "family": "count_palindromic_substrings",
+      "canonical": "How many palindromic substrings does the string 'cbabbabbabbabacbababaabccccacaaa' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "In the string 'baabcabbcaaacbabacabbabaabbaabbb', how many palindromic substrings are there? Note that substrings are contiguous and different occurrences are counted separately. Answer with just the integer.",
+      "family": "count_palindromic_substrings",
+      "canonical": "How many palindromic substrings does the string 'baabcabbcaaacbabacabbabaabbaabbb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Can you count the palindromic substrings in the string 'cabcbbccccbbbacccabaabcacaaabcc'? Remember, substrings are contiguous and different positions count separately. Output only the number.",
+      "family": "count_palindromic_substrings",
+      "canonical": "How many palindromic substrings does the string 'cabcbbccccbbbacccabaabcacaaabcc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "How many palindromic substrings are there in the string 'cbaaaaccaabacabababacbbbcbbaabccacabbbb'? Remember that a substring must be contiguous, and substrings at different starting positions count as separate. Reply with just the integer.",
+      "family": "count_palindromic_substrings",
+      "canonical": "How many palindromic substrings does the string 'cbaaaaccaabacabababacbbbcbbaabccacabbbb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Count the primes in the inclusive range from 477 to 1584. Give only the integer answer.",
+      "family": "count_primes_in_range",
+      "canonical": "How many prime numbers are in the inclusive interval [477, 1584]? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Count the primes from 542 through 1304 inclusive. Reply with only the integer.",
+      "family": "count_primes_in_range",
+      "canonical": "How many prime numbers are in the inclusive interval [542, 1304]? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Count all prime numbers from 972 to 1894, including both endpoints. Reply with only that count.",
+      "family": "count_primes_in_range",
+      "canonical": "How many prime numbers are in the inclusive interval [972, 1894]? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Count the primes from 852 to 2786, including both endpoints. Reply only with the number.",
+      "family": "count_primes_in_range",
+      "canonical": "How many prime numbers are in the inclusive interval [852, 2786]? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "How many primes are there between 557 and 1388, inclusive? Answer with just the integer.",
+      "family": "count_primes_in_range",
+      "canonical": "How many prime numbers are in the inclusive interval [557, 1388]? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "How many primes are there from 626 up to 1941, inclusive? Answer with just the integer.",
+      "family": "count_primes_in_range",
+      "canonical": "How many prime numbers are in the inclusive interval [626, 1941]? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "How many primes are there from 569 to 2389 inclusive? Answer with just the integer.",
+      "family": "count_primes_in_range",
+      "canonical": "How many prime numbers are in the inclusive interval [569, 2389]? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Can you tell me how many primes fall between 762 and 2248, including both endpoints? Give only the number.",
+      "family": "count_primes_in_range",
+      "canonical": "How many prime numbers are in the inclusive interval [762, 2248]? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Count all prime numbers from 50 through 1940, inclusive. Output only the integer.",
+      "family": "count_primes_in_range",
+      "canonical": "How many prime numbers are in the inclusive interval [50, 1940]? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "How many prime numbers are contained in the interval from 65 to 863, inclusive? Answer with just the integer.",
+      "family": "count_primes_in_range",
+      "canonical": "How many prime numbers are in the inclusive interval [65, 863]? Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "What is the length of the longest common subsequence (skipping characters is allowed) between 'bbbbbbbababaabaaaaabaaabbabbabbaaabbbaabbaaaababbbbbaaaaabaabbabababaabbbababbaaabbbbbbbabababaaba' and 'bbbbbaaabaaaaabaababaababbbbaabaabaabaaaabbaababbbbbbaabbababababababaaabbbbbaabbababaaaaabbbabbbabba'? Give only the integer.",
+      "family": "longest_common_subsequence",
+      "canonical": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbbbbbababaabaaaaabaaabbabbabbaaabbbaabbaaaababbbbbaaaaabaabbabababaabbbababbaaabbbbbbbabababaaba' and 'bbbbbaaabaaaaabaababaababbbbaabaabaabaaaabbaababbbbbbaabbababababababaaabbbbbaabbababaaaaabbbabbbabba'? Answer with just the integer length.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Find the length of the longest common subsequence (where characters can be skipped) of the two strings\n'aaababbababbababbaaaabbbaaaaabbabbbbabbababaaababaaaabaabbabbabbbbaaabaabaababaabbabbaaaabab'\nand\n'abbabbbbaababbbaabbabababbbbbaababaaabaaaabbbbaaababaabaabbabbabaaaabbbaabbaabaaaababbbbaaaabbbbbaaabababbabbbbaaab'.\nAnswer with just the integer length.",
+      "family": "longest_common_subsequence",
+      "canonical": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aaababbababbababbaaaabbbaaaaabbabbbbabbababaaababaaaabaabbabbabbbbaaabaabaababaabbabbaaaabab' and 'abbabbbbaababbbaabbabababbbbbaababaaabaaaabbbbaaababaabaabbabbabaaaabbbaabbaabaaaababbbbaaaabbbbbaaabababbabbbbaaab'? Answer with just the integer length.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "What is the length of the longest common subsequence (allowing skips) between the string 'babaabbbaaabbbaabbabaaababbbbabaabababbabbbaaaababaabaabaabbbbaabbaababaabbababbababbbbabbabbaabbbaabaaabb' and the string 'babaaabbbabababbaabbbabbbababbbbaaaabababbbbaababaabbbaabbbbaabaaabbaabaabbbaaabaaaaabbabaaaaabbaa'? Give only the integer value.",
+      "family": "longest_common_subsequence",
+      "canonical": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'babaabbbaaabbbaabbabaaababbbbabaabababbabbbaaaababaabaabaabbbbaabbaababaabbababbababbbbabbabbaabbbaabaaabb' and 'babaaabbbabababbaabbbabbbababbbbaaaabababbbbaababaabbbaabbbbaabaaabbaabaabbbaaabaaaaabbabaaaaabbaa'? Answer with just the integer length.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Find the length of the longest common subsequence (you may skip characters) between these two strings: 'abbaaababbbbbbbbbbbbbbbaababbbbaaababbabaabaaaaababaabaaaaaaaaabbababbaaabbabbaabaababbbaaaaababbaabbbbbbabbabbabbababab' and 'baabaabbbbabbabbbbbabaababaaababbaaababaaabababaabbabbbaaabbaababbbbbbbabbbbbbbaaaabaaabaababbabbbabbabbbbbababbbabbbaa'. Answer with just the integer length.",
+      "family": "longest_common_subsequence",
+      "canonical": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'abbaaababbbbbbbbbbbbbbbaababbbbaaababbabaabaaaaababaabaaaaaaaaabbababbaaabbabbaabaababbbaaaaababbaabbbbbbabbabbabbababab' and 'baabaabbbbabbabbbbbabaababaaababbaaababaaabababaabbabbbaaabbaababbbbbbbabbbbbbbaaaabaaabaababbabbbabbabbbbbababbbabbbaa'? Answer with just the integer length.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Find the length of the longest common subsequence (you may skip characters) between 'bbbbbaaaabaabaababbbbbbaaaabbabbabbbaaaabaaabbabbaaaabaaababaaaaaabaaaabbaaababaabbabbabbba' and 'baaabbbaaabaabbbaaabaabaabbbaaabbbabbbaaaaabaaabababaaaababbbbbaaaabbbaaabababbabaabbbbbbaaaabbabbabaababbbabaa'. Answer with just the integer length.",
+      "family": "longest_common_subsequence",
+      "canonical": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbbbaaaabaabaababbbbbbaaaabbabbabbbaaaabaaabbabbaaaabaaababaaaaaabaaaabbaaababaabbabbabbba' and 'baaabbbaaabaabbbaaabaabaabbbaaabbbabbbaaaaabaaabababaaaababbbbbaaaabbbaaabababbabaabbbbbbaaaabbabbabaababbbabaa'? Answer with just the integer length.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "What is the longest common subsequence length (you may skip characters in the sequences) between 'bbabaabbbaaabaaaaaaabbababbbbaaaabbabaaaaaabbbabbaababaabbbaaabaabbaabbbbababbbaabbabbabaabbbabaabbaaabaababbaa' and 'bbababbababbaaabbabababaabaaabbaaabaabbabaaabbbbbbababbbbabbbaaaaaaaaaaaaabbbbbbaabbabbabbbbabaaabaaaaabbabb'? Return just the integer.",
+      "family": "longest_common_subsequence",
+      "canonical": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbabaabbbaaabaaaaaaabbababbbbaaaabbabaaaaaabbbabbaababaabbbaaabaabbaabbbbababbbaabbabbabaabbbabaabbaaabaababbaa' and 'bbababbababbaaabbabababaabaaabbaaabaabbabaaabbbbbbababbbbabbbaaaaaaaaaaaaabbbbbbaabbabbabbbbabaaabaaaaabbabb'? Answer with just the integer length.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "What is the length of the longest common subsequence (allowing skips) between \"aababbababbaabbaaaabaaababbbabbaaabbbabbbbabaaaaaaaaababbbaababbbbababbaabaaabbbaa\" and \"bbabaaaaabbaaababbbbabbaabaabbabbbababaaabaabbbbaaaaaabbbbbaaabaabbabbaaabbaaaaaabbbbaaabbabbabbbabbabaaaaababbababbabbb\"? Output only the integer.",
+      "family": "longest_common_subsequence",
+      "canonical": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aababbababbaabbaaaabaaababbbabbaaabbbabbbbabaaaaaaaaababbbaababbbbababbaabaaabbbaa' and 'bbabaaaaabbaaababbbbabbaabaabbabbbababaaabaabbbbaaaaaabbbbbaaabaabbabbaaabbaaaaaabbbbaaabbabbabbbabbabaaaaababbababbabbb'? Answer with just the integer length.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "What is the length of the longest common subsequence (where a subsequence may skip characters) between these two strings?\n\n'aaaabbbaabbbaaaababbaaaabaaaabbaaabababbabbbbaaaababaaababbababaabaabaaaabaaababbabbaaa'\n\nand\n\n'baabbabaaaaababbababbabbabaaaababaaaaabababbabababbaaabababbbbaabbbbbaaabbbbaabaabbbaaabbaabbaaababbaabbabbbbbbbabababb'\n\nPlease answer with only the integer length.",
+      "family": "longest_common_subsequence",
+      "canonical": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aaaabbbaabbbaaaababbaaaabaaaabbaaabababbabbbbaaaababaaababbababaabaabaaaabaaababbabbaaa' and 'baabbabaaaaababbababbabbabaaaababaaaaabababbabababbaaabababbbbaabbbbbaaabbbbaabaabbbaaabbaabbaaababbaabbabbbbbbbabababb'? Answer with just the integer length.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Given coin values 1, 95, 23, 54, 33, 51, 9, 30, find the fewest coins needed to make exactly 141, with unlimited use of any denomination. Answer with only the integer.",
+      "family": "minimum_coin_change",
+      "canonical": "Given coin denominations: 1, 95, 23, 54, 33, 51, 9, 30, what is the minimum number of coins needed to make exactly 141? You may use each denomination any number of times. Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Suppose you have coin denominations: 1, 26, 29, 69, 61, 47, 75, 32, 17, 56, 52, 64, 4, 37, 54. What's the fewest number of coins needed to make exactly 438, assuming you can use each denomination as many times as you want? Answer with just the integer.",
+      "family": "minimum_coin_change",
+      "canonical": "Given coin denominations: 1, 26, 29, 69, 61, 47, 75, 32, 17, 56, 52, 64, 4, 37, 54, what is the minimum number of coins needed to make exactly 438? You may use each denomination any number of times. Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Using coin denominations 1, 56, 32, 58, 77, 94, 34, 10, 84, 42, 48 with unlimited supply of each, what is the fewest number of coins required to make exactly 288? Answer with just the integer.",
+      "family": "minimum_coin_change",
+      "canonical": "Given coin denominations: 1, 56, 32, 58, 77, 94, 34, 10, 84, 42, 48, what is the minimum number of coins needed to make exactly 288? You may use each denomination any number of times. Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Using coin values 1, 22, 25, 89, 19, 84, 83, 35, 96, 53, 55, 61, find the fewest coins required to sum to exactly 328. Each denomination can be reused as many times as you like. Answer with just the integer.",
+      "family": "minimum_coin_change",
+      "canonical": "Given coin denominations: 1, 22, 25, 89, 19, 84, 83, 35, 96, 53, 55, 61, what is the minimum number of coins needed to make exactly 328? You may use each denomination any number of times. Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "You can use coins of values 1, 46, 59, 18, 100, 34, 16, 45, 73 as many times as you need. What is the minimum number of coins required to reach exactly 440? Answer with just the integer.",
+      "family": "minimum_coin_change",
+      "canonical": "Given coin denominations: 1, 46, 59, 18, 100, 34, 16, 45, 73, what is the minimum number of coins needed to make exactly 440? You may use each denomination any number of times. Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "What is the least number of coins needed to total exactly 364, given coin values 1, 81, 95, 33, 20, 46, 54, 74, 34, 91, 86, 53, 26, 58, 93, with unlimited coins of each type? Return only the integer.",
+      "family": "minimum_coin_change",
+      "canonical": "Given coin denominations: 1, 81, 95, 33, 20, 46, 54, 74, 34, 91, 86, 53, 26, 58, 93, what is the minimum number of coins needed to make exactly 364? You may use each denomination any number of times. Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "With coin values 1, 61, 15, 69, 78, 56, 84, 87, what's the fewest coins required to total exactly 485? You can use each value as many times as needed. Reply with only the integer.",
+      "family": "minimum_coin_change",
+      "canonical": "Given coin denominations: 1, 61, 15, 69, 78, 56, 84, 87, what is the minimum number of coins needed to make exactly 485? You may use each denomination any number of times. Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "You have unlimited coins of values 1, 89, 11, 23, 51, 43, 84, 15, 42, 78, 91, 52, 27, 5, and 19. What is the fewest coins required to total exactly 333? Reply with only the integer.",
+      "family": "minimum_coin_change",
+      "canonical": "Given coin denominations: 1, 89, 11, 23, 51, 43, 84, 15, 42, 78, 91, 52, 27, 5, 19, what is the minimum number of coins needed to make exactly 333? You may use each denomination any number of times. Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "I have coin values 1, 74, 50, 10, 60, 36, 61, 94, 78, 54, 3. What’s the fewest coins I need to reach exactly 157, assuming unlimited coins of each value? Reply with only the number.",
+      "family": "minimum_coin_change",
+      "canonical": "Given coin denominations: 1, 74, 50, 10, 60, 36, 61, 94, 78, 54, 3, what is the minimum number of coins needed to make exactly 157? You may use each denomination any number of times. Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Using unlimited coins of denominations 1, 45, 36, 41, 8, 4, 70, 89, 97, 34, 9, find the minimum number of coins required to make 432. Answer with just the integer.",
+      "family": "minimum_coin_change",
+      "canonical": "Given coin denominations: 1, 45, 36, 41, 8, 4, 70, 89, 97, 34, 9, what is the minimum number of coins needed to make exactly 432? You may use each denomination any number of times. Answer with just the integer.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Please convert the number 886615 into binary format.",
+      "family": "to_binary",
+      "canonical": "Convert 886615 to binary.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Convert the number 966886 into binary form.",
+      "family": "to_binary",
+      "canonical": "Convert 966886 to binary.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "What is 14664 in binary?",
+      "family": "to_binary",
+      "canonical": "Convert 14664 to binary.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Please express the number 847299 in binary form.",
+      "family": "to_binary",
+      "canonical": "Convert 847299 to binary.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "What is 959436 in binary? Please show the conversion.",
+      "family": "to_binary",
+      "canonical": "Convert 959436 to binary.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "What is 851498 in binary?",
+      "family": "to_binary",
+      "canonical": "Convert 851498 to binary.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Could you convert 566515 into binary for me?",
+      "family": "to_binary",
+      "canonical": "Convert 566515 to binary.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Please convert the decimal number 903860 into binary and show the result.",
+      "family": "to_binary",
+      "canonical": "Convert 903860 to binary.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "Can you tell me how to write 744092 in binary?",
+      "family": "to_binary",
+      "canonical": "Convert 744092 to binary.",
+      "reason": "ok",
+      "answered": true
+    },
+    {
+      "task": "What is 437173 in binary?",
+      "family": "to_binary",
+      "canonical": "Convert 437173 to binary.",
+      "reason": "ok",
+      "answered": true
+    }
+  ],
+  "n_generated": 80
+}

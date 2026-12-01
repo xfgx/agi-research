@@ -123,6 +123,18 @@ from practice, ~30x cost), model + hosted code tool 100% (4.3 s, 0.00009 credits
 100% (0 model calls). So learned skills win on cost, latency and auditability, **not** on accuracy versus a
 per-call code tool.
 
+## Stage 5 — skills that survive paraphrase (implemented)
+
+Literal skill matching fired on 0/76 paraphrased requests. The Router (`src/router.py`) rewrites a
+free-form request into a skill's canonical format and accepts it only if the data is preserved exactly.
+On a fresh, untuned set of paraphrased OOD tasks: 58% (base) -> 99% (skills + router), with 0 wrong
+routed answers ([details](docs/results-stage5-router.md)).
+
+```bash
+python evals/paraphrase_robustness.py                                   # offline mock
+python evals/paraphrase_robustness.py --model adaption --seed 3000 --workers 12
+```
+
 ## Security notes
 
 - Secrets live only in `.env`, which is gitignored. Never commit a `pt_live_...` key.

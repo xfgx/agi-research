@@ -257,7 +257,26 @@ class MockLearnerModel:
     proposals: list = field(default_factory=lambda: [
         ("reverse_text", _FAM_DUP), ("sky_colour", _FAM_CONST), ("remove_vowels", _FAM_RV)])
 
+    # Stage 5 mock paraphrase/route pairs (canonical phrase <-> paraphrase).
+    rephrase: dict = field(default_factory=lambda: {
+        "Reverse the string": "Please flip the character order of",
+        "Sort these numbers in ascending order:": "Order from smallest to largest ->",
+    })
+
     def generate(self, instructions: str, messages: list[Message]) -> str:
+        if instructions.startswith("Rewrite the following task"):
+            t = messages[-1]["content"]
+            for a, b in self.rephrase.items():
+                t = t.replace(a, b)
+            return t
+        if instructions.startswith("You route user requests"):
+            req = messages[-1]["content"].split("Request:\n", 1)[1]
+            fams = {"Please flip": "reverse_string", "Order from smallest": "sort_numbers"}
+            for a, b in self.rephrase.items():
+                if b in req:
+                    fam = next(f for k, f in fams.items() if b.startswith(k))
+                    return f"FAMILY: {fam}\nTASK: {req.replace(b, a)}"
+            return "NONE"
         if instructions.startswith("You design new practice task families"):
             k = sum(1 for m in messages if m["role"] == "assistant")
             if k >= len(self.proposals):
