@@ -74,9 +74,34 @@ def static_check(code: str, required: tuple[str, ...] = ("applies", "solve")) ->
 _RUNNER = r'''
 import json, sys
 req = json.loads(sys.stdin.read())
+LIB = {}
+for fam, code in (req.get("library") or {}).items():
+    ns = {}
+    try:
+        exec(compile(code, "<lib:%s>" % fam, "exec"), ns)
+        LIB[fam] = ns
+    except Exception:
+        pass
+DEPTH = [0]
+def call(family, task):
+    """Run a verified library skill on a task in that family's exact format."""
+    ns = LIB.get(family)
+    if ns is None:
+        raise ValueError("unknown skill family: %s" % family)
+    if not ns["applies"](task):
+        raise ValueError("task not in the format of skill %s" % family)
+    if DEPTH[0] > 4:
+        raise RecursionError("skill call depth")
+    DEPTH[0] += 1
+    try:
+        return str(ns["solve"](task))
+    finally:
+        DEPTH[0] -= 1
+for ns in LIB.values():
+    ns["call"] = call
 out = []
 for code in req["skills"]:
-    ns = {}
+    ns = {"call": call}
     try:
         exec(compile(code, "<skill>", "exec"), ns)
         applies, solve = ns["applies"], ns["solve"]
@@ -108,10 +133,12 @@ def _limits():  # pragma: no cover - runs in child
     resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))
 
 
-def run_skills(codes: list[str], tasks: list[str], timeout: float = 10.0) -> list[dict]:
+def run_skills(codes: list[str], tasks: list[str], timeout: float = 10.0,
+               library: dict | None = None) -> list[dict]:
     """Run each skill's applies/solve over every task in one isolated process.
     Returns one {"error", "rows"} entry per skill. Codes failing the static
-    check are not executed."""
+    check are not executed. `library` ({family: code}, already verified) is
+    loaded too, and every skill may use `call(family, task)` to reuse it."""
     results: list[dict | None] = [None] * len(codes)
     runnable, idx = [], []
     for i, c in enumerate(codes):
@@ -122,7 +149,7 @@ def run_skills(codes: list[str], tasks: list[str], timeout: float = 10.0) -> lis
         else:
             results[i] = {"error": "static: " + chk.reason, "rows": None}
     if runnable:
-        parsed = _spawn(_RUNNER, {"skills": runnable, "tasks": tasks}, timeout)
+        parsed = _spawn(_RUNNER, {"skills": runnable, "tasks": tasks, "library": library or {}}, timeout)
         for j, i in enumerate(idx):
             results[i] = parsed[j] if parsed else {"error": "runtime: crash/timeout", "rows": None}
     return results  # type: ignore[return-value]

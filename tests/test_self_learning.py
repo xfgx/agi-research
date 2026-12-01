@@ -166,6 +166,37 @@ def test_router_rejects_altered_data():
     assert r.events[-1]["reason"] == "data not preserved"
 
 
+# --- Stage 6: composition --------------------------------------------------------
+
+def test_skill_can_call_library_skill_and_rollback_is_guarded():
+    from model_port import _BIN, _REV, _RB_COMPOSE
+    with tempfile.TemporaryDirectory() as tmp:
+        lib = ProgramSkillLibrary(path=os.path.join(tmp, "s.json"),
+                                  skills=[ProgramSkill("to_binary@v1", "to_binary", _BIN, 1.0),
+                                          ProgramSkill("reverse_string@v1", "reverse_string", _REV, 1.0)])
+        lib.commit(ProgramSkill("reverse_binary@v3", "reverse_binary", _RB_COMPOSE, 1.0), note="t")
+        assert lib.solve("Reverse the binary representation of 6.") == ("011", "reverse_binary@v3")
+        assert lib.dependents("to_binary") == ["reverse_binary@v3"]
+        try:
+            lib.rollback("to_binary", note="t")
+            assert False, "rollback of a dependency must be refused"
+        except ValueError:
+            pass
+
+
+def test_compose_mode_learns_reusing_library():
+    from model_port import _BIN, _REV
+    lib = ProgramSkillLibrary(skills=[ProgramSkill("to_binary@v1", "to_binary", _BIN, 1.0),
+                                      ProgramSkill("reverse_string@v1", "reverse_string", _REV, 1.0)])
+    fams = ["to_binary", "reverse_string", "reverse_binary"]
+    learner = Learner(agent=Agent(model=MockLearnerModel()), library=lib, families=fams,
+                      cfg=LearnerConfig(n_val=10, compose=True))
+    new = learner.improve_family("reverse_binary", {"to_binary": 1.0, "reverse_string": 1.0,
+                                                    "reverse_binary": 0.0}, 0)
+    assert new is not None and new["reverse_binary"] == 1.0
+    assert "call(" in next(s for s in lib.skills if s.family == "reverse_binary").code
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

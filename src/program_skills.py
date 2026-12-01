@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from dataclasses import dataclass, field, asdict
 
 from sandbox import run_skills
@@ -65,7 +66,15 @@ class ProgramSkillLibrary:
                              "family": skill.family, "note": note})
         self.save()
 
+    def dependents(self, family: str) -> list[str]:
+        """Skills whose code calls `family` via call()."""
+        pat = re.compile(r"call\(\s*['\"]" + re.escape(family) + r"['\"]")
+        return [s.name for s in self.skills if s.family != family and pat.search(s.code)]
+
     def rollback(self, family: str, note: str) -> None:
+        deps = self.dependents(family)
+        if deps:
+            raise ValueError(f"cannot remove {family!r}: used by {deps}; remove those first")
         self.skills = [s for s in self.skills if s.family != family]
         self.version += 1
         self.history.append({"version": self.version, "action": "remove",
@@ -75,11 +84,15 @@ class ProgramSkillLibrary:
     # --- inference --------------------------------------------------------
     def solve_batch(self, tasks: list[str]) -> list[tuple[str | None, str | None]]:
         """For each task: (answer, skill_name) from the best applicable skill,
-        or (None, None) if no skill fires. Ranked by validation accuracy."""
+        or (None, None) if no skill fires. Ranked by validation accuracy, then recency."""
         if not self.skills or not tasks:
             return [(None, None)] * len(tasks)
-        ranked = sorted(self.skills, key=lambda s: s.val_acc, reverse=True)
-        res = run_skills([s.code for s in ranked], tasks)
+        # Ties go to the most recently committed skill: later skills are usually more
+        # specific (e.g. a composite over a basic one). The commit gate guarantees a
+        # newer skill never lowers accuracy on any other family.
+        order = {id(s): i for i, s in enumerate(self.skills)}
+        ranked = sorted(self.skills, key=lambda s: (s.val_acc, order[id(s)]), reverse=True)
+        res = run_skills([s.code for s in ranked], tasks, library=self.as_library())
         out = []
         for j in range(len(tasks)):
             pick = (None, None)
@@ -89,6 +102,10 @@ class ProgramSkillLibrary:
                     break
             out.append(pick)
         return out
+
+    def as_library(self) -> dict:
+        """{family: code} of the current skills, callable from other skills via call()."""
+        return {s.family: s.code for s in self.skills}
 
     def solve(self, task: str) -> tuple[str | None, str | None]:
         return self.solve_batch([task])[0]

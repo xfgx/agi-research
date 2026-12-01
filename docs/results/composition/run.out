@@ -1,0 +1,22 @@
+lcs_of_binaries         scratch  trial 0: accepted=True attempts=1 calls=1 lines=26 uses_library=False ood=1.0
+lcs_of_binaries         scratch  trial 1: accepted=True attempts=1 calls=1 lines=22 uses_library=False ood=1.0
+lcs_of_binaries         scratch  trial 2: accepted=True attempts=1 calls=1 lines=21 uses_library=False ood=1.0
+lcs_of_binaries         compose  trial 0: accepted=True attempts=1 calls=1 lines=19 uses_library=False ood=1.0
+lcs_of_binaries         compose  trial 1: accepted=True attempts=1 calls=1 lines=22 uses_library=False ood=1.0
+lcs_of_binaries         compose  trial 2: accepted=True attempts=1 calls=1 lines=22 uses_library=False ood=1.0
+palindromes_in_binary   scratch  trial 0: accepted=True attempts=1 calls=1 lines=37 uses_library=False ood=1.0
+palindromes_in_binary   scratch  trial 1: accepted=True attempts=2 calls=2 lines=21 uses_library=False ood=1.0
+palindromes_in_binary   scratch  trial 2: accepted=True attempts=1 calls=1 lines=27 uses_library=False ood=1.0
+palindromes_in_binary   compose  trial 0: accepted=True attempts=1 calls=1 lines=21 uses_library=False ood=1.0
+palindromes_in_binary   compose  trial 1: accepted=True attempts=1 calls=1 lines=21 uses_library=False ood=1.0
+palindromes_in_binary   compose  trial 2: accepted=True attempts=1 calls=1 lines=16 uses_library=True ood=1.0
+rle_inversions          scratch  trial 0: accepted=True attempts=1 calls=1 lines=24 uses_library=False ood=1.0
+rle_inversions          scratch  trial 1: accepted=True attempts=1 calls=1 lines=18 uses_library=False ood=1.0
+rle_inversions          scratch  trial 2: accepted=True attempts=1 calls=1 lines=18 uses_library=False ood=1.0
+rle_inversions          compose  trial 0: accepted=True attempts=1 calls=1 lines=31 uses_library=False ood=1.0
+rle_inversions          compose  trial 1: accepted=True attempts=1 calls=1 lines=28 uses_library=False ood=1.0
+rle_inversions          compose  trial 2: accepted=True attempts=1 calls=1 lines=42 uses_library=False ood=1.0
+
+summary:
+  scratch  accepted 9/9  first-try 8/9  mean calls 1.11  mean lines 23.8  reuse 0/9  mean OOD 100%
+  compose  accepted 9/9  first-try 9/9  mean calls 1.00  mean lines 24.7  reuse 1/9  mean OOD 100%

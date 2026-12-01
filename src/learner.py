@@ -77,6 +77,7 @@ class LearnerConfig:
     max_attempts: int = 3
     threshold: float = 0.95
     epochs: int = 2
+    compose: bool = False   # Stage 6: let new skills call verified library skills
 
 
 @dataclass
@@ -133,7 +134,7 @@ class Learner:
         examples = "\n".join(f"- task: {t!r}\n  answer: {a!r}" for t, a in train)
         messages = [{"role": "user", "content":
                      f"Family: {fam}\nExamples (task -> exact expected answer):\n{examples}\n"
-                     "Write applies() and solve()."}]
+                     + self._library_note(fam) + "Write applies() and solve()."}]
         val = self._val(fam)
         others = [t for f in self.families if f != fam for t, _ in self._val(f)]
 
@@ -162,6 +163,18 @@ class Learner:
             messages.append({"role": "user", "content": feedback + "\nReply with a corrected code block."})
         return None
 
+    def _lib_codes(self) -> dict:
+        return self.library.as_library() if self.cfg.compose else {}
+
+    def _library_note(self, fam: str) -> str:
+        if not self.cfg.compose or not self.library.skills:
+            return ""
+        lines = [f"- call({s.family!r}, task) e.g. task = {sample(s.family, 1, 0)[0][0]!r}"
+                 for s in self.library.skills if s.family != fam]
+        return ("Verified library skills are available: call(family, task_text) -> str returns the "
+                "exact answer for a task written in that family's format (shown below). Reuse them "
+                "where helpful instead of re-implementing:\n" + "\n".join(lines) + "\n")
+
     def _screen(self, code, train):
         """Static check + run on training examples. Returns (reason, feedback)."""
         if code is None:
@@ -169,7 +182,7 @@ class Learner:
         chk = static_check(code)
         if not chk.ok:
             return "static: " + chk.reason, f"Static check failed: {chk.reason}."
-        res = run_skills([code], [t for t, _ in train])[0]
+        res = run_skills([code], [t for t, _ in train], library=self._lib_codes())[0]
         if res["rows"] is None:
             return res["error"], f"Execution failed: {res['error']}."
         bad = [(t, a, r[1] if r[0] else "<applies() returned False>")
@@ -181,7 +194,7 @@ class Learner:
         return None, ""
 
     def _skill_val(self, code, val, others):
-        res = run_skills([code], [t for t, _ in val] + others)[0]
+        res = run_skills([code], [t for t, _ in val] + others, library=self._lib_codes())[0]
         if res["rows"] is None:
             return 0.0, len(others)
         rows_val, rows_oth = res["rows"][:len(val)], res["rows"][len(val):]

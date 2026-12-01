@@ -233,6 +233,22 @@ def solve(task):
     return "".join(c for c in P.search(task).group(1) if c not in "aeiou")
 '''
 
+_RB_SCRATCH = r'''import re
+P = re.compile(r"Reverse the binary representation of (\d+)\.")
+def applies(task):
+    return bool(P.search(task))
+def solve(task):
+    return format(int(P.search(task).group(1)), "b")[::-1]
+'''
+_RB_COMPOSE = r'''import re
+P = re.compile(r"Reverse the binary representation of (\d+)\.")
+def applies(task):
+    return bool(P.search(task))
+def solve(task):
+    b = call("to_binary", "Convert %s to binary." % P.search(task).group(1))
+    return call("reverse_string", "Reverse the string '%s'." % b)
+'''
+
 
 @dataclass
 class MockLearnerModel:
@@ -298,6 +314,9 @@ class MockLearnerModel:
             table = {t: a for t, a in pairs}
             return ("```python\nTABLE = %r\ndef applies(task):\n    return 'sum of the digits' in task\n"
                     "def solve(task):\n    return TABLE.get(task, '0')\n```" % table)
+        if fam == "reverse_binary" and attempt == 0:
+            code = _RB_COMPOSE if "Verified library skills are available" in first else _RB_SCRATCH
+            return "```python\n" + code + "```"
         cands = self.scripts.get(fam, [])
         if attempt < len(cands):
             return "```python\n" + cands[attempt] + "```"

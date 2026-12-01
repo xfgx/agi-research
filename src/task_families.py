@@ -101,6 +101,64 @@ FAMILIES: dict[str, Gen] = {
 }
 
 
+# --- Stage 6: composite families (each combines two existing ones) -----------
+
+def _lcs(a: str, b: str) -> int:
+    prev = [0] * (len(b) + 1)
+    for x in a:
+        cur = [0]
+        for j, y in enumerate(b):
+            cur.append(prev[j] + 1 if x == y else max(prev[j + 1], cur[-1]))
+        prev = cur
+    return prev[-1]
+
+
+def _pal_count(s: str) -> int:
+    return sum(s[i:j] == s[i:j][::-1] for i in range(len(s)) for j in range(i + 1, len(s) + 1))
+
+
+def lcs_of_binaries(rng, hard):            # to_binary + longest_common_subsequence
+    hi = 2 ** 60 if hard else 255
+    a, b = rng.randint(2, hi), rng.randint(2, hi)
+    return (f"What is the length of the longest common subsequence of the binary representations "
+            f"of {a} and {b}? Answer with just the integer.", str(_lcs(bin(a)[2:], bin(b)[2:])))
+
+
+def palindromes_in_binary(rng, hard):      # to_binary + count_palindromic_substrings
+    n = rng.randint(2 ** 30, 2 ** 45) if hard else rng.randint(5, 255)
+    return (f"How many palindromic substrings does the binary representation of {n} have? "
+            "Substrings at different positions count separately. Answer with just the integer.",
+            str(_pal_count(bin(n)[2:])))
+
+
+def rle_inversions(rng, hard):             # run_length + count_inversions
+    groups = rng.randint(15, 25) if hard else rng.randint(4, 7)
+    s, prev = "", ""
+    runs = []
+    for _ in range(groups):
+        c = rng.choice([x for x in "abcd" if x != prev])
+        k = rng.randint(1, 9)
+        s += c * k
+        runs.append(k)
+        prev = c
+    inv = sum(runs[i] > runs[j] for i in range(len(runs)) for j in range(i + 1, len(runs)))
+    return (f"Run-length encode '{s}', then count the inversions in the list of run lengths "
+            "(pairs i<j with length[i] > length[j]). Answer with just the integer.", str(inv))
+
+
+def reverse_binary(rng, hard):             # to_binary + reverse_string (offline demo)
+    n = rng.randint(1000, 10 ** 6) if hard else rng.randint(2, 255)
+    return f"Reverse the binary representation of {n}.", bin(n)[2:][::-1]
+
+
+COMPOSITE: dict[str, Gen] = {
+    "lcs_of_binaries": lcs_of_binaries,
+    "palindromes_in_binary": palindromes_in_binary,
+    "rle_inversions": rle_inversions,
+    "reverse_binary": reverse_binary,
+}
+
+
 # Model-proposed families (Stage 4a): name -> generator source, run in the sandbox.
 DYNAMIC: dict[str, str] = {}
 _DYN_CACHE: dict = {}
@@ -112,9 +170,10 @@ def register_family(name: str, code: str) -> None:
 
 def sample(family: str, n: int, seed: int, hard: bool = False) -> list[tuple[str, str]]:
     key = f"{family}:{seed}:{hard}"
-    if family in FAMILIES:
+    if family in FAMILIES or family in COMPOSITE:
+        gen = FAMILIES.get(family) or COMPOSITE[family]
         rng = random.Random(key)
-        return [FAMILIES[family](rng, hard) for _ in range(n)]
+        return [gen(rng, hard) for _ in range(n)]
     if (key, n) not in _DYN_CACHE:
         from sandbox import run_generator
         res = run_generator(DYNAMIC[family], [(key, hard, n)])

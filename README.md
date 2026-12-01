@@ -135,6 +135,13 @@ python evals/paraphrase_robustness.py                                   # offlin
 python evals/paraphrase_robustness.py --model adaption --seed 3000 --workers 12
 ```
 
+## Stage 6 — skill composition (implemented; negative result)
+
+Skills can call verified skills (`call(family, task)`) inside the sandbox, with dependency-safe rollback.
+Live: on 3 composite families x 3 trials, offering the library changed nothing measurable (9/9 accepted
+either way; library reused 1/9). The model re-implements short algorithms rather than reusing them
+([details](docs/results-stage6-composition.md)).
+
 ## Security notes
 
 - Secrets live only in `.env`, which is gitignored. Never commit a `pt_live_...` key.
