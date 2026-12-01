@@ -115,6 +115,14 @@ permutations, primes in range) and 3 were rejected. The audit found 0 label erro
 On 8 families, harder OOD accuracy went 59% -> 100% (lenient), with no regression. An ablation with
 4x the reasoning budget lifts the baseline only partly (e.g., LCS stays at 0%).
 
+## Stage 4b — mechanism comparison (live)
+
+[docs/results-stage4b-compare.md](docs/results-stage4b-compare.md): on the hardest invented families
+(large OOD instances), base model 37%, Adaption native memory+self-improvement stack 23% (no gain
+from practice, ~30x cost), model + hosted code tool 100% (4.3 s, 0.00009 credits/task), learned skills
+100% (0 model calls). So learned skills win on cost, latency and auditability, **not** on accuracy versus a
+per-call code tool.
+
 ## Security notes
 
 - Secrets live only in `.env`, which is gitignored. Never commit a `pt_live_...` key.

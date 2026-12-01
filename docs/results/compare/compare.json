@@ -1,0 +1,2812 @@
+{
+  "table": {
+    "skills/pre": {
+      "all": {
+        "lenient": 1.0,
+        "empty": 0,
+        "errors": 0,
+        "cost_per_task": 0.0,
+        "secs_per_task": 0.0012514034907023105
+      },
+      "longest_common_subsequence": {
+        "lenient": 1.0,
+        "empty": 0,
+        "errors": 0,
+        "cost_per_task": 0.0,
+        "secs_per_task": 0.001251403490702311
+      },
+      "count_inversions": {
+        "lenient": 1.0,
+        "empty": 0,
+        "errors": 0,
+        "cost_per_task": 0.0,
+        "secs_per_task": 0.001251403490702311
+      },
+      "count_palindromic_substrings": {
+        "lenient": 1.0,
+        "empty": 0,
+        "errors": 0,
+        "cost_per_task": 0.0,
+        "secs_per_task": 0.001251403490702311
+      }
+    },
+    "skills/post": {
+      "all": {
+        "lenient": 1.0,
+        "empty": 0,
+        "errors": 0,
+        "cost_per_task": 0.0,
+        "secs_per_task": 0.0015015284220377607
+      },
+      "longest_common_subsequence": {
+        "lenient": 1.0,
+        "empty": 0,
+        "errors": 0,
+        "cost_per_task": 0.0,
+        "secs_per_task": 0.0015015284220377607
+      },
+      "count_inversions": {
+        "lenient": 1.0,
+        "empty": 0,
+        "errors": 0,
+        "cost_per_task": 0.0,
+        "secs_per_task": 0.0015015284220377607
+      },
+      "count_palindromic_substrings": {
+        "lenient": 1.0,
+        "empty": 0,
+        "errors": 0,
+        "cost_per_task": 0.0,
+        "secs_per_task": 0.0015015284220377607
+      }
+    },
+    "base/pre": {
+      "all": {
+        "lenient": 0.16666666666666666,
+        "empty": 25,
+        "errors": 0,
+        "cost_per_task": 0.0020713454642666664,
+        "secs_per_task": 103.59999999999997
+      },
+      "longest_common_subsequence": {
+        "lenient": 0.0,
+        "empty": 10,
+        "errors": 0,
+        "cost_per_task": 0.00219386948,
+        "secs_per_task": 111.96000000000001
+      },
+      "count_inversions": {
+        "lenient": 0.4,
+        "empty": 6,
+        "errors": 0,
+        "cost_per_task": 0.0018638847848,
+        "secs_per_task": 94.37000000000002
+      },
+      "count_palindromic_substrings": {
+        "lenient": 0.1,
+        "empty": 9,
+        "errors": 0,
+        "cost_per_task": 0.0021562821279999997,
+        "secs_per_task": 104.47000000000003
+      }
+    },
+    "base/post": {
+      "all": {
+        "lenient": 0.36666666666666664,
+        "empty": 19,
+        "errors": 0,
+        "cost_per_task": 0.002018286636,
+        "secs_per_task": 102.91000000000001
+      },
+      "longest_common_subsequence": {
+        "lenient": 0.0,
+        "empty": 10,
+        "errors": 0,
+        "cost_per_task": 0.002194193892,
+        "secs_per_task": 116.21999999999998
+      },
+      "count_inversions": {
+        "lenient": 0.6,
+        "empty": 4,
+        "errors": 0,
+        "cost_per_task": 0.0018048938360000003,
+        "secs_per_task": 92.07000000000002
+      },
+      "count_palindromic_substrings": {
+        "lenient": 0.5,
+        "empty": 5,
+        "errors": 0,
+        "cost_per_task": 0.00205577218,
+        "secs_per_task": 100.44000000000001
+      }
+    },
+    "code/post": {
+      "all": {
+        "lenient": 1.0,
+        "empty": 0,
+        "errors": 0,
+        "cost_per_task": 8.884245493333334e-05,
+        "secs_per_task": 4.316666666666666
+      },
+      "longest_common_subsequence": {
+        "lenient": 1.0,
+        "empty": 0,
+        "errors": 0,
+        "cost_per_task": 9.08675184e-05,
+        "secs_per_task": 4.4399999999999995
+      },
+      "count_inversions": {
+        "lenient": 1.0,
+        "empty": 0,
+        "errors": 0,
+        "cost_per_task": 8.22127072e-05,
+        "secs_per_task": 4.220000000000001
+      },
+      "count_palindromic_substrings": {
+        "lenient": 1.0,
+        "empty": 0,
+        "errors": 0,
+        "cost_per_task": 9.344713920000001e-05,
+        "secs_per_task": 4.29
+      }
+    },
+    "native_si/pre": {
+      "all": {
+        "lenient": 0.23333333333333334,
+        "empty": 23,
+        "errors": 0,
+        "cost_per_task": 0.06062115978666666,
+        "secs_per_task": 153.13000000000002
+      },
+      "longest_common_subsequence": {
+        "lenient": 0.0,
+        "empty": 10,
+        "errors": 0,
+        "cost_per_task": 0.06525137316,
+        "secs_per_task": 170.97000000000003
+      },
+      "count_inversions": {
+        "lenient": 0.3,
+        "empty": 7,
+        "errors": 0,
+        "cost_per_task": 0.057924890600000015,
+        "secs_per_task": 140.66000000000003
+      },
+      "count_palindromic_substrings": {
+        "lenient": 0.4,
+        "empty": 6,
+        "errors": 0,
+        "cost_per_task": 0.05868721560000002,
+        "secs_per_task": 147.75999999999996
+      }
+    },
+    "native_si/post": {
+      "all": {
+        "lenient": 0.23333333333333334,
+        "empty": 19,
+        "errors": 0,
+        "cost_per_task": 0.061924890566666654,
+        "secs_per_task": 154.97000000000006
+      },
+      "longest_common_subsequence": {
+        "lenient": 0.0,
+        "empty": 10,
+        "errors": 0,
+        "cost_per_task": 0.072625576,
+        "secs_per_task": 185.34999999999997
+      },
+      "count_inversions": {
+        "lenient": 0.2,
+        "empty": 7,
+        "errors": 0,
+        "cost_per_task": 0.067844344,
+        "secs_per_task": 166.63000000000002
+      },
+      "count_palindromic_substrings": {
+        "lenient": 0.5,
+        "empty": 2,
+        "errors": 0,
+        "cost_per_task": 0.04530475169999999,
+        "secs_per_task": 112.92999999999999
+      }
+    }
+  },
+  "raw": {
+    "skills/pre": [
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aabbbaabbbababbbbabbbaaabbabbbabbabaaabbaaaaabbaaaaabaabaaabbbaabaababbaabaaabababbaaaab' and 'aaabaabaaaababbabaaabaaababababbbaaababbaabaaabaaabaababbabaaababbbabbbbbbbbaabbabb'? Answer with just the integer length.",
+        "gold": "65",
+        "text": "65",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbbbabababaaaaaabbbbbabbbbbaaabaaabbaabbaabaaabaaabaaabbbbabbbabbbaabbabbaaabaaabbbaabbabaab' and 'aaabaaabaababaabaabbbbaaabbababaaaababababbabbbabbbaaabababaaaaaabbabbbbbabaabbababbbbbbabaaaba'? Answer with just the integer length.",
+        "gold": "72",
+        "text": "72",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aababbbaaabbbaaaabbabbaabaaaaaabbbbbabbbaaabbaabbaaaaaaaaaabbaaaaaaabbaaaaaaaaaabba' and 'abbbbaaabbbaabbaabbaabbbaabbabaabbbababbbaaaababbaabbaabaaaaabbbbbbababaaaaaabaaaaabbbbbbabaaaabbbba'? Answer with just the integer length.",
+        "gold": "73",
+        "text": "73",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'abbbaabbbababaababbabaaaabababbabaaaabbaaabbabbaaaaabbbabaaababbbababababaaaabaaabaabbbbabbababbaabbbabbbbabaaaabaaaabaa' and 'babbbaabababaaabbaaaaaaabaabbbbbaaababbbabaaaaabbabaaabaabbbbaaaaabbabbaaababbbbaabb'? Answer with just the integer length.",
+        "gold": "78",
+        "text": "78",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aabbbabbaabaababbaabaabbababbbbabaabbabbbbbbbaababbbbbbbbabaaaaabbabbababbabaababbbbbbabbaaaaabab' and 'bbaababababbaaabaabaabaaaaabbbbbbaaabaabaabbaabaababbbbaabaabbbbbbbaaabaaaabbaaabaaaabaabaaabbaaabbbbba'? Answer with just the integer length.",
+        "gold": "77",
+        "text": "77",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aabaababbbabbbaaaabaababbbbababbbabaabbbbabbbaaaaaaabbbababaabbabbabbbabbbaababbabababaaababaabaab' and 'bbbbabaaabaaababaaabbbbababbbabaaabbbbbababaaaababbbababaabbabbbbbaaabababbababbabbabbaaabbbbbbaaba'? Answer with just the integer length.",
+        "gold": "81",
+        "text": "81",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbaaabaaaaaaababbbabaaabbabbbabababbbbaabbabaabaaaabbbabaabbbbabbbaabaabbabbbbbaabbaababbbbaaabaabbbbaa' and 'aaaaabbbbaaabbaaaaaaaaabababbbbabbabbbbbabbaaaaaabaaababbabbbbababbbbaaabbbbbaaaaabba'? Answer with just the integer length.",
+        "gold": "75",
+        "text": "75",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbbbabbaaababbbbabbbbbbbaaaababaabbabbaababaaabaabbbaabaabaaaabbbbaaaabaabbaabbabaabaababbbbab' and 'aaababbbbabbaabbabbabbbbaaabbabbabaabaabbaaaaaaabbabbaabbbbaabbbaabbbababbbabaabbbaabbaababbbbbaabbababababbbbb'? Answer with just the integer length.",
+        "gold": "83",
+        "text": "83",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbaaabbbaaabbabbbbaaaaaaaabaaabbbaababaabbbaaaabbbbbaaaabbabbbabbbabbbbabbaababbbbaba' and 'baaaabbbabbbabaabaaabbaabbaaabaaaaaaabbbaaaabaabaabaababbaaaabbbbbabababaaabbbababbbbaaabbabbaabbaaaaab'? Answer with just the integer length.",
+        "gold": "74",
+        "text": "74",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'baaaaaabaabaabbbbabbaaaabbabaabbbbbababbbabbaababbaaabaabbaaabbaabbaaabbbbabaaabbaaabb' and 'aabbabbabaabbbbbbbbbaabbaabbbbbaaabbbabababaaababbaaaabbbbbabbabbbaaaaaaabaabbabbbaaaabababaaaaabbaaababaababbababbaaaba'? Answer with just the integer length.",
+        "gold": "78",
+        "text": "78",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 8, 9, 9, 8, 2, 6, 3, 9, 7, 0, 7, 2, 8, 5, 8, 4, 1, 1, 9, 9, 2, 7, 6, 1, 8, 6, 1, 2, 5, 8, 0, 4, 3, 2, 1, 0, 0, 3, 6, 8, 1, 1, 5, 5, 6, 7, 9, 2, 9, 8",
+        "gold": "626",
+        "text": "626",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 2, 2, 4, 4, 7, 7, 8, 4, 5, 0, 4, 3, 0, 0, 7, 6, 1, 0, 6, 4, 4, 5, 8, 5, 2, 7, 0, 2, 2, 7, 5, 4, 3, 6, 8, 2, 0, 8, 3, 4, 1, 9, 2",
+        "gold": "395",
+        "text": "395",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 5, 9, 8, 6, 4, 9, 4, 3, 5, 0, 4, 5, 0, 8, 2, 0, 0, 8, 1, 2, 4, 9, 2, 4, 2, 0, 1, 4, 6, 9, 4, 8, 1, 6, 8, 8, 8, 0, 3, 1, 6, 9, 9, 7, 7, 6, 1, 2, 8, 2, 6, 7, 3, 1, 3, 9, 7, 8, 0, 4, 5, 0, 4, 7, 5, 9, 3, 1, 2, 7, 1, 9, 4, 0, 4",
+        "gold": "1278",
+        "text": "1278",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 5, 8, 9, 4, 3, 3, 7, 1, 5, 6, 8, 2, 9, 9, 0, 2, 3, 5, 5, 6, 8, 6, 9, 3, 3, 7, 1, 2, 7, 4, 0, 9, 8, 9, 2, 5, 2, 8, 5, 2, 0, 4, 5, 9, 5, 2, 9, 6, 3, 9, 8, 0, 9, 0, 8, 0, 9, 2, 6, 4, 1, 2, 3, 7, 1, 5, 3, 7, 9, 0, 5, 1, 0, 1, 4, 5, 1, 6, 7, 5",
+        "gold": "1583",
+        "text": "1583",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 7, 1, 9, 7, 2, 5, 0, 4, 9, 1, 7, 7, 5, 4, 2, 6, 9, 2, 2, 3, 5, 6, 2, 0, 9, 3, 4, 3, 9, 2, 7, 4, 9, 0, 4, 6, 1, 4, 4, 3, 3, 6, 8, 1, 4, 7, 2",
+        "gold": "515",
+        "text": "515",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 8, 3, 6, 8, 0, 3, 1, 5, 2, 8, 0, 9, 3, 2, 8, 6, 0, 2, 6, 3, 1, 1, 4, 1, 5, 9, 5, 2, 2, 5, 4, 5, 4, 2, 9, 8, 3, 2, 9, 8, 2, 6, 5, 8, 0, 4, 7, 2, 7, 5, 0, 7, 8, 0, 7, 8, 5, 2, 1, 9",
+        "gold": "735",
+        "text": "735",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 2, 0, 7, 2, 2, 1, 2, 2, 6, 9, 7, 5, 4, 9, 5, 1, 6, 2, 4, 3, 1, 4, 8, 8, 2, 6, 9, 0, 6, 8, 2, 1, 3, 6, 9, 4, 7, 8, 1, 4, 7, 8, 0, 4, 0, 2, 2, 8, 8, 3, 3, 5, 1, 0, 9, 0, 3, 3, 4, 3, 9, 0",
+        "gold": "865",
+        "text": "865",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 9, 5, 6, 4, 7, 3, 8, 3, 2, 9, 0, 7, 9, 5, 2, 8, 2, 0, 5, 7, 7, 3, 8, 9, 0, 9, 6, 6, 0, 0, 7, 4, 6, 5, 7, 5, 0, 3, 9, 2, 4, 0, 8, 3, 4, 7, 8, 6, 4, 9, 3, 2, 2, 2, 0, 7, 2, 2, 1, 3, 3, 2, 0, 4, 4, 1, 0, 4, 2, 5, 0, 2, 4, 1, 7",
+        "gold": "1565",
+        "text": "1565",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 4, 8, 0, 6, 8, 0, 5, 4, 5, 8, 4, 6, 3, 8, 2, 8, 6, 1, 8, 6, 5, 0, 9, 0, 1, 6, 5, 3, 7, 6, 3, 1, 9, 2, 2, 4, 3, 5, 7, 0, 2, 7",
+        "gold": "428",
+        "text": "428",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 3, 7, 0, 6, 2, 8, 9, 0, 7, 7, 7, 6, 1, 3, 6, 3, 9, 1, 2, 9, 8, 9, 2, 4, 3, 4, 5, 7, 6, 3, 0, 0, 6, 9, 9, 7, 6, 1, 1, 6, 1, 2, 4, 7, 9, 0, 1, 1, 9, 0, 3, 0",
+        "gold": "677",
+        "text": "677",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many palindromic substrings does the string 'cabcacabccbababccccbacbbcaabaaaccccc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "74",
+        "text": "74",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many palindromic substrings does the string 'caccbabbcacccccbbcbbabbabccbbcabccbbcb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "73",
+        "text": "73",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many palindromic substrings does the string 'bcbabcbcbccabcbbccbbcbccaabaaccbaabcbb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "75",
+        "text": "75",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many palindromic substrings does the string 'abaacbcaaacccbbccbacaaacacbacbbaaaccacb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "71",
+        "text": "71",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many palindromic substrings does the string 'babcbcbabbbaacbcbabcbcaacacbabccaabacbaabbccc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "83",
+        "text": "83",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many palindromic substrings does the string 'accbbccabaccbaccccacbabaabbbcbccababbcc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "72",
+        "text": "72",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many palindromic substrings does the string 'cabacaacbbcbcccbaaccabcacabbabccccbbab' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "68",
+        "text": "68",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many palindromic substrings does the string 'ccbbabccbbbccbbacbbabbbbbcbabcbccbacaabbccbcb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "88",
+        "text": "88",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many palindromic substrings does the string 'bbacccbcacabaaaabaaabbcabcbcababcb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "63",
+        "text": "63",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      },
+      {
+        "task": "How many palindromic substrings does the string 'aabababbbabcbaaaabcaabbcbabaacaaaaacbcbbb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "88",
+        "text": "88",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0012514034907023111
+      }
+    ],
+    "skills/post": [
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbbbbbababaabaaaaabaaabbabbabbaaabbbaabbaaaababbbbbaaaaabaabbabababaabbbababbaaabbbbbbbabababaaba' and 'bbbbbaaabaaaaabaababaababbbbaabaabaabaaaabbaababbbbbbaabbababababababaaabbbbbaabbababaaaaabbbabbbabba'? Answer with just the integer length.",
+        "gold": "80",
+        "text": "80",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aaababbababbababbaaaabbbaaaaabbabbbbabbababaaababaaaabaabbabbabbbbaaabaabaababaabbabbaaaabab' and 'abbabbbbaababbbaabbabababbbbbaababaaabaaaabbbbaaababaabaabbabbabaaaabbbaabbaabaaaababbbbaaaabbbbbaaabababbabbbbaaab'? Answer with just the integer length.",
+        "gold": "80",
+        "text": "80",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'babaabbbaaabbbaabbabaaababbbbabaabababbabbbaaaababaabaabaabbbbaabbaababaabbababbababbbbabbabbaabbbaabaaabb' and 'babaaabbbabababbaabbbabbbababbbbaaaabababbbbaababaabbbaabbbbaabaaabbaabaabbbaaabaaaaabbabaaaaabbaa'? Answer with just the integer length.",
+        "gold": "83",
+        "text": "83",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'abbaaababbbbbbbbbbbbbbbaababbbbaaababbabaabaaaaababaabaaaaaaaaabbababbaaabbabbaabaababbbaaaaababbaabbbbbbabbabbabbababab' and 'baabaabbbbabbabbbbbabaababaaababbaaababaaabababaabbabbbaaabbaababbbbbbbabbbbbbbaaaabaaabaababbabbbabbabbbbbababbbabbbaa'? Answer with just the integer length.",
+        "gold": "95",
+        "text": "95",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbbbaaaabaabaababbbbbbaaaabbabbabbbaaaabaaabbabbaaaabaaababaaaaaabaaaabbaaababaabbabbabbba' and 'baaabbbaaabaabbbaaabaabaabbbaaabbbabbbaaaaabaaabababaaaababbbbbaaaabbbaaabababbabaabbbbbbaaaabbabbabaababbbabaa'? Answer with just the integer length.",
+        "gold": "78",
+        "text": "78",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbabaabbbaaabaaaaaaabbababbbbaaaabbabaaaaaabbbabbaababaabbbaaabaabbaabbbbababbbaabbabbabaabbbabaabbaaabaababbaa' and 'bbababbababbaaabbabababaabaaabbaaabaabbabaaabbbbbbababbbbabbbaaaaaaaaaaaaabbbbbbaabbabbabbbbabaaabaaaaabbabb'? Answer with just the integer length.",
+        "gold": "86",
+        "text": "86",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aababbababbaabbaaaabaaababbbabbaaabbbabbbbabaaaaaaaaababbbaababbbbababbaabaaabbbaa' and 'bbabaaaaabbaaababbbbabbaabaabbabbbababaaabaabbbbaaaaaabbbbbaaabaabbabbaaabbaaaaaabbbbaaabbabbabbbabbabaaaaababbababbabbb'? Answer with just the integer length.",
+        "gold": "75",
+        "text": "75",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'babbbbbaabbbabbbbaababbbabaaabaaaaaaaabbbaaababbaabbabaabbaaaabbabababaabaabbabbbbbaaaaaabbaaabaababaaabbabbabba' and 'abbababaabbbaabbbbabbaabbaabaabbabbbbbbaaabbaababababbaababaaabbbbbbabaabbbbabababbbbaabaaababbaaaabaabbaba'? Answer with just the integer length.",
+        "gold": "84",
+        "text": "84",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aaaabbbaabbbaaaababbaaaabaaaabbaaabababbabbbbaaaababaaababbababaabaabaaaabaaababbabbaaa' and 'baabbabaaaaababbababbabbabaaaababaaaaabababbabababbaaabababbbbaabbbbbaaabbbbaabaabbbaaabbaabbaaababbaabbabbbbbbbabababb'? Answer with just the integer length.",
+        "gold": "79",
+        "text": "79",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'babbabaaaaababbabbbabbbbaaaaaabaababaaabbaabaaabbababaaabbabbababbaaabbbaabbbabaabbbabbbbabbbaabaaaababaab' and 'bbbaabbbaaabababbabbaabaaabbabbaaaabaabbaabbbaabbbaaabbbabbabaaaababbababbaabaabbaaaaaaabaabbbbabbaaabbbbaaaab'? Answer with just the integer length.",
+        "gold": "86",
+        "text": "86",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 3, 4, 4, 2, 5, 7, 2, 9, 0, 0, 6, 3, 1, 2, 8, 0, 9, 5, 3, 7, 6, 6, 1, 6, 4, 1, 0, 9, 9, 9, 5, 0, 1, 0, 4, 9, 8, 1, 4, 6, 1",
+        "gold": "363",
+        "text": "363",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 6, 7, 1, 7, 4, 0, 3, 8, 2, 5, 2, 4, 3, 2, 2, 6, 2, 8, 5, 6, 6, 0, 9, 9, 1, 4, 0, 9, 3, 8, 7, 6, 6, 5, 4, 1, 2, 0, 7, 1, 8, 1, 7, 5, 5, 2, 1, 4, 9, 7, 5, 8, 1, 8, 0, 8, 5, 2",
+        "gold": "730",
+        "text": "730",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 7, 9, 5, 8, 9, 8, 8, 1, 6, 9, 1, 2, 4, 8, 9, 8, 0, 0, 8, 7, 1, 0, 9, 2, 1, 8, 1, 7, 8, 0, 5, 6, 3, 6, 5, 5, 9, 3, 2, 4, 1, 8, 4, 7, 7, 8, 7, 2, 7, 3, 8, 9, 0, 1, 3, 6, 2, 1, 5, 1",
+        "gold": "933",
+        "text": "933",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 9, 6, 5, 1, 8, 8, 5, 8, 6, 1, 6, 9, 7, 3, 9, 1, 3, 6, 2, 6, 9, 7, 3, 0, 9, 9, 9, 9, 1, 0, 0, 3, 0, 8, 5, 9, 6, 9, 8, 3, 1, 6, 9, 3, 4, 9, 9, 5, 0, 0, 6, 1, 4, 5, 0, 8, 2, 4, 5, 7, 2, 9",
+        "gold": "922",
+        "text": "922",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 8, 7, 8, 7, 8, 6, 7, 8, 6, 9, 7, 3, 0, 8, 5, 6, 3, 4, 6, 8, 2, 5, 4, 6, 2, 0, 5, 7, 4, 7, 1, 0, 4, 0, 1, 5, 7, 8, 5, 6, 8, 0, 0, 4, 2, 6, 9, 4, 6, 6, 1, 9, 3, 3, 4",
+        "gold": "829",
+        "text": "829",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 8, 8, 4, 9, 7, 4, 1, 4, 7, 0, 9, 4, 1, 6, 4, 8, 2, 4, 5, 0, 0, 3, 2, 5, 8, 0, 3, 5, 2, 0, 4, 4, 1, 6, 4, 0, 5, 6, 2, 3, 5, 7, 0, 0, 6, 0, 8",
+        "gold": "566",
+        "text": "566",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 0, 1, 6, 4, 1, 8, 7, 9, 1, 6, 2, 6, 9, 2, 4, 7, 8, 1, 5, 1, 6, 6, 7, 2, 4, 1, 6, 8, 5, 4, 0, 8, 5, 9, 6, 2, 5, 9, 6, 8, 3, 2, 0, 5, 8, 0, 7, 2, 3",
+        "gold": "527",
+        "text": "527",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 5, 1, 4, 3, 5, 6, 0, 7, 8, 8, 8, 6, 8, 9, 2, 7, 9, 6, 8, 8, 1, 6, 8, 0, 5, 1, 6, 7, 1, 1, 0, 9, 9, 0, 6, 6, 7, 5, 8, 1, 3, 0, 1, 0, 8, 4, 9, 0, 3, 6, 0, 0, 1, 9, 5, 4, 1",
+        "gold": "826",
+        "text": "826",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 3, 2, 8, 9, 5, 7, 5, 0, 4, 9, 5, 4, 0, 8, 7, 9, 0, 0, 7, 3, 4, 0, 4, 4, 1, 2, 2, 1, 9, 1, 4, 3, 3, 6, 8, 7, 8, 0, 6, 1, 3, 2, 0, 0, 0, 2, 3, 2, 3, 7, 5, 7, 3, 9",
+        "gold": "707",
+        "text": "707",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 3, 9, 1, 2, 3, 8, 3, 0, 8, 3, 1, 6, 9, 3, 5, 7, 6, 9, 0, 2, 2, 3, 8, 7, 8, 2, 0, 2, 8, 5, 4, 8, 8, 5, 0, 1, 5, 2, 4, 0, 9, 6, 9, 9, 9, 9, 4, 2, 5, 3, 9, 8, 3, 6, 1, 7, 5, 2, 5, 8, 4, 2, 5, 6",
+        "gold": "835",
+        "text": "835",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many palindromic substrings does the string 'bacbacabaababccccaacabcaccabcbbcbbbcaacabcbac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "81",
+        "text": "81",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many palindromic substrings does the string 'accaabcccccbacabbabaacbbcbabbc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "57",
+        "text": "57",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many palindromic substrings does the string 'baaccbccbbaaababbaabcbaaaacacbccbbaa' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "69",
+        "text": "69",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many palindromic substrings does the string 'bbbccabaccccbbbaaabcbaacbbcbbcbcbccbcacabbcac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "91",
+        "text": "91",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many palindromic substrings does the string 'ccccabccabcabacababcabacaabacbcac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "55",
+        "text": "55",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many palindromic substrings does the string 'ccbabbcbbaabcaacacbccbcbaaabcaac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "58",
+        "text": "58",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many palindromic substrings does the string 'cbabbabbabbabacbababaabccccacaaa' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "74",
+        "text": "74",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many palindromic substrings does the string 'baabcabbcaaacbabacabbabaabbaabbb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "60",
+        "text": "60",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many palindromic substrings does the string 'cabcbbccccbbbacccabaabcacaaabcc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "59",
+        "text": "59",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      },
+      {
+        "task": "How many palindromic substrings does the string 'cbaaaaccaabacabababacbbbcbbaabccacabbbb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "81",
+        "text": "81",
+        "status": "local",
+        "cost": 0.0,
+        "out_tokens": 0,
+        "secs": 0.0015015284220377604
+      }
+    ],
+    "base/pre": [
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aabbbaabbbababbbbabbbaaabbabbbabbabaaabbaaaaabbaaaaabaabaaabbbaabaababbaabaaabababbaaaab' and 'aaabaabaaaababbabaaabaaababababbbaaababbaabaaabaaabaababbabaaababbbabbbbbbbbaabbabb'? Answer with just the integer length.",
+        "gold": "65",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.0021935139600000003,
+        "out_tokens": 16384,
+        "secs": 118.4,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbbbabababaaaaaabbbbbabbbbbaaabaaabbaabbaabaaabaaabaaabbbbabbbabbbaabbabbaaabaaabbbaabbabaab' and 'aaabaaabaababaabaabbbbaaabbababaaaababababbabbbabbbaaabababaaaaaabbabbbbbabaabbababbbbbbabaaaba'? Answer with just the integer length.",
+        "gold": "72",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219382504,
+        "out_tokens": 16384,
+        "secs": 118.4,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aababbbaaabbbaaaabbabbaabaaaaaabbbbbabbbaaabbaabbaaaaaaaaaabbaaaaaaabbaaaaaaaaaabba' and 'abbbbaaabbbaabbaabbaabbbaabbabaabbbababbbaaaababbaabbaabaaaaabbbbbbababaaaaaabaaaaabbbbbbabaaaabbbba'? Answer with just the integer length.",
+        "gold": "73",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.0021935139600000003,
+        "out_tokens": 16384,
+        "secs": 107.1,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'abbbaabbbababaababbabaaaabababbabaaaabbaaabbabbaaaaabbbabaaababbbababababaaaabaaabaabbbbabbababbaabbbabbbbabaaaabaaaabaa' and 'babbbaabababaaabbaaaaaaabaabbbbbaaababbbabaaaaabbabaaabaabbbbaaaaabbabbaaababbbbaabb'? Answer with just the integer length.",
+        "gold": "78",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219404724,
+        "out_tokens": 16384,
+        "secs": 103.0,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aabbbabbaabaababbaabaabbababbbbabaabbabbbbbbbaababbbbbbbbabaaaaabbabbababbabaababbbbbbabbaaaaabab' and 'bbaababababbaaabaabaabaaaaabbbbbbaaabaabaabbaabaababbbbaabaabbbbbbbaaabaaaabbaaabaaaabaabaaabbaaabbbbba'? Answer with just the integer length.",
+        "gold": "77",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219395836,
+        "out_tokens": 16384,
+        "secs": 118.4,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aabaababbbabbbaaaabaababbbbababbbabaabbbbabbbaaaaaaabbbababaabbabbabbbabbbaababbabababaaababaabaab' and 'bbbbabaaabaaababaaabbbbababbbabaaabbbbbababaaaababbbababaabbabbbbbaaabababbababbabbabbaaabbbbbbaaba'? Answer with just the integer length.",
+        "gold": "81",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219395836,
+        "out_tokens": 16384,
+        "secs": 107.1,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbaaabaaaaaaababbbabaaabbabbbabababbbbaabbabaabaaaabbbabaabbbbabbbaabaabbabbbbbaabbaababbbbaaabaabbbbaa' and 'aaaaabbbbaaabbaaaaaaaaabababbbbabbabbbbbabbaaaaaabaaababbabbbbababbbbaaabbbbbaaaaabba'? Answer with just the integer length.",
+        "gold": "75",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.0021937806,
+        "out_tokens": 16384,
+        "secs": 118.2,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbbbabbaaababbbbabbbbbbbaaaababaabbabbaababaaabaabbbaabaabaaaabbbbaaaabaabbaabbabaabaababbbbab' and 'aaababbbbabbaabbabbabbbbaaabbabbabaabaabbaaaaaaabbabbaabbbbaabbbaabbbababbbabaabbbaabbaababbbbbaabbababababbbbb'? Answer with just the integer length.",
+        "gold": "83",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219404724,
+        "out_tokens": 16384,
+        "secs": 119.0,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbaaabbbaaabbabbbbaaaaaaaabaaabbbaababaabbbaaaabbbbbaaaabbabbbabbbabbbbabbaababbbbaba' and 'baaaabbbabbbabaabaaabbaabbaaabaaaaaaabbbaaaabaabaabaababbaaaabbbbbabababaaabbbababbbbaaabbabbaabbaaaaab'? Answer with just the integer length.",
+        "gold": "74",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219382504,
+        "out_tokens": 16384,
+        "secs": 107.1,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'baaaaaabaabaabbbbabbaaaabbabaabbbbbababbbabbaababbaaabaabbaaabbaabbaaabbbbabaaabbaaabb' and 'aabbabbabaabbbbbbbbbaabbaabbbbbaaabbbabababaaababbaaaabbbbbabbabbbaaaaaaabaabbabbbaaaabababaaaaabbaaababaababbababbaaaba'? Answer with just the integer length.",
+        "gold": "78",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.002194225,
+        "out_tokens": 16384,
+        "secs": 102.9,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 8, 9, 9, 8, 2, 6, 3, 9, 7, 0, 7, 2, 8, 5, 8, 4, 1, 1, 9, 9, 2, 7, 6, 1, 8, 6, 1, 2, 5, 8, 0, 4, 3, 2, 1, 0, 0, 3, 6, 8, 1, 1, 5, 5, 6, 7, 9, 2, 9, 8",
+        "gold": "626",
+        "text": "626",
+        "status": "completed",
+        "cost": 0.001175222264,
+        "out_tokens": 8803,
+        "secs": 66.0,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 2, 2, 4, 4, 7, 7, 8, 4, 5, 0, 4, 3, 0, 0, 7, 6, 1, 0, 6, 4, 4, 5, 8, 5, 2, 7, 0, 2, 2, 7, 5, 4, 3, 6, 8, 2, 0, 8, 3, 4, 1, 9, 2",
+        "gold": "395",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.002184987944,
+        "out_tokens": 16384,
+        "secs": 107.3,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 5, 9, 8, 6, 4, 9, 4, 3, 5, 0, 4, 5, 0, 8, 2, 0, 0, 8, 1, 2, 4, 9, 2, 4, 2, 0, 1, 4, 6, 9, 4, 8, 1, 6, 8, 8, 8, 0, 3, 1, 6, 9, 9, 7, 7, 6, 1, 2, 8, 2, 6, 7, 3, 1, 3, 9, 7, 8, 0, 4, 5, 0, 4, 7, 5, 9, 3, 1, 2, 7, 1, 9, 4, 0, 4",
+        "gold": "1278",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.002189254184,
+        "out_tokens": 16384,
+        "secs": 117.7,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 5, 8, 9, 4, 3, 3, 7, 1, 5, 6, 8, 2, 9, 9, 0, 2, 3, 5, 5, 6, 8, 6, 9, 3, 3, 7, 1, 2, 7, 4, 0, 9, 8, 9, 2, 5, 2, 8, 5, 2, 0, 4, 5, 9, 5, 2, 9, 6, 3, 9, 8, 0, 9, 0, 8, 0, 9, 2, 6, 4, 1, 2, 3, 7, 1, 5, 3, 7, 9, 0, 5, 1, 0, 1, 4, 5, 1, 6, 7, 5",
+        "gold": "1583",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.002189920784,
+        "out_tokens": 16384,
+        "secs": 107.1,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 7, 1, 9, 7, 2, 5, 0, 4, 9, 1, 7, 7, 5, 4, 2, 6, 9, 2, 2, 3, 5, 6, 2, 0, 9, 3, 4, 3, 9, 2, 7, 4, 9, 0, 4, 6, 1, 4, 4, 3, 3, 6, 8, 1, 4, 7, 2",
+        "gold": "515",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.002185521224,
+        "out_tokens": 16384,
+        "secs": 117.7,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 8, 3, 6, 8, 0, 3, 1, 5, 2, 8, 0, 9, 3, 2, 8, 6, 0, 2, 6, 3, 1, 1, 4, 1, 5, 9, 5, 2, 2, 5, 4, 5, 4, 2, 9, 8, 3, 2, 9, 8, 2, 6, 5, 8, 0, 4, 7, 2, 7, 5, 0, 7, 8, 0, 7, 8, 5, 2, 1, 9",
+        "gold": "735",
+        "text": "735",
+        "status": "completed",
+        "cost": 0.0011801042,
+        "out_tokens": 8747,
+        "secs": 57.6,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 2, 0, 7, 2, 2, 1, 2, 2, 6, 9, 7, 5, 4, 9, 5, 1, 6, 2, 4, 3, 1, 4, 8, 8, 2, 6, 9, 0, 6, 8, 2, 1, 3, 6, 9, 4, 7, 8, 1, 4, 7, 8, 0, 4, 0, 2, 2, 8, 8, 3, 3, 5, 1, 0, 9, 0, 3, 3, 4, 3, 9, 0",
+        "gold": "865",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.002187521024,
+        "out_tokens": 16384,
+        "secs": 107.6,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 9, 5, 6, 4, 7, 3, 8, 3, 2, 9, 0, 7, 9, 5, 2, 8, 2, 0, 5, 7, 7, 3, 8, 9, 0, 9, 6, 6, 0, 0, 7, 4, 6, 5, 7, 5, 0, 3, 9, 2, 4, 0, 8, 3, 4, 7, 8, 6, 4, 9, 3, 2, 2, 2, 0, 7, 2, 2, 1, 3, 3, 2, 0, 4, 4, 1, 0, 4, 2, 5, 0, 2, 4, 1, 7",
+        "gold": "1565",
+        "text": "1565",
+        "status": "completed",
+        "cost": 0.001323607424,
+        "out_tokens": 9891,
+        "secs": 72.6,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 4, 8, 0, 6, 8, 0, 5, 4, 5, 8, 4, 6, 3, 8, 2, 8, 6, 1, 8, 6, 5, 0, 9, 0, 1, 6, 5, 3, 7, 6, 3, 1, 9, 2, 2, 4, 3, 5, 7, 0, 2, 7",
+        "gold": "428",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219586928,
+        "out_tokens": 16384,
+        "secs": 104.0,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 3, 7, 0, 6, 2, 8, 9, 0, 7, 7, 7, 6, 1, 3, 6, 3, 9, 1, 2, 9, 8, 9, 2, 4, 3, 4, 5, 7, 6, 3, 0, 0, 6, 9, 9, 7, 6, 1, 1, 6, 1, 2, 4, 7, 9, 0, 1, 1, 9, 0, 3, 0",
+        "gold": "677",
+        "text": "677",
+        "status": "completed",
+        "cost": 0.0018268395200000001,
+        "out_tokens": 13606,
+        "secs": 86.1,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'cabcacabccbababccccbacbbcaabaaaccccc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "74",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219084756,
+        "out_tokens": 16384,
+        "secs": 110.1,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'caccbabbcacccccbbcbbabbabccbbcabccbbcb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "73",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219093644,
+        "out_tokens": 16384,
+        "secs": 107.2,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'bcbabcbcbccabcbbccbbcbccaabaaccbaabcbb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "75",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219093644,
+        "out_tokens": 16384,
+        "secs": 107.0,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'abaacbcaaacccbbccbacaaacacbacbbaaaccacb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "71",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219102532,
+        "out_tokens": 16384,
+        "secs": 106.3,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'babcbcbabbbaacbcbabcbcaacacbabccaabacbaabbccc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "83",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219102532,
+        "out_tokens": 16384,
+        "secs": 106.7,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'accbbccabaccbaccccacbabaabbbcbccababbcc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "72",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219093644,
+        "out_tokens": 16384,
+        "secs": 108.3,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'cabacaacbbcbcccbaaccabcacabbabccccbbab' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "68",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219084756,
+        "out_tokens": 16384,
+        "secs": 108.2,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'ccbbabccbbbccbbacbbabbbbbcbabcbccbacaabbccbcb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "88",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219115864,
+        "out_tokens": 16384,
+        "secs": 101.2,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'bbacccbcacabaaaabaaabbcabcbcababcb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "63",
+        "text": "63",
+        "status": "completed",
+        "cost": 0.00184412668,
+        "out_tokens": 13783,
+        "secs": 85.7,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'aabababbbabcbaaaabcaabbcbabaacaaaaacbcbbb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "88",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219098088,
+        "out_tokens": 16384,
+        "secs": 104.0,
+        "retries": 0
+      }
+    ],
+    "base/post": [
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbbbbbababaabaaaaabaaabbabbabbaaabbbaabbaaaababbbbbaaaaabaabbabababaabbbababbaaabbbbbbbabababaaba' and 'bbbbbaaabaaaaabaababaababbbbaabaabaabaaaabbaababbbbbbaabbababababababaaabbbbbaabbababaaaaabbbabbbabba'? Answer with just the integer length.",
+        "gold": "80",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219395836,
+        "out_tokens": 16384,
+        "secs": 110.3,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aaababbababbababbaaaabbbaaaaabbabbbbabbababaaababaaaabaabbabbabbbbaaabaabaababaabbabbaaaabab' and 'abbabbbbaababbbaabbabababbbbbaababaaabaaaabbbbaaababaabaabbabbabaaaabbbaabbaabaaaababbbbaaaabbbbbaaabababbabbbbaaab'? Answer with just the integer length.",
+        "gold": "80",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219409168,
+        "out_tokens": 16384,
+        "secs": 119.3,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'babaabbbaaabbbaabbabaaababbbbabaabababbabbbaaaababaabaabaabbbbaabbaababaabbababbababbbbabbabbaabbbaabaaabb' and 'babaaabbbabababbaabbbabbbababbbbaaaabababbbbaababaabbbaabbbbaabaaabbaabaabbbaaabaaaaabbabaaaaabbaa'? Answer with just the integer length.",
+        "gold": "83",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219404724,
+        "out_tokens": 16384,
+        "secs": 119.4,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'abbaaababbbbbbbbbbbbbbbaababbbbaaababbabaabaaaaababaabaaaaaaaaabbababbaaabbabbaabaababbbaaaaababbaabbbbbbabbabbabbababab' and 'baabaabbbbabbabbbbbabaababaaababbaaababaaabababaabbabbbaaabbaababbbbbbbabbbbbbbaaaabaaabaababbabbbabbabbbbbababbbabbbaa'? Answer with just the integer length.",
+        "gold": "95",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219475828,
+        "out_tokens": 16384,
+        "secs": 112.6,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbbbaaaabaabaababbbbbbaaaabbabbabbbaaaabaaabbabbaaaabaaababaaaaaabaaaabbaaababaabbabbabbba' and 'baaabbbaaabaabbbaaabaabaabbbaaabbbabbbaaaaabaaabababaaaababbbbbaaaabbbaaabababbabaabbbbbbaaaabbabbabaababbbabaa'? Answer with just the integer length.",
+        "gold": "78",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219404724,
+        "out_tokens": 16384,
+        "secs": 119.6,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbabaabbbaaabaaaaaaabbababbbbaaaabbabaaaaaabbbabbaababaabbbaaabaabbaabbbbababbbaabbabbabaabbbabaabbaaabaababbaa' and 'bbababbababbaaabbabababaabaaabbaaabaabbabaaabbbbbbababbbbabbbaaaaaaaaaaaaabbbbbbaabbabbabbbbabaaabaaaaabbabb'? Answer with just the integer length.",
+        "gold": "86",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219418056,
+        "out_tokens": 16384,
+        "secs": 119.4,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aababbababbaabbaaaabaaababbbabbaaabbbabbbbabaaaaaaaaababbbaababbbbababbaabaaabbbaa' and 'bbabaaaaabbaaababbbbabbaabaabbabbbababaaabaabbbbaaaaaabbbbbaaabaabbabbaaabbaaaaaabbbbaaabbabbabbbabbabaaaaababbababbabbb'? Answer with just the integer length.",
+        "gold": "75",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.0021940028000000003,
+        "out_tokens": 16384,
+        "secs": 119.4,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'babbbbbaabbbabbbbaababbbabaaabaaaaaaaabbbaaababbaabbabaabbaaaabbabababaabaabbabbbbbaaaaaabbaaabaababaaabbabbabba' and 'abbababaabbbaabbbbabbaabbaabaabbabbbbbbaaabbaababababbaababaaabbbbbbabaabbbbabababbbbaabaaababbaaaabaabbaba'? Answer with just the integer length.",
+        "gold": "84",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219435832,
+        "out_tokens": 16384,
+        "secs": 111.1,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aaaabbbaabbbaaaababbaaaabaaaabbaaabababbabbbbaaaababaaababbababaabaabaaaabaaababbabbaaa' and 'baabbabaaaaababbababbabbabaaaababaaaaabababbabababbaaabababbbbaabbbbbaaabbbbaabaabbbaaabbaabbaaababbaabbabbbbbbbabababb'? Answer with just the integer length.",
+        "gold": "79",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219418056,
+        "out_tokens": 16384,
+        "secs": 119.5,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'babbabaaaaababbabbbabbbbaaaaaabaababaaabbaabaaabbababaaabbabbababbaaabbbaabbbabaabbbabbbbabbbaabaaaababaab' and 'bbbaabbbaaabababbabbaabaaabbabbaaaabaabbaabbbaabbbaaabbbabbabaaaababbababbaabaabbaaaaaaabaabbbbabbaaabbbbaaaab'? Answer with just the integer length.",
+        "gold": "86",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219431388,
+        "out_tokens": 16384,
+        "secs": 111.6,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 3, 4, 4, 2, 5, 7, 2, 9, 0, 0, 6, 3, 1, 2, 8, 0, 9, 5, 3, 7, 6, 6, 1, 6, 4, 1, 0, 9, 9, 9, 5, 0, 1, 0, 4, 9, 8, 1, 4, 6, 1",
+        "gold": "363",
+        "text": "363",
+        "status": "completed",
+        "cost": 0.002107928984,
+        "out_tokens": 15808,
+        "secs": 108.0,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 6, 7, 1, 7, 4, 0, 3, 8, 2, 5, 2, 4, 3, 2, 2, 6, 2, 8, 5, 6, 6, 0, 9, 9, 1, 4, 0, 9, 3, 8, 7, 6, 6, 5, 4, 1, 2, 0, 7, 1, 8, 1, 7, 5, 5, 2, 1, 4, 9, 7, 5, 8, 1, 8, 0, 8, 5, 2",
+        "gold": "730",
+        "text": "730",
+        "status": "completed",
+        "cost": 0.0013676030240000001,
+        "out_tokens": 10238,
+        "secs": 69.9,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 7, 9, 5, 8, 9, 8, 8, 1, 6, 9, 1, 2, 4, 8, 9, 8, 0, 0, 8, 7, 1, 0, 9, 2, 1, 8, 1, 7, 8, 0, 5, 6, 3, 6, 5, 5, 9, 3, 2, 4, 1, 8, 4, 7, 7, 8, 7, 2, 7, 3, 8, 9, 0, 1, 3, 6, 2, 1, 5, 1",
+        "gold": "933",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219826904,
+        "out_tokens": 16384,
+        "secs": 113.6,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 9, 6, 5, 1, 8, 8, 5, 8, 6, 1, 6, 9, 7, 3, 9, 1, 3, 6, 2, 6, 9, 7, 3, 0, 9, 9, 9, 9, 1, 0, 0, 3, 0, 8, 5, 9, 6, 9, 8, 3, 1, 6, 9, 3, 4, 9, 9, 5, 0, 0, 6, 1, 4, 5, 0, 8, 2, 4, 5, 7, 2, 9",
+        "gold": "922",
+        "text": "922",
+        "status": "completed",
+        "cost": 0.001907415704,
+        "out_tokens": 14283,
+        "secs": 97.6,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 8, 7, 8, 7, 8, 6, 7, 8, 6, 9, 7, 3, 0, 8, 5, 6, 3, 4, 6, 8, 2, 5, 4, 6, 2, 0, 5, 7, 4, 7, 1, 0, 4, 0, 1, 5, 7, 8, 5, 6, 8, 0, 0, 4, 2, 6, 9, 4, 6, 6, 1, 9, 3, 3, 4",
+        "gold": "829",
+        "text": "829",
+        "status": "completed",
+        "cost": 0.001673305784,
+        "out_tokens": 12534,
+        "secs": 88.1,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 8, 8, 4, 9, 7, 4, 1, 4, 7, 0, 9, 4, 1, 6, 4, 8, 2, 4, 5, 0, 0, 3, 2, 5, 8, 0, 3, 5, 2, 0, 4, 4, 1, 6, 4, 0, 5, 6, 2, 3, 5, 7, 0, 0, 6, 0, 8",
+        "gold": "566",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.0021965358800000003,
+        "out_tokens": 16384,
+        "secs": 109.7,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 0, 1, 6, 4, 1, 8, 7, 9, 1, 6, 2, 6, 9, 2, 4, 7, 8, 1, 5, 1, 6, 6, 7, 2, 4, 1, 6, 8, 5, 4, 0, 8, 5, 9, 6, 2, 5, 9, 6, 8, 3, 2, 0, 5, 8, 0, 7, 2, 3",
+        "gold": "527",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.0021857878640000003,
+        "out_tokens": 16384,
+        "secs": 113.1,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 5, 1, 4, 3, 5, 6, 0, 7, 8, 8, 8, 6, 8, 9, 2, 7, 9, 6, 8, 8, 1, 6, 8, 0, 5, 1, 6, 7, 1, 1, 0, 9, 9, 0, 6, 6, 7, 5, 8, 1, 3, 0, 1, 0, 8, 4, 9, 0, 3, 6, 0, 0, 1, 9, 5, 4, 1",
+        "gold": "826",
+        "text": "826",
+        "status": "completed",
+        "cost": 0.00150687152,
+        "out_tokens": 11201,
+        "secs": 75.4,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 3, 2, 8, 9, 5, 7, 5, 0, 4, 9, 5, 4, 0, 8, 7, 9, 0, 0, 7, 3, 4, 0, 4, 4, 1, 2, 2, 1, 9, 1, 4, 3, 3, 6, 8, 7, 8, 0, 6, 1, 3, 2, 0, 0, 0, 2, 3, 2, 3, 7, 5, 7, 3, 9",
+        "gold": "707",
+        "text": "707",
+        "status": "completed",
+        "cost": 0.00070641824,
+        "out_tokens": 5200,
+        "secs": 35.6,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 3, 9, 1, 2, 3, 8, 3, 0, 8, 3, 1, 6, 9, 3, 5, 7, 6, 9, 0, 2, 2, 3, 8, 7, 8, 2, 0, 2, 8, 5, 4, 8, 8, 5, 0, 1, 5, 2, 4, 0, 9, 6, 9, 9, 9, 9, 4, 2, 5, 3, 9, 8, 3, 6, 1, 7, 5, 2, 5, 8, 4, 2, 5, 6",
+        "gold": "835",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219880232,
+        "out_tokens": 16384,
+        "secs": 109.7,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'bacbacabaababccccaacabcaccabcbbcbbbcaacabcbac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "81",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219098088,
+        "out_tokens": 16384,
+        "secs": 106.3,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'accaabcccccbacabbabaacbbcbabbc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "57",
+        "text": "57",
+        "status": "completed",
+        "cost": 0.0019796686800000003,
+        "out_tokens": 14801,
+        "secs": 97.4,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'baaccbccbbaaababbaabcbaaaacacbccbbaa' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "69",
+        "text": "69",
+        "status": "completed",
+        "cost": 0.00179142084,
+        "out_tokens": 13387,
+        "secs": 88.5,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'bbbccabaccccbbbaaabcbaacbbcbbcbcbccbcacabbcac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "91",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.0021911142,
+        "out_tokens": 16384,
+        "secs": 107.4,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'ccccabccabcabacababcabacaabacbcac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "55",
+        "text": "55",
+        "status": "completed",
+        "cost": 0.0021370751600000002,
+        "out_tokens": 15981,
+        "secs": 105.3,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'ccbabbcbbaabcaacacbccbcbaaabcaac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "58",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219093644,
+        "out_tokens": 16384,
+        "secs": 107.3,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'cbabbabbabbabacbababaabccccacaaa' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "74",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219071424,
+        "out_tokens": 16384,
+        "secs": 106.7,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'baabcabbcaaacbabacabbabaabbaabbb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "60",
+        "text": "60",
+        "status": "completed",
+        "cost": 0.00181084112,
+        "out_tokens": 13534,
+        "secs": 88.4,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'cabcbbccccbbbacccabaabcacaaabcc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "59",
+        "text": "59",
+        "status": "completed",
+        "cost": 0.0018839893599999998,
+        "out_tokens": 14083,
+        "secs": 92.0,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'cbaaaaccaabacabababacbbbcbbaabccacabbbb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "81",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.00219098088,
+        "out_tokens": 16384,
+        "secs": 105.1,
+        "retries": 0
+      }
+    ],
+    "code/post": [
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbbbbbababaabaaaaabaaabbabbabbaaabbbaabbaaaababbbbbaaaaabaabbabababaabbbababbaaabbbbbbbabababaaba' and 'bbbbbaaabaaaaabaababaababbbbaabaabaabaaaabbaababbbbbbaabbababababababaaabbbbbaabbababaaaaabbbabbbabba'? Answer with just the integer length.",
+        "gold": "80",
+        "text": "80",
+        "status": "completed",
+        "cost": 8.3173096e-05,
+        "out_tokens": 317,
+        "secs": 3.0,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aaababbababbababbaaaabbbaaaaabbabbbbabbababaaababaaaabaabbabbabbbbaaabaabaababaabbabbaaaabab' and 'abbabbbbaababbbaabbabababbbbbaababaaabaaaabbbbaaababaabaabbabbabaaaabbbaabbaabaaaababbbbaaaabbbbbaaabababbabbbbaaab'? Answer with just the integer length.",
+        "gold": "80",
+        "text": "80",
+        "status": "completed",
+        "cost": 8.4017456e-05,
+        "out_tokens": 324,
+        "secs": 4.1,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'babaabbbaaabbbaabbabaaababbbbabaabababbabbbaaaababaabaabaabbbbaabbaababaabbababbababbbbabbabbaabbbaabaaabb' and 'babaaabbbabababbaabbbabbbababbbbaaaabababbbbaababaabbbaabbbbaabaaabbaabaabbbaaabaaaaabbabaaaaabbaa'? Answer with just the integer length.",
+        "gold": "83",
+        "text": "83",
+        "status": "completed",
+        "cost": 8.610613599999999e-05,
+        "out_tokens": 335,
+        "secs": 7.6,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'abbaaababbbbbbbbbbbbbbbaababbbbaaababbabaabaaaaababaabaaaaaaaaabbababbaaabbabbaabaababbbaaaaababbaabbbbbbabbabbabbababab' and 'baabaabbbbabbabbbbbabaababaaababbaaababaaabababaabbabbbaaabbaababbbbbbbabbbbbbbaaaabaaabaababbabbbabbabbbbbababbbabbbaa'? Answer with just the integer length.",
+        "gold": "95",
+        "text": "95",
+        "status": "completed",
+        "cost": 9.357205600000001e-05,
+        "out_tokens": 368,
+        "secs": 5.0,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbbbaaaabaabaababbbbbbaaaabbabbabbbaaaabaaabbabbaaaabaaababaaaaaabaaaabbaaababaabbabbabbba' and 'baaabbbaaabaabbbaaabaabaabbbaaabbbabbbaaaaabaaabababaaaababbbbbaaaabbbaaabababbabaabbbbbbaaaabbabbabaababbbabaa'? Answer with just the integer length.",
+        "gold": "78",
+        "text": "78",
+        "status": "completed",
+        "cost": 8.161769600000001e-05,
+        "out_tokens": 311,
+        "secs": 5.1,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbabaabbbaaabaaaaaaabbababbbbaaaabbabaaaaaabbbabbaababaabbbaaabaabbaabbbbababbbaabbabbabaabbbabaabbaaabaababbaa' and 'bbababbababbaaabbabababaabaaabbaaabaabbabaaabbbbbbababbbbabbbaaaaaaaaaaaaabbbbbbaabbabbabbbbabaaabaaaaabbabb'? Answer with just the integer length.",
+        "gold": "86",
+        "text": "86",
+        "status": "completed",
+        "cost": 9.9038176e-05,
+        "out_tokens": 420,
+        "secs": 4.8,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aababbababbaabbaaaabaaababbbabbaaabbbabbbbabaaaaaaaaababbbaababbbbababbaabaaabbbaa' and 'bbabaaaaabbaaababbbbabbaabaabbabbbababaaabaabbbbaaaaaabbbbbaaabaabbabbaaabbaaaaaabbbbaaabbabbabbbabbabaaaaababbababbabbb'? Answer with just the integer length.",
+        "gold": "75",
+        "text": "75",
+        "status": "completed",
+        "cost": 0.00010515796799999999,
+        "out_tokens": 317,
+        "secs": 3.2,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'babbbbbaabbbabbbbaababbbabaaabaaaaaaaabbbaaababbaabbabaabbaaaabbabababaabaabbabbbbbaaaaaabbaaabaababaaabbabbabba' and 'abbababaabbbaabbbbabbaabbaabaabbabbbbbbaaabbaababababbaababaaabbbbbbabaabbbbabababbbbaabaaababbaaaabaabbaba'? Answer with just the integer length.",
+        "gold": "84",
+        "text": "84",
+        "status": "completed",
+        "cost": 8.601725600000001e-05,
+        "out_tokens": 331,
+        "secs": 4.3,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aaaabbbaabbbaaaababbaaaabaaaabbaaabababbabbbbaaaababaaababbababaabaabaaaabaaababbabbaaa' and 'baabbabaaaaababbababbabbabaaaababaaaaabababbabababbaaabababbbbaabbbbbaaabbbbaabaabbbaaabbaabbaaababbaabbabbbbbbbabababb'? Answer with just the integer length.",
+        "gold": "79",
+        "text": "79",
+        "status": "completed",
+        "cost": 0.000102980408,
+        "out_tokens": 305,
+        "secs": 3.5,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'babbabaaaaababbabbbabbbbaaaaaabaababaaabbaabaaabbababaaabbabbababbaaabbbaabbbabaabbbabbbbabbbaabaaaababaab' and 'bbbaabbbaaabababbabbaabaaabbabbaaaabaabbaabbbaabbbaaabbbabbabaaaababbababbaabaabbaaaaaaabaabbbbabbaaabbbbaaaab'? Answer with just the integer length.",
+        "gold": "86",
+        "text": "86",
+        "status": "completed",
+        "cost": 8.6994936e-05,
+        "out_tokens": 338,
+        "secs": 3.8,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 3, 4, 4, 2, 5, 7, 2, 9, 0, 0, 6, 3, 1, 2, 8, 0, 9, 5, 3, 7, 6, 6, 1, 6, 4, 1, 0, 9, 9, 9, 5, 0, 1, 0, 4, 9, 8, 1, 4, 6, 1",
+        "gold": "363",
+        "text": "363",
+        "status": "completed",
+        "cost": 5.571564e-05,
+        "out_tokens": 206,
+        "secs": 6.2,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 6, 7, 1, 7, 4, 0, 3, 8, 2, 5, 2, 4, 3, 2, 2, 6, 2, 8, 5, 6, 6, 0, 9, 9, 1, 4, 0, 9, 3, 8, 7, 6, 6, 5, 4, 1, 2, 0, 7, 1, 8, 1, 7, 5, 5, 2, 1, 4, 9, 7, 5, 8, 1, 8, 0, 8, 5, 2",
+        "gold": "730",
+        "text": "730",
+        "status": "completed",
+        "cost": 7.802452e-05,
+        "out_tokens": 306,
+        "secs": 3.8,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 7, 9, 5, 8, 9, 8, 8, 1, 6, 9, 1, 2, 4, 8, 9, 8, 0, 0, 8, 7, 1, 0, 9, 2, 1, 8, 1, 7, 8, 0, 5, 6, 3, 6, 5, 5, 9, 3, 2, 4, 1, 8, 4, 7, 7, 8, 7, 2, 7, 3, 8, 9, 0, 1, 3, 6, 2, 1, 5, 1",
+        "gold": "933",
+        "text": "933",
+        "status": "completed",
+        "cost": 9.2473984e-05,
+        "out_tokens": 446,
+        "secs": 4.0,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 9, 6, 5, 1, 8, 8, 5, 8, 6, 1, 6, 9, 7, 3, 9, 1, 3, 6, 2, 6, 9, 7, 3, 0, 9, 9, 9, 9, 1, 0, 0, 3, 0, 8, 5, 9, 6, 9, 8, 3, 1, 6, 9, 3, 4, 9, 9, 5, 0, 0, 6, 1, 4, 5, 0, 8, 2, 4, 5, 7, 2, 9",
+        "gold": "922",
+        "text": "922",
+        "status": "completed",
+        "cost": 8.006876e-05,
+        "out_tokens": 311,
+        "secs": 4.0,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 8, 7, 8, 7, 8, 6, 7, 8, 6, 9, 7, 3, 0, 8, 5, 6, 3, 4, 6, 8, 2, 5, 4, 6, 2, 0, 5, 7, 4, 7, 1, 0, 4, 0, 1, 5, 7, 8, 5, 6, 8, 0, 0, 4, 2, 6, 9, 4, 6, 6, 1, 9, 3, 3, 4",
+        "gold": "829",
+        "text": "829",
+        "status": "completed",
+        "cost": 7.464708e-05,
+        "out_tokens": 292,
+        "secs": 3.1,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 8, 8, 4, 9, 7, 4, 1, 4, 7, 0, 9, 4, 1, 6, 4, 8, 2, 4, 5, 0, 0, 3, 2, 5, 8, 0, 3, 5, 2, 0, 4, 4, 1, 6, 4, 0, 5, 6, 2, 3, 5, 7, 0, 0, 6, 0, 8",
+        "gold": "566",
+        "text": "566",
+        "status": "completed",
+        "cost": 0.00012977207200000001,
+        "out_tokens": 511,
+        "secs": 4.2,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 0, 1, 6, 4, 1, 8, 7, 9, 1, 6, 2, 6, 9, 2, 4, 7, 8, 1, 5, 1, 6, 6, 7, 2, 4, 1, 6, 8, 5, 4, 0, 8, 5, 9, 6, 2, 5, 9, 6, 8, 3, 2, 0, 5, 8, 0, 7, 2, 3",
+        "gold": "527",
+        "text": "527",
+        "status": "completed",
+        "cost": 6.9892e-05,
+        "out_tokens": 274,
+        "secs": 2.6,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 5, 1, 4, 3, 5, 6, 0, 7, 8, 8, 8, 6, 8, 9, 2, 7, 9, 6, 8, 8, 1, 6, 8, 0, 5, 1, 6, 7, 1, 1, 0, 9, 9, 0, 6, 6, 7, 5, 8, 1, 3, 0, 1, 0, 8, 4, 9, 0, 3, 6, 0, 0, 1, 9, 5, 4, 1",
+        "gold": "826",
+        "text": "826",
+        "status": "completed",
+        "cost": 8.6639416e-05,
+        "out_tokens": 294,
+        "secs": 2.7,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 3, 2, 8, 9, 5, 7, 5, 0, 4, 9, 5, 4, 0, 8, 7, 9, 0, 0, 7, 3, 4, 0, 4, 4, 1, 2, 2, 1, 9, 1, 4, 3, 3, 6, 8, 7, 8, 0, 6, 1, 3, 2, 0, 0, 0, 2, 3, 2, 3, 7, 5, 7, 3, 9",
+        "gold": "707",
+        "text": "707",
+        "status": "completed",
+        "cost": 7.420268e-05,
+        "out_tokens": 290,
+        "secs": 8.6,
+        "retries": 4
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 3, 9, 1, 2, 3, 8, 3, 0, 8, 3, 1, 6, 9, 3, 5, 7, 6, 9, 0, 2, 2, 3, 8, 7, 8, 2, 0, 2, 8, 5, 4, 8, 8, 5, 0, 1, 5, 2, 4, 0, 9, 6, 9, 9, 9, 9, 4, 2, 5, 3, 9, 8, 3, 6, 1, 7, 5, 2, 5, 8, 4, 2, 5, 6",
+        "gold": "835",
+        "text": "835",
+        "status": "completed",
+        "cost": 8.069092e-05,
+        "out_tokens": 311,
+        "secs": 3.0,
+        "retries": 4
+      },
+      {
+        "task": "How many palindromic substrings does the string 'bacbacabaababccccaacabcaccabcbbcbbbcaacabcbac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "81",
+        "text": "81",
+        "status": "completed",
+        "cost": 5.8642216e-05,
+        "out_tokens": 216,
+        "secs": 2.4,
+        "retries": 4
+      },
+      {
+        "task": "How many palindromic substrings does the string 'accaabcccccbacabbabaacbbcbabbc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "57",
+        "text": "57",
+        "status": "completed",
+        "cost": 7.9129056e-05,
+        "out_tokens": 332,
+        "secs": 3.2,
+        "retries": 4
+      },
+      {
+        "task": "How many palindromic substrings does the string 'baaccbccbbaaababbaabcbaaaacacbccbbaa' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "69",
+        "text": "69",
+        "status": "completed",
+        "cost": 6.117529599999999e-05,
+        "out_tokens": 228,
+        "secs": 2.5,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'bbbccabaccccbbbaaabcbaacbbcbbcbcbccbcacabbcac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "91",
+        "text": "91",
+        "status": "completed",
+        "cost": 0.00011532260800000001,
+        "out_tokens": 444,
+        "secs": 4.4,
+        "retries": 4
+      },
+      {
+        "task": "How many palindromic substrings does the string 'ccccabccabcabacababcabacaabacbcac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "55",
+        "text": "55",
+        "status": "completed",
+        "cost": 5.5975816e-05,
+        "out_tokens": 202,
+        "secs": 2.1,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'ccbabbcbbaabcaacacbccbcbaaabcaac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "58",
+        "text": "58",
+        "status": "completed",
+        "cost": 0.00020201858400000004,
+        "out_tokens": 736,
+        "secs": 7.4,
+        "retries": 4
+      },
+      {
+        "task": "How many palindromic substrings does the string 'cbabbabbabbabacbababaabccccacaaa' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "74",
+        "text": "74",
+        "status": "completed",
+        "cost": 6.095309600000001e-05,
+        "out_tokens": 231,
+        "secs": 2.2,
+        "retries": 4
+      },
+      {
+        "task": "How many palindromic substrings does the string 'baabcabbcaaacbabacabbabaabbaabbb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "60",
+        "text": "60",
+        "status": "completed",
+        "cost": 6.424165599999999e-05,
+        "out_tokens": 247,
+        "secs": 2.2,
+        "retries": 4
+      },
+      {
+        "task": "How many palindromic substrings does the string 'cabcbbccccbbbacccabaabcacaaabcc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "59",
+        "text": "59",
+        "status": "completed",
+        "cost": 0.000122661672,
+        "out_tokens": 516,
+        "secs": 7.6,
+        "retries": 4
+      },
+      {
+        "task": "How many palindromic substrings does the string 'cbaaaaccaabacabababacbbbcbbaabccacabbbb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "81",
+        "text": "81",
+        "status": "completed",
+        "cost": 0.000114351392,
+        "out_tokens": 472,
+        "secs": 8.9,
+        "retries": 4
+      }
+    ],
+    "native_si/pre": [
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aabbbaabbbababbbbabbbaaabbabbbabbabaaabbaaaaabbaaaaabaabaaabbbaabaababbaabaaabababbaaaab' and 'aaabaabaaaababbabaaabaaababababbbaaababbaabaaabaaabaababbabaaababbbabbbbbbbbaabbabb'? Answer with just the integer length.",
+        "gold": "65",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07215368,
+        "out_tokens": 16384,
+        "secs": 181.0,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbbbabababaaaaaabbbbbabbbbbaaabaaabbaabbaabaaabaaabaaabbbbabbbabbbaabbabbaaabaaabbbaabbabaab' and 'aaabaaabaababaabaabbbbaaabbababaaaababababbabbbabbbaaabababaaaaaabbabbbbbabaabbababbbbbbabaaaba'? Answer with just the integer length.",
+        "gold": "72",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07215508000000001,
+        "out_tokens": 16384,
+        "secs": 177.5,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aababbbaaabbbaaaabbabbaabaaaaaabbbbbabbbaaabbaabbaaaaaaaaaabbaaaaaaabbaaaaaaaaaabba' and 'abbbbaaabbbaabbaabbaabbbaabbabaabbbababbbaaaababbaabbaabaaaaabbbbbbababaaaaaabaaaaabbbbbbabaaaabbbba'? Answer with just the integer length.",
+        "gold": "73",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.0722912,
+        "out_tokens": 16384,
+        "secs": 180.6,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'abbbaabbbababaababbabaaaabababbabaaaabbaaabbabbaaaaabbbabaaababbbababababaaaabaaabaabbbbabbababbaabbbabbbbabaaaabaaaabaa' and 'babbbaabababaaabbaaaaaaabaabbbbbaaababbbabaaaaabbabaaabaabbbbaaaaabbabbaaababbbbaabb'? Answer with just the integer length.",
+        "gold": "78",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.0723178,
+        "out_tokens": 16384,
+        "secs": 183.6,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aabbbabbaabaababbaabaabbababbbbabaabbabbbbbbbaababbbbbbbbabaaaaabbabbababbabaababbbbbbabbaaaaabab' and 'bbaababababbaaabaabaabaaaaabbbbbbaaabaabaabbaabaababbbbaabaabbbbbbbaaabaaaabbaaabaaaabaabaaabbaaabbbbba'? Answer with just the integer length.",
+        "gold": "77",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.072308,
+        "out_tokens": 16384,
+        "secs": 175.8,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aabaababbbabbbaaaabaababbbbababbbabaabbbbabbbaaaaaaabbbababaabbabbabbbabbbaababbabababaaababaabaab' and 'bbbbabaaabaaababaaabbbbababbbabaaabbbbbababaaaababbbababaabbabbbbbaaabababbababbabbabbaaabbbbbbaaba'? Answer with just the integer length.",
+        "gold": "81",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07216208,
+        "out_tokens": 16384,
+        "secs": 176.3,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbaaabaaaaaaababbbabaaabbabbbabababbbbaabbabaabaaaabbbabaabbbbabbbaabaabbabbbbbaabbaababbbbaaabaabbbbaa' and 'aaaaabbbbaaabbaaaaaaaaabababbbbabbabbbbbabbaaaaaabaaababbabbbbababbbbaaabbbbbaaaaabba'? Answer with just the integer length.",
+        "gold": "75",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.0723052,
+        "out_tokens": 16384,
+        "secs": 177.7,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbbbabbaaababbbbabbbbbbbaaaababaabbabbaababaaabaabbbaabaabaaaabbbbaaaabaabbaabbabaabaababbbbab' and 'aaababbbbabbaabbabbabbbbaaabbabbabaabaabbaaaaaaabbabbaabbbbaabbbaabbbababbbabaabbbaabbaababbbbbaabbababababbbbb'? Answer with just the integer length.",
+        "gold": "83",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.072315,
+        "out_tokens": 16384,
+        "secs": 176.9,
+        "retries": 1
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbaaabbbaaabbabbbbaaaaaaaabaaabbbaababaabbbaaaabbbbbaaaabbabbbabbbabbbbabbaababbbbaba' and 'baaaabbbabbbabaabaaabbaabbaaabaaaaaaabbbaaaabaabaabaababbaaaabbbbbabababaaabbbababbbbaaabbabbaabbaaaaab'? Answer with just the integer length.",
+        "gold": "74",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07231080000000001,
+        "out_tokens": 16384,
+        "secs": 183.4,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'baaaaaabaabaabbbbabbaaaabbabaabbbbbababbbabbaababbaaabaabbaaabbaabbaaabbbbabaaabbaaabb' and 'aabbabbabaabbbbbbbbbaabbaabbbbbaaabbbabababaaababbaaaabbbbbabbabbbaaaaaaabaabbabbbaaaabababaaaaabbaaababaababbababbaaaba'? Answer with just the integer length.",
+        "gold": "78",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.0021948916000000002,
+        "out_tokens": 16384,
+        "secs": 96.9,
+        "retries": 1
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 8, 9, 9, 8, 2, 6, 3, 9, 7, 0, 7, 2, 8, 5, 8, 4, 1, 1, 9, 9, 2, 7, 6, 1, 8, 6, 1, 2, 5, 8, 0, 4, 3, 2, 1, 0, 0, 3, 6, 8, 1, 1, 5, 5, 6, 7, 9, 2, 9, 8",
+        "gold": "626",
+        "text": "626",
+        "status": "completed",
+        "cost": 0.07029960000000002,
+        "out_tokens": 15904,
+        "secs": 167.7,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 2, 2, 4, 4, 7, 7, 8, 4, 5, 0, 4, 3, 0, 0, 7, 6, 1, 0, 6, 4, 4, 5, 8, 5, 2, 7, 0, 2, 2, 7, 5, 4, 3, 6, 8, 2, 0, 8, 3, 4, 1, 9, 2",
+        "gold": "395",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07238220000000001,
+        "out_tokens": 16384,
+        "secs": 167.1,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 5, 9, 8, 6, 4, 9, 4, 3, 5, 0, 4, 5, 0, 8, 2, 0, 0, 8, 1, 2, 4, 9, 2, 4, 2, 0, 1, 4, 6, 9, 4, 8, 1, 6, 8, 8, 8, 0, 3, 1, 6, 9, 9, 7, 7, 6, 1, 2, 8, 2, 6, 7, 3, 1, 3, 9, 7, 8, 0, 4, 5, 0, 4, 7, 5, 9, 3, 1, 2, 7, 1, 9, 4, 0, 4",
+        "gold": "1278",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07244364,
+        "out_tokens": 16384,
+        "secs": 166.8,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 5, 8, 9, 4, 3, 3, 7, 1, 5, 6, 8, 2, 9, 9, 0, 2, 3, 5, 5, 6, 8, 6, 9, 3, 3, 7, 1, 2, 7, 4, 0, 9, 8, 9, 2, 5, 2, 8, 5, 2, 0, 4, 5, 9, 5, 2, 9, 6, 3, 9, 8, 0, 9, 0, 8, 0, 9, 2, 6, 4, 1, 2, 3, 7, 1, 5, 3, 7, 9, 0, 5, 1, 0, 1, 4, 5, 1, 6, 7, 5",
+        "gold": "1583",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07253760000000001,
+        "out_tokens": 16384,
+        "secs": 169.9,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 7, 1, 9, 7, 2, 5, 0, 4, 9, 1, 7, 7, 5, 4, 2, 6, 9, 2, 2, 3, 5, 6, 2, 0, 9, 3, 4, 3, 9, 2, 7, 4, 9, 0, 4, 6, 1, 4, 4, 3, 3, 6, 8, 1, 4, 7, 2",
+        "gold": "515",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.020489906000000002,
+        "out_tokens": 16384,
+        "secs": 99.1,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 8, 3, 6, 8, 0, 3, 1, 5, 2, 8, 0, 9, 3, 2, 8, 6, 0, 2, 6, 3, 1, 1, 4, 1, 5, 9, 5, 2, 2, 5, 4, 5, 4, 2, 9, 8, 3, 2, 9, 8, 2, 6, 5, 8, 0, 4, 7, 2, 7, 5, 0, 7, 8, 0, 7, 8, 5, 2, 1, 9",
+        "gold": "735",
+        "text": "735",
+        "status": "completed",
+        "cost": 0.02557784,
+        "out_tokens": 5747,
+        "secs": 62.1,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 2, 0, 7, 2, 2, 1, 2, 2, 6, 9, 7, 5, 4, 9, 5, 1, 6, 2, 4, 3, 1, 4, 8, 8, 2, 6, 9, 0, 6, 8, 2, 1, 3, 6, 9, 4, 7, 8, 1, 4, 7, 8, 0, 4, 0, 2, 2, 8, 8, 3, 3, 5, 1, 0, 9, 0, 3, 3, 4, 3, 9, 0",
+        "gold": "865",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07238904,
+        "out_tokens": 16384,
+        "secs": 169.4,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 9, 5, 6, 4, 7, 3, 8, 3, 2, 9, 0, 7, 9, 5, 2, 8, 2, 0, 5, 7, 7, 3, 8, 9, 0, 9, 6, 6, 0, 0, 7, 4, 6, 5, 7, 5, 0, 3, 9, 2, 4, 0, 8, 3, 4, 7, 8, 6, 4, 9, 3, 2, 2, 2, 0, 7, 2, 2, 1, 3, 3, 2, 0, 4, 4, 1, 0, 4, 2, 5, 0, 2, 4, 1, 7",
+        "gold": "1565",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07244364,
+        "out_tokens": 16384,
+        "secs": 167.1,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 4, 8, 0, 6, 8, 0, 5, 4, 5, 8, 4, 6, 3, 8, 2, 8, 6, 1, 8, 6, 5, 0, 9, 0, 1, 6, 5, 3, 7, 6, 3, 1, 9, 2, 2, 4, 3, 5, 7, 0, 2, 7",
+        "gold": "428",
+        "text": "428",
+        "status": "completed",
+        "cost": 0.028265440000000003,
+        "out_tokens": 6375,
+        "secs": 65.4,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 3, 7, 0, 6, 2, 8, 9, 0, 7, 7, 7, 6, 1, 3, 6, 3, 9, 1, 2, 9, 8, 9, 2, 4, 3, 4, 5, 7, 6, 3, 0, 0, 6, 9, 9, 7, 6, 1, 1, 6, 1, 2, 4, 7, 9, 0, 1, 1, 9, 0, 3, 0",
+        "gold": "677",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07242,
+        "out_tokens": 16384,
+        "secs": 172.0,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'cabcacabccbababccccbacbbcaabaaaccccc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "74",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.0722212,
+        "out_tokens": 16384,
+        "secs": 170.7,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'caccbabbcacccccbbcbbabbabccbbcabccbbcb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "73",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.0722226,
+        "out_tokens": 16384,
+        "secs": 170.4,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'bcbabcbcbccabcbbccbbcbccaabaaccbaabcbb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "75",
+        "text": "\n\n75",
+        "status": "completed",
+        "cost": 0.056224649999999994,
+        "out_tokens": 16048,
+        "secs": 212.2,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'abaacbcaaacccbbccbacaaacacbacbbaaaccacb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "71",
+        "text": "71",
+        "status": "completed",
+        "cost": 0.0575896,
+        "out_tokens": 13058,
+        "secs": 134.8,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'babcbcbabbbaacbcbabcbcaacacbabccaabacbaabbccc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "83",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07222680000000001,
+        "out_tokens": 16384,
+        "secs": 166.8,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'accbbccabaccbaccccacbabaabbbcbccababbcc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "72",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.0722226,
+        "out_tokens": 16384,
+        "secs": 168.8,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'cabacaacbbcbcccbaaccabcacabbabccccbbab' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "68",
+        "text": "68",
+        "status": "completed",
+        "cost": 0.0327884,
+        "out_tokens": 7422,
+        "secs": 78.0,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'ccbbabccbbbccbbacbbabbbbbcbabcbccbacaabbccbcb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "88",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07232620000000001,
+        "out_tokens": 16384,
+        "secs": 173.1,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'bbacccbcacabaaaabaaabbcabcbcababcb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "63",
+        "text": "\n\n63",
+        "status": "completed",
+        "cost": 0.006726706000000001,
+        "out_tokens": 5375,
+        "secs": 37.2,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'aabababbbabcbaaaabcaabbcbabaacaaaaacbcbbb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "88",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07232340000000001,
+        "out_tokens": 16384,
+        "secs": 165.6,
+        "retries": 0
+      }
+    ],
+    "native_si/practice": [
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.0724144,
+          "out_tokens": 16384,
+          "secs": 172.1,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "To reliably solve longest common subsequence (LCS) tasks, use dynamic programming: build a 2D table where dp[i][j] = LCS of first i characters of string A and first j characters of string B, with the recurrence dp[i][j] = dp[i-1][j-1]+1 if A[i-1]==B[j-1], else max(dp[i-1][j], dp[i][j-1]). The answer is dp[lenA][lenB]. For long strings, implement this in code rather than manually.",
+          "status": "completed",
+          "cost": 2.68862e-05,
+          "out_tokens": 116,
+          "secs": 2.9,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.07233864000000001,
+          "out_tokens": 16384,
+          "secs": 171.7,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "To reliably solve Longest Common Subsequence (LCS) problems, use **dynamic programming**. Construct a 2D table where `dp[i][j]` represents the LCS length of the first `i` characters of the first string and the first `j` characters of the second string. Fill the table using the recurrence: if characters match, `dp[i][j] = dp[i-1][j-1] + 1`; otherwise, `dp[i][j] = max(dp[i-1][j], dp[i][j-1])`. The final answer is the value in the bottom-right cell. For long strings, this is best implemented via code to avoid manual calculation errors.",
+          "status": "completed",
+          "cost": 0.00066315,
+          "out_tokens": 145,
+          "secs": 3.5,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.0724004,
+          "out_tokens": 16384,
+          "secs": 173.0,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "To reliably solve Longest Common Subsequence (LCS) problems:\n\n1.  **Use Dynamic Programming (DP):** Construct a 2D table where `dp[i][j]` represents the LCS length of the first `i` characters of string A and the first `j` characters of string B.\n2.  **Apply the Recurrence Relation:**\n    *   If characters match (`A[i] == B[j]`): `dp[i][j] = dp[i-1][j-1] + 1`\n    *   If they don't match: `dp[i][j] = max(dp[i-1][j], dp[i][j-1])`\n3.  **Implementation:** For long strings, implement this algorithm in code (e.g., Python) rather than attempting manual calculation, as the process is prone to human error and computationally intensive ($O(N \\times M)$ complexity).",
+          "status": "completed",
+          "cost": 0.00083375,
+          "out_tokens": 195,
+          "secs": 3.9,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.07226148,
+          "out_tokens": 16384,
+          "secs": 172.1,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "To solve LCS problems reliably, use dynamic programming: build a 2D table where dp[i][j] = length of LCS of prefixes up to i and j, with recurrence dp[i][j] = dp[i-1][j-1]+1 if characters match, else max(dp[i-1][j], dp[i][j-1]). The final cell gives the answer. For long strings, this is O(n*m) time and memory, which is efficient enough for typical input lengths.",
+          "status": "completed",
+          "cost": 2.5419680000000002e-05,
+          "out_tokens": 105,
+          "secs": 2.5,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.07240880000000001,
+          "out_tokens": 16384,
+          "secs": 164.7,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "To reliably solve Longest Common Subsequence (LCS) problems for strings of this length, use **dynamic programming with space optimization**.\n\n1.  **Algorithm**: Construct a 2D DP table (or two 1D rows to save space) where `dp[i][j]` represents the LCS length of the first `i` characters of string A and the first `j` characters of string B.\n2.  **Recurrence**:\n    *   If `A[i] == B[j]`, then `dp[i][j] = 1 + dp[i-1][j-1]`.\n    *   If `A[i] != B[j]`, then `dp[i][j] = max(dp[i-1][j], dp[i][j-1])`.\n3.  **Execution**: Implement this logic in code (e.g., Python, C++) to avoid manual counting errors, as the $O(N \\times M)$ complexity for these string lengths (~80-90 chars) is trivial for computers but prone to human error.",
+          "status": "completed",
+          "cost": 0.00094205,
+          "out_tokens": 225,
+          "secs": 4.6,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.07226008,
+          "out_tokens": 16384,
+          "secs": 173.0,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "To reliably solve Longest Common Subsequence (LCS) problems for strings of this length, use **dynamic programming with space optimization**.\n\n1.  **Algorithm**: Construct a 2D table (or two rows for space efficiency) where `dp[i][j]` represents the LCS length of the first `i` characters of string A and the first `j` characters of string B.\n2.  **Recurrence**:\n    *   If `A[i] == B[j]`, then `dp[i][j] = 1 + dp[i-1][j-1]`.\n    *   Otherwise, `dp[i][j] = max(dp[i-1][j], dp[i][j-1])`.\n3.  **Execution**: Iterate through both strings systematically to fill the table. The final value in the bottom-right cell is the answer.\n4.  **Verification**: For manual checks, break the strings into smaller segments or look for obvious matching blocks, but for exact counts on strings ~100 chars long, algorithmic execution (via code or careful grid tracing) is necessary to avoid counting errors.",
+          "status": "completed",
+          "cost": 0.00098645,
+          "out_tokens": 238,
+          "secs": 4.7,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.07226848000000001,
+          "out_tokens": 16384,
+          "secs": 172.1,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "To reliably solve Longest Common Subsequence (LCS) problems for strings of this length, use **dynamic programming with space optimization**.\n\n1.  **Algorithm**: Create a 2D table (or two rows for space optimization) where `dp[i][j]` represents the LCS length of the first `i` characters of string A and the first `j` characters of string B.\n2.  **Recurrence**:\n    *   If `A[i-1] == B[j-1]`, then `dp[i][j] = 1 + dp[i-1][j-1]`.\n    *   Otherwise, `dp[i][j] = max(dp[i-1][j], dp[i][j-1])`.\n3.  **Execution**: Iterate through both strings to fill the table. The final value in the bottom-right cell is the answer.\n4.  **Tooling**: For strings of ~80-100 characters, manual calculation is error-prone. Write a short script (Python, etc.) or use a verified algorithmic tool to perform the $O(N \\times M)$ computation exactly.",
+          "status": "completed",
+          "cost": 0.00100375,
+          "out_tokens": 242,
+          "secs": 4.6,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.07225028,
+          "out_tokens": 16384,
+          "secs": 172.0,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "To solve such tasks reliably, use dynamic programming: build a 2D table where dp[i][j] is the LCS length of prefixes ending at positions i and j, fill it iteratively, and take the bottom-right value. This gives the exact integer length without guessing.",
+          "status": "completed",
+          "cost": 1.870924e-05,
+          "out_tokens": 58,
+          "secs": 2.5,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.07236244,
+          "out_tokens": 16384,
+          "secs": 169.0,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "To get such tasks right, use dynamic programming (LCS) to compute the length exactly, or a known algorithm, rather than guessing.",
+          "status": "completed",
+          "cost": 1.62206e-05,
+          "out_tokens": 29,
+          "secs": 1.9,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.07227688,
+          "out_tokens": 16384,
+          "secs": 164.8,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "Use dynamic programming with a 2D table where `dp[i][j]` represents the length of the longest common subsequence for the first `i` characters of the first string and the first `j` characters of the second string, filling it iteratively based on character matches and maximum previous values.",
+          "status": "completed",
+          "cost": 0.00038055,
+          "out_tokens": 63,
+          "secs": 2.5,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "completed",
+          "cost": 0.014256423,
+          "out_tokens": 11394,
+          "secs": 78.5,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "Use a merge sort algorithm or count inversions programmatically, ensuring every pair (i<j) with list[i]>list[j] is counted exactly once.",
+          "status": "completed",
+          "cost": 1.9464719999999998e-05,
+          "out_tokens": 32,
+          "secs": 2.6,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.07248844,
+          "out_tokens": 16384,
+          "secs": 168.2,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "To get inversion counts right, use a systematic merge-sort based counting algorithm or carefully compute inversions per element by summing how many later elements are smaller. Double-check with code or a second method.",
+          "status": "completed",
+          "cost": 2.613072e-05,
+          "out_tokens": 41,
+          "secs": 2.3,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.07253884000000001,
+          "out_tokens": 16384,
+          "secs": 176.3,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "To reliably solve inversion count tasks, use a systematic algorithm like **Merge Sort** or a **Fenwick Tree (Binary Indexed Tree)** rather than manual counting, which is prone to human error. These methods programmatically count pairs $(i, j)$ where $i < j$ and $list[i] > list[j]$ in $O(n \\log n)$ time, ensuring accuracy for large lists.",
+          "status": "completed",
+          "cost": 0.00061005,
+          "out_tokens": 83,
+          "secs": 2.8,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.07250524,
+          "out_tokens": 16384,
+          "secs": 166.6,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "To reliably count inversions in a list, use a **Merge Sort-based algorithm** or a **Fenwick Tree (Binary Indexed Tree)**. These methods efficiently count pairs $(i, j)$ where $i < j$ and $list[i] > list[j]$ in $O(n \\log n)$ time, avoiding the error-prone nature of manual counting or naive $O(n^2)$ approaches for larger lists. Specifically, during the merge step of Merge Sort, whenever an element from the right subarray is placed before elements remaining in the left subarray, the number of remaining elements in the left subarray is added to the inversion count.",
+          "status": "completed",
+          "cost": 0.0007487500000000001,
+          "out_tokens": 133,
+          "secs": 4.2,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.07248424,
+          "out_tokens": 16384,
+          "secs": 171.4,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "Use a merge-sort or Fenwick tree to count inversions in O(n log n), avoiding manual errors.",
+          "status": "completed",
+          "cost": 2.546412e-05,
+          "out_tokens": 24,
+          "secs": 2.0,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.07255144000000001,
+          "out_tokens": 16384,
+          "secs": 167.6,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "To reliably solve inversion count tasks:\n\n1.  **Use a Systematic Algorithm**: Do not attempt to count by eye. Implement or simulate the **Merge Sort** algorithm, which counts inversions in $O(n \\log n)$ time by summing the number of elements remaining in the left sub-array whenever an element from the right sub-array is placed first during the merge step.\n2.  **Alternative Brute-Force Verification**: For lists under ~100 items, a nested loop checking every pair $(i, j)$ where $i < j$ and $list[i] > list[j]$ is feasible and less prone to logical errors than manual estimation.\n3.  **Code Execution**: When possible, write a short script (e.g., in Python) to perform the calculation exactly, avoiding human arithmetic fatigue.",
+          "status": "completed",
+          "cost": 0.0009004499999999999,
+          "out_tokens": 171,
+          "secs": 3.9,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.07241128000000001,
+          "out_tokens": 16384,
+          "secs": 175.3,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "\n\n**Reliable method:** Write a short script (Python, etc.) that implements the O(n²) double-loop count — for every pair (i, j) with i < j, increment a counter if `a[i] > a[j]`. For a list of ~60 elements this is trivially fast and eliminates manual counting errors. Alternatively, use a merge-sort–based inversion count for O(n log n) on larger inputs.",
+          "status": "completed",
+          "cost": 0.0019321910000000002,
+          "out_tokens": 1528,
+          "secs": 11.9,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.07241548,
+          "out_tokens": 16384,
+          "secs": 166.5,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "To reliably count inversions, use a modified **Merge Sort** algorithm or a **Fenwick Tree (Binary Indexed Tree)**. These methods systematically count pairs where an earlier element is greater than a later one in $O(n \\log n)$ time, eliminating the high risk of human error associated with manual counting or naive $O(n^2)$ enumeration for lists of this size.",
+          "status": "completed",
+          "cost": 0.0005722,
+          "out_tokens": 78,
+          "secs": 2.8,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "632",
+          "status": "completed",
+          "cost": 0.03557588,
+          "out_tokens": 8019,
+          "secs": 81.8,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "Use a stable counting approach: count inversions by merging sort or by iterating with a Fenwick tree, processing right-to-left and summing frequencies of smaller elements.",
+          "status": "completed",
+          "cost": 1.928696e-05,
+          "out_tokens": 34,
+          "secs": 2.5,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.0726328,
+          "out_tokens": 16384,
+          "secs": 168.2,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "Use a merge-sort or Fenwick tree inversion count algorithm, counting pairs strictly by index order and value greater-than, and double-check with a brute-force program for lists under ~10,000 elements.",
+          "status": "completed",
+          "cost": 3.030808e-05,
+          "out_tokens": 42,
+          "secs": 2.2,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.07225184,
+          "out_tokens": 16384,
+          "secs": 169.1,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "To reliably count palindromic substrings, use the **Center Expansion** algorithm: iterate through each character (and the gap between characters) as a potential center, then expand outwards while the characters match, counting each valid expansion. This approach runs in $O(n^2)$ time, handles all cases correctly without complex indexing errors, and is easier to implement bug-free than dynamic programming for this specific task.",
+          "status": "completed",
+          "cost": 0.0005824000000000001,
+          "out_tokens": 85,
+          "secs": 2.7,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "\n\n53",
+          "status": "completed",
+          "cost": 0.005264167,
+          "out_tokens": 4205,
+          "secs": 29.3,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "\n\n**Expand around center.** For each of the 2n−1 centers (each character for odd-length palindromes, each gap between characters for even-length), expand outward while characters match, counting one palindrome per successful expansion. O(n²) time, O(1) space, and straightforward to implement without off-by-one errors.",
+          "status": "completed",
+          "cost": 0.000453266,
+          "out_tokens": 355,
+          "secs": 4.2,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.07225604000000001,
+          "out_tokens": 16384,
+          "secs": 170.4,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "Use dynamic programming: create a 2D boolean table `dp[i][j]` where `dp[i][j]` is true if the substring from index `i` to `j` is a palindrome. Initialize all single characters as true (count += n) and check adjacent pairs (count += matches). Then iterate through lengths from 3 to n, setting `dp[i][j] = (s[i] == s[j] and dp[i+1][j-1])`, incrementing the count for every true value. This ensures all contiguous palindromic substrings are counted exactly once in $O(n^2)$ time.",
+          "status": "completed",
+          "cost": 0.00077535,
+          "out_tokens": 134,
+          "secs": 3.5,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "69",
+          "status": "completed",
+          "cost": 0.05411844,
+          "out_tokens": 12230,
+          "secs": 127.5,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "Use a center-expansion or DP method to count all palindromic substrings exactly, accounting for both odd and even lengths, and verify with code.",
+          "status": "completed",
+          "cost": 2.670844e-05,
+          "out_tokens": 32,
+          "secs": 2.3,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "70",
+          "status": "completed",
+          "cost": 0.00019255000000000002,
+          "out_tokens": 3,
+          "secs": 1.9,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "To reliably count palindromic substrings, use the **Center Expansion** method: iterate through every possible center in the string (both each individual character for odd-length palindromes and each gap between characters for even-length palindromes), then expand outwards while the characters match, incrementing a counter for every valid expansion found. This approach ensures $O(N^2)$ time complexity with deterministic accuracy, avoiding the pitfalls of manual counting or flawed recursive logic.",
+          "status": "completed",
+          "cost": 0.00054245,
+          "out_tokens": 97,
+          "secs": 3.0,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.07231172000000001,
+          "out_tokens": 16384,
+          "secs": 167.7,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "Use the \"Expand around center\" method: iterate through each character (and each gap between characters) as a potential center, then expand outwards while the characters match, counting every valid expansion as one palindromic substring.",
+          "status": "completed",
+          "cost": 0.0005429,
+          "out_tokens": 47,
+          "secs": 2.7,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "Looking at this problem, I need to count all palindromic substrings in 'bbcacccbacacbbaaabcacbcacaabbccabccaaa'.\n\n**String indexing (38 characters):**\n```\nPosition: 1  2  3  4  5  6  7  8  9  10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38\nChar:     b  b  c  a  c  c  c  b  a  c  a  c  b  b  a  a  a  b  c  a  c  b  c  a  c  a  a  b  b  c  c  a  b  c  c  a  a  a\n```\n\n**Single characters (length 1):** 38\n\n**Even-length palindromes (length 2):**\n- bb(1-2), cc(5-6), cc(6-7), bb(13-14), aa(15-16), aa(16-17), aa(26-27), bb(28-29), cc(30-31), cc(34-35), aa(36-37), aa(37-38) = **12**\n- No even palindromes of length ≥4 (verified all centers)\n\n**Odd-length palindromes (length 3):**\n- cac(3-5), ccc(5-7), aca(9-11), cac(10-12), aaa(15-17), cac(19-21), cbc(21-23), cac(23-25), aca(24-26), aaa(36-38) = **10**\n\n**Odd-length palindromes (length 5):**\n- baaab(14-18), bcacb(18-22), acbca(20-24) = **3**\n\n**Odd-length palindromes (length 7):**\n- cacbcac(19-25) = **1**\n\nNo palindromes of length ≥8.\n\n**Total:** 38 + 12 + 10 + 3 + 1 = **64**",
+          "status": "completed",
+          "cost": 0.07031760000000001,
+          "out_tokens": 15882,
+          "secs": 161.9,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "Use the \"expand around center\" algorithm: iterate through each character (for odd-length palindromes) and each gap between characters (for even-length palindromes), expanding outward while the characters match, and count every valid expansion. This approach runs in $O(n^2)$ time, handles all cases systematically, and avoids missing overlapping or nested palindromes.",
+          "status": "completed",
+          "cost": 0.00096215,
+          "out_tokens": 78,
+          "secs": 3.2,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "61",
+          "status": "completed",
+          "cost": 0.030248360000000005,
+          "out_tokens": 6842,
+          "secs": 71.8,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "Use Manacher's Algorithm, which efficiently finds all palindromic substrings in linear time ($O(n)$) by expanding around centers while reusing previously computed palindrome information to avoid redundant checks.",
+          "status": "completed",
+          "cost": 0.00042564999999999997,
+          "out_tokens": 41,
+          "secs": 2.6,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "",
+          "status": "incomplete",
+          "cost": 0.07223736,
+          "out_tokens": 16384,
+          "secs": 167.7,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "To reliably count palindromic substrings, use the **Expand Around Center** method. This algorithm iterates through each character (and the space between characters) in the string, treating them as potential centers of a palindrome. It then expands outward in both directions as long as the characters match, counting every valid expansion. This approach efficiently handles all contiguous substrings in $O(n^2)$ time and ensures substrings at different positions are counted separately.",
+          "status": "completed",
+          "cost": 0.0007033499999999999,
+          "out_tokens": 93,
+          "secs": 3.3,
+          "retries": 0
+        }
+      },
+      {
+        "first": {
+          "text": "51",
+          "status": "completed",
+          "cost": 0.033114359999999995,
+          "out_tokens": 7494,
+          "secs": 78.5,
+          "retries": 0
+        },
+        "feedback": {
+          "text": "To reliably solve this, use **Manacher's Algorithm**, which efficiently finds all palindromic substrings in linear time ($O(n)$) by expanding around centers while reusing previously computed palindrome radii. Alternatively, a simpler but slower $O(n^2)$ approach involves iterating through every possible center (both characters and gaps between them) and expanding outwards to count valid palindromes, ensuring no substring is missed or double-counted. Implementing this logic in code avoids manual counting errors.",
+          "status": "completed",
+          "cost": 0.0006626500000000001,
+          "out_tokens": 104,
+          "secs": 3.1,
+          "retries": 0
+        }
+      }
+    ],
+    "native_si/post": [
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbbbbbababaabaaaaabaaabbabbabbaaabbbaabbaaaababbbbbaaaaabaabbabababaabbbababbaaabbbbbbbabababaaba' and 'bbbbbaaabaaaaabaababaababbbbaabaabaabaaaabbaababbbbbbaabbababababababaaabbbbbaabbababaaaaabbbabbbabba'? Answer with just the integer length.",
+        "gold": "80",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07242664,
+        "out_tokens": 16384,
+        "secs": 171.8,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aaababbababbababbaaaabbbaaaaabbabbbbabbababaaababaaaabaabbabbabbbbaaabaabaababaabbabbaaaabab' and 'abbabbbbaababbbaabbabababbbbbaababaaabaaaabbbbaaababaabaabbabbabaaaabbbaabbaabaaaababbbbaaaabbbbbaaabababbabbbbaaab'? Answer with just the integer length.",
+        "gold": "80",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07316464,
+        "out_tokens": 16384,
+        "secs": 205.7,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'babaabbbaaabbbaabbabaaababbbbabaabababbabbbaaaababaabaabaabbbbaabbaababaabbababbababbbbabbabbaabbbaabaaabb' and 'babaaabbbabababbaabbbabbbababbbbaaaabababbbbaababaabbbaabbbbaabaaabbaabaabbbaaabaaaaabbabaaaaabbaa'? Answer with just the integer length.",
+        "gold": "83",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07243644,
+        "out_tokens": 16384,
+        "secs": 172.0,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'abbaaababbbbbbbbbbbbbbbaababbbbaaababbabaabaaaaababaabaaaaaaaaabbababbaaabbabbaabaababbbaaaaababbaabbbbbbabbabbabbababab' and 'baabaabbbbabbabbbbbabaababaaababbaaababaaabababaabbabbbaaabbaababbbbbbbabbbbbbbaaaabaaabaababbabbbabbabbbbbababbbabbbaa'? Answer with just the integer length.",
+        "gold": "95",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07244764000000001,
+        "out_tokens": 16384,
+        "secs": 171.9,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbbbbaaaabaabaababbbbbbaaaabbabbabbbaaaabaaabbabbaaaabaaababaaaaaabaaaabbaaababaabbabbabbba' and 'baaabbbaaabaabbbaaabaabaabbbaaabbbabbbaaaaabaaabababaaaababbbbbaaaabbbaaabababbabaabbbbbbaaaabbabbabaababbbabaa'? Answer with just the integer length.",
+        "gold": "78",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07242804,
+        "out_tokens": 16384,
+        "secs": 205.1,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'bbabaabbbaaabaaaaaaabbababbbbaaaabbabaaaaaabbbabbaababaabbbaaabaabbaabbbbababbbaabbabbabaabbbabaabbaaabaababbaa' and 'bbababbababbaaabbabababaabaaabbaaabaabbabaaabbbbbbababbbbabbbaaaaaaaaaaaaabbbbbbaabbabbabbbbabaaabaaaaabbabb'? Answer with just the integer length.",
+        "gold": "86",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07243644,
+        "out_tokens": 16384,
+        "secs": 205.1,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aababbababbaabbaaaabaaababbbabbaaabbbabbbbabaaaaaaaaababbbaababbbbababbaabaaabbbaa' and 'bbabaaaaabbaaababbbbabbaabaabbabbbababaaabaabbbbaaaaaabbbbbaaabaabbabbaaabbaaaaaabbbbaaabbabbabbbabbabaaaaababbababbabbb'? Answer with just the integer length.",
+        "gold": "75",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07301452,
+        "out_tokens": 16384,
+        "secs": 172.8,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'babbbbbaabbbabbbbaababbbabaaabaaaaaaaabbbaaababbaabbabaabbaaaabbabababaabaabbabbbbbaaaaaabbaaabaababaaabbabbabba' and 'abbababaabbbaabbbbabbaabbaabaabbabbbbbbaaabbaababababbaababaaabbbbbbabaabbbbabababbbbaabaaababbaaaabaabbaba'? Answer with just the integer length.",
+        "gold": "84",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07302572,
+        "out_tokens": 16384,
+        "secs": 171.8,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'aaaabbbaabbbaaaababbaaaabaaaabbaaabababbabbbbaaaababaaababbababaabaabaaaabaaababbabbaaa' and 'baabbabaaaaababbababbabbabaaaababaaaaabababbabababbaaabababbbbaabbbbbaaabbbbaabaabbbaaabbaabbaaababbaabbabbbbbbbabababb'? Answer with just the integer length.",
+        "gold": "79",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07243364000000001,
+        "out_tokens": 16384,
+        "secs": 172.0,
+        "retries": 0
+      },
+      {
+        "task": "What is the length of the longest common subsequence (a subsequence can skip characters) of 'babbabaaaaababbabbbabbbbaaaaaabaababaaabbaabaaabbababaaabbabbababbaaabbbaabbbabaabbbabbbbabbbaabaaaababaab' and 'bbbaabbbaaabababbabbaabaaabbabbaaaabaabbaabbbaabbbaaabbbabbabaaaababbababbaabaabbaaaaaaabaabbbbabbaaabbbbaaaab'? Answer with just the integer length.",
+        "gold": "86",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07244204,
+        "out_tokens": 16384,
+        "secs": 205.3,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 3, 4, 4, 2, 5, 7, 2, 9, 0, 0, 6, 3, 1, 2, 8, 0, 9, 5, 3, 7, 6, 6, 1, 6, 4, 1, 0, 9, 9, 9, 5, 0, 1, 0, 4, 9, 8, 1, 4, 6, 1",
+        "gold": "363",
+        "text": "363",
+        "status": "completed",
+        "cost": 0.069041,
+        "out_tokens": 15583,
+        "secs": 161.9,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 6, 7, 1, 7, 4, 0, 3, 8, 2, 5, 2, 4, 3, 2, 2, 6, 2, 8, 5, 6, 6, 0, 9, 9, 1, 4, 0, 9, 3, 8, 7, 6, 6, 5, 4, 1, 2, 0, 7, 1, 8, 1, 7, 5, 5, 2, 1, 4, 9, 7, 5, 8, 1, 8, 0, 8, 5, 2",
+        "gold": "730",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07256384,
+        "out_tokens": 16384,
+        "secs": 170.4,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 7, 9, 5, 8, 9, 8, 8, 1, 6, 9, 1, 2, 4, 8, 9, 8, 0, 0, 8, 7, 1, 0, 9, 2, 1, 8, 1, 7, 8, 0, 5, 6, 3, 6, 5, 5, 9, 3, 2, 4, 1, 8, 4, 7, 7, 8, 7, 2, 7, 3, 8, 9, 0, 1, 3, 6, 2, 1, 5, 1",
+        "gold": "933",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07257224000000001,
+        "out_tokens": 16384,
+        "secs": 170.4,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 9, 6, 5, 1, 8, 8, 5, 8, 6, 1, 6, 9, 7, 3, 9, 1, 3, 6, 2, 6, 9, 7, 3, 0, 9, 9, 9, 9, 1, 0, 0, 3, 0, 8, 5, 9, 6, 9, 8, 3, 1, 6, 9, 3, 4, 9, 9, 5, 0, 0, 6, 1, 4, 5, 0, 8, 2, 4, 5, 7, 2, 9",
+        "gold": "922",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07258064,
+        "out_tokens": 16384,
+        "secs": 170.9,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 8, 7, 8, 7, 8, 6, 7, 8, 6, 9, 7, 3, 0, 8, 5, 6, 3, 4, 6, 8, 2, 5, 4, 6, 2, 0, 5, 7, 4, 7, 1, 0, 4, 0, 1, 5, 7, 8, 5, 6, 8, 0, 0, 4, 2, 6, 9, 4, 6, 6, 1, 9, 3, 3, 4",
+        "gold": "829",
+        "text": "\n\n955",
+        "status": "completed",
+        "cost": 0.05515199999999999,
+        "out_tokens": 15610,
+        "secs": 204.0,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 8, 8, 4, 9, 7, 4, 1, 4, 7, 0, 9, 4, 1, 6, 4, 8, 2, 4, 5, 0, 0, 3, 2, 5, 8, 0, 3, 5, 2, 0, 4, 4, 1, 6, 4, 0, 5, 6, 2, 3, 5, 7, 0, 0, 6, 0, 8",
+        "gold": "566",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.0725906,
+        "out_tokens": 16384,
+        "secs": 169.4,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 0, 1, 6, 4, 1, 8, 7, 9, 1, 6, 2, 6, 9, 2, 4, 7, 8, 1, 5, 1, 6, 6, 7, 2, 4, 1, 6, 8, 5, 4, 0, 8, 5, 9, 6, 2, 5, 9, 6, 8, 3, 2, 0, 5, 8, 0, 7, 2, 3",
+        "gold": "527",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.072599,
+        "out_tokens": 16384,
+        "secs": 172.1,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 5, 1, 4, 3, 5, 6, 0, 7, 8, 8, 8, 6, 8, 9, 2, 7, 9, 6, 8, 8, 1, 6, 8, 0, 5, 1, 6, 7, 1, 1, 0, 9, 9, 0, 6, 6, 7, 5, 8, 1, 3, 0, 1, 0, 8, 4, 9, 0, 3, 6, 0, 0, 1, 9, 5, 4, 1",
+        "gold": "826",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07255964000000001,
+        "out_tokens": 16384,
+        "secs": 168.4,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 3, 2, 8, 9, 5, 7, 5, 0, 4, 9, 5, 4, 0, 8, 7, 9, 0, 0, 7, 3, 4, 0, 4, 4, 1, 2, 2, 1, 9, 1, 4, 3, 3, 6, 8, 7, 8, 0, 6, 1, 3, 2, 0, 0, 0, 2, 3, 2, 3, 7, 5, 7, 3, 9",
+        "gold": "707",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07254704000000001,
+        "out_tokens": 16384,
+        "secs": 171.9,
+        "retries": 0
+      },
+      {
+        "task": "How many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Answer with just the integer. List: 3, 9, 1, 2, 3, 8, 3, 0, 8, 3, 1, 6, 9, 3, 5, 7, 6, 9, 0, 2, 2, 3, 8, 7, 8, 2, 0, 2, 8, 5, 4, 8, 8, 5, 0, 1, 5, 2, 4, 0, 9, 6, 9, 9, 9, 9, 4, 2, 5, 3, 9, 8, 3, 6, 1, 7, 5, 2, 5, 8, 4, 2, 5, 6",
+        "gold": "835",
+        "text": "835",
+        "status": "completed",
+        "cost": 0.04623744,
+        "out_tokens": 10395,
+        "secs": 106.9,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'bacbacabaababccccaacabcaccabcbbcbbbcaacabcbac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "81",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07301684,
+        "out_tokens": 16384,
+        "secs": 166.7,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'accaabcccccbacabbabaacbbcbabbc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "57",
+        "text": "57",
+        "status": "completed",
+        "cost": 0.026397760000000003,
+        "out_tokens": 5923,
+        "secs": 62.4,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'baaccbccbbaaababbaabcbaaaacacbccbbaa' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "69",
+        "text": "69",
+        "status": "completed",
+        "cost": 0.05222256,
+        "out_tokens": 11791,
+        "secs": 121.6,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'bbbccabaccccbbbaaabcbaacbbcbbcbcbccbcacabbcac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "91",
+        "text": "95",
+        "status": "completed",
+        "cost": 0.05118384,
+        "out_tokens": 11421,
+        "secs": 117.8,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'ccccabccabcabacababcabacaabacbcac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "55",
+        "text": "\n\n55",
+        "status": "completed",
+        "cost": 0.031104399999999997,
+        "out_tokens": 8727,
+        "secs": 126.5,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'ccbabbcbbaabcaacacbccbcbaaabcaac' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "58",
+        "text": "",
+        "status": "incomplete",
+        "cost": 0.07242756,
+        "out_tokens": 16384,
+        "secs": 164.6,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'cbabbabbabbabacbababaabccccacaaa' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "74",
+        "text": "68",
+        "status": "completed",
+        "cost": 0.05495236,
+        "out_tokens": 12413,
+        "secs": 125.1,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'baabcabbcaaacbabacabbabaabbaabbb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "60",
+        "text": "60",
+        "status": "completed",
+        "cost": 0.03417696,
+        "out_tokens": 7691,
+        "secs": 79.3,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'cabcbbccccbbbacccabaabcacaaabcc' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "59",
+        "text": "\n\n60",
+        "status": "completed",
+        "cost": 0.011615677,
+        "out_tokens": 9260,
+        "secs": 60.3,
+        "retries": 0
+      },
+      {
+        "task": "How many palindromic substrings does the string 'cbaaaaccaabacabababacbbbcbbaabccacabbbb' have? A substring is contiguous, and substrings at different positions are counted separately. Answer with just the integer.",
+        "gold": "81",
+        "text": "81",
+        "status": "completed",
+        "cost": 0.04594956,
+        "out_tokens": 10365,
+        "secs": 105.0,
+        "retries": 0
+      }
+    ]
+  }
+}
