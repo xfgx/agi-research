@@ -3,7 +3,8 @@ Stage 3b: the self-improvement loop (Learner).
 
 One learning step for a task family F:
 
-  1. MEASURE   current agent accuracy on a fresh validation set of F.
+  1. MEASURE   current agent accuracy on a fresh validation set of F
+               (normal + a harder slice).
                If already competent (>= threshold) -> nothing to learn.
   2. PROPOSE   ask the base model to write a general program skill
                (applies/solve) from a few training examples of F.
@@ -89,7 +90,10 @@ class Learner:
                 f.write(json.dumps(ev, ensure_ascii=False) + "\n")
 
     def _val(self, family):
-        return sample(family, self.cfg.n_val, SEEDS["val"])
+        # Practice includes a harder slice (own seed), so competence that only
+        # holds on easy instances does not count as "already learned".
+        return (sample(family, self.cfg.n_val, SEEDS["val"])
+                + sample(family, max(self.cfg.n_val // 2, 1), SEEDS["val"], hard=True))
 
     def _agent_acc(self, lib: ProgramSkillLibrary, family: str) -> float:
         tasks = self._val(family)
@@ -115,7 +119,8 @@ class Learner:
         return base
 
     def improve_family(self, fam: str, base: dict, epoch: int) -> dict | None:
-        train = sample(fam, self.cfg.n_train, SEEDS["train"] + 100 * epoch)
+        seed = SEEDS["train"] + 100 * epoch
+        train = sample(fam, self.cfg.n_train, seed) + sample(fam, 2, seed, hard=True)
         examples = "\n".join(f"- task: {t!r}\n  answer: {a!r}" for t, a in train)
         messages = [{"role": "user", "content":
                      f"Family: {fam}\nExamples (task -> exact expected answer):\n{examples}\n"

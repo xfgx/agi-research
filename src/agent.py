@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Optional
 
@@ -56,6 +57,7 @@ class Agent:
     tools: dict[str, Tool] = field(default_factory=lambda: dict(DEFAULT_TOOLS))
     gate: SafetyGate = field(default_factory=SafetyGate)
     max_steps: int = 4
+    workers: int = 1  # parallel model calls in run_batch (I/O-bound live models)
     use_critic: bool = False  # Stage 1: independent self-evaluation + recovery
     skills: Optional[SkillLibrary] = None  # Stage 3: reuse verified solutions
     program_skills: Optional[ProgramSkillLibrary] = None  # Stage 3b: learned programs
@@ -105,17 +107,18 @@ class Agent:
         answers per task so repeated gate evaluations don't re-pay model calls."""
         lib = program_skills if program_skills is not None else self.program_skills
         picks = lib.solve_batch(tasks) if lib is not None else [(None, None)] * len(tasks)
-        out = []
-        for t, (ans, _) in zip(tasks, picks):
-            if ans is None:
-                if cache is not None and t in cache:
-                    ans = cache[t]
-                else:
-                    ans = self._loop(t).answer
-                    if cache is not None:
-                        cache[t] = ans
-            out.append(ans)
-        return out
+        todo = [t for t, (ans, _) in zip(tasks, picks)
+                if ans is None and not (cache is not None and t in cache)]
+        todo = list(dict.fromkeys(todo))
+        if self.workers > 1 and len(todo) > 1:
+            with ThreadPoolExecutor(self.workers) as ex:
+                fresh = dict(zip(todo, ex.map(lambda t: self._loop(t).answer, todo)))
+        else:
+            fresh = {t: self._loop(t).answer for t in todo}
+        if cache is not None:
+            cache.update(fresh)
+        lookup = {**(cache or {}), **fresh}
+        return [ans if ans is not None else lookup[t] for t, (ans, _) in zip(tasks, picks)]
 
     def _loop(self, task: str) -> Trace:
         instructions = _instructions(self.tools)

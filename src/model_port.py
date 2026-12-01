@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import os
 import re
+import threading
 from dataclasses import dataclass, field
 from typing import Protocol
 
@@ -133,10 +134,13 @@ class BudgetedModel:
     max_calls: int | None = None
     calls: int = 0
 
+    lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
+
     def generate(self, instructions: str, messages: list[Message]) -> str:
-        if self.max_calls is not None and self.calls >= self.max_calls:
-            raise BudgetExceeded(f"model-call budget of {self.max_calls} exhausted")
-        self.calls += 1
+        with self.lock:
+            if self.max_calls is not None and self.calls >= self.max_calls:
+                raise BudgetExceeded(f"model-call budget of {self.max_calls} exhausted")
+            self.calls += 1
         return self.inner.generate(instructions, messages)
 
 

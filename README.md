@@ -80,12 +80,16 @@ python evals/self_learning.py --model adaption --state state/ \
        --max-calls 300 --n-val 20 --n-test 20      # bounded live run (needs key + SDK)
 ```
 
-Offline result (MockLearnerModel, scripted candidates incl. buggy, over-broad and
-memorizing ones): mean test accuracy 17% -> 83%, OOD 17% -> 83%, no regressions,
-library survives reload; buggy/over-broad skills fixed via feedback, the
-memorizing `digit_sum` skill is rejected. **This verifies the mechanism, not
-intelligence** — the mock's candidates are scripted. Real gains must come from a
-live run with a real base model.
+Offline (MockLearnerModel, scripted candidates incl. buggy, over-broad and
+memorizing ones): buggy/over-broad skills are fixed via feedback or rejected, the
+memorizing `digit_sum` skill is rejected, no regressions, library survives reload.
+This verifies the **mechanism** only.
+
+Live (Adaption `deepseek-v4-flash`, see [docs/results-stage3b-live.md](docs/results-stage3b-live.md)):
+mean accuracy on unseen test 78% -> 99%, harder OOD 76% -> 100% (strict); with lenient
+grading that ignores answer formatting, 96% -> 100% and 89% -> 100%. Most of the strict
+gain is format compliance; the real gain is on harder OOD inputs. Within known,
+verifiable task families — not a generality claim.
 
 Sandbox caveat: AST allowlist + isolated subprocess (empty env, rlimits,
 timeout). Research-grade, not a hardened boundary; use a container/nsjail

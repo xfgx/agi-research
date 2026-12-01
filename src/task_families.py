@@ -55,6 +55,39 @@ def digit_sum(rng, hard):
     return f"What is the sum of the digits of {n}?", str(sum(map(int, str(n))))
 
 
+# --- harder families: long, exact, character-level work where LLMs slip ---
+
+def caesar_shift(rng, hard):
+    n = rng.randint(25, 45) if hard else rng.randint(10, 18)
+    s = "".join(rng.choice(string.ascii_lowercase) for _ in range(n))
+    k = rng.randint(1, 25)
+    enc = "".join(chr((ord(c) - 97 + k) % 26 + 97) for c in s)
+    return f"Shift every letter of '{s}' forward by {k} positions in the alphabet (wrapping z to a).", enc
+
+
+def run_length(rng, hard):
+    groups = rng.randint(8, 14) if hard else rng.randint(4, 7)
+    s, prev = "", ""
+    for _ in range(groups):
+        c = rng.choice([x for x in "abcdxyz" if x != prev])
+        s += c * rng.randint(1, 12 if hard else 5)
+        prev = c
+    enc, i = "", 0
+    while i < len(s):
+        j = i
+        while j < len(s) and s[j] == s[i]:
+            j += 1
+        enc += f"{j - i}{s[i]}"
+        i = j
+    return f"Run-length encode '{s}' as count followed by letter (e.g. aaab -> 3a1b).", enc
+
+
+def count_vowels(rng, hard):
+    n = rng.randint(60, 120) if hard else rng.randint(25, 45)
+    s = "".join(rng.choice(string.ascii_lowercase) for _ in range(n))
+    return f"How many vowels (a, e, i, o, u) are in '{s}'?", str(sum(c in "aeiou" for c in s))
+
+
 FAMILIES: dict[str, Gen] = {
     "arithmetic": arithmetic,
     "letter_count": letter_count,
@@ -62,6 +95,9 @@ FAMILIES: dict[str, Gen] = {
     "sort_numbers": sort_numbers,
     "to_binary": to_binary,
     "digit_sum": digit_sum,
+    "caesar_shift": caesar_shift,
+    "run_length": run_length,
+    "count_vowels": count_vowels,
 }
 
 

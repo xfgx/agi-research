@@ -1,0 +1,8 @@
+{"event": "baseline", "val_acc": {"arithmetic": 0.8, "to_binary": 0.36666666666666664, "caesar_shift": 0.8, "run_length": 0.9, "count_vowels": 0.8666666666666667, "sort_numbers": 1.0}, "t": 1796129232.525}
+{"event": "reject", "family": "arithmetic", "attempt": 1, "reason": "static: global/nonlocal not allowed", "t": 1796129241.112}
+{"event": "accept", "family": "arithmetic", "attempt": 2, "skill": "arithmetic@v1", "val_before": 0.8, "val_after": 1.0, "skill_val": 1.0, "t": 1796129245.993}
+{"event": "accept", "family": "to_binary", "attempt": 1, "skill": "to_binary@v2", "val_before": 0.36666666666666664, "val_after": 1.0, "skill_val": 1.0, "t": 1796129251.396}
+{"event": "accept", "family": "caesar_shift", "attempt": 1, "skill": "caesar_shift@v3", "val_before": 0.8, "val_after": 1.0, "skill_val": 1.0, "t": 1796129260.483}
+{"event": "accept", "family": "run_length", "attempt": 1, "skill": "run_length@v4", "val_before": 0.9, "val_after": 1.0, "skill_val": 1.0, "t": 1796129270.524}
+{"event": "accept", "family": "count_vowels", "attempt": 1, "skill": "count_vowels@v5", "val_before": 0.8666666666666667, "val_after": 1.0, "skill_val": 1.0, "t": 1796129277.837}
+{"event": "done", "val_acc": {"arithmetic": 1.0, "to_binary": 1.0, "caesar_shift": 1.0, "run_length": 1.0, "count_vowels": 1.0, "sort_numbers": 1.0}, "library_version": 5, "t": 1796129277.837}
