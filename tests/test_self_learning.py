@@ -1,0 +1,110 @@
+"""Offline tests for Stage 3b: sandbox, program skills, Learner gate (no network, no key)."""
+import os
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+
+from agent import Agent
+from learner import Learner, LearnerConfig
+from model_port import MockLearnerModel, MockModel, BudgetedModel, BudgetExceeded
+from program_skills import ProgramSkill, ProgramSkillLibrary
+from sandbox import run_skills, static_check
+from task_families import sample
+
+GOOD = (
+    "import re\n"
+    "P = re.compile(r\"Reverse the string '([^']*)'\")\n"
+    "def applies(task):\n    return bool(P.search(task))\n"
+    "def solve(task):\n    return P.search(task).group(1)[::-1]\n"
+)
+
+
+def test_static_check_blocks_dangerous_code():
+    stub = "\ndef applies(t):\n    return True\ndef solve(t):\n    return ''\n"
+    assert not static_check("import os" + stub).ok
+    assert not static_check("from subprocess import run" + stub).ok
+    assert not static_check("x = open('/etc/passwd')" + stub).ok
+    assert not static_check("x = ().__class__" + stub).ok
+    assert not static_check("x = eval('1')" + stub).ok
+    assert not static_check("def solve(t):\n    return ''\n").ok   # missing applies
+    assert static_check(GOOD).ok
+
+
+def test_sandbox_runs_good_skill_and_survives_bad_ones():
+    loop = "def applies(t):\n    return True\ndef solve(t):\n    while True:\n        pass\n"
+    crash = "def applies(t):\n    return True\ndef solve(t):\n    return 1 // 0\n"
+    res = run_skills([GOOD, crash], ["Reverse the string 'abc'.", "hello"])
+    assert res[0]["rows"] == [[True, "cba"], [False, None]]
+    assert res[1]["rows"] == [[True, None], [True, None]]   # exception -> no answer
+    res = run_skills([loop], ["x"], timeout=2)               # killed, no hang
+    assert res[0]["rows"] is None and "timeout" in res[0]["error"]
+
+
+def test_agent_uses_program_skill_on_unseen_task():
+    lib = ProgramSkillLibrary(skills=[ProgramSkill("rev@v1", "reverse_string", GOOD, 1.0)])
+    agent = Agent(model=MockModel(), program_skills=lib)
+    tr = agent.run("Reverse the string 'neverseen42'.")
+    assert tr.answer == "24neesreven" and tr.from_skill
+    assert agent.run("What is 2 + 2*3?").answer == "8"   # other tasks still go to the model
+
+
+def _learn(tmp, families):
+    lib = ProgramSkillLibrary.load(os.path.join(tmp, "skills.json"))
+    agent = Agent(model=MockLearnerModel())
+    learner = Learner(agent=agent, library=lib, families=families, model_name="mock",
+                      cfg=LearnerConfig(n_val=20))
+    return learner, learner.run()
+
+
+def test_learner_accepts_after_feedback_and_persists():
+    with tempfile.TemporaryDirectory() as tmp:
+        learner, val = _learn(tmp, ["arithmetic", "sort_numbers", "reverse_string"])
+        assert val["sort_numbers"] == 1.0 and val["reverse_string"] == 1.0
+        acc = [e for e in learner.events if e["event"] == "accept"]
+        assert {e["family"] for e in acc} == {"sort_numbers", "reverse_string"}
+        assert any(e["event"] == "reject" and e["family"] == "sort_numbers" for e in learner.events)
+        again = ProgramSkillLibrary.load(os.path.join(tmp, "skills.json"))
+        assert again.version == 2 and {s.family for s in again.skills} == {"sort_numbers", "reverse_string"}
+        test = sample("sort_numbers", 10, seed=999, hard=True)   # unseen + OOD
+        answers = Agent(model=MockModel()).run_batch([t for t, _ in test], program_skills=again)
+        assert answers == [a for _, a in test]
+
+
+def test_learner_rejects_overfit_and_overbroad_skills():
+    with tempfile.TemporaryDirectory() as tmp:
+        learner, val = _learn(tmp, ["arithmetic", "to_binary", "digit_sum"])
+        rej = [e for e in learner.events if e["event"] == "reject"]
+        assert any(e["family"] == "to_binary" and "fired on" in e["reason"] for e in rej)
+        assert any(e["family"] == "digit_sum" and "val accuracy" in e["reason"] for e in rej)
+        assert val["digit_sum"] == 0.0               # memorization was not accepted
+        assert val["arithmetic"] == 1.0              # no forgetting
+        assert {s.family for s in learner.library.skills} == {"to_binary"}
+
+
+def test_library_rollback_is_versioned():
+    with tempfile.TemporaryDirectory() as tmp:
+        lib = ProgramSkillLibrary(path=os.path.join(tmp, "s.json"))
+        lib.commit(ProgramSkill("rev@v1", "reverse_string", GOOD, 1.0), note="t")
+        lib.rollback("reverse_string", note="t")
+        again = ProgramSkillLibrary.load(lib.path)
+        assert again.version == 2 and again.skills == []
+        assert [h["action"] for h in again.history] == ["add", "remove"]
+
+
+def test_budget_hard_stop():
+    m = BudgetedModel(MockModel(), max_calls=1)
+    m.generate("", [{"role": "user", "content": "hi"}])
+    try:
+        m.generate("", [{"role": "user", "content": "hi"}])
+        assert False, "budget not enforced"
+    except BudgetExceeded:
+        pass
+
+
+if __name__ == "__main__":
+    fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    for fn in fns:
+        fn()
+        print(f"ok  {fn.__name__}")
+    print(f"\n{len(fns)} tests passed")

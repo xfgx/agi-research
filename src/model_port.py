@@ -118,3 +118,111 @@ class FlakyMockModel:
         if "capital of france" in last_user.lower():
             return "FINAL: Paris"
         return "FINAL: I don't know."
+
+
+# --- Stage 3b: budget/accounting wrappers + an offline skill-writing stand-in ---
+
+class BudgetExceeded(RuntimeError):
+    pass
+
+
+@dataclass
+class BudgetedModel:
+    """Counts calls and hard-stops at max_calls (bounded live runs)."""
+    inner: object
+    max_calls: int | None = None
+    calls: int = 0
+
+    def generate(self, instructions: str, messages: list[Message]) -> str:
+        if self.max_calls is not None and self.calls >= self.max_calls:
+            raise BudgetExceeded(f"model-call budget of {self.max_calls} exhausted")
+        self.calls += 1
+        return self.inner.generate(instructions, messages)
+
+
+_LC = r'''import re
+P = re.compile(r"How many times does the letter '(.)' appear in '([^']*)'")
+def applies(task):
+    return bool(P.search(task))
+def solve(task):
+    ch, w = P.search(task).groups()
+    return str(w.count(ch))
+'''
+_LC_BUGGY = r'''import re
+def applies(task):
+    return "How many times does the letter" in task
+def solve(task):
+    ch = re.search(r"letter '(.)'", task).group(1)
+    return str(task.count(ch))
+'''
+_REV = r'''import re
+P = re.compile(r"Reverse the string '([^']*)'")
+def applies(task):
+    return bool(P.search(task))
+def solve(task):
+    return P.search(task).group(1)[::-1]
+'''
+_SORT_BUGGY = r'''import re
+def applies(task):
+    return task.startswith("Sort these numbers in ascending order:")
+def solve(task):
+    xs = re.findall(r"\d+", task)
+    return ", ".join(sorted(xs))
+'''
+_SORT = r'''import re
+def applies(task):
+    return task.startswith("Sort these numbers in ascending order:")
+def solve(task):
+    xs = [int(x) for x in re.findall(r"\d+", task)]
+    return ", ".join(str(x) for x in sorted(xs))
+'''
+_BIN_BROAD = r'''import re
+def applies(task):
+    return bool(re.search(r"\d+", task))
+def solve(task):
+    return format(int(re.search(r"\d+", task).group(0)), "b")
+'''
+_BIN = r'''import re
+P = re.compile(r"Convert (\d+) to binary")
+def applies(task):
+    return bool(P.search(task))
+def solve(task):
+    return format(int(P.search(task).group(1)), "b")
+'''
+
+
+@dataclass
+class MockLearnerModel:
+    """Offline stand-in for a base model that can write skill programs.
+
+    Solving: delegates to MockModel (only arithmetic/QA work). Skill writing:
+    returns scripted candidates per family, deliberately including buggy,
+    over-broad and overfitted programs, so the Learner's checks and gates are
+    exercised. It knows nothing about 'digit_sum' beyond memorizing the shown
+    examples, so that family must NOT be learned. This tests the *mechanism*
+    (generate -> verify -> gate -> persist), not intelligence; real capability
+    gains must be measured with a real model (AdaptionModel).
+    """
+    solver: MockModel = field(default_factory=MockModel)
+    scripts: dict = field(default_factory=lambda: {
+        "letter_count": [_LC_BUGGY, _LC],
+        "reverse_string": [_REV],
+        "sort_numbers": [_SORT_BUGGY, _SORT],
+        "to_binary": [_BIN_BROAD, _BIN],
+    })
+
+    def generate(self, instructions: str, messages: list[Message]) -> str:
+        if not instructions.startswith("You write small, general Python programs"):
+            return self.solver.generate(instructions, messages)
+        first = messages[0]["content"]
+        fam = re.search(r"Family: (\w+)", first).group(1)
+        attempt = sum(1 for m in messages if m["role"] == "assistant")
+        if fam == "digit_sum" and attempt == 0:
+            pairs = re.findall(r"task: '(.*?)'\n  answer: '(.*?)'", first)
+            table = {t: a for t, a in pairs}
+            return ("```python\nTABLE = %r\ndef applies(task):\n    return 'sum of the digits' in task\n"
+                    "def solve(task):\n    return TABLE.get(task, '0')\n```" % table)
+        cands = self.scripts.get(fam, [])
+        if attempt < len(cands):
+            return "```python\n" + cands[attempt] + "```"
+        return "I don't know how to write a program for this family."

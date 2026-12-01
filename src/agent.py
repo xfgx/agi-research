@@ -1,7 +1,8 @@
 """
 Agent loop: Controller + one-step tool use (Stage 0), an optional Critic
-(Stage 1) that independently verifies/recovers the answer, and an optional
-Skill library (Stage 3) that reuses previously-verified answers.
+(Stage 1) that independently verifies/recovers the answer, an optional
+Skill library (Stage 3) that reuses previously-verified answers, and an
+optional ProgramSkillLibrary (Stage 3b) of learned, sandboxed programs.
 
 Protocol (the model emits exactly one of these per turn):
     ACTION: <tool_name> <json-args>
@@ -19,6 +20,7 @@ from safety import SafetyGate
 from tools import Tool, DEFAULT_TOOLS
 from critic import critique
 from skills import SkillLibrary
+from program_skills import ProgramSkillLibrary
 
 _ACTION = re.compile(r"ACTION:\s*([a-zA-Z0-9_]+)\s*(\{.*\})?\s*$", re.DOTALL)
 _FINAL = re.compile(r"FINAL:\s*(.*)$", re.DOTALL)
@@ -56,6 +58,7 @@ class Agent:
     max_steps: int = 4
     use_critic: bool = False  # Stage 1: independent self-evaluation + recovery
     skills: Optional[SkillLibrary] = None  # Stage 3: reuse verified solutions
+    program_skills: Optional[ProgramSkillLibrary] = None  # Stage 3b: learned programs
 
     def run(self, task: str) -> Trace:
         # Stage 3: reuse a cached, previously-verified answer if we have one.
@@ -66,7 +69,14 @@ class Agent:
                 trace.steps.append({"type": "skill-hit", "answer": cached})
                 return trace
 
-        trace = self._loop(task)
+        trace = None
+        if self.program_skills is not None:
+            ans, name = self.program_skills.solve(task)
+            if ans is not None:
+                trace = Trace(answer=ans, from_skill=True)
+                trace.steps.append({"type": "program-skill", "skill": name, "answer": ans})
+        if trace is None:
+            trace = self._loop(task)
         if self.use_critic:
             verdict = critique(task, trace.answer)
             trace.critic_applicable = verdict.applicable
@@ -87,6 +97,25 @@ class Agent:
             if verified:
                 self.skills.learn(task, trace.answer)
         return trace
+
+    def run_batch(self, tasks: list[str], program_skills: Optional[ProgramSkillLibrary] = None,
+                  cache: Optional[dict] = None) -> list:
+        """Answers for many tasks: learned program skills first (one sandboxed
+        batch), the model loop for the rest. `cache` memoizes model-loop
+        answers per task so repeated gate evaluations don't re-pay model calls."""
+        lib = program_skills if program_skills is not None else self.program_skills
+        picks = lib.solve_batch(tasks) if lib is not None else [(None, None)] * len(tasks)
+        out = []
+        for t, (ans, _) in zip(tasks, picks):
+            if ans is None:
+                if cache is not None and t in cache:
+                    ans = cache[t]
+                else:
+                    ans = self._loop(t).answer
+                    if cache is not None:
+                        cache[t] = ans
+            out.append(ans)
+        return out
 
     def _loop(self, task: str) -> Trace:
         instructions = _instructions(self.tools)

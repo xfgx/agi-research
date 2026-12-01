@@ -24,6 +24,9 @@ tool-use) — the baselines every later change must beat.
 **Build:** adaptation / reinforcement fine-tuning via Adaption; a skill library.
 **Measure:** improvement from experience without catastrophic forgetting.
 **Exit:** net positive transfer; no regression on prior task families.
+**Status:** Stage 3b implements an eval-gated program-skill loop (`src/learner.py`,
+`evals/self_learning.py`). Offline mechanism checks pass; the exit criterion with a
+real base model is **not yet verified** (needs a bounded live run).
 
 ## Stage 4 — Generality evaluation
 **Build:** a broad, rotating suite of held-out task families.

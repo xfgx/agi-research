@@ -15,7 +15,7 @@ building agentic cognition, memory, learning, and a safety layer around it.
 - [`docs/what-is-agi.md`](docs/what-is-agi.md) — working definition, capabilities, open problems.
 - [`docs/architecture.md`](docs/architecture.md) — reference architecture (diagram below).
 - [`docs/research-agenda.md`](docs/research-agenda.md) — staged milestones and evaluations.
-- [`src/`](src/) — Stage 0 implementation (agent loop, model port, tools, safety).
+- [`src/`](src/) — agent loop, model port, tools, safety, critic, memory, skills, self-learning loop.
 - [`evals/`](evals/) — benchmark runner + held-out tasks.
 - [`tests/`](tests/) — offline tests (no network, no key).
 
@@ -53,6 +53,43 @@ python evals/benchmark.py --model adaption
   read `response.output_text` / `response.output` / `response.id`.
 - Conversation state: resend history, or `store=True` + `previous_response_id`.
 - Stacks: pass `model="stack:<slug>"` to use a stack's model/tools/datasets/memory.
+
+## Stage 3b — self-learning loop (implemented)
+
+The agent improves from its own experience **without weight updates**: it writes
+small programs (skills), verifies them, and keeps only those that measurably help.
+
+```
+practice tasks (generated, ground truth)  ->  agent fails on family F
+   -> base model writes skill {applies(task), solve(task)}       (src/learner.py)
+   -> static check + sandboxed run on train examples              (src/sandbox.py)
+   -> feedback on train errors only, bounded retries
+   -> GATE on unseen validation tasks: skill acc >= 0.95, beats current agent on F,
+      never fires on other families, no other family drops      (no forgetting)
+   -> commit to versioned, persistent library with provenance    (src/program_skills.py)
+   -> Agent uses learned skills first, model loop otherwise      (src/agent.py)
+```
+
+Task families are procedural (`src/task_families.py`), so train / validation /
+test / harder OOD splits are disjoint by seed; the Learner never sees test or OOD.
+
+```bash
+python tests/test_self_learning.py
+python evals/self_learning.py                     # offline (MockLearnerModel)
+python evals/self_learning.py --model adaption --state state/ \
+       --max-calls 300 --n-val 20 --n-test 20      # bounded live run (needs key + SDK)
+```
+
+Offline result (MockLearnerModel, scripted candidates incl. buggy, over-broad and
+memorizing ones): mean test accuracy 17% -> 83%, OOD 17% -> 83%, no regressions,
+library survives reload; buggy/over-broad skills fixed via feedback, the
+memorizing `digit_sum` skill is rejected. **This verifies the mechanism, not
+intelligence** — the mock's candidates are scripted. Real gains must come from a
+live run with a real base model.
+
+Sandbox caveat: AST allowlist + isolated subprocess (empty env, rlimits,
+timeout). Research-grade, not a hardened boundary; use a container/nsjail
+without network for untrusted code at scale.
 
 ## Security notes
 
