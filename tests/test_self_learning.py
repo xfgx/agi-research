@@ -267,6 +267,37 @@ def test_pipeline_cycle_offline():
         assert rep["distill_rows"] > 0 and rep["evolution"]["merged"] is False
 
 
+# --- Stage 8: router chain + adapter registry ------------------------------------
+
+def test_router_chain_uses_cheap_router_first():
+    from model_port import _REV
+    from router import Router, RouterChain
+
+    class Never:
+        def generate(self, instructions, messages):
+            return "NONE"
+    lib = ProgramSkillLibrary(skills=[ProgramSkill("reverse_string@v1", "reverse_string", _REV, 1.0)])
+    chain = RouterChain([Router(Never(), lib), Router(MockLearnerModel(), lib)])
+    assert chain.solve_batch(["Please flip the character order of 'ab1'."]) == ["1ba"]
+    assert chain.used == {1: 1}
+
+
+def test_adapter_registry_champion_challenger():
+    from adapters import AdapterRegistry
+    with tempfile.TemporaryDirectory() as tmp:
+        reg = AdapterRegistry(path=os.path.join(tmp, "reg.json"))
+        base = {"route": 0.2, "old_suite": 0.5}
+        ok, _ = reg.propose("router", {"name": "a1", "metrics": {"route": 0.6, "old_suite": 0.5},
+                                       "wrong": 0, "baseline": base}, "route")
+        assert ok and reg.champion("router")["name"] == "a1"
+        ok, why = reg.propose("router", {"name": "a2", "metrics": {"route": 0.9, "old_suite": 0.3},
+                                         "wrong": 0}, "route")
+        assert not ok and "forgetting" in why
+        ok, why = reg.propose("router", {"name": "a3", "metrics": {"route": 0.9, "old_suite": 0.5},
+                                         "wrong": 1}, "route")
+        assert not ok and "wrong" in why
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

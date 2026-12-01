@@ -1,0 +1,4 @@
+{"event": "baseline", "val_acc": {"to_binary": 0.23333333333333334, "caesar_shift": 0.7}, "t": 1796160418.231}
+{"event": "accept", "family": "to_binary", "attempt": 1, "skill": "to_binary@v1", "val_before": 0.23333333333333334, "val_after": 1.0, "skill_val": 1.0, "t": 1796160420.611}
+{"event": "accept", "family": "caesar_shift", "attempt": 1, "skill": "caesar_shift@v2", "val_before": 0.7, "val_after": 1.0, "skill_val": 1.0, "t": 1796160425.439}
+{"event": "done", "val_acc": {"to_binary": 1.0, "caesar_shift": 1.0}, "library_version": 2, "t": 1796160425.439}

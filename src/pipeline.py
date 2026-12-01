@@ -41,14 +41,12 @@ PARA = ("Rewrite the following task in different, natural wording, as a real use
         "requested answer format. Reply with only the rewritten task.")
 
 
-def paraphrase_set(model, lib, seed, n):
-    out = []
-    for s in lib.skills:
-        for t, g in sample(s.family, n, seed, hard=True):
-            p = (model.generate(PARA, [{"role": "user", "content": t}]) or "").strip()
-            if p and p != t and data_tokens(p) == data_tokens(t):
-                out.append((p, g))
-    return out
+def paraphrase_set(model, lib, seed, n, workers=1):
+    from concurrent.futures import ThreadPoolExecutor
+    items = [(t, g) for s in lib.skills for t, g in sample(s.family, n, seed, hard=True)]
+    with ThreadPoolExecutor(max(workers, 1)) as ex:
+        paras = list(ex.map(lambda x: (model.generate(PARA, [{"role": "user", "content": x[0]}]) or "").strip(), items))
+    return [(p, g) for (t, g), p in zip(items, paras) if p and p != t and data_tokens(p) == data_tokens(t)]
 
 
 def export_distill(lib, path, per_family=200):
@@ -65,13 +63,13 @@ def export_distill(lib, path, per_family=200):
     return rows
 
 
-def cycle(model, families, state, n_probe=8, forks=3, distill=False, workers=1):
+def cycle(model, families, state, n_probe=8, forks=3, distill=False, workers=1, min_score=0.2):
     require_intact()
     os.makedirs(state, exist_ok=True)
     rep = {"started": time.time()}
     bs = BlindSpotMap(model=model, workers=workers)
     rep["blind_spots"] = bs.probe(families, n=n_probe)
-    targets = bs.priorities(0.2)
+    targets = bs.priorities(min_score)
     rep["targets"] = targets
 
     lib = ProgramSkillLibrary.load(os.path.join(state, "skills.json"))
@@ -84,7 +82,7 @@ def cycle(model, families, state, n_probe=8, forks=3, distill=False, workers=1):
 
     if lib.skills and forks:
         evo = Evolution(model=model, library=lib, path=os.path.join(state, "genome.json")).load()
-        train, confirm = paraphrase_set(model, lib, 4000, 3), paraphrase_set(model, lib, 4100, 3)
+        train, confirm = paraphrase_set(model, lib, 4000, 3, workers), paraphrase_set(model, lib, 4100, 3, workers)
         if train and confirm:
             rec = evo.generation(train, confirm, k=forks)
             rep["evolution"] = {"merged": rec["merged"], "parent": rec["parent_train"],
@@ -110,12 +108,20 @@ def main() -> int:
     ap.add_argument("--distill", action="store_true")
     ap.add_argument("--max-calls", type=int, default=None)
     ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--families-file", default=None, help="families.json of model-proposed families")
+    ap.add_argument("--min-score", type=float, default=0.2)
     a = ap.parse_args()
     inner = MockLearnerModel() if a.model == "mock" else AdaptionModel()
+    extra = []
+    if a.families_file:
+        from task_families import register_family
+        for f in json.load(open(a.families_file, encoding="utf-8")):
+            register_family(f["name"], f["code"])
+            extra.append(f["name"])
     fams = a.families.split(",") if a.families else (
-        ["arithmetic", "reverse_string", "sort_numbers", "digit_sum"] if a.model == "mock" else list(FAMILIES))
+        ["arithmetic", "reverse_string", "sort_numbers", "digit_sum"] if a.model == "mock" else list(FAMILIES) + extra)
     rep = cycle(BudgetedModel(inner, max_calls=a.max_calls), fams, a.state, a.n_probe, a.forks,
-                a.distill, a.workers)
+                a.distill, a.workers, a.min_score)
     print(json.dumps({k: v for k, v in rep.items() if k != "blind_spots"}, indent=2))
     return 0
 

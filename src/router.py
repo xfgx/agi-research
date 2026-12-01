@@ -106,3 +106,27 @@ class Router:
                                 "answered": ans is not None})
             out.append(ans)
         return out
+
+
+@dataclass
+class RouterChain:
+    """Cheapest router first (e.g. a distilled local model), then stronger ones
+    only for requests the previous router could not route verifiably."""
+    routers: list
+    events: list = field(default_factory=list)
+    used: dict = field(default_factory=dict)      # router index -> requests answered
+
+    def solve_batch(self, tasks: list[str], workers: int = 1) -> list[str | None]:
+        out: list[str | None] = [None] * len(tasks)
+        todo = list(range(len(tasks)))
+        for k, r in enumerate(self.routers):
+            if not todo:
+                break
+            got = r.solve_batch([tasks[i] for i in todo], workers=workers)
+            for i, a in zip(todo, got):
+                out[i] = a
+                if a is not None:
+                    self.used[k] = self.used.get(k, 0) + 1
+            self.events.extend(r.events[-len(todo):])
+            todo = [i for i in todo if out[i] is None]
+        return out

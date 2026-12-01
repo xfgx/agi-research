@@ -1,0 +1,46 @@
+{
+  "answerer": {
+    "champion": {
+      "name": "qwen3.5-2b-lora-answers-v1",
+      "path": "state/distill/ckpt",
+      "metrics": {
+        "test": 0.64375,
+        "ood": 0.175
+      },
+      "wrong": 0
+    },
+    "history": [
+      {
+        "candidate": "qwen3.5-2b-lora-answers-v1",
+        "vs": "none",
+        "accepted": true,
+        "reason": "accepted",
+        "metrics": {
+          "test": 0.64375,
+          "ood": 0.175
+        }
+      }
+    ]
+  },
+  "router": {
+    "champion": {
+      "name": "qwen3.5-2b-lora-router-v1",
+      "path": "state/drouter/ckpt",
+      "metrics": {
+        "routed": 0.9795918367346939
+      },
+      "wrong": 0
+    },
+    "history": [
+      {
+        "candidate": "qwen3.5-2b-lora-router-v1",
+        "vs": "none",
+        "accepted": true,
+        "reason": "accepted",
+        "metrics": {
+          "routed": 0.9795918367346939
+        }
+      }
+    ]
+  }
+}

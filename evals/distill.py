@@ -73,8 +73,16 @@ def download(run_id: str, dest: str) -> None:
     arc = os.path.join(dest, "ckpt.tgz")
     with client().autoscientist.with_streaming_response.download(run_id) as resp:
         resp.stream_to_file(arc)
-    with tarfile.open(arc) as tf:
-        tf.extractall(dest, filter="data")
+    with open(arc, "rb") as fh:
+        zstd = fh.read(4) == b"\x28\xb5\x2f\xfd"      # AutoScientist archives are zstd-compressed tar
+    if zstd:
+        import zstandard
+        with open(arc, "rb") as fh, tarfile.open(fileobj=zstandard.ZstdDecompressor().stream_reader(fh),
+                                                 mode="r|") as tf:
+            tf.extractall(dest, filter="data")
+    else:
+        with tarfile.open(arc) as tf:
+            tf.extractall(dest, filter="data")
     print("extracted to", dest, os.listdir(dest))
 
 

@@ -156,6 +156,15 @@ python src/pipeline.py --model mock --state state/cycle --distill
 python evals/self_learning.py --families arithmetic,lean_linear,lean_monotone   # needs Lean (elan)
 ```
 
+## Stage 8 — distilled System-1 router + full live cycle
+
+The routing step (one big-model call per free-form request) was distilled from 1,093 verified trajectories
+into a local Qwen3.5-2B LoRA. On fresh paraphrases it routes 48/49 (base 2B: 7/49), with 0 wrong answers.
+`RouterChain` (local first, API only on failure) cut API routing calls by 98%. The champion/challenger
+registry (`src/adapters.py`) admits adapters only on held-out gains without forgetting. The first full
+live cycle found 2 blind spots, learned both, and rejected a weak fork
+([details](docs/results-stage8-system1-router.md)).
+
 ## Security notes
 
 - Secrets live only in `.env`, which is gitignored. Never commit a `pt_live_...` key.

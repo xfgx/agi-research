@@ -1,0 +1,41 @@
+{
+  "genome": {
+    "router_instructions": "You route user requests to verified skills. Each skill accepts tasks in ONE exact format.\nEach format is a template shown with one example: the data values (numbers, strings, list\nlengths, sizes) vary freely between tasks. If the request asks for the same kind of computation\nas one of the formats, rewrite it into that format with the REQUEST's data, copying every number\nand string EXACTLY (no changes, no additions, nothing dropped).\nReply with exactly two lines:\nFAMILY: <family name>\nTASK: <the request rewritten in that family's format>\nIf no format matches exactly, reply with: NONE"
+  },
+  "history": [
+    {
+      "parent_train": {
+        "score": 1.0,
+        "right": 5,
+        "wrong": 0,
+        "fallback": 0,
+        "n": 5
+      },
+      "forks_train": [
+        {
+          "score": 1.0,
+          "right": 5,
+          "wrong": 0,
+          "fallback": 0,
+          "n": 5
+        },
+        {
+          "score": 0.4,
+          "right": 2,
+          "wrong": 0,
+          "fallback": 3,
+          "n": 5
+        },
+        {
+          "score": 1.0,
+          "right": 5,
+          "wrong": 0,
+          "fallback": 0,
+          "n": 5
+        }
+      ],
+      "merged": false,
+      "genome_after": "You route user requests to verified skills. Each skill accepts tasks in ONE exact format.\nEach format is a template shown with one example: the data values (numbers, strings, list\nlengths, sizes) vary freely between tasks. If the request asks for the same kind of computation\nas one of the formats, rewrite it into that format with the REQUEST's data, copying every number\nand string EXACTLY (no changes, no additions, nothing dropped).\nReply with exactly two lines:\nFAMILY: <family name>\nTASK: <the request rewritten in that family's format>\nIf no format matches exactly, reply with: NONE"
+    }
+  ]
+}
