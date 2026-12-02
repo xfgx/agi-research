@@ -6,7 +6,7 @@ on:
     inputs:
       experiment:
         type: choice
-        options: [code_learning, self_learning, blindspots_eval, paraphrase_robustness, open_curriculum, evolve_router]
+        options: [code_learning, code_curriculum_eval, self_learning, blindspots_eval, paraphrase_robustness, open_curriculum, evolve_router]
         default: code_learning
       args:
         description: extra CLI arguments (e.g. --n-train 40 --n-test 40 --workers 16 --out out/result.json)
