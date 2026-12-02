@@ -313,6 +313,30 @@ def test_autodistill_waits_for_enough_verified_data():
         assert len(rows) == 5 and len(keys) == 5
 
 
+def test_autodistill_applies_delegated_decision():
+    import json as _json
+    import autodistill
+    with tempfile.TemporaryDirectory() as tmp:
+        ad = autodistill.AutoDistill("answerer", os.path.join(tmp, "ad"), os.path.join(tmp, "reg.json"))
+        ad.registry.roles["answerer"] = {"champion": {"name": "v1", "run_id": "old", "path": None,
+                                                      "metrics": {}, "wrong": 0}, "history": []}
+        ad.s.update(phase="awaiting_eval", run_id="new-run-123", version=4)
+        dec = {"candidate_metrics": {"a/test": 0.9, "a/ood": 0.5, "mean_test": 0.9},
+               "champion_metrics": {"a/test": 0.6, "a/ood": 0.5, "mean_test": 0.6}}
+        orig = autodistill._gh, autodistill._download_artifact
+        autodistill._gh = lambda m, p, b=None, raw=False: (
+            {"workflow_runs": [{"id": 7, "display_title": "adapter-eval new-run-123", "status": "completed",
+                                "conclusion": "success"}]} if p.endswith("runs?per_page=30")
+            else {"artifacts": [{"id": 9, "name": "decision"}]})
+        autodistill._download_artifact = lambda i: {"decision.json": _json.dumps(dec).encode()}
+        try:
+            ad.tick([])
+        finally:
+            autodistill._gh, autodistill._download_artifact = orig
+        assert ad.s["phase"] == "idle" and "PROMOTED" in ad.s["log"][-1]
+        assert ad.registry.champion("answerer")["run_id"] == "new-run-123"
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:
