@@ -18,7 +18,7 @@ concurrency:
 jobs:
   night-shift:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

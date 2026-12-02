@@ -35,14 +35,33 @@ SUFFIX = " Reply with only the final answer."
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 
+def register_known_families():
+    """Model-proposed families live outside the code; register them so their
+    traces are recognised and their held-out suites can be sampled."""
+    from task_families import register_family
+    path = os.path.join(ROOT, "docs", "results", "cur2", "families.json")
+    if os.path.exists(path):
+        for f in json.load(open(path, encoding="utf-8")):
+            register_family(f["name"], f["code"])
+
+
 def _family_of(task: str):
-    from task_families import FAMILIES, sample
+    from task_families import DYNAMIC, FAMILIES, sample
     from curriculum import _template
-    t = _template(task)
-    for f in FAMILIES:
+    t = _template(task.replace(SUFFIX, ""))
+    for f in list(FAMILIES) + list(DYNAMIC):
         if _template(sample(f, 1, 0)[0][0]) == t:
             return f
     return None
+
+
+def families_in(path: str) -> set:
+    out = set()
+    for line in open(path, encoding="utf-8"):
+        f = _family_of(json.loads(line)["instruction"])
+        if f:
+            out.add(f)
+    return out
 
 
 class AutoDistill:
@@ -145,7 +164,9 @@ class AutoDistill:
                 self._log(f"training failed: {run.status} {run.error}")
         elif ph == "evaluating":
             from distill import evaluate
-            fams = self.s["families"]
+            # every family present in the training set gets a held-out suite
+            fams = sorted(set(self.s["families"]) | families_in(self.s["dataset"]))
+            self.s["families"] = fams
             champ = self.registry.champion(self.role)
             if champ and not os.path.exists(os.path.join(champ.get("path") or "", "adapter_model.safetensors")):
                 if not champ.get("run_id"):
@@ -186,6 +207,7 @@ def main() -> int:
     ap.add_argument("--min-new-rows", type=int, default=300)
     ap.add_argument("--n-eval", type=int, default=20)
     a = ap.parse_args()
+    register_known_families()
     ad = AutoDistill(a.role, a.state, a.registry, min_new_rows=a.min_new_rows, n_eval=a.n_eval)
     if a.cmd == "status":
         print(json.dumps({k: v for k, v in ad.s.items() if k != "consumed"}, indent=2))
