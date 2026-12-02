@@ -25,7 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from codetasks import run_tests, sample_code_tasks   # noqa: E402
+from codetasks import run_tests, sample_code_tasks, sample_hard_code_tasks   # noqa: E402
 from learner import extract_code                     # noqa: E402
 
 SYSTEM = "You are an expert Python programmer. Follow the requested output format exactly."
@@ -90,14 +90,16 @@ def main() -> int:
     ap.add_argument("--rounds", type=int, default=3)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--hard", action="store_true", help="use the hard (unusual-rule) templates")
     a = ap.parse_args()
     if a.model == "mock":
         model = StubModel()
     else:
         from model_port import AdaptionModel
         model = AdaptionModel()
-    train = sample_code_tasks(a.n_train, 100, hard=True)
-    test = sample_code_tasks(a.n_test, 200, hard=True)
+    gen = sample_hard_code_tasks if a.hard else sample_code_tasks
+    train = gen(a.n_train, 100, hard=True)
+    test = gen(a.n_test, 200, hard=True)
     pool = ThreadPoolExecutor(a.workers)
 
     # 1. experience: solve the training stream with repair; keep only hidden-verified solutions

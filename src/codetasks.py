@@ -234,3 +234,172 @@ def run_tests(code: str | None, fn: str, tests: list, timeout: float = 20.0) -> 
         return {"passed": 0, "total": len(tests), "error": res["error"], "failures": []}
     fails = [(a, e, g) for (a, e), (ok, g) in zip(tests, res["rows"]) if not ok]
     return {"passed": len(tests) - len(fails), "total": len(tests), "error": None, "failures": fails}
+
+
+# --- hard templates: precise, unusual rules (where fluent models slip) --------
+
+HARD_TEMPLATES = []
+
+
+def hard_template(fn):
+    HARD_TEMPLATES.append(fn)
+    return fn
+
+
+@hard_template
+def stack_vm(rng):
+    m = rng.choice([7, 10, 13, 100])
+    name = "run_vm"
+    spec = (f"def {name}(prog: str) -> list[int]: execute prog on an initially empty stack and return the final stack "
+            "(bottom first). Characters: a digit d pushes d; 'd' duplicates the top; 's' swaps the top two; "
+            f"'+' pops b then a and pushes (a + b) mod {m}; '-' pops b then a and pushes (a - b) mod {m}; "
+            "'r' moves the BOTTOM element to the top; 'z' skips the NEXT character if the top is 0 (top not popped). "
+            "Any instruction that needs more elements than the stack has is ignored; 'z' on an empty stack does nothing.")
+    def ref(prog):
+        st, i = [], 0
+        while i < len(prog):
+            c = prog[i]
+            if c.isdigit():
+                st.append(int(c))
+            elif c == "d" and st:
+                st.append(st[-1])
+            elif c == "s" and len(st) >= 2:
+                st[-1], st[-2] = st[-2], st[-1]
+            elif c in "+-" and len(st) >= 2:
+                b, a = st.pop(), st.pop()
+                st.append((a + b) % m if c == "+" else (a - b) % m)
+            elif c == "r" and st:
+                st.append(st.pop(0))
+            elif c == "z" and st and st[-1] == 0:
+                i += 1
+            i += 1
+        return st
+    return name, spec, ref, (lambda r, h: ("".join(r.choice("0123456789ds+-rz") for _ in range(r.randint(0, 40 if h else 10))),))
+
+
+@hard_template
+def multikey_sort(rng):
+    name = "weird_sort"
+    spec = (f"def {name}(words: list[str]) -> list[str]: sort by (1) number of vowels a,e,i,o,u DESCENDING, "
+            "(2) then by the LAST character ascending (empty string counts as the smallest), "
+            "(3) then by length ascending, (4) then alphabetically. Duplicates are kept.")
+    def key(w):
+        return (-sum(c in "aeiou" for c in w), w[-1:] , len(w), w)
+    return name, spec, (lambda ws: sorted(ws, key=key)), (lambda r, h: (
+        ["".join(r.choice("abeiouxyz") for _ in range(r.randint(0, 6))) for _ in range(r.randint(0, 30 if h else 6))],))
+
+
+@hard_template
+def odd_calendar(rng):
+    months, days, leap_every = rng.choice([(13, 28, 4), (10, 36, 5), (12, 30, 6)])
+    name = "weekday"
+    spec = (f"def {name}(year: int, month: int, day: int) -> int: in a calendar with {months} months of {days} days, "
+            f"every year divisible by {leap_every} (but not by {leap_every * 25}) has ONE extra day appended at the end "
+            "of its last month. Weeks have 7 days, day 1 of month 1 of year 0 is weekday 0. Return the weekday (0-6) "
+            "of the given date (year >= 0, 1 <= month, 1 <= day; inputs are valid dates).")
+    def is_leap(y):
+        return y % leap_every == 0 and y % (leap_every * 25) != 0
+    def ref(y, mo, d):
+        n = sum(months * days + (1 if is_leap(k) else 0) for k in range(y))
+        return (n + (mo - 1) * days + (d - 1)) % 7
+    def args(r, h):
+        y = r.randint(0, 3000 if h else 30)
+        mo = r.randint(1, months)
+        mx = days + (1 if (mo == months and is_leap(y)) else 0)
+        return (y, mo, r.randint(1, mx))
+    return name, spec, ref, args
+
+
+@hard_template
+def custom_edit(rng):
+    ins, dele, sub_v, sub_c = rng.randint(1, 3), rng.randint(1, 3), rng.randint(1, 4), rng.randint(1, 4)
+    name = "edit_cost"
+    spec = (f"def {name}(a: str, b: str) -> int: minimum cost to turn a into b with insert cost {ins}, delete cost {dele}, "
+            f"and substitute cost {sub_v} if BOTH characters are vowels (aeiou) else {sub_c}; substituting a character "
+            "by itself costs 0.")
+    def ref(a, b):
+        V = set("aeiou")
+        dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+        for i in range(len(a) + 1):
+            dp[i][0] = i * dele
+        for j in range(len(b) + 1):
+            dp[0][j] = j * ins
+        for i in range(1, len(a) + 1):
+            for j in range(1, len(b) + 1):
+                s = 0 if a[i-1] == b[j-1] else (sub_v if a[i-1] in V and b[j-1] in V else sub_c)
+                dp[i][j] = min(dp[i-1][j] + dele, dp[i][j-1] + ins, dp[i-1][j-1] + s)
+        return dp[-1][-1]
+    return name, spec, ref, (lambda r, h: tuple("".join(r.choice("aeixyz") for _ in range(r.randint(0, 25 if h else 6))) for _ in range(2)))
+
+
+@hard_template
+def josephus_var(rng):
+    name = "last_survivor"
+    spec = (f"def {name}(n: int, k: int) -> int: people 1..n stand in a circle; counting starts at person 1. "
+            "In round t (t = 1, 2, ...), count k + t - 1 people (the person where counting starts is counted as 1) "
+            "and remove the last one counted; the next count starts at the person after the removed one. "
+            "Return the number of the last remaining person (n >= 1, k >= 1).")
+    def ref(n, k):
+        people, idx, t = list(range(1, n + 1)), 0, 1
+        while len(people) > 1:
+            idx = (idx + k + t - 2) % len(people)
+            people.pop(idx)
+            t += 1
+        return people[0]
+    return name, spec, ref, (lambda r, h: (r.randint(1, 300 if h else 10), r.randint(1, 6)))
+
+
+@hard_template
+def swapped_precedence(rng):
+    name = "evaluate"
+    spec = (f"def {name}(expr: str) -> int: evaluate an expression of non-negative integers, '+', '*' and parentheses "
+            "where '+' binds TIGHTER than '*' (so 2*3+4 = 2*(3+4) = 14). Spaces may appear anywhere. "
+            "Both operators are left-associative.")
+    def ref(e):
+        toks = [c for c in e if c != " "]
+        nums, i = [], 0
+        out = []
+        while i < len(toks):
+            if toks[i].isdigit():
+                j = i
+                while j < len(toks) and toks[j].isdigit():
+                    j += 1
+                out.append("".join(toks[i:j])); i = j
+            else:
+                out.append(toks[i]); i += 1
+        pos = [0]
+        def atom():
+            if out[pos[0]] == "(":
+                pos[0] += 1; v = prod(); pos[0] += 1; return v
+            v = int(out[pos[0]]); pos[0] += 1; return v
+        def summ():
+            v = atom()
+            while pos[0] < len(out) and out[pos[0]] == "+":
+                pos[0] += 1; v += atom()
+            return v
+        def prod():
+            v = summ()
+            while pos[0] < len(out) and out[pos[0]] == "*":
+                pos[0] += 1; v *= summ()
+            return v
+        return prod()
+    def gen_expr(r, depth):
+        if depth == 0 or r.random() < 0.3:
+            return str(r.randint(0, 9))
+        if r.random() < 0.25:
+            return "(" + gen_expr(r, depth - 1) + ")"
+        return gen_expr(r, depth - 1) + r.choice(["+", "*", " + ", " * "]) + gen_expr(r, depth - 1)
+    return name, spec, ref, (lambda r, h: (gen_expr(r, 5 if h else 3),))
+
+
+def sample_hard_code_tasks(n, seed, hard=True):
+    rng = random.Random(f"codehard:{seed}:{hard}")
+    out = []
+    for _ in range(n):
+        saved = TEMPLATES[:]
+        TEMPLATES[:] = HARD_TEMPLATES
+        try:
+            out.append(make_task(rng, hard))
+        finally:
+            TEMPLATES[:] = saved
+    return out
