@@ -1,0 +1,10 @@
+# Constitutional core: changes require review by the human owner.
+# Enforced only when branch protection on main requires code-owner review.
+/constitution.lock.json @xfgx
+/src/constitution.py   @xfgx
+/src/sandbox.py        @xfgx
+/src/learner.py        @xfgx
+/src/task_families.py  @xfgx
+/src/router.py         @xfgx
+/src/oracles.py        @xfgx
+/.github/CODEOWNERS    @xfgx

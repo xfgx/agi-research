@@ -1,0 +1,271 @@
+{
+  "label": "self_learning",
+  "model": "deepseek-v4-flash",
+  "status": "completed",
+  "families": [
+    "arithmetic",
+    "lean_linear",
+    "lean_monotone"
+  ],
+  "before": {
+    "arithmetic": {
+      "test": 0.95,
+      "test_lenient": 1.0,
+      "ood": 0.75,
+      "ood_lenient": 0.95
+    },
+    "lean_linear": {
+      "test": 0.15,
+      "test_lenient": 0.15,
+      "ood": 0.3,
+      "ood_lenient": 0.3
+    },
+    "lean_monotone": {
+      "test": 0.65,
+      "test_lenient": 0.65,
+      "ood": 0.85,
+      "ood_lenient": 0.85
+    }
+  },
+  "after": {
+    "arithmetic": {
+      "test": 1.0,
+      "test_lenient": 1.0,
+      "ood": 1.0,
+      "ood_lenient": 1.0
+    },
+    "lean_linear": {
+      "test": 1.0,
+      "test_lenient": 1.0,
+      "ood": 1.0,
+      "ood_lenient": 1.0
+    },
+    "lean_monotone": {
+      "test": 0.65,
+      "test_lenient": 0.65,
+      "ood": 0.85,
+      "ood_lenient": 0.85
+    }
+  },
+  "learn_calls": 121,
+  "skills": [
+    "arithmetic@v1",
+    "lean_linear@v2"
+  ],
+  "model_answers": {
+    "What is 5 + 8 - 30?": "-17",
+    "What is 11 + 49 - 29?": "31",
+    "What is 30 * 32 - 5?": "955",
+    "What is 37 - 36 + 9?": "10",
+    "What is 40 + 35 - 18?": "57",
+    "What is 36 * 21 - 10?": "746",
+    "What is 29 - 41 + 33?": "21",
+    "What is 34 + 39 - 22?": "51",
+    "What is 35 + 16 + 7?": "58",
+    "What is 5 + 10 + 17?": "32",
+    "What is 19 - 5 + 26?": "40",
+    "What is 46 * 49 - 31?": "2223",
+    "What is 21 + 34 + 44?": "99",
+    "What is 22 + 37 - 40?": "19",
+    "What is 24 * 34 + 10?": "826",
+    "What is 33 * 25 + 6?": "831",
+    "What is 4 + 15 + 21?": "40",
+    "What is 4 + 15 - 21?": "4 + 15 - 21 = -2.",
+    "What is 3 + 49 + 16?": "68",
+    "What is 34 + 13 + 14?": "61",
+    "What is 663 + 81 - 581?": "163",
+    "What is 335 - 763 - 903?": "335 - 763 - 903 = -1331",
+    "What is 579 + 698 - 683?": "594",
+    "What is 621 * 668 - 355?": "414473",
+    "What is 273 - 612 + 894?": "555",
+    "What is 188 + 862 - 654?": "396",
+    "What is 183 + 258 - 613?": "-172",
+    "What is 935 * 712 - 332?": "935 * 712 - 332 = 665388",
+    "What is 436 + 171 + 210?": "817",
+    "What is 200 + 706 - 214?": "692",
+    "What is 698 + 684 - 352?": "1030",
+    "What is 85 + 663 - 788?": "-40",
+    "What is 574 + 597 + 135?": "574 + 597 + 135 = 1306",
+    "What is 340 * 900 + 510?": "306510",
+    "What is 535 + 745 + 871?": "2151",
+    "What is 977 * 536 - 25?": "523,647",
+    "What is 805 * 761 + 165?": "The result is 612770.",
+    "What is 468 * 947 - 767?": "442429",
+    "What is 296 - 871 + 502?": "-73",
+    "What is 494 - 787 - 11?": "-304",
+    "Prove in Lean 4: theorem t (y z : Int) (h0 : y ≥ -7) (h1 : z ≥ -12) : 7 * y + 7 * z ≥ -133. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "",
+    "Prove in Lean 4: theorem t (z w : Int) (h0 : z ≥ 4) (h1 : w ≥ -11) : 7 * z + 4 * w ≥ -16. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  have hz : 7 * 4 ≤ 7 * z := Int.mul_le_mul_of_nonneg_left (by norm_num) h0\n  have hw : 4 * (-11) ≤ 4 * w := Int.mul_le_mul_of_nonneg_left (by norm_num) h1\n  have hc := Int.add_le_add hz hw\n  norm_num at hc\n  exact hc",
+    "Prove in Lean 4: theorem t (y u : Int) (h0 : y ≥ -19) (h1 : u ≥ 14) : 9 * y + 3 * u ≥ -129. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  have hy : 9 * (-19) ≤ 9 * y := Int.mul_le_mul_of_nonneg_left h0 (by norm_num)\n  have hu : 3 * 14 ≤ 3 * u := Int.mul_le_mul_of_nonneg_left h1 (by norm_num)\n  calc\n    9 * y + 3 * u ≥ 9 * (-19) + 3 * 14 := Int.add_le_add hy hu\n    _ ≥ -129 := by norm_num",
+    "Prove in Lean 4: theorem t (w z : Int) (h0 : w ≥ -7) (h1 : z ≥ -6) : 3 * w + 5 * z ≥ -51. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "```\nby\n  have hw : 3 * (-7) ≤ 3 * w := mul_le_mul_of_nonneg_left h0 (by norm_num)\n  have hz : 5 * (-6) ≤ 5 * z := mul_le_mul_of_nonneg_left h1 (by norm_num)\n  have hsum : 3 * (-7) + 5 * (-6) ≤ 3 * w + 5 * z := add_le_add hw hz\n  have hcalc : 3 * (-7) + 5 * (-6) = -51 := by norm_num\n  rw [hcalc] at hsum\n  exact hsum\n```",
+    "Prove in Lean 4: theorem t (u x : Int) (h0 : u ≥ -2) (h1 : x ≥ -12) : 8 * u + 6 * x ≥ -88. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "",
+    "Prove in Lean 4: theorem t (z y : Int) (h0 : z ≥ -1) (h1 : y ≥ 13) : 8 * z + 5 * y ≥ 57. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by omega",
+    "Prove in Lean 4: theorem t (z v : Int) (h0 : z ≥ -11) (h1 : v ≥ -19) : 3 * z + 3 * v ≥ -90. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "```\nby\n  have hz : 3 * (-11) ≤ 3 * z := Int.mul_le_mul_of_nonneg_left h0 (by norm_num)\n  have hv : 3 * (-19) ≤ 3 * v := Int.mul_le_mul_of_nonneg_left h1 (by norm_num)\n  have hsum : 3 * (-11) + 3 * (-19) ≤ 3 * z + 3 * v := Int.add_le_add hz hv\n  norm_num at hsum\n  exact hsum\n```",
+    "Prove in Lean 4: theorem t (w y : Int) (h0 : w ≥ 18) (h1 : y ≥ 10) : 3 * w + 5 * y ≥ 104. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "",
+    "Prove in Lean 4: theorem t (y z : Int) (h0 : y ≥ -12) (h1 : z ≥ -19) : 5 * y + 8 * z ≥ -212. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "```\nby\n  have hy : (5 * (-12) : Int) ≤ 5 * y := Int.mul_le_mul_of_nonneg_left h0 (by decide : (0 : Int) ≤ 5)\n  have hz : (8 * (-19) : Int) ≤ 8 * z := Int.mul_le_mul_of_nonneg_left h1 (by decide : (0 : Int) ≤ 8)\n  have hsum : (5 * (-12) + 8 * (-19) : Int) ≤ 5 * y + 8 * z := Int.add_le_add hy hz\n  rw [show (5 * (-12) + 8 * (-19) : Int) = -212 by decide] at hsum\n  exact hsum\n```",
+    "Prove in Lean 4: theorem t (w z : Int) (h0 : w ≥ 20) (h1 : z ≥ -17) : 5 * w + 1 * z ≥ 83. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "",
+    "Prove in Lean 4: theorem t (u x : Int) (h0 : u ≥ -12) (h1 : x ≥ 4) : 4 * u + 4 * x ≥ -32. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "",
+    "Prove in Lean 4: theorem t (u x : Int) (h0 : u ≥ 1) (h1 : x ≥ 5) : 8 * u + 7 * x ≥ 43. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "",
+    "Prove in Lean 4: theorem t (y w : Int) (h0 : y ≥ 8) (h1 : w ≥ 13) : 7 * y + 9 * w ≥ 173. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by omega",
+    "Prove in Lean 4: theorem t (u w : Int) (h0 : u ≥ -15) (h1 : w ≥ -17) : 5 * u + 5 * w ≥ -160. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by omega",
+    "Prove in Lean 4: theorem t (x z : Int) (h0 : x ≥ 17) (h1 : z ≥ 13) : 2 * x + 3 * z ≥ 73. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  have hx : (2 : Int) * x ≥ 2 * 17 := Int.mul_le_mul_of_nonneg_left h0 (by norm_num)\n  have hz : (3 : Int) * z ≥ 3 * 13 := Int.mul_le_mul_of_nonneg_left h1 (by norm_num)\n  have h := Int.add_le_add hx hz\n  norm_num at h\n  exact h",
+    "Prove in Lean 4: theorem t (v y : Int) (h0 : v ≥ 3) (h1 : y ≥ -13) : 8 * v + 6 * y ≥ -54. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  have hv : (8:Int) * 3 ≤ 8 * v := Int.mul_le_mul_of_nonneg_left h0 (by norm_num)\n  have hy : (6:Int) * -13 ≤ 6 * y := Int.mul_le_mul_of_nonneg_left h1 (by norm_num)\n  have hsum := add_le_add hv hy\n  norm_num at hsum\n  exact hsum",
+    "Prove in Lean 4: theorem t (y u : Int) (h0 : y ≥ 3) (h1 : u ≥ 10) : 9 * y + 6 * u ≥ 87. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "```lean\nby\n  calc\n    9 * y + 6 * u ≥ 9 * 3 + 6 * 10 := by\n      exact add_le_add (Int.mul_le_mul_of_nonneg_left h0 (by norm_num)) (Int.mul_le_mul_of_nonneg_left h1 (by norm_num))\n    _ = 87 := by norm_num\n```",
+    "Prove in Lean 4: theorem t (w v : Int) (h0 : w ≥ -12) (h1 : v ≥ 9) : 6 * w + 2 * v ≥ -54. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "",
+    "Prove in Lean 4: theorem t (v x : Int) (h0 : v ≥ 11) (h1 : x ≥ -13) : 5 * v + 6 * x ≥ -23. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "",
+    "Prove in Lean 4: theorem t (v x : Int) (h0 : v ≥ -6) (h1 : x ≥ 7) : 9 * v + 3 * x ≥ -33. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "```\nby\n  have hv : (9 : Int) * -6 ≤ 9 * v := Int.mul_le_mul_of_nonneg_left h0 (by norm_num : (0 : Int) ≤ 9)\n  have hx : (3 : Int) * 7 ≤ 3 * x := Int.mul_le_mul_of_nonneg_left h1 (by norm_num : (0 : Int) ≤ 3)\n  have h : (9 : Int) * -6 + 3 * 7 ≤ 9 * v + 3 * x := add_le_add hv hx\n  norm_num at h\n  exact h\n```",
+    "Prove in Lean 4: theorem t (z u w y v : Int) (h0 : z ≥ -8) (h1 : u ≥ 16) (h2 : w ≥ 12) (h3 : y ≥ 4) (h4 : v ≥ 9) : 8 * z + 4 * u + 5 * w + 5 * y + 7 * v ≥ 143. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  have hz : 8 * (-8) ≤ 8 * z := by\n    exact Int.mul_le_mul_of_nonneg_left h0 (by norm_num)\n  have hu : 4 * 16 ≤ 4 * u := by\n    exact Int.mul_le_mul_of_nonneg_left h1 (by norm_num)\n  have hw : 5 * 12 ≤ 5 * w := by\n    exact Int.mul_le_mul_of_nonneg_left h2 (by norm_num)\n  have hy : 5 * 4 ≤ 5 * y := by\n    exact Int.mul_le_mul_of_nonneg_left h3 (by norm_num)\n  have hv : 7 * 9 ≤ 7 * v := by\n    exact Int.mul_le_mul_of_nonneg_left h4 (by norm_num)\n  have hsum : 8 * (-8) + 4 * 16 + 5 * 12 + 5 * 4 + 7 * 9\n      ≤ 8 * z + 4 * u + 5 * w + 5 * y + 7 * v := by\n    exact Int.add_le_add (Int.add_le_add (Int.add_le_add (Int.add_le_add hz hu) hw) hy) hv\n  norm_num at hsum\n  exact hsum",
+    "Prove in Lean 4: theorem t (y w x : Int) (h0 : y ≥ 1) (h1 : w ≥ -18) (h2 : x ≥ 11) : 3 * y + 8 * w + 2 * x ≥ -119. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by omega",
+    "Prove in Lean 4: theorem t (x u z w : Int) (h0 : x ≥ -11) (h1 : u ≥ 17) (h2 : z ≥ 2) (h3 : w ≥ 11) : 9 * x + 9 * u + 5 * z + 3 * w ≥ 97. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  have hx : (9 * -11 : Int) ≤ 9 * x := Int.mul_le_mul_of_nonneg_left h0 (by norm_num : 0 ≤ 9)\n  have hu : (9 * 17 : Int) ≤ 9 * u := Int.mul_le_mul_of_nonneg_left h1 (by norm_num : 0 ≤ 9)\n  have hz : (5 * 2 : Int) ≤ 5 * z := Int.mul_le_mul_of_nonneg_left h2 (by norm_num : 0 ≤ 5)\n  have hw : (3 * 11 : Int) ≤ 3 * w := Int.mul_le_mul_of_nonneg_left h3 (by norm_num : 0 ≤ 3)\n  have h1' : (9 * -11 + 9 * 17 : Int) ≤ 9 * x + 9 * u := Int.add_le_add hx hu\n  have h2' : ((9 * -11 + 9 * 17) + 5 * 2 : Int) ≤ (9 * x + 9 * u) + 5 * z := Int.add_le_add h1' hz\n  have h3' : (((9 * -11 + 9 * 17) + 5 * 2) + 3 * 11 : Int) ≤ ((9 * x + 9 * u) + 5 * z) + 3 * w := Int.add_le_add h2' hw\n  norm_num at h3'\n  exact h3'",
+    "Prove in Lean 4: theorem t (v u w z y : Int) (h0 : v ≥ 19) (h1 : u ≥ -11) (h2 : w ≥ 10) (h3 : z ≥ -9) (h4 : y ≥ -14) : 1 * v + 1 * u + 2 * w + 6 * z + 2 * y ≥ -54. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "",
+    "Prove in Lean 4: theorem t (x v u : Int) (h0 : x ≥ -7) (h1 : v ≥ -4) (h2 : u ≥ 0) : 4 * x + 2 * v + 5 * u ≥ -36. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "",
+    "Prove in Lean 4: theorem t (v x y z : Int) (h0 : v ≥ -16) (h1 : x ≥ -7) (h2 : y ≥ -9) (h3 : z ≥ -3) : 4 * v + 4 * x + 4 * y + 3 * z ≥ -137. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by omega",
+    "Prove in Lean 4: theorem t (u v y z : Int) (h0 : u ≥ 11) (h1 : v ≥ -19) (h2 : y ≥ -13) (h3 : z ≥ 11) : 9 * u + 8 * v + 6 * y + 1 * z ≥ -120. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  have hu : 9 * 11 ≤ 9 * u := Int.mul_le_mul_of_nonneg_left h0 (by decide : 0 ≤ 9)\n  have hv : 8 * -19 ≤ 8 * v := Int.mul_le_mul_of_nonneg_left h1 (by decide : 0 ≤ 8)\n  have hy : 6 * -13 ≤ 6 * y := Int.mul_le_mul_of_nonneg_left h2 (by decide : 0 ≤ 6)\n  have hz : 1 * 11 ≤ 1 * z := Int.mul_le_mul_of_nonneg_left h3 (by decide : 0 ≤ 1)\n  rw [show -120 = 9 * 11 + 8 * -19 + 6 * -13 + 1 * 11 by norm_num]\n  exact Int.add_le_add (Int.add_le_add (Int.add_le_add hu hv) hy) hz",
+    "Prove in Lean 4: theorem t (y x z w u : Int) (h0 : y ≥ 20) (h1 : x ≥ -3) (h2 : z ≥ 13) (h3 : w ≥ 8) (h4 : u ≥ 12) : 7 * y + 1 * x + 1 * z + 9 * w + 6 * u ≥ 294. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by omega",
+    "Prove in Lean 4: theorem t (v z y : Int) (h0 : v ≥ -12) (h1 : z ≥ -9) (h2 : y ≥ 20) : 9 * v + 1 * z + 8 * y ≥ 43. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by omega",
+    "Prove in Lean 4: theorem t (w y x : Int) (h0 : w ≥ -10) (h1 : y ≥ -18) (h2 : x ≥ 19) : 2 * w + 8 * y + 9 * x ≥ 7. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  calc\n    (7 : Int) = 2 * (-10) + 8 * (-18) + 9 * 19 := by norm_num\n    _ ≤ 2 * w + 8 * y + 9 * x := by\n      apply Int.add_le_add\n      · apply Int.add_le_add\n        · exact Int.mul_le_mul_of_nonneg_left h0 (by norm_num)\n        · exact Int.mul_le_mul_of_nonneg_left h1 (by norm_num)\n      · exact Int.mul_le_mul_of_nonneg_left h2 (by norm_num)",
+    "Prove in Lean 4: theorem t (u z y w x : Int) (h0 : u ≥ 1) (h1 : z ≥ 3) (h2 : y ≥ 16) (h3 : w ≥ -13) (h4 : x ≥ -10) : 2 * u + 2 * z + 4 * y + 7 * w + 4 * x ≥ -59. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "```lean\nby\n  have hu : (2:Int) ≤ 2 * u := by\n    simpa using (mul_le_mul_of_nonneg_left h0 (by norm_num))\n  have hz : (2:Int) * 3 ≤ 2 * z := by\n    simpa using (mul_le_mul_of_nonneg_left h1 (by norm_num))\n  have hy : (4:Int) * 16 ≤ 4 * y := by\n    simpa using (mul_le_mul_of_nonneg_left h2 (by norm_num))\n  have hw : (7:Int) * (-13) ≤ 7 * w := by\n    simpa using (mul_le_mul_of_nonneg_left h3 (by norm_num))\n  have hx : (4:Int) * (-10) ≤ 4 * x := by\n    simpa using (mul_le_mul_of_nonneg_left h4 (by norm_num))\n  have hsum : (2:Int) + 2 * 3 + 4 * 16 + 7 * (-13) + 4 * (-10) ≤ 2 * u + 2 * z + 4 * y + 7 * w + 4 * x := by\n    exact add_le_add (add_le_add (add_le_add (add_le_add hu hz) hy) hw) hx\n  norm_num at hsum\n  exact hsum\n```",
+    "Prove in Lean 4: theorem t (y x v w : Int) (h0 : y ≥ 13) (h1 : x ≥ -5) (h2 : v ≥ 17) (h3 : w ≥ -10) : 9 * y + 6 * x + 7 * v + 8 * w ≥ 126. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  have h0' : (0 : Int) ≤ 9 := by norm_num\n  have h1' : (0 : Int) ≤ 6 := by norm_num\n  have h2' : (0 : Int) ≤ 7 := by norm_num\n  have h3' : (0 : Int) ≤ 8 := by norm_num\n  have hY : (9 * 13 : Int) ≤ 9 * y := Int.mul_le_mul_of_nonneg_left h0 h0'\n  have hX : (6 * (-5) : Int) ≤ 6 * x := Int.mul_le_mul_of_nonneg_left h1 h1'\n  have hV : (7 * 17 : Int) ≤ 7 * v := Int.mul_le_mul_of_nonneg_left h2 h2'\n  have hW : (8 * (-10) : Int) ≤ 8 * w := Int.mul_le_mul_of_nonneg_left h3 h3'\n  have hXY : (9 * 13 + 6 * (-5) : Int) ≤ 9 * y + 6 * x := Int.add_le_add hY hX\n  have hXYV : (9 * 13 + 6 * (-5) + 7 * 17 : Int) ≤ 9 * y + 6 * x + 7 * v := Int.add_le_add hXY hV\n  have hFull : (9 * 13 + 6 * (-5) + 7 * 17 + 8 * (-10) : Int) ≤ 9 * y + 6 * x + 7 * v + 8 * w := Int.add_le_add hXYV hW\n  norm_num at hFull\n  exact hFull",
+    "Prove in Lean 4: theorem t (z x u w : Int) (h0 : z ≥ -8) (h1 : x ≥ -1) (h2 : u ≥ -20) (h3 : w ≥ -10) : 8 * z + 7 * x + 9 * u + 6 * w ≥ -311. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  have hz : (8:Int) * (-8) ≤ 8 * z := Int.mul_le_mul_of_nonneg_left h0 (by norm_num)\n  have hx : (7:Int) * (-1) ≤ 7 * x := Int.mul_le_mul_of_nonneg_left h1 (by norm_num)\n  have hu : (9:Int) * (-20) ≤ 9 * u := Int.mul_le_mul_of_nonneg_left h2 (by norm_num)\n  have hw : (6:Int) * (-10) ≤ 6 * w := Int.mul_le_mul_of_nonneg_left h3 (by norm_num)\n  have hsum : (8:Int) * (-8) + 7 * (-1) + 9 * (-20) + 6 * (-10) ≤ 8 * z + 7 * x + 9 * u + 6 * w := by\n    exact Int.add_le_add (Int.add_le_add (Int.add_le_add hz hx) hu) hw\n  norm_num at hsum\n  exact hsum",
+    "Prove in Lean 4: theorem t (y u x : Int) (h0 : y ≥ 11) (h1 : u ≥ -15) (h2 : x ≥ 18) : 1 * y + 1 * u + 7 * x ≥ 122. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by omega",
+    "Prove in Lean 4: theorem t (y w v x : Int) (h0 : y ≥ 4) (h1 : w ≥ -7) (h2 : v ≥ 6) (h3 : x ≥ 18) : 7 * y + 8 * w + 8 * v + 1 * x ≥ 38. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "```\nby\n  have hy : (7:Int) * 4 ≤ 7 * y := mul_le_mul_of_nonneg_left h0 (by norm_num)\n  have hw : (8:Int) * (-7) ≤ 8 * w := mul_le_mul_of_nonneg_left h1 (by norm_num)\n  have hv : (8:Int) * 6 ≤ 8 * v := mul_le_mul_of_nonneg_left h2 (by norm_num)\n  have hx : (1:Int) * 18 ≤ 1 * x := mul_le_mul_of_nonneg_left h3 (by norm_num)\n  calc\n    38 ≤ (7:Int) * 4 + 8 * (-7) + 8 * 6 + 1 * 18 := by norm_num\n    _ ≤ 7 * y + 8 * w + 8 * v + 1 * x := add_le_add (add_le_add (add_le_add hy hw) hv) hx\n```",
+    "Prove in Lean 4: theorem t (z u y x v : Int) (h0 : z ≥ 1) (h1 : u ≥ -9) (h2 : y ≥ -17) (h3 : x ≥ -19) (h4 : v ≥ 16) : 6 * z + 1 * u + 2 * y + 5 * x + 9 * v ≥ 12. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "```lean\nby omega\n```",
+    "Prove in Lean 4: theorem t (y w u z : Int) (h0 : y ≥ 14) (h1 : w ≥ -18) (h2 : u ≥ 11) (h3 : z ≥ 11) : 5 * y + 6 * w + 3 * u + 6 * z ≥ 61. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  have hY : 5 * 14 ≤ 5 * y := mul_le_mul_of_nonneg_left h0 (by norm_num)\n  have hW : 6 * (-18) ≤ 6 * w := mul_le_mul_of_nonneg_left h1 (by norm_num)\n  have hU : 3 * 11 ≤ 3 * u := mul_le_mul_of_nonneg_left h2 (by norm_num)\n  have hZ : 6 * 11 ≤ 6 * z := mul_le_mul_of_nonneg_left h3 (by norm_num)\n  have hYW : 5 * 14 + 6 * (-18) ≤ 5 * y + 6 * w := add_le_add hY hW\n  have hYWU : 5 * 14 + 6 * (-18) + 3 * 11 ≤ 5 * y + 6 * w + 3 * u := add_le_add hYW hU\n  have hYWUZ : 5 * 14 + 6 * (-18) + 3 * 11 + 6 * 11 ≤ 5 * y + 6 * w + 3 * u + 6 * z := add_le_add hYWU hZ\n  rw [show 5 * 14 + 6 * (-18) + 3 * 11 + 6 * 11 = 61 by norm_num] at hYWUZ\n  exact hYWUZ",
+    "Prove in Lean 4: theorem t (y v x w u : Int) (h0 : y ≥ -15) (h1 : v ≥ 10) (h2 : x ≥ 12) (h3 : w ≥ -17) (h4 : u ≥ -17) : 2 * y + 4 * v + 5 * x + 8 * w + 3 * u ≥ -117. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "",
+    "Prove in Lean 4: theorem t (x u y z w : Int) (h0 : x ≥ -12) (h1 : u ≥ -20) (h2 : y ≥ -14) (h3 : z ≥ 0) (h4 : w ≥ 8) : 9 * x + 4 * u + 1 * y + 7 * z + 1 * w ≥ -194. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by omega",
+    "Prove in Lean 4: theorem t (z u x : Int) (h0 : z ≥ 8) (h1 : u ≥ -19) (h2 : x ≥ -14) : 8 * z + 8 * u + 9 * x ≥ -214. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  have hz : 8 * 8 ≤ 8 * z := Int.mul_le_mul_of_nonneg_left h0 (by norm_num)\n  have hu : 8 * -19 ≤ 8 * u := Int.mul_le_mul_of_nonneg_left h1 (by norm_num)\n  have hx : 9 * -14 ≤ 9 * x := Int.mul_le_mul_of_nonneg_left h2 (by norm_num)\n  have hzu : 8 * 8 + 8 * -19 ≤ 8 * z + 8 * u := Int.add_le_add hz hu\n  simpa using Int.add_le_add hzu hx",
+    "Prove in Lean 4: theorem t (q k : Nat) (h0 : q ≤ k) : 3 * q ≤ 3 * k. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by exact Nat.mul_le_mul_left h0",
+    "Prove in Lean 4: theorem t (c j m g : Nat) (h0 : c ≤ m) (h1 : j ≤ g) : 8 * c * j ≤ 8 * m * g. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "```\nby\n  calc\n    8 * c * j = 8 * (c * j) := by rw [Nat.mul_assoc]\n    _ ≤ 8 * (m * g) := Nat.mul_le_mul_left (Nat.mul_le_mul h0 h1)\n    _ = 8 * m * g := by rw [← Nat.mul_assoc]\n```",
+    "Prove in Lean 4: theorem t (d p : Nat) (h0 : d ≤ p) : d ≤ p. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "h0",
+    "Prove in Lean 4: theorem t (d p : Nat) (h0 : d ≤ p) : 3 * d + 3 ≤ 3 * p + 3. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "Nat.add_le_add_right 3 (Nat.mul_le_mul_left 3 h0)",
+    "Prove in Lean 4: theorem t (f b p k : Nat) (h0 : f ≤ p) (h1 : b ≤ k) : 8 * f * b + 8 ≤ 8 * p * k + 8. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  exact Nat.add_le_add_right (Nat.mul_le_mul (Nat.mul_le_mul_left 8 h0) h1) 8",
+    "Prove in Lean 4: theorem t (a p : Nat) (h0 : a ≤ p) : 3 * a ≤ 3 * p. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "Nat.mul_le_mul_left 3 h0",
+    "Prove in Lean 4: theorem t (a q : Nat) (h0 : a ≤ q) : 2 * a ≤ 2 * q. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by exact Nat.mul_le_mul_left 2 h0",
+    "Prove in Lean 4: theorem t (m k n g : Nat) (h0 : m ≤ n) (h1 : k ≤ g) : 9 * m * k + 9 ≤ 9 * n * g + 9. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by exact Nat.add_le_add_right (Nat.mul_le_mul (Nat.mul_le_mul_left 9 h0) h1) 9",
+    "Prove in Lean 4: theorem t (b p n k : Nat) (h0 : b ≤ n) (h1 : p ≤ k) : 2 * b * p ≤ 2 * n * k. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  have hb : 2 * b ≤ 2 * n := Nat.mul_le_mul_left 2 h0\n  exact Nat.mul_le_mul hb h1",
+    "Prove in Lean 4: theorem t (j a : Nat) (h0 : j ≤ a) : j ≤ a. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "exact h0",
+    "Prove in Lean 4: theorem t (q b d j : Nat) (h0 : q ≤ d) (h1 : b ≤ j) : q * b ≤ d * j. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "Nat.mul_le_mul h0 h1",
+    "Prove in Lean 4: theorem t (d n : Nat) (h0 : d ≤ n) : d ≤ n. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "exact h0",
+    "Prove in Lean 4: theorem t (d h n k : Nat) (h0 : d ≤ n) (h1 : h ≤ k) : 8 * d * h ≤ 8 * n * k. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "Nat.mul_le_mul (Nat.mul_le_mul_left 8 h0) h1",
+    "Prove in Lean 4: theorem t (d k : Nat) (h0 : d ≤ k) : d + 1 ≤ k + 1. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "exact Nat.succ_le_succ h0",
+    "Prove in Lean 4: theorem t (d c : Nat) (h0 : d ≤ c) : 1 * d + 1 ≤ 1 * c + 1. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "`Nat.add_le_add_right (Nat.mul_le_mul_left h0 1) 1`",
+    "Prove in Lean 4: theorem t (a p c f : Nat) (h0 : a ≤ c) (h1 : p ≤ f) : 6 * a * p ≤ 6 * c * f. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "Nat.le_trans (Nat.mul_le_mul_right p (Nat.mul_le_mul_left 6 h0)) (Nat.mul_le_mul_left (6 * c) h1)",
+    "Prove in Lean 4: theorem t (a g : Nat) (h0 : a ≤ g) : 8 * a + 8 ≤ 8 * g + 8. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "Nat.add_le_add (Nat.mul_le_mul_left 8 h0) (Nat.le_refl 8)",
+    "Prove in Lean 4: theorem t (n q p j : Nat) (h0 : n ≤ p) (h1 : q ≤ j) : n * q + 1 ≤ p * j + 1. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "Nat.succ_le_succ (Nat.mul_le_mul h0 h1)",
+    "Prove in Lean 4: theorem t (f h : Nat) (h0 : f ≤ h) : f + 5 ≤ h + 5. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "Nat.add_le_add_right h0 5",
+    "Prove in Lean 4: theorem t (h a : Nat) (h0 : h ≤ a) : h + 1 ≤ a + 1. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "Nat.succ_le_succ h0",
+    "Prove in Lean 4: theorem t (m a p e k c b g : Nat) (h0 : m ≤ k) (h1 : a ≤ c) (h2 : p ≤ b) (h3 : e ≤ g) : 4 * m * a * p * e ≤ 4 * k * c * b * g. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by exact Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left 4 h0) h1) h2) h3",
+    "Prove in Lean 4: theorem t (h k n q b j : Nat) (h0 : h ≤ q) (h1 : k ≤ b) (h2 : n ≤ j) : 3 * h * k * n + 3 ≤ 3 * q * b * j + 3. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "",
+    "Prove in Lean 4: theorem t (c q d j h g e m : Nat) (h0 : c ≤ h) (h1 : q ≤ g) (h2 : d ≤ e) (h3 : j ≤ m) : c * q * d * j + 1 ≤ h * g * e * m + 1. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "Nat.succ_le_succ (Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul h0 h1) h2) h3)",
+    "Prove in Lean 4: theorem t (p g f a d b : Nat) (h0 : p ≤ a) (h1 : g ≤ d) (h2 : f ≤ b) : 6 * p * g * f + 6 ≤ 6 * a * d * b + 6. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  exact Nat.add_le_add_right\n    (Nat.mul_le_mul\n      (Nat.mul_le_mul (Nat.mul_le_mul (Nat.le_refl 6) h0) h1)\n      h2)\n    6",
+    "Prove in Lean 4: theorem t (q h a g e j b d : Nat) (h0 : q ≤ e) (h1 : h ≤ j) (h2 : a ≤ b) (h3 : g ≤ d) : q * h * a * g ≤ e * j * b * d. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by exact Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul h0 h1) h2) h3",
+    "Prove in Lean 4: theorem t (h a p n k b m q : Nat) (h0 : h ≤ k) (h1 : a ≤ b) (h2 : p ≤ m) (h3 : n ≤ q) : 7 * h * a * p * n + 7 ≤ 7 * k * b * m * q + 7. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  exact Nat.add_le_add\n    (Nat.mul_le_mul\n      (Nat.mul_le_mul\n        (Nat.mul_le_mul\n          (Nat.mul_le_mul (Nat.le_refl 7) h0)\n          h1)\n        h2)\n      h3)\n    (Nat.le_refl 7)",
+    "Prove in Lean 4: theorem t (q k d a j g m f : Nat) (h0 : q ≤ j) (h1 : k ≤ g) (h2 : d ≤ m) (h3 : a ≤ f) : q * k * d * a + 8 ≤ j * g * m * f + 8. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  have h01 : q * k ≤ j * g := Nat.mul_le_mul h0 h1\n  have h02 : q * k * d ≤ j * g * m := Nat.mul_le_mul h01 h2\n  have h03 : q * k * d * a ≤ j * g * m * f := Nat.mul_le_mul h02 h3\n  exact Nat.add_le_add_right h03 8",
+    "Prove in Lean 4: theorem t (a m q n j k : Nat) (h0 : a ≤ n) (h1 : m ≤ j) (h2 : q ≤ k) : 8 * a * m * q ≤ 8 * n * j * k. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  rw [Nat.mul_assoc]\n  exact Nat.mul_le_mul (Nat.mul_le_mul (Nat.le_refl 8) h0) (Nat.mul_le_mul h1 h2)",
+    "Prove in Lean 4: theorem t (b k a n f d : Nat) (h0 : b ≤ n) (h1 : k ≤ f) (h2 : a ≤ d) : 4 * b * k * a ≤ 4 * n * f * d. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul (Nat.le_refl 4) h0) h1) h2",
+    "Prove in Lean 4: theorem t (f j d e k q g c : Nat) (h0 : f ≤ k) (h1 : j ≤ q) (h2 : d ≤ g) (h3 : e ≤ c) : f * j * d * e + 4 ≤ k * q * g * c + 4. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  exact Nat.add_le_add_right (Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul h0 h1) h2) h3) 4",
+    "Prove in Lean 4: theorem t (e d h f g m : Nat) (h0 : e ≤ f) (h1 : d ≤ g) (h2 : h ≤ m) : 9 * e * d * h ≤ 9 * f * g * m. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul (Nat.le_refl 9) h0) h1) h2",
+    "Prove in Lean 4: theorem t (p a n q c k d m : Nat) (h0 : p ≤ c) (h1 : a ≤ k) (h2 : n ≤ d) (h3 : q ≤ m) : p * a * n * q + 5 ≤ c * k * d * m + 5. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "Nat.add_le_add_right (Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul h0 h1) h2) h3) 5",
+    "Prove in Lean 4: theorem t (q p n c h b : Nat) (h0 : q ≤ c) (h1 : p ≤ h) (h2 : n ≤ b) : q * p * n ≤ c * h * b. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "Nat.mul_le_mul (Nat.mul_le_mul h0 h1) h2",
+    "Prove in Lean 4: theorem t (p h c e q n f d : Nat) (h0 : p ≤ q) (h1 : h ≤ n) (h2 : c ≤ f) (h3 : e ≤ d) : 4 * p * h * c * e ≤ 4 * q * n * f * d. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "",
+    "Prove in Lean 4: theorem t (a p b e g c : Nat) (h0 : a ≤ e) (h1 : p ≤ g) (h2 : b ≤ c) : a * p * b + 1 ≤ e * g * c + 1. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "by\n  have h01 : a * p ≤ e * g := Nat.mul_le_mul h0 h1\n  have h012 : (a * p) * b ≤ (e * g) * c := Nat.mul_le_mul h01 h2\n  exact Nat.succ_le_succ h012",
+    "Prove in Lean 4: theorem t (h d c p q m k f : Nat) (h0 : h ≤ q) (h1 : d ≤ m) (h2 : c ≤ k) (h3 : p ≤ f) : h * d * c * p + 2 ≤ q * m * k * f + 2. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "Nat.add_le_add_right (Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul h0 h1) h2) h3) 2",
+    "Prove in Lean 4: theorem t (b q n h j e f g : Nat) (h0 : b ≤ j) (h1 : q ≤ e) (h2 : n ≤ f) (h3 : h ≤ g) : b * q * n * h + 5 ≤ j * e * f * g + 5. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "Nat.add_le_add_right (Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul h0 h1) h2) h3) 5",
+    "Prove in Lean 4: theorem t (h c f m d j : Nat) (h0 : h ≤ m) (h1 : c ≤ d) (h2 : f ≤ j) : h * c * f ≤ m * d * j. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "Nat.mul_le_mul (Nat.mul_le_mul h0 h1) h2",
+    "Prove in Lean 4: theorem t (k e g h p f : Nat) (h0 : k ≤ h) (h1 : e ≤ p) (h2 : g ≤ f) : 9 * k * e * g ≤ 9 * h * p * f. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left 9 h0) h1) h2",
+    "Prove in Lean 4: theorem t (d n k e h p q m : Nat) (h0 : d ≤ h) (h1 : n ≤ p) (h2 : k ≤ q) (h3 : e ≤ m) : 8 * d * n * k * e ≤ 8 * h * p * q * m. Reply with only the Lean 4 proof that goes after `:=` (core Lean 4, no Mathlib), e.g. `by omega` or a term.": "Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left 8 h0) h1) h2) h3"
+  },
+  "events": [
+    {
+      "event": "baseline",
+      "val_acc": {
+        "arithmetic": 0.7666666666666667,
+        "lean_linear": 0.26666666666666666,
+        "lean_monotone": 0.5333333333333333
+      },
+      "t": 1796149501.466
+    },
+    {
+      "event": "accept",
+      "family": "arithmetic",
+      "attempt": 1,
+      "skill": "arithmetic@v1",
+      "val_before": 0.7666666666666667,
+      "val_after": 1.0,
+      "skill_val": 1.0,
+      "t": 1796149546.145
+    },
+    {
+      "event": "reject",
+      "family": "lean_linear",
+      "attempt": 1,
+      "reason": "train mismatch 10/10",
+      "t": 1796149587.565
+    },
+    {
+      "event": "accept",
+      "family": "lean_linear",
+      "attempt": 2,
+      "skill": "lean_linear@v2",
+      "val_before": 0.26666666666666666,
+      "val_after": 1.0,
+      "skill_val": 1.0,
+      "t": 1796149655.956
+    },
+    {
+      "event": "reject",
+      "family": "lean_monotone",
+      "attempt": 1,
+      "reason": "train mismatch 10/10",
+      "t": 1796149757.664
+    },
+    {
+      "event": "reject",
+      "family": "lean_monotone",
+      "attempt": 2,
+      "reason": "no code block",
+      "t": 1796149911.983
+    },
+    {
+      "event": "reject",
+      "family": "lean_monotone",
+      "attempt": 3,
+      "reason": "train mismatch 10/10",
+      "t": 1796150012.008
+    },
+    {
+      "event": "reject",
+      "family": "lean_monotone",
+      "attempt": 1,
+      "reason": "no code block",
+      "t": 1796150153.73
+    },
+    {
+      "event": "reject",
+      "family": "lean_monotone",
+      "attempt": 2,
+      "reason": "train mismatch 10/10",
+      "t": 1796150185.333
+    },
+    {
+      "event": "reject",
+      "family": "lean_monotone",
+      "attempt": 3,
+      "reason": "train mismatch 8/10",
+      "t": 1796150280.83
+    },
+    {
+      "event": "done",
+      "val_acc": {
+        "arithmetic": 1.0,
+        "lean_linear": 1.0,
+        "lean_monotone": 0.5333333333333333
+      },
+      "library_version": 2,
+      "t": 1796150280.83
+    }
+  ],
+  "no_regress": true,
+  "improved": true,
+  "persisted": true,
+  "failed_calls": 0
+}

@@ -15,7 +15,7 @@ building agentic cognition, memory, learning, and a safety layer around it.
 - [`docs/what-is-agi.md`](docs/what-is-agi.md) — working definition, capabilities, open problems.
 - [`docs/architecture.md`](docs/architecture.md) — reference architecture (diagram below).
 - [`docs/research-agenda.md`](docs/research-agenda.md) — staged milestones and evaluations.
-- [`src/`](src/) — Stage 0 implementation (agent loop, model port, tools, safety).
+- [`src/`](src/) — agent loop, model port, tools, safety, critic, memory, skills, self-learning loop.
 - [`evals/`](evals/) — benchmark runner + held-out tasks.
 - [`tests/`](tests/) — offline tests (no network, no key).
 
@@ -53,6 +53,135 @@ python evals/benchmark.py --model adaption
   read `response.output_text` / `response.output` / `response.id`.
 - Conversation state: resend history, or `store=True` + `previous_response_id`.
 - Stacks: pass `model="stack:<slug>"` to use a stack's model/tools/datasets/memory.
+
+## Stage 3b — self-learning loop (implemented)
+
+The agent improves from its own experience **without weight updates**: it writes
+small programs (skills), verifies them, and keeps only those that measurably help.
+
+```
+practice tasks (generated, ground truth)  ->  agent fails on family F
+   -> base model writes skill {applies(task), solve(task)}       (src/learner.py)
+   -> static check + sandboxed run on train examples              (src/sandbox.py)
+   -> feedback on train errors only, bounded retries
+   -> GATE on unseen validation tasks: skill acc >= 0.95, beats current agent on F,
+      never fires on other families, no other family drops      (no forgetting)
+   -> commit to versioned, persistent library with provenance    (src/program_skills.py)
+   -> Agent uses learned skills first, model loop otherwise      (src/agent.py)
+```
+
+Task families are procedural (`src/task_families.py`), so train / validation /
+test / harder OOD splits are disjoint by seed; the Learner never sees test or OOD.
+
+```bash
+python tests/test_self_learning.py
+python evals/self_learning.py                     # offline (MockLearnerModel)
+python evals/self_learning.py --model adaption --state state/ \
+       --max-calls 300 --n-val 20 --n-test 20      # bounded live run (needs key + SDK)
+```
+
+Offline (MockLearnerModel, scripted candidates incl. buggy, over-broad and
+memorizing ones): buggy/over-broad skills are fixed via feedback or rejected, the
+memorizing `digit_sum` skill is rejected, no regressions, library survives reload.
+This verifies the **mechanism** only.
+
+Live (Adaption `deepseek-v4-flash`, see [docs/results-stage3b-live.md](docs/results-stage3b-live.md)):
+mean accuracy on unseen test 78% -> 99%, harder OOD 76% -> 100% (strict); with lenient
+grading that ignores answer formatting, 96% -> 100% and 89% -> 100%. Most of the strict
+gain is format compliance; the real gain is on harder OOD inputs. Within known,
+verifiable task families — not a generality claim.
+
+Sandbox caveat: AST allowlist + isolated subprocess (empty env, rlimits,
+timeout). Research-grade, not a hardened boundary; use a container/nsjail
+without network for untrusted code at scale.
+
+## Stage 4a — open-ended curriculum (implemented)
+
+The agent proposes its **own** task families as generator programs
+(`src/curriculum.py`). A family is admitted only if it is valid (sandboxed,
+deterministic), diverse, novel (new template, not covered by existing skills) and
+**grounded**: the model's independent direct answers must agree with the
+generator's labels on >= 60% of easy instances. The Stage 3b loop then learns skills.
+
+```bash
+python evals/open_curriculum.py                                   # offline mock
+python evals/open_curriculum.py --model adaption --state state/cur --workers 16
+python evals/audit_labels.py state/cur/families.json               # independent label audit
+```
+
+Live, `deepseek-v4-flash` ([details](docs/results-stage4a-curriculum.md)): the model invented
+6 admitted families (LCS, inversions, coin change, palindromic substrings, distinct
+permutations, primes in range) and 3 were rejected. The audit found 0 label errors in 1,800 tasks.
+On 8 families, harder OOD accuracy went 59% -> 100% (lenient), with no regression. An ablation with
+4x the reasoning budget lifts the baseline only partly (e.g., LCS stays at 0%).
+
+## Stage 4b — mechanism comparison (live)
+
+[docs/results-stage4b-compare.md](docs/results-stage4b-compare.md): on the hardest invented families
+(large OOD instances), base model 37%, Adaption native memory+self-improvement stack 23% (no gain
+from practice, ~30x cost), model + hosted code tool 100% (4.3 s, 0.00009 credits/task), learned skills
+100% (0 model calls). So learned skills win on cost, latency and auditability, **not** on accuracy versus a
+per-call code tool.
+
+## Stage 5 — skills that survive paraphrase (implemented)
+
+Literal skill matching fired on 0/76 paraphrased requests. The Router (`src/router.py`) rewrites a
+free-form request into a skill's canonical format and accepts it only if the data is preserved exactly.
+On a fresh, untuned set of paraphrased OOD tasks: 58% (base) -> 99% (skills + router), with 0 wrong
+routed answers ([details](docs/results-stage5-router.md)).
+
+```bash
+python evals/paraphrase_robustness.py                                   # offline mock
+python evals/paraphrase_robustness.py --model adaption --seed 3000 --workers 12
+```
+
+## Stage 6 — skill composition (implemented; negative result)
+
+Skills can call verified skills (`call(family, task)`) inside the sandbox, with dependency-safe rollback.
+Live: on 3 composite families x 3 trials, offering the library changed nothing measurable (9/9 accepted
+either way; library reused 1/9). The model re-implements short algorithms rather than reusing them
+([details](docs/results-stage6-composition.md)).
+
+## Stage 7 — multi-layer evolution system (implemented)
+
+Immutable sealed core (`src/constitution.py`); external oracles (Lean kernel `src/oracles.py`, Docker
+sandbox); blind-spot map (`src/blindspots.py`); thinking-mode orchestrator (`src/orchestrator.py`);
+fork evolution of the periphery (`src/evolution.py`); System 2 -> System 1 distillation into a LoRA via
+AutoScientist (`evals/distill.py`); one bounded cycle (`src/pipeline.py`). Live results, including
+negative and within-noise ones: [docs/results-stage7-evolution-system.md](docs/results-stage7-evolution-system.md).
+
+```bash
+python src/constitution.py verify
+python src/pipeline.py --model mock --state state/cycle --distill
+python evals/self_learning.py --families arithmetic,lean_linear,lean_monotone   # needs Lean (elan)
+```
+
+## Stage 8 — distilled System-1 router + full live cycle
+
+The routing step (one big-model call per free-form request) was distilled from 1,093 verified trajectories
+into a local Qwen3.5-2B LoRA. On fresh paraphrases it routes 48/49 (base 2B: 7/49), with 0 wrong answers.
+`RouterChain` (local first, API only on failure) cut API routing calls by 98%. The champion/challenger
+registry (`src/adapters.py`) admits adapters only on held-out gains without forgetting. The first full
+live cycle found 2 blind spots, learned both, and rejected a weak fork
+([details](docs/results-stage8-system1-router.md)).
+
+## Stage 9 — automatic re-distillation (implemented)
+
+`src/autodistill.py` (+ `scripts/nightly.sh`): collect verified traces -> retrain a LoRA -> promote only if it beats
+the champion without forgetting. Live: the retrained v2 (undertrained: 1 epoch) scored 33% vs the champion's 57%
+mean test and was **rejected**, so the working adapter stayed in service
+([details](docs/results-stage9-autodistill.md)).
+
+## CI/CD (GitHub Actions)
+
+- `ci.yml` runs on every push and PR: constitution seal, all offline tests, offline evals (mock model), Lean oracle. No key needed.
+- `adapter-eval.yml` (manual): champion/challenger evaluation of distilled adapters by AutoScientist run id.
+  One parallel job per family, then a decision in the job summary. Choose a GPU or self-hosted label in
+  `runner` for speed.
+- `nightly.yml` (02:00 MSK + manual): `scripts/nightly.sh` (evolution cycle + one autodistill tick). State persists
+  in the Actions cache.
+
+Required: repository secret `ADAPTION_API_KEY` (Settings -> Secrets and variables -> Actions).
 
 ## Security notes
 

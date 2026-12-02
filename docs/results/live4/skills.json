@@ -1,0 +1,107 @@
+{
+  "version": 5,
+  "skills": [
+    {
+      "name": "arithmetic@v1",
+      "family": "arithmetic",
+      "code": "import re\n\ndef applies(task: str) -> bool:\n    return re.fullmatch(r\"What is \\d+(?: [-+*] \\d+)+\\?\", task) is not None\n\ndef solve(task: str) -> str:\n    tokens = task[len(\"What is \"):-1].split()\n    idx = [0]\n\n    def term() -> int:\n        val = int(tokens[idx[0]])\n        idx[0] += 1\n        while idx[0] < len(tokens) and tokens[idx[0]] == \"*\":\n            idx[0] += 1\n            val *= int(tokens[idx[0]])\n            idx[0] += 1\n        return val\n\n    result = term()\n    while idx[0] < len(tokens):\n        op = tokens[idx[0]]\n        idx[0] += 1\n        rhs = term()\n        if op == \"+\":\n            result += rhs\n        else:\n            result -= rhs\n\n    return str(result)",
+      "val_acc": 1.0,
+      "ood_acc": null,
+      "provenance": {
+        "model": "deepseek-v4-flash",
+        "epoch": 0,
+        "attempt": 2,
+        "code_sha256": "740b3a8cd558d2f3"
+      }
+    },
+    {
+      "name": "to_binary@v2",
+      "family": "to_binary",
+      "code": "def applies(task: str) -> bool:\n    import re\n    return re.fullmatch(r\"Convert \\d+ to binary\\.\", task) is not None\n\ndef solve(task: str) -> str:\n    import re\n    m = re.fullmatch(r\"Convert (\\d+) to binary\\.\", task)\n    if not m:\n        raise ValueError(\"Unsupported task\")\n    n = int(m.group(1))\n    return bin(n)[2:]",
+      "val_acc": 1.0,
+      "ood_acc": null,
+      "provenance": {
+        "model": "deepseek-v4-flash",
+        "epoch": 0,
+        "attempt": 1,
+        "code_sha256": "80364f9507a2db2d"
+      }
+    },
+    {
+      "name": "caesar_shift@v3",
+      "family": "caesar_shift",
+      "code": "import re\n\ndef applies(task: str) -> bool:\n    return re.fullmatch(\n        r\"Shift every letter of '[a-z]+' forward by \\d+ positions in the alphabet \\(wrapping z to a\\)\\.\",\n        task\n    ) is not None\n\ndef solve(task: str) -> str:\n    m = re.fullmatch(\n        r\"Shift every letter of '([a-z]+)' forward by (\\d+) positions in the alphabet \\(wrapping z to a\\)\\.\",\n        task\n    )\n    if not m:\n        return \"\"\n    s, n = m.group(1), int(m.group(2))\n    return ''.join(chr((ord(c) - 97 + n) % 26 + 97) for c in s)",
+      "val_acc": 1.0,
+      "ood_acc": null,
+      "provenance": {
+        "model": "deepseek-v4-flash",
+        "epoch": 0,
+        "attempt": 1,
+        "code_sha256": "d3635e317944a126"
+      }
+    },
+    {
+      "name": "run_length@v4",
+      "family": "run_length",
+      "code": "def applies(task: str) -> bool:\n    t = task.lower()\n    if \"run-length encode\" not in t and \"run length encode\" not in t:\n        return False\n    if \"count followed by letter\" not in t:\n        return False\n    start = task.find(\"'\")\n    return start != -1 and task.find(\"'\", start + 1) != -1\n\n\ndef solve(task: str) -> str:\n    start = task.find(\"'\")\n    end = task.find(\"'\", start + 1)\n    s = task[start + 1:end]\n\n    result = []\n    i = 0\n    while i < len(s):\n        j = i\n        while j < len(s) and s[j] == s[i]:\n            j += 1\n        result.append(str(j - i) + s[i])\n        i = j\n\n    return ''.join(result)",
+      "val_acc": 1.0,
+      "ood_acc": null,
+      "provenance": {
+        "model": "deepseek-v4-flash",
+        "epoch": 0,
+        "attempt": 1,
+        "code_sha256": "fdc2db497ee21d11"
+      }
+    },
+    {
+      "name": "count_vowels@v5",
+      "family": "count_vowels",
+      "code": "def applies(task: str) -> bool:\n    prefix = \"How many vowels (a, e, i, o, u) are in '\"\n    suffix = \"'?\"\n    return task.startswith(prefix) and task.endswith(suffix) and task.count(\"'\") == 2\n\ndef solve(task: str) -> str:\n    prefix = \"How many vowels (a, e, i, o, u) are in '\"\n    suffix = \"'?\"\n    letters = task[len(prefix):-len(suffix)]\n    return str(sum(1 for ch in letters if ch.lower() in \"aeiou\"))",
+      "val_acc": 1.0,
+      "ood_acc": null,
+      "provenance": {
+        "model": "deepseek-v4-flash",
+        "epoch": 0,
+        "attempt": 1,
+        "code_sha256": "91cde71ca27703f2"
+      }
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "action": "add",
+      "skill": "arithmetic@v1",
+      "family": "arithmetic",
+      "note": "val 0.80->1.00"
+    },
+    {
+      "version": 2,
+      "action": "add",
+      "skill": "to_binary@v2",
+      "family": "to_binary",
+      "note": "val 0.37->1.00"
+    },
+    {
+      "version": 3,
+      "action": "add",
+      "skill": "caesar_shift@v3",
+      "family": "caesar_shift",
+      "note": "val 0.80->1.00"
+    },
+    {
+      "version": 4,
+      "action": "add",
+      "skill": "run_length@v4",
+      "family": "run_length",
+      "note": "val 0.90->1.00"
+    },
+    {
+      "version": 5,
+      "action": "add",
+      "skill": "count_vowels@v5",
+      "family": "count_vowels",
+      "note": "val 0.87->1.00"
+    }
+  ]
+}

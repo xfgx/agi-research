@@ -1,0 +1,11 @@
+{"event": "baseline", "val_acc": {"arithmetic": 0.7666666666666667, "lean_linear": 0.26666666666666666, "lean_monotone": 0.5333333333333333}, "t": 1796149501.466}
+{"event": "accept", "family": "arithmetic", "attempt": 1, "skill": "arithmetic@v1", "val_before": 0.7666666666666667, "val_after": 1.0, "skill_val": 1.0, "t": 1796149546.145}
+{"event": "reject", "family": "lean_linear", "attempt": 1, "reason": "train mismatch 10/10", "t": 1796149587.565}
+{"event": "accept", "family": "lean_linear", "attempt": 2, "skill": "lean_linear@v2", "val_before": 0.26666666666666666, "val_after": 1.0, "skill_val": 1.0, "t": 1796149655.956}
+{"event": "reject", "family": "lean_monotone", "attempt": 1, "reason": "train mismatch 10/10", "t": 1796149757.664}
+{"event": "reject", "family": "lean_monotone", "attempt": 2, "reason": "no code block", "t": 1796149911.983}
+{"event": "reject", "family": "lean_monotone", "attempt": 3, "reason": "train mismatch 10/10", "t": 1796150012.008}
+{"event": "reject", "family": "lean_monotone", "attempt": 1, "reason": "no code block", "t": 1796150153.73}
+{"event": "reject", "family": "lean_monotone", "attempt": 2, "reason": "train mismatch 10/10", "t": 1796150185.333}
+{"event": "reject", "family": "lean_monotone", "attempt": 3, "reason": "train mismatch 8/10", "t": 1796150280.83}
+{"event": "done", "val_acc": {"arithmetic": 1.0, "lean_linear": 1.0, "lean_monotone": 0.5333333333333333}, "library_version": 2, "t": 1796150280.83}

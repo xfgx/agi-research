@@ -1,7 +1,8 @@
 """
 Agent loop: Controller + one-step tool use (Stage 0), an optional Critic
-(Stage 1) that independently verifies/recovers the answer, and an optional
-Skill library (Stage 3) that reuses previously-verified answers.
+(Stage 1) that independently verifies/recovers the answer, an optional
+Skill library (Stage 3) that reuses previously-verified answers, and an
+optional ProgramSkillLibrary (Stage 3b) of learned, sandboxed programs.
 
 Protocol (the model emits exactly one of these per turn):
     ACTION: <tool_name> <json-args>
@@ -11,6 +12,7 @@ from __future__ import annotations
 
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Optional
 
@@ -19,6 +21,7 @@ from safety import SafetyGate
 from tools import Tool, DEFAULT_TOOLS
 from critic import critique
 from skills import SkillLibrary
+from program_skills import ProgramSkillLibrary
 
 _ACTION = re.compile(r"ACTION:\s*([a-zA-Z0-9_]+)\s*(\{.*\})?\s*$", re.DOTALL)
 _FINAL = re.compile(r"FINAL:\s*(.*)$", re.DOTALL)
@@ -54,8 +57,11 @@ class Agent:
     tools: dict[str, Tool] = field(default_factory=lambda: dict(DEFAULT_TOOLS))
     gate: SafetyGate = field(default_factory=SafetyGate)
     max_steps: int = 4
+    workers: int = 1  # parallel model calls in run_batch (I/O-bound live models)
     use_critic: bool = False  # Stage 1: independent self-evaluation + recovery
     skills: Optional[SkillLibrary] = None  # Stage 3: reuse verified solutions
+    program_skills: Optional[ProgramSkillLibrary] = None  # Stage 3b: learned programs
+    router: Optional[object] = None  # Stage 5: route paraphrased tasks to skills
 
     def run(self, task: str) -> Trace:
         # Stage 3: reuse a cached, previously-verified answer if we have one.
@@ -66,7 +72,19 @@ class Agent:
                 trace.steps.append({"type": "skill-hit", "answer": cached})
                 return trace
 
-        trace = self._loop(task)
+        trace = None
+        if self.program_skills is not None:
+            ans, name = self.program_skills.solve(task)
+            if ans is not None:
+                trace = Trace(answer=ans, from_skill=True)
+                trace.steps.append({"type": "program-skill", "skill": name, "answer": ans})
+        if trace is None and self.router is not None:
+            ans = self.router.solve_batch([task])[0]
+            if ans is not None:
+                trace = Trace(answer=ans, from_skill=True)
+                trace.steps.append({"type": "routed-skill", "event": self.router.events[-1]})
+        if trace is None:
+            trace = self._loop(task)
         if self.use_critic:
             verdict = critique(task, trace.answer)
             trace.critic_applicable = verdict.applicable
@@ -87,6 +105,31 @@ class Agent:
             if verified:
                 self.skills.learn(task, trace.answer)
         return trace
+
+    def run_batch(self, tasks: list[str], program_skills: Optional[ProgramSkillLibrary] = None,
+                  cache: Optional[dict] = None) -> list:
+        """Answers for many tasks: learned program skills first (one sandboxed
+        batch), the model loop for the rest. `cache` memoizes model-loop
+        answers per task so repeated gate evaluations don't re-pay model calls."""
+        lib = program_skills if program_skills is not None else self.program_skills
+        picks = lib.solve_batch(tasks) if lib is not None else [(None, None)] * len(tasks)
+        if self.router is not None:
+            miss = [i for i, (a, _) in enumerate(picks) if a is None]
+            for i, a in zip(miss, self.router.solve_batch([tasks[i] for i in miss], self.workers)):
+                if a is not None:
+                    picks[i] = (a, "routed")
+        todo = [t for t, (ans, _) in zip(tasks, picks)
+                if ans is None and not (cache is not None and t in cache)]
+        todo = list(dict.fromkeys(todo))
+        if self.workers > 1 and len(todo) > 1:
+            with ThreadPoolExecutor(self.workers) as ex:
+                fresh = dict(zip(todo, ex.map(lambda t: self._loop(t).answer, todo)))
+        else:
+            fresh = {t: self._loop(t).answer for t in todo}
+        if cache is not None:
+            cache.update(fresh)
+        lookup = {**(cache or {}), **fresh}
+        return [ans if ans is not None else lookup[t] for t, (ans, _) in zip(tasks, picks)]
 
     def _loop(self, task: str) -> Trace:
         instructions = _instructions(self.tools)

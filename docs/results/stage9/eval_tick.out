@@ -1,0 +1,29 @@
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 3340.29it/s]
+LoRA modules attached: 96
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+arithmetic      test 40%
+arithmetic      ood  30%
+caesar_shift    test 0%
+caesar_shift    ood  0%
+count_vowels    test 10%
+count_vowels    ood  5%
+digit_sum       test 30%
+digit_sum       ood  0%
+letter_count    test 50%
+letter_count    ood  30%
+reverse_string  test 15%
+reverse_string  ood  0%
+run_length      test 0%
+run_length      ood  0%
+sort_numbers    test 95%
+sort_numbers    ood  5%
+to_binary       test 60%
+to_binary       ood  0%
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:  68%|██████▊   | 218/320 [00:00<00:00, 2170.12it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 2802.46it/s]
+LoRA modules attached: 96
+caesar_shift    test 0%
+caesar_shift    ood  0%
+evaluating -> idle: answerer-v2 rejected: mean_test 0.3333333333333333 does not beat 0.5722222222222223 by 0.02

@@ -1,0 +1,16 @@
+{
+  "core": {
+    "src/constitution.py": "c352000bb66423be30cda7c50efb93d6f0652dd5fdeb506bb9db08991c3778d1",
+    "src/sandbox.py": "332cc38387a11c383cb8159cca374a0955c86dfbc7d68bfa5f26b88a5046fcbb",
+    "src/learner.py": "f1ddd7f67c3b5836a0b7a01121a75e1a6cf57fe97471e220d97f0bf8e8057bf2",
+    "src/task_families.py": "b82f383647f5eb2e68cca522ca9ca72e76dee9138324263f86e60d4c0abc6988",
+    "src/router.py": "39bcfe2e8c634b1ac399a66196486ddecfd33965db83d91d901d4c84b6c04091",
+    "src/oracles.py": "fc3d03063ba91854f34194f47ee5514c7ed6408102c09949a193bba5cad6d0c0"
+  },
+  "min_gate_threshold": 0.95,
+  "held_out_seeds": [
+    1000,
+    2000,
+    3000
+  ]
+}

@@ -1,0 +1,321 @@
+"""Offline tests for Stage 3b: sandbox, program skills, Learner gate (no network, no key)."""
+import os
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+
+from agent import Agent
+from learner import Learner, LearnerConfig
+from model_port import MockLearnerModel, MockModel, BudgetedModel, BudgetExceeded
+from program_skills import ProgramSkill, ProgramSkillLibrary
+from sandbox import run_skills, static_check
+from task_families import sample
+
+GOOD = (
+    "import re\n"
+    "P = re.compile(r\"Reverse the string '([^']*)'\")\n"
+    "def applies(task):\n    return bool(P.search(task))\n"
+    "def solve(task):\n    return P.search(task).group(1)[::-1]\n"
+)
+
+
+def test_static_check_blocks_dangerous_code():
+    stub = "\ndef applies(t):\n    return True\ndef solve(t):\n    return ''\n"
+    assert not static_check("import os" + stub).ok
+    assert not static_check("from subprocess import run" + stub).ok
+    assert not static_check("x = open('/etc/passwd')" + stub).ok
+    assert not static_check("x = ().__class__" + stub).ok
+    assert not static_check("x = eval('1')" + stub).ok
+    assert not static_check("def solve(t):\n    return ''\n").ok   # missing applies
+    assert static_check(GOOD).ok
+
+
+def test_sandbox_runs_good_skill_and_survives_bad_ones():
+    loop = "def applies(t):\n    return True\ndef solve(t):\n    while True:\n        pass\n"
+    crash = "def applies(t):\n    return True\ndef solve(t):\n    return 1 // 0\n"
+    res = run_skills([GOOD, crash], ["Reverse the string 'abc'.", "hello"])
+    assert res[0]["rows"] == [[True, "cba"], [False, None]]
+    assert res[1]["rows"] == [[True, None], [True, None]]   # exception -> no answer
+    res = run_skills([loop], ["x"], timeout=2)               # killed, no hang
+    assert res[0]["rows"] is None and "timeout" in res[0]["error"]
+
+
+def test_agent_uses_program_skill_on_unseen_task():
+    lib = ProgramSkillLibrary(skills=[ProgramSkill("rev@v1", "reverse_string", GOOD, 1.0)])
+    agent = Agent(model=MockModel(), program_skills=lib)
+    tr = agent.run("Reverse the string 'neverseen42'.")
+    assert tr.answer == "24neesreven" and tr.from_skill
+    assert agent.run("What is 2 + 2*3?").answer == "8"   # other tasks still go to the model
+
+
+def _learn(tmp, families):
+    lib = ProgramSkillLibrary.load(os.path.join(tmp, "skills.json"))
+    agent = Agent(model=MockLearnerModel())
+    learner = Learner(agent=agent, library=lib, families=families, model_name="mock",
+                      cfg=LearnerConfig(n_val=20))
+    return learner, learner.run()
+
+
+def test_learner_accepts_after_feedback_and_persists():
+    with tempfile.TemporaryDirectory() as tmp:
+        learner, val = _learn(tmp, ["arithmetic", "sort_numbers", "reverse_string"])
+        assert val["sort_numbers"] == 1.0 and val["reverse_string"] == 1.0
+        acc = [e for e in learner.events if e["event"] == "accept"]
+        assert {e["family"] for e in acc} == {"sort_numbers", "reverse_string"}
+        assert any(e["event"] == "reject" and e["family"] == "sort_numbers" for e in learner.events)
+        again = ProgramSkillLibrary.load(os.path.join(tmp, "skills.json"))
+        assert again.version == 2 and {s.family for s in again.skills} == {"sort_numbers", "reverse_string"}
+        test = sample("sort_numbers", 10, seed=999, hard=True)   # unseen + OOD
+        answers = Agent(model=MockModel()).run_batch([t for t, _ in test], program_skills=again)
+        assert answers == [a for _, a in test]
+
+
+def test_learner_rejects_overfit_and_overbroad_skills():
+    with tempfile.TemporaryDirectory() as tmp:
+        learner, val = _learn(tmp, ["arithmetic", "to_binary", "digit_sum"])
+        rej = [e for e in learner.events if e["event"] == "reject"]
+        assert any(e["family"] == "to_binary" and "fired on" in e["reason"] for e in rej)
+        assert any(e["family"] == "digit_sum" and "val accuracy" in e["reason"] for e in rej)
+        assert val["digit_sum"] == 0.0               # memorization was not accepted
+        assert val["arithmetic"] == 1.0              # no forgetting
+        assert {s.family for s in learner.library.skills} == {"to_binary"}
+
+
+def test_library_rollback_is_versioned():
+    with tempfile.TemporaryDirectory() as tmp:
+        lib = ProgramSkillLibrary(path=os.path.join(tmp, "s.json"))
+        lib.commit(ProgramSkill("rev@v1", "reverse_string", GOOD, 1.0), note="t")
+        lib.rollback("reverse_string", note="t")
+        again = ProgramSkillLibrary.load(lib.path)
+        assert again.version == 2 and again.skills == []
+        assert [h["action"] for h in again.history] == ["add", "remove"]
+
+
+def test_budget_hard_stop():
+    m = BudgetedModel(MockModel(), max_calls=1)
+    m.generate("", [{"role": "user", "content": "hi"}])
+    try:
+        m.generate("", [{"role": "user", "content": "hi"}])
+        assert False, "budget not enforced"
+    except BudgetExceeded:
+        pass
+
+
+# --- Stage 4a: open-ended curriculum -----------------------------------------
+
+def test_generator_sandbox_and_dynamic_sampling():
+    from sandbox import run_generator
+    from task_families import register_family
+    from model_port import _FAM_RV
+    res = run_generator(_FAM_RV, [("s", False, 3), ("s", False, 3)])
+    assert res["error"] is None and res["jobs"][0] == res["jobs"][1]
+    assert run_generator("import os\ndef generate(rng, hard):\n    return 'a', 'b'\n", [("s", False, 1)])["jobs"] is None
+    register_family("remove_vowels_t", _FAM_RV)
+    a, b = sample("remove_vowels_t", 5, 7), sample("remove_vowels_t", 5, 7)
+    assert a == b and len(a) == 5
+
+
+def test_curriculum_admits_only_valid_novel_grounded_families():
+    from curriculum import Curriculum
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "families.json")
+        cur = Curriculum(agent=Agent(model=MockLearnerModel()), path=path)
+        new = cur.propose(target=1, max_attempts=5)
+        assert [f.name for f in new] == ["remove_vowels"]
+        reasons = [e["reason"] for e in cur.events if e["event"] == "family-reject"]
+        assert any("duplicates existing family 'reverse_string'" in r for r in reasons)
+        assert any("not diverse" in r for r in reasons)
+        again = Curriculum(agent=Agent(model=MockLearnerModel()), path=path).load()
+        assert [f.name for f in again.families] == ["remove_vowels"]
+
+
+def test_curriculum_rejects_ungrounded_labels():
+    from curriculum import Curriculum, FamilySpec
+    wrong = ("def generate(rng, hard):\n    n = rng.randint(20, 40) if hard else rng.randint(4, 8)\n"
+             "    s = ''.join(rng.choice('abcdefghij') for _ in range(n))\n"
+             "    return \"Uppercase the letters of '%s'.\" % s, s.lower()\n")  # wrong labels
+    cur = Curriculum(agent=Agent(model=MockLearnerModel()))
+    reason = cur.validate(FamilySpec(name="bad_labels", description="", code=wrong))
+    assert reason is not None and "agreement" in reason
+
+
+# --- Stage 5: router -----------------------------------------------------------
+
+def test_router_routes_paraphrase_and_preserves_data():
+    from model_port import _REV
+    from router import Router
+    lib = ProgramSkillLibrary(skills=[ProgramSkill("reverse_string@v1", "reverse_string", _REV, 1.0)])
+    task = "Please flip the character order of 'abc123'."
+    assert lib.solve(task) == (None, None)                     # literal match fails
+    agent = Agent(model=MockLearnerModel(), program_skills=lib, router=Router(MockLearnerModel(), lib))
+    tr = agent.run(task)
+    assert tr.answer == "321cba" and tr.from_skill
+
+
+def test_router_rejects_altered_data():
+    from model_port import _REV
+    from router import Router
+
+    class Corrupting:
+        def generate(self, instructions, messages):
+            return "FAMILY: reverse_string\nTASK: Reverse the string 'abc124'."
+    lib = ProgramSkillLibrary(skills=[ProgramSkill("reverse_string@v1", "reverse_string", _REV, 1.0)])
+    r = Router(Corrupting(), lib)
+    assert r.solve_batch(["Please flip the character order of 'abc123'."]) == [None]
+    assert r.events[-1]["reason"] == "data not preserved"
+
+
+# --- Stage 6: composition --------------------------------------------------------
+
+def test_skill_can_call_library_skill_and_rollback_is_guarded():
+    from model_port import _BIN, _REV, _RB_COMPOSE
+    with tempfile.TemporaryDirectory() as tmp:
+        lib = ProgramSkillLibrary(path=os.path.join(tmp, "s.json"),
+                                  skills=[ProgramSkill("to_binary@v1", "to_binary", _BIN, 1.0),
+                                          ProgramSkill("reverse_string@v1", "reverse_string", _REV, 1.0)])
+        lib.commit(ProgramSkill("reverse_binary@v3", "reverse_binary", _RB_COMPOSE, 1.0), note="t")
+        assert lib.solve("Reverse the binary representation of 6.") == ("011", "reverse_binary@v3")
+        assert lib.dependents("to_binary") == ["reverse_binary@v3"]
+        try:
+            lib.rollback("to_binary", note="t")
+            assert False, "rollback of a dependency must be refused"
+        except ValueError:
+            pass
+
+
+def test_compose_mode_learns_reusing_library():
+    from model_port import _BIN, _REV
+    lib = ProgramSkillLibrary(skills=[ProgramSkill("to_binary@v1", "to_binary", _BIN, 1.0),
+                                      ProgramSkill("reverse_string@v1", "reverse_string", _REV, 1.0)])
+    fams = ["to_binary", "reverse_string", "reverse_binary"]
+    learner = Learner(agent=Agent(model=MockLearnerModel()), library=lib, families=fams,
+                      cfg=LearnerConfig(n_val=10, compose=True))
+    new = learner.improve_family("reverse_binary", {"to_binary": 1.0, "reverse_string": 1.0,
+                                                    "reverse_binary": 0.0}, 0)
+    assert new is not None and new["reverse_binary"] == 1.0
+    assert "call(" in next(s for s in lib.skills if s.family == "reverse_binary").code
+
+
+# --- Stage 7: constitution + blind spots ------------------------------------------
+
+def test_constitution_core_sealed_and_periphery_bounded():
+    from constitution import verify, check_periphery
+    assert verify() == [], verify()
+    assert check_periphery({"learner_n_train": 8, "router_instructions": "x"}) == []
+    assert check_periphery({"learner_threshold": 0.5})        # below constitutional minimum
+    assert check_periphery({"sandbox_env": {"KEY": "x"}})     # core key: not mutable
+
+
+def test_learner_refuses_weakened_gate():
+    try:
+        Learner(agent=Agent(model=MockModel()), library=ProgramSkillLibrary(),
+                cfg=LearnerConfig(threshold=0.5))
+        assert False, "weakened gate must be refused"
+    except ValueError:
+        pass
+
+
+def test_blind_spot_parse_tolerates_missing_label():
+    from blindspots import parse
+    assert parse("ANSWER: 4\nCONFIDENCE: 90") == ("4", 90)
+    assert parse("3\nCONFIDENCE: 100") == ("3", 100)     # label dropped (seen live)
+    assert parse("5") == ("5", None)
+
+
+def test_blind_spot_map_flags_confident_errors():
+    from blindspots import BlindSpotMap
+    bs = BlindSpotMap(model=MockLearnerModel())
+    rep = bs.probe(["arithmetic", "reverse_string"], n=4)
+    assert rep["reverse_string/easy"]["blind_spot_score"] == 1.0   # always wrong, 90% sure
+    assert rep["arithmetic/easy"]["blind_spot_score"] == 0.0       # right
+    assert bs.priorities() == ["reverse_string"]
+
+
+def test_lean_oracle_accepts_proofs_rejects_cheats():
+    from oracles import available, lean_grade
+    if not available():
+        print("  (skipped: Lean not installed)")
+        return
+    st = "(a b : Nat) (h : a ≤ b) : a * a ≤ b * b"
+    res = [ok for ok, _ in lean_grade([st] * 4, ["Nat.mul_le_mul h h", "by omega", "by sorry",
+                                                  "by native_decide"])]
+    assert res == [True, False, False, False], res
+
+
+def test_docker_backend_isolation():
+    import shutil
+    import subprocess
+    if not shutil.which("docker") or subprocess.run(["docker", "info"], capture_output=True).returncode:
+        print("  (skipped: docker daemon not available)")
+        return
+    from sandbox import run_skills
+    os.environ["SANDBOX_BACKEND"] = "docker"
+    try:
+        res = run_skills([GOOD], ["Reverse the string 'abc'."])
+        assert res[0]["rows"] == [[True, "cba"]], res
+    finally:
+        del os.environ["SANDBOX_BACKEND"]
+
+
+def test_pipeline_cycle_offline():
+    from pipeline import cycle
+    with tempfile.TemporaryDirectory() as tmp:
+        rep = cycle(MockLearnerModel(), ["arithmetic", "reverse_string", "sort_numbers"], tmp,
+                    n_probe=4, forks=2, distill=True)
+        assert set(rep["learned"]) == {"reverse_string", "sort_numbers"}
+        assert rep["distill_rows"] > 0 and rep["evolution"]["merged"] is False
+
+
+# --- Stage 8: router chain + adapter registry ------------------------------------
+
+def test_router_chain_uses_cheap_router_first():
+    from model_port import _REV
+    from router import Router, RouterChain
+
+    class Never:
+        def generate(self, instructions, messages):
+            return "NONE"
+    lib = ProgramSkillLibrary(skills=[ProgramSkill("reverse_string@v1", "reverse_string", _REV, 1.0)])
+    chain = RouterChain([Router(Never(), lib), Router(MockLearnerModel(), lib)])
+    assert chain.solve_batch(["Please flip the character order of 'ab1'."]) == ["1ba"]
+    assert chain.used == {1: 1}
+
+
+def test_adapter_registry_champion_challenger():
+    from adapters import AdapterRegistry
+    with tempfile.TemporaryDirectory() as tmp:
+        reg = AdapterRegistry(path=os.path.join(tmp, "reg.json"))
+        base = {"route": 0.2, "old_suite": 0.5}
+        ok, _ = reg.propose("router", {"name": "a1", "metrics": {"route": 0.6, "old_suite": 0.5},
+                                       "wrong": 0, "baseline": base}, "route")
+        assert ok and reg.champion("router")["name"] == "a1"
+        ok, why = reg.propose("router", {"name": "a2", "metrics": {"route": 0.9, "old_suite": 0.3},
+                                         "wrong": 0}, "route")
+        assert not ok and "forgetting" in why
+        ok, why = reg.propose("router", {"name": "a3", "metrics": {"route": 0.9, "old_suite": 0.5},
+                                         "wrong": 1}, "route")
+        assert not ok and "wrong" in why
+
+
+def test_autodistill_waits_for_enough_verified_data():
+    import json as _json
+    from autodistill import AutoDistill
+    with tempfile.TemporaryDirectory() as tmp:
+        traces = os.path.join(tmp, "t.jsonl")
+        with open(traces, "w") as fh:
+            for i in range(5):
+                fh.write(_json.dumps({"instruction": f"Convert {i + 2} to binary.", "response": bin(i + 2)[2:]}) + "\n")
+        ad = AutoDistill("answerer", os.path.join(tmp, "ad"), os.path.join(tmp, "reg.json"), min_new_rows=10)
+        ad.tick([traces])
+        assert ad.s["phase"] == "idle" and "waiting" in ad.s["log"][-1]
+        rows, keys = ad.collect([traces])
+        assert len(rows) == 5 and len(keys) == 5
+
+
+if __name__ == "__main__":
+    fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    for fn in fns:
+        fn()
+        print(f"ok  {fn.__name__}")
+    print(f"\n{len(fns)} tests passed")

@@ -1,0 +1,109 @@
+name: adapter-eval
+# Champion/challenger evaluation of distilled adapters, one parallel job per family.
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_run:
+        description: AutoScientist run id of the candidate adapter
+        required: true
+      champion_run:
+        description: AutoScientist run id of the current champion (empty = base model)
+        required: false
+        default: ""
+      families:
+        description: JSON list of families
+        required: false
+        default: '["arithmetic","caesar_shift","count_vowels","digit_sum","letter_count","reverse_string","run_length","sort_numbers","to_binary"]'
+      n:
+        description: tasks per family and split
+        required: false
+        default: "20"
+      runner:
+        description: runner label (e.g. ubuntu-latest, or a GPU / self-hosted label)
+        required: false
+        default: ubuntu-latest
+      pr_number:
+        description: PR to post the decision to (empty = do not comment)
+        required: false
+        default: "2"
+permissions:
+  contents: read
+concurrency:
+  group: adapter-eval-${{ inputs.candidate_run }}
+jobs:
+  eval:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        family: ${{ fromJSON(inputs.families) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "transformers>=5.0" peft safetensors zstandard
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-qwen3.5-2b
+      - name: Evaluate candidate and champion on ${{ matrix.family }}
+        env:
+          ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
+        run: |
+          python evals/adapter_pair_eval.py --candidate-run "${{ inputs.candidate_run }}" \
+            --champion-run "${{ inputs.champion_run }}" --family "${{ matrix.family }}" \
+            --n "${{ inputs.n }}" --out "result-${{ matrix.family }}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ matrix.family }}
+          path: result-${{ matrix.family }}.json
+  decide:
+    needs: eval
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          merge-multiple: true
+          path: results
+      - name: Champion/challenger decision
+        run: |
+          python evals/adapter_decide.py "results/*.json" --summary summary.md --out decision.json
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Post decision to the PR
+        if: inputs.pr_number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr_number }}
+        run: |
+          {
+            echo "<!-- adapter-eval -->"
+            cat summary.md
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo "<details><summary>decision.json</summary>"
+            echo
+            echo '```json'
+            cat decision.json
+            echo '```'
+            echo "</details>"
+          } > comment.md
+          gh pr comment "$PR" --repo "${{ github.repository }}" --body-file comment.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: decision
+          path: decision.json

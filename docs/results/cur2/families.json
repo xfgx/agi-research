@@ -1,0 +1,92 @@
+[
+  {
+    "name": "longest_common_subsequence",
+    "description": "Compute the length of the longest common subsequence of two strings.",
+    "code": "def generate(rng, hard):\n    if hard:\n        n1 = rng.randint(80, 120)\n        n2 = rng.randint(80, 120)\n        alphabet = \"ab\"\n    else:\n        n1 = rng.randint(4, 8)\n        n2 = rng.randint(4, 8)\n        alphabet = \"ab\"\n\n    s1 = ''.join(rng.choice(alphabet) for _ in range(n1))\n    s2 = ''.join(rng.choice(alphabet) for _ in range(n2))\n\n    dp = [[0] * (len(s2) + 1) for _ in range(len(s1) + 1)]\n    for i in range(1, len(s1) + 1):\n        for j in range(1, len(s2) + 1):\n            if s1[i - 1] == s2[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n\n    ans = str(dp[-1][-1])\n    task = (\n        f\"What is the length of the longest common subsequence (a subsequence can skip characters) \"\n        f\"of '{s1}' and '{s2}'? Answer with just the integer length.\"\n    )\n    return task, ans",
+    "checks": {
+      "distinct": 1.0,
+      "agreement_easy": 0.9,
+      "n_ground": 10
+    },
+    "provenance": {
+      "model": "deepseek-v4-flash",
+      "attempt": 1,
+      "code_sha256": "648fe39633434c5e"
+    }
+  },
+  {
+    "name": "count_inversions",
+    "description": "Count how many pairs of positions (i<j) have the earlier number larger than the later number.",
+    "code": "def generate(rng, hard):\n    if hard:\n        n = rng.randint(40, 80)\n        numbers = [rng.randint(0, 9) for _ in range(n)]\n    else:\n        n = rng.randint(5, 8)\n        numbers = [rng.randint(0, 9) for _ in range(n)]\n\n    inv = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if numbers[i] > numbers[j]:\n                inv += 1\n\n    task = (\n        \"How many inversions are in this list? \"\n        \"An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. \"\n        \"Answer with just the integer. List: \" + \", \".join(map(str, numbers))\n    )\n    return task, str(inv)",
+    "checks": {
+      "distinct": 1.0,
+      "agreement_easy": 1.0,
+      "n_ground": 10
+    },
+    "provenance": {
+      "model": "deepseek-v4-flash",
+      "attempt": 2,
+      "code_sha256": "25066cf0cf534c9a"
+    }
+  },
+  {
+    "name": "minimum_coin_change",
+    "description": "Given coin denominations and a target amount, find the minimum number of coins needed to make that amount (unlimited coins).",
+    "code": "def generate(rng, hard):\n    if hard:\n        target = rng.randint(100, 500)\n        other_count = rng.randint(7, 14)\n        coins = [1] + rng.sample(range(2, 101), other_count)\n    else:\n        target = rng.randint(5, 40)\n        other_count = rng.randint(2, 4)\n        coins = [1] + rng.sample(range(2, 21), other_count)\n\n    INF = 10**9\n    dp = [0] + [INF] * target\n    for coin in coins:\n        for amount in range(coin, target + 1):\n            if dp[amount - coin] + 1 < dp[amount]:\n                dp[amount] = dp[amount - coin] + 1\n\n    ans = str(dp[target])\n    task = (\n        \"Given coin denominations: \" + \", \".join(map(str, coins)) +\n        f\", what is the minimum number of coins needed to make exactly {target}? \"\n        \"You may use each denomination any number of times. Answer with just the integer.\"\n    )\n    return task, ans",
+    "checks": {
+      "distinct": 1.0,
+      "agreement_easy": 1.0,
+      "n_ground": 10
+    },
+    "provenance": {
+      "model": "deepseek-v4-flash",
+      "attempt": 3,
+      "code_sha256": "0637f84d5adf60bf"
+    }
+  },
+  {
+    "name": "count_palindromic_substrings",
+    "description": "Count palindromic substrings of a given string.",
+    "code": "def generate(rng, hard):\n    def count_pal(s):\n        n = len(s)\n        total = 0\n        for center in range(2 * n - 1):\n            l = center // 2\n            r = (center + 1) // 2\n            while l >= 0 and r < n and s[l] == s[r]:\n                total += 1\n                l -= 1\n                r += 1\n        return total\n\n    if hard:\n        n = rng.randint(30, 45)\n        alphabet = 'abc'\n    else:\n        n = rng.randint(8, 12)\n        alphabet = 'abc'\n\n    s = ''.join(rng.choice(alphabet) for _ in range(n))\n    task_text = (\n        f\"How many palindromic substrings does the string '{s}' have? \"\n        \"A substring is contiguous, and substrings at different positions are counted separately. \"\n        \"Answer with just the integer.\"\n    )\n    answer_text = str(count_pal(s))\n    return task_text, answer_text",
+    "checks": {
+      "distinct": 1.0,
+      "agreement_easy": 1.0,
+      "n_ground": 10
+    },
+    "provenance": {
+      "model": "deepseek-v4-flash",
+      "attempt": 1,
+      "code_sha256": "b41d640bffa845ef"
+    }
+  },
+  {
+    "name": "count_distinct_permutations",
+    "description": "Count the number of distinct strings obtainable by rearranging all letters of a given string.",
+    "code": "def generate(rng, hard):\n    import math\n    from collections import Counter\n\n    if hard:\n        n = rng.randint(15, 25)\n        alphabet = 'abcd'\n    else:\n        n = rng.randint(4, 8)\n        alphabet = 'abc'\n\n    s = ''.join(rng.choice(alphabet) for _ in range(n))\n    counts = Counter(s)\n\n    ans = math.factorial(n)\n    for c in counts.values():\n        ans //= math.factorial(c)\n\n    task_text = (\n        f\"How many distinct strings can be formed by rearranging all the letters of '{s}'? \"\n        \"Answer with just the integer.\"\n    )\n    return task_text, str(ans)",
+    "checks": {
+      "distinct": 1.0,
+      "agreement_easy": 1.0,
+      "n_ground": 10
+    },
+    "provenance": {
+      "model": "deepseek-v4-flash",
+      "attempt": 4,
+      "code_sha256": "35041bb2f35f44f8"
+    }
+  },
+  {
+    "name": "count_primes_in_range",
+    "description": "Count the prime numbers in a given inclusive interval.",
+    "code": "def generate(rng, hard):\n    import math\n\n    if hard:\n        # large interval, length between 500 and 2000\n        a = rng.randint(1, 1000)\n        b = a + rng.randint(500, 2000)\n    else:\n        # tiny interval, length between 0 and 10\n        a = rng.randint(1, 20)\n        b = a + rng.randint(0, 10)\n\n    # Count primes <= n using a sieve\n    def count_primes_upto(n):\n        if n < 2:\n            return 0\n        sieve = [True] * (n + 1)\n        sieve[0] = sieve[1] = False\n        for p in range(2, math.isqrt(n) + 1):\n            if sieve[p]:\n                start = p * p\n                sieve[start:n+1:p] = [False] * (((n - start) // p) + 1)\n        return sum(sieve)\n\n    ans = count_primes_upto(b) - count_primes_upto(a - 1)\n\n    task_text = (\n        f\"How many prime numbers are in the inclusive interval [{a}, {b}]? \"\n        \"Answer with just the integer.\"\n    )\n    return task_text, str(ans)",
+    "checks": {
+      "distinct": 0.8666666666666667,
+      "agreement_easy": 1.0,
+      "n_ground": 10
+    },
+    "provenance": {
+      "model": "deepseek-v4-flash",
+      "attempt": 6,
+      "code_sha256": "a63c4bd19dfc6034"
+    }
+  }
+]

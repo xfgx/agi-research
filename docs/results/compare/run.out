@@ -1,0 +1,18 @@
+skills    pre    lenient 100%  empty 0  errors 0  cost/task 0.00000  secs/task 0.0
+skills    post   lenient 100%  empty 0  errors 0  cost/task 0.00000  secs/task 0.0
+base      pre    lenient 17%  empty 25  errors 0  cost/task 0.00207  secs/task 103.6
+base      post   lenient 37%  empty 19  errors 0  cost/task 0.00202  secs/task 102.9
+code      post   lenient 100%  empty 0  errors 0  cost/task 0.00009  secs/task 4.3
+native_si pre    lenient 23%  empty 23  errors 0  cost/task 0.06062  secs/task 153.1
+practice on the native self-improvement stack ...
+practice first-attempt lenient 17%
+native_si post   lenient 23%  empty 19  errors 0  cost/task 0.06192  secs/task 155.0
+
+per family (lenient):
+  skills/pre      longest_common=100%  count_inversio=100%  count_palindro=100%
+  skills/post     longest_common=100%  count_inversio=100%  count_palindro=100%
+  base/pre        longest_common=0%  count_inversio=40%  count_palindro=10%
+  base/post       longest_common=0%  count_inversio=60%  count_palindro=50%
+  code/post       longest_common=100%  count_inversio=100%  count_palindro=100%
+  native_si/pre   longest_common=0%  count_inversio=30%  count_palindro=40%
+  native_si/post  longest_common=0%  count_inversio=20%  count_palindro=50%

@@ -1,0 +1,18 @@
+paraphrases: 80 generated, 72 kept (data preserved), literal skill still fires on 0/72
+
+arm             strict  lenient
+base               49%      58%
+skills             49%      58%
+skills+route       99%      99%
+
+per family (lenient): base / skills / skills+route
+  arithmetic                    89% / 89% / 100%   (n=9)
+  count_distinct_permutations   50% / 50% / 100%   (n=10)
+  count_inversions              17% / 17% / 83%   (n=6)
+  count_palindromic_substrings  22% / 22% / 100%   (n=9)
+  count_primes_in_range         90% / 90% / 100%   (n=10)
+  longest_common_subsequence    0% / 0% / 100%   (n=8)
+  minimum_coin_change           100% / 100% / 100%   (n=10)
+  to_binary                     70% / 70% / 100%   (n=10)
+
+router outcomes: {'ok': 71, 'router: none': 1}; model calls after base arm: 72

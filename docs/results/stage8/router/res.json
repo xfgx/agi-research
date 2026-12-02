@@ -1,0 +1,79 @@
+{
+  "big_model": {
+    "routed_right": 147,
+    "wrong": 0,
+    "n": 147,
+    "secs_per_request": 3.27,
+    "reasons": {
+      "ok": 147
+    },
+    "failed_requests": []
+  },
+  "base_2b": {
+    "routed_right": 7,
+    "wrong": 0,
+    "n": 49,
+    "secs_per_request": 1.85,
+    "reasons": {
+      "ok": 7,
+      "router: none": 42
+    },
+    "failed_requests": [
+      "What is the total number of unique ways to rearrange all letters of 'bbbcaccc'? Give only the integer.",
+      "What is the number of unique permutations of all letters in the string \"aacabaa\"? Give only the integer.",
+      "What is the total number of unique arrangements of all letters in the string 'bcacb'? Reply with only the integer.",
+      "What is the number of unique arrangements possible using every letter from 'cbdccbddccabadca'? Reply with only the integer.",
+      "How many different strings can you make by rearranging all the letters in 'bdadbdcabcadbaa'? Reply with only the integer.",
+      "What is the number of unique arrangements possible using all the letters in the string 'dddaabdccbbbdbbdcab'? Respond with only the integer.",
+      "Could you tell me how many inversions appear in this sequence? An inversion is any pair of positions (i,j) such that i<j and list[i]>list[j]. Reply with just the number. Sequence: 4, 0, 1, 3, 6, 9",
+      "Count the number of inversions in the sequence 2, 4, 1, 4, 2, where an inversion is any pair i < j with list[i] > list[j]. Give only the integer result.",
+      "Count the inversions in the sequence: 3, 0, 6, 2, 7. An inversion means a pair (i,j) where i<j but the value at position i is greater than the value at position j. Output only the number.",
+      "Count the number of inversions in the following sequence: 3, 4, 4, 2, 5, 7, 2, 9, 0, 0, 6, 3, 1, 2, 8, 0, 9, 5, 3, 7, 6, 6, 1, 6, 4, 1, 0, 9, 9, 9, 5, 0, 1, 0, 4, 9, 8, 1, 4, 6, 1. An inversion means a pair of indices (i,j) where i<j and the value at i is greater than the value at j. Just give the integer answer.",
+      "Count the inversions in the list below. An inversion is any pair (i,j) such that i<j but the number at position i is greater than the number at position j. Output only the integer. List: 3, 9, 1, 2, 3, 8, 3, 0, 8, 3, 1, 6, 9, 3, 5, 7, 6, 9, 0, 2, 2, 3, 8, 7, 8, 2, 0, 2, 8, 5, 4, 8, 8, 5, 0, 1, 5, 2, 4, 0, 9, 6, 9, 9, 9, 9, 4, 2, 5, 3, 9, 8, 3, 6, 1, 7, 5, 2, 5, 8, 4, 2, 5, 6",
+      "How many palindromic substrings are there in the string 'cabcbcbcbcb'? Remember that a substring is contiguous, and different occurrences are counted separately. Just give the integer.",
+      "Count the palindromic substrings in the string 'bcbcccbccbc'. Substrings must be contiguous, and occurrences at different positions are counted separately. Reply with only the integer.",
+      "What is the total count of palindromic substrings in the string 'acbcbbbc'? Note that substrings must be contiguous, and different occurrences at different positions are counted individually. Give only the integer as your answer.",
+      "Can you figure out how many palindromic substrings are in the string 'accaabcccccbacabbabaacbbcbabbc'? Remember that substrings are contiguous and different starting positions count as different substrings. Please reply with only the integer.",
+      "How many palindromic substrings are there in the string 'ccccabccabcabacababcabacaabacbcac'? Remember, a substring is contiguous, and substrings at different positions count separately. Reply with just the integer.",
+      "Count all palindromic substrings in the string 'baabcabbcaaacbabacabbabaabbaabbb'. Substrings must be contiguous, and occurrences in different positions are counted separately. Reply with just the integer.",
+      "How many prime numbers are in the range from 18 to 24, inclusive? Answer with just the integer.",
+      "Count the primes between 3 and 11, including both endpoints. Reply with only the number.",
+      "What is the count of prime numbers from 16 through 21, inclusive? Answer with just the integer.",
+      "What is the count of prime numbers within the range from 16 to 26, inclusive? Provide only the integer.",
+      "Can you count the primes from 972 up to and including 1894? Reply with only the number.",
+      "What is the count of primes in the inclusive range [626, 1941]? Reply with only the integer.",
+      "What is the count of primes between 50 and 1940 inclusive? Give only the number.",
+      "What is the longest common subsequence length (skipping characters allowed) between 'bbabbaa' and 'aaaabab'? Respond with only the integer.",
+      "Compute the length of the longest common subsequence (you can skip characters) between 'bbbbaaba' and 'bbaabbb'. Reply with only the integer length.",
+      "Compute the LCS length of 'babbbbb' and 'bbabbbb' (subsequence can skip characters). Output only the integer.",
+      "Find the length of the longest common subsequence (skipping characters is allowed) between these two strings: 'aaababbababbababbaaaabbbaaaaabbabbbbabbababaaababaaaabaabbabbabbbbaaabaabaababaabbabbaaaabab' and 'abbabbbbaababbbaabbabababbbbbaababaaabaaaabbbbaaababaabaabbabbabaaaabbbaabbaabaaaababbbbaaaabbbbbaaabababbabbbbaaab'. Output only the integer length.",
+      "What is the length of the longest common subsequence (you may skip characters) between 'bbabaabbbaaabaaaaaaabbababbbbaaaabbabaaaaaabbbabbaababaabbbaaabaabbaabbbbababbbaabbabbabaabbbabaabbaaabaababbaa' and 'bbababbababbaaabbabababaabaaabbaaabaabbabaaabbbbbbababbbbabbbaaaaaaaaaaaaabbbbbbaabbabbabbbbabaaabaaaaabbabb'? Reply with only the integer length.",
+      "What is the size of the longest common subsequence (characters may be skipped) between the string \"aaaabbbaabbbaaaababbaaaabaaaabbaaabababbabbbbaaaababaaababbababaabaabaaaabaaababbabbaaa\" and the string \"baabbabaaaaababbababbabbabaaaababaaaaabababbabababbaaabababbbbaabbbbbaaabbbbaabaabbbaaabbaabbaaababbaabbabbbbbbbabababb\"? Return only the integer length.",
+      "You have coin values: 1, 18, 6, 14, 4. What is the fewest number of coins needed to reach exactly 20? You can use each coin value as many times as you want. Answer with just the integer.",
+      "You have coins of values 1, 16, and 20. What is the fewest number of coins needed to make exactly 34? You can use each value any number of times. Answer with just the integer.",
+      "Using coin denominations 1, 18, and 7, what is the smallest number of coins needed to make exactly 28? You can use each denomination as many times as you want. Answer with just the integer.",
+      "What is the smallest number of coins from denominations 1, 56, 32, 58, 77, 94, 34, 10, 84, 42, 48 that sums to exactly 288? You can use any denomination as many times as you like. Answer with just the integer.",
+      "Given coin values 1, 81, 95, 33, 20, 46, 54, 74, 34, 91, 86, 53, 26, 58, 93, what's the fewest coins required to total exactly 364? Each coin value can be used as many times as needed. Answer with just the integer.",
+      "You have coin denominations: 1, 74, 50, 10, 60, 36, 61, 94, 78, 54, 3. You can use each denomination as many times as you like. What is the fewest number of coins required to make exactly 157? Reply with only the integer.",
+      "Can you show me how 129 would be written in binary?",
+      "How would you write 191 in binary?",
+      "What is 68 in binary?",
+      "Please convert the number 966886 into binary form.",
+      "Can you convert 959436 to its binary representation?",
+      "What is the binary representation of 903860?"
+    ]
+  },
+  "lora_2b": {
+    "routed_right": 48,
+    "wrong": 0,
+    "n": 49,
+    "secs_per_request": 9.79,
+    "reasons": {
+      "ok": 48,
+      "data not preserved": 1
+    },
+    "failed_requests": [
+      "Count the inversions in the list below. An inversion is any pair (i,j) such that i<j but the number at position i is greater than the number at position j. Output only the integer. List: 3, 9, 1, 2, 3, 8, 3, 0, 8, 3, 1, 6, 9, 3, 5, 7, 6, 9, 0, 2, 2, 3, 8, 7, 8, 2, 0, 2, 8, 5, 4, 8, 8, 5, 0, 1, 5, 2, 4, 0, 9, 6, 9, 9, 9, 9, 4, 2, 5, 3, 9, 8, 3, 6, 1, 7, 5, 2, 5, 8, 4, 2, 5, 6"
+    ]
+  }
+}

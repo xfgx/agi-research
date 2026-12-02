@@ -1,0 +1,29 @@
+{
+  "phase": "idle",
+  "families": [
+    "arithmetic",
+    "caesar_shift",
+    "count_vowels",
+    "digit_sum",
+    "letter_count",
+    "reverse_string",
+    "run_length",
+    "sort_numbers",
+    "to_binary"
+  ],
+  "version": 2,
+  "dataset": "/workspace/agi-research/state/autodistill/answerer_v2.jsonl",
+  "log": [
+    "bootstrapped from Stage 7 v1 (champion)",
+    "idle: 258 new verified rows < 300, waiting for more data",
+    "idle -> training: v2 on 2625 rows, run a99bcfa3-c0fd-4158-a9fe-64ed0aafceab",
+    "training: running, iterations 0.0",
+    "training: running, iterations 0.0",
+    "training: running, iterations 0.0",
+    "training -> evaluating: /workspace/agi-research/state/autodistill/answerer_v2_ckpt (win rate 0.5521)",
+    "evaluating -> idle: answerer-v2 rejected: mean_test 0.3333333333333333 does not beat 0.5722222222222223 by 0.02"
+  ],
+  "run_id": "a99bcfa3-c0fd-4158-a9fe-64ed0aafceab",
+  "candidate": "/workspace/agi-research/state/autodistill/answerer_v2_ckpt",
+  "win_rate": 0.5521
+}

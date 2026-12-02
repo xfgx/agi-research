@@ -1,0 +1,65 @@
+name: nightly
+# One bounded night shift: verify core -> evolution cycle -> one autodistill tick.
+# State (skills, adapter registry, autodistill state machine) persists via the Actions cache.
+on:
+  schedule:
+    - cron: "0 23 * * *"     # 02:00 Moscow time
+  workflow_dispatch:
+    inputs:
+      max_calls:
+        description: model-call budget for the cycle
+        required: false
+        default: "3000"
+permissions:
+  contents: read
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+jobs:
+  night-shift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "transformers>=5.0" peft safetensors zstandard
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:stable
+      - name: Restore state
+        uses: actions/cache/restore@v4
+        with:
+          path: state
+          key: nightly-state-${{ github.run_id }}
+          restore-keys: nightly-state-
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-qwen3.5-2b
+      - name: Night shift
+        env:
+          ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
+          MAX_CALLS: ${{ inputs.max_calls || '3000' }}
+        run: |
+          test -n "$ADAPTION_API_KEY" || { echo "secret ADAPTION_API_KEY is not set"; exit 1; }
+          bash scripts/nightly.sh
+      - name: Save state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state
+          key: nightly-state-${{ github.run_id }}
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-reports
+          path: |
+            state/cycles/*/cycle_report.json
+            state/autodistill/*.json
+            state/adapters/registry.json
+          if-no-files-found: ignore

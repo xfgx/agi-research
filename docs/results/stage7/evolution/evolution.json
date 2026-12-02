@@ -1,0 +1,558 @@
+{
+  "sets": {
+    "train": [
+      [
+        "562 times 542, then take away 160. Can you figure that out for me? I was just thinking about this while making coffee.",
+        "304444"
+      ],
+      [
+        "133 + 601 - 332 (my brain’s fried lol) what’s the answer? Just the result.",
+        "402"
+      ],
+      [
+        "194, 268, and 841. Can you add those together? Just wondering, I’ve been doing math for fun lately.",
+        "1303"
+      ],
+      [
+        "305 minus 144 minus 211. What's the result? I was thinking about making a sandwich.",
+        "-50"
+      ],
+      [
+        "Got this string: 'cbbbacaaaabddcddccb'. How many unique ways can I scramble it using all the letters? Just reply with the integer. Also, any good playlist suggestions?",
+        "2933186256"
+      ],
+      [
+        "'cbabddabbbcccdbab' — hey, how many unique strings can you make by rearranging all of its letters? Just the integer. Was stuck in traffic this morning lol.",
+        "81681600"
+      ],
+      [
+        "Here’s a string: 'cbacabcdbddcddbbbdbdcbbb'. I was just wondering, since it’s a long one. How many different-looking arrangements of all the letters are possible? Just give me the integer.",
+        "141351642432"
+      ],
+      [
+        "Take the string 'babbdadaccdacbc' — also, I was reorganizing my shelf. How many unique permutations can you make using every single character once? Reply with only the integer.",
+        "15765750"
+      ],
+      [
+        "Count the unique permutations of all characters in 'babdcacbaddbdccbadbaadca'. What’s the number? Just reply with the integer. Also, wow, that string is quite the tongue twister.",
+        "1978922994048"
+      ],
+      [
+        "List: 2, 2, 4, 8, 5, 7, 6, 3, 4, 5, 5, 4, 5, 0, 1, 6, 5, 9, 8, 6, 9, 5, 2, 8, 8, 4, 2, 5, 8, 3, 7, 4, 5, 3, 1, 0, 2, 7, 1, 9, 0, 4, 8, 3, 5, 5, 5, 6, 6, 7, 3, 7. By the way, I was just thinking about old movies. So, can you tell me how many inversions are in this list? An inversion is a pair of positions (i,j) with i<j and list[i]>list[j]. Just answer with the integer.",
+        "578"
+      ],
+      [
+        "List: 9, 4, 3, 9, 4, 5, 6, 4, 9, 7, 2, 9, 0, 0, 8, 7, 1, 0, 5, 8, 4, 2, 7, 4, 9, 1, 1, 5, 6, 9, 2, 5, 8, 2, 9, 0, 9, 7, 4, 3, 5, 1, 3, 7, 6\n\nSo like, count the number of inverted pairs in this sequence, where an inverted pair means an earlier element is bigger than a later one. Just output the integer, nothing else. Also I was thinking about how pineapples don't belong on pizza but whatever.",
+        "470"
+      ],
+      [
+        "List: 0, 0, 6, 0, 8, 9, 7, 1, 3, 3, 1, 5, 9, 3, 3, 6, 0, 0, 7, 0, 1, 7, 4, 2, 3, 3, 6, 8, 4, 3, 6, 5, 6, 9, 8, 2, 9, 4, 8, 4, 1, 0, 4, 4, 4, 0, 6, 8, 5, 6, 5, 8, 6, 5, 9, 6, 5, 4, 3\nCould you count how many times a bigger number shows up before a smaller one? Like, for each pair (i,j) with i<j and list[i]>list[j]. Just give me the number, nothing else. Random thought: I was staring at this while waiting for my coffee.",
+        "629"
+      ],
+      [
+        "String: 'acaacccbabaacbacccccabcbcbbacbbcbcbcbbabab' — how many palindromic substrings does it have? Like, a substring is contiguous, and different positions count separately. I randomly thought about this while waiting for coffee. Reply with just the integer.",
+        "86"
+      ],
+      [
+        "The string is 'cbbabcbbcabccabacaccbcbcacccabacbac'. I was just staring at it and wondering. How many palindromic substrings does it have? Substrings are contiguous, and ones in different positions count separately. Reply with only the integer.",
+        "57"
+      ],
+      [
+        "The string is 'cbbabbccbaacbcacbcbcaaaccacbbacabbababccccb'. Oh and by the way I was just wondering this while waiting for my laundry. So yeah, anyway—count how many palindromic substrings exist in it. Substrings are contiguous, and ones in different positions count separately. Just give me the integer as the answer.",
+        "85"
+      ],
+      [
+        "The string 'ccaccbccbcaaacbbbabcbbbababbcb' — so how many palindrome substrings are in there? You know, contiguous ones, and same substring starting at different positions counts as separate. This is for a bet I made. Answer with just the integer.",
+        "60"
+      ],
+      [
+        "Oh hey, can you count how many palindromic substrings are in this string: 'bbabbccccccbacbcabccaccabccaacbccb'? A substring is any contiguous chunk, and if the same chunk appears at multiple spots, count them separately. By the way, I was wondering about this while waiting for my coffee. Answer with just the integer.",
+        "70"
+      ],
+      [
+        "Alright, so we have the string 'cbaaaccaaaacbababcabcaccbbcbbbcabcb'. Random question, but how many palindromic substrings does it contain? They have to be contiguous, and ones at different positions are counted separately. Just reply with the integer.",
+        "66"
+      ],
+      [
+        "The inclusive interval from 621 to 1617. Could you count the primes in it? Just the integer, please. I was thinking about random stuff earlier.",
+        "141"
+      ],
+      [
+        "Data: the inclusive interval [91, 626]. Question: what’s the count of primes in there? Just the integer. (I’m estimating before my toast pops.)",
+        "90"
+      ],
+      [
+        "The interval [806, 1307] includes both endpoints. Could you count the primes within that range? I'm just curious, by the way. Reply with only the integer.",
+        "75"
+      ],
+      [
+        "Data: inclusive interval [364, 1654]. How many primes are in this range? Reply with only the integer. Also, this reminded me of a random bus ride thought.",
+        "187"
+      ],
+      [
+        "So like, [753, 1643] inclusive, yeah. How many prime numbers are in that range? Just give me the integer. Oh, and I'm bored.",
+        "126"
+      ],
+      [
+        "interval from 124 to 1068 inclusive—how many primes are in there? just the integer. By the way, that range is oddly specific.",
+        "149"
+      ],
+      [
+        "Here are two strings: 'babaaaaabbbababbbbabbaabaabbbbbbaaabbaaaababaabbbaabaababbbaaaaabaaabbaaabbbaaaabbbababbbbbbababaabababaa' and 'ababbbbaaaaababbbaaabbabbaaabbbbabbbbaabaaaaabbbbabbbabaaabbabaabaaabbaaabaabbabbbaaaabb'. I was trying to compare some DNA-ish things lol. What's the longest sequence of letters that appears in both, in order, but can skip letters anywhere? Reply with just the integer length.",
+        "75"
+      ],
+      [
+        "hey, I have these two sequences:\n'bababababbbbbbabbabaaaaaaabbaabaaabababbbbabbabaaaabababaaababbbbaabbabaabbaaabaaaaababbbababbaaa'\nand\n'aabbbbbaaaababbbbaaabbabbaabbaaaaaabaabababaabbabbbaaabbbbbbbaaabaabbabbbaabaaaabbbababaabbbbbb'\nwhat's the length of the longest common subsequence between them? you know, a subsequence can skip letters. just the integer length, please. (I was wondering while my tea got cold.)",
+        "73"
+      ],
+      [
+        "I randomly thought of this while waiting. Given the strings 'baabaaaaabbbaabaaabbabababaabaaabaababaaaabbbaaabbbbaabbabaabbbbbbabbaabbaaababbbaabbabaaabbaab' and 'aaababababaababbaaabbabbabaaabbabaababbbabbbbbabaaabaabbabbbabbbbbaaababbabaaaabababbbaabbbbbaabaaabbabb', what's the length of their longest common subsequence, allowing skips? Answer with just the integer.",
+        "78"
+      ],
+      [
+        "Coin denominations: 1, 89, 27, 81, 47, 91, 16, 62, 83. What’s the fewest coins that can make exactly 325? You can use each one as many times as you want. Just reply with the integer.",
+        "4"
+      ],
+      [
+        "Here are the coin values: 1, 77, 60, 41, 55, 36, 76, 88, 64, 20, 50, 23, 39, 26. You can use any of them as many times as you like. What’s the fewest coins that add up to exactly 292? Just the integer, please. Also, hope your day is going well.",
+        "4"
+      ],
+      [
+        "Given coin denominations: 1, 9, 57, 79, 3, 27, 55, 87, 92, 13, 28, 7, 5, 70, 67, what is the least number of coins you need to get exactly 422? You can reuse each denomination as often as you like. I'm just curious, this is for a puzzle. Answer with just the integer.",
+        "5"
+      ],
+      [
+        "Coin types: 1, 40, 31, 82, 25, 79, 39, 21. How many coins at minimum add up to 253? Unlimited use of each type. Oh also I lost my wallet. Reply with only the number.",
+        "5"
+      ],
+      [
+        "120794, could you translate that into binary for me? Just curious while my coffee cools.",
+        "11101011111011010"
+      ],
+      [
+        "Hey, quick one: 796559 — could you translate that to binary? I need it for something. Also, I keep losing my pens. Thanks!",
+        "11000010011110001111"
+      ],
+      [
+        "938389 — what’s that in binary? Also I should probably water my plants.",
+        "11100101000110010101"
+      ],
+      [
+        "Here's a number: 324519. I was just thinking about random stuff. Could you express it in binary? Thanks!",
+        "1001111001110100111"
+      ]
+    ],
+    "confirm": [
+      [
+        "427 times 411 plus 104 — what does that give? Just pondering.",
+        "175601"
+      ],
+      [
+        "Start with 743, take away 692, then add 784. What's the result? (Saw a funny squirrel earlier, totally unrelated.)",
+        "835"
+      ],
+      [
+        "So I have this: 482 - 923 + 189. What would you get? Just asking for fun.",
+        "-252"
+      ],
+      [
+        "471 * 741 + 78 — do you know what that comes to? Just a random thought, no rush.",
+        "349089"
+      ],
+      [
+        "516 * 17 - 820. Could you tell me the value? I was just thinking about random arithmetic. Just the answer, please.",
+        "7952"
+      ],
+      [
+        "Here’s the string: 'badabaacaabbabcddccdddc'. How many different ways can all its letters be ordered? Just give me the number. Also, my keyboard is sticky.",
+        "494730748512"
+      ],
+      [
+        "I was messing around with letter arrangements, and this came up: 'accbaddbcdccbdcdba'. If you shuffle all those characters around in every possible way, how many different ones can you actually get? Just drop the number as your answer.",
+        "514594080"
+      ],
+      [
+        "'acbcadcccdadadad' — been pondering this while waiting for coffee. How many different arrangements of all the letters are possible? Just the integer.",
+        "12108096"
+      ],
+      [
+        "Take the letters in 'caabadacbbbcdddda'. How many distinct strings can you make by rearranging all of those letters? I was just thinking about this while doing laundry. Answer with just the integer.",
+        "171531360"
+      ],
+      [
+        "Data: 1, 7, 8, 4, 2, 1, 9, 3, 1, 4, 3, 0, 9, 8, 6, 1, 5, 1, 3, 7, 7, 4, 5, 2, 1, 6, 3, 4, 2, 4, 8, 0, 4, 2, 5, 7, 9, 1, 8, 1, 1, 3, 1, 9, 5, 4, 2, 1, 7, 3, 2, 0, 0, 5, 7, 9, 0, 6, 4, 5, 6, 5, 1, 9, 3, 9, 9. Could you count how many pairs of positions are out of order? An inversion is two positions where the left one holds a larger number than the right one. Just reply with the integer. Also, I just moved my coffee mug.",
+        "937"
+      ],
+      [
+        "Here’s a list: 8, 1, 1, 7, 4, 6, 6, 2, 7, 7, 9, 6, 8, 6, 9, 8, 9, 0, 8, 5, 5, 2, 6, 5, 2, 9, 1, 8, 8, 0, 6, 5, 5, 4, 9, 5, 6, 2, 6, 1, 0, 2, 3, 1, 1, 1, 3, 6, 9, 4, 4, 6 — so like, could you tell me how many inversions there are? An inversion means a pair of spots (i,j) where i comes before j but the number at i is bigger than the one at j. Just output the integer, nothing else. Also, I’ve been on a weird sorting kick lately, not sure why.",
+        "709"
+      ],
+      [
+        "I’m just randomly curious about this one. Here’s the list: 9, 3, 6, 6, 5, 5, 0, 6, 6, 1, 7, 8, 9, 6, 5, 5, 2, 0, 7, 6, 3, 7, 6, 4, 6, 5, 2, 2, 5, 9, 8, 0, 9, 9, 9, 8, 4, 5, 0, 3, 2, 1, 1, 6, 6, 2, 8, 7. How many inversions does it have? Count every pair of positions (i,j) with i<j and list[i]>list[j]. Reply with only the integer.",
+        "532"
+      ],
+      [
+        "So the string is 'ccbaaaaaaaacabaccccaabbcbbccaaa'. Also, I randomly thought about how clouds form, which is unrelated. Count the palindromic substrings in it, keeping in mind that substrings are contiguous and each distinct starting position is counted separately. Answer with just the integer.",
+        "80"
+      ],
+      [
+        "count all palindrome substrings inside this string: 'aaabaacccacacbaacaaaacbcacbbcaaccacbbaacaabaa' a substring being contiguous and each occurrence counted separately. just the integer.\n\noh also i was just wondering about this while standing in line.",
+        "90"
+      ],
+      [
+        "The string is 'bccbcbaacaaaaabbccbccaaabbbaccbbbbbaa'. Just thinking about mirrors. How many of its substrings, counting different occurrences separately, are palindromes? A substring just means contiguous characters. Reply with only the integer.",
+        "79"
+      ],
+      [
+        "The string is 'abaaacbccbabacbbaaacccaabbbcbaaccccccacccccb'. I need to know how many substrings of this string are palindromes. They can be any length, but must be contiguous, and identical substrings found at different positions should each be counted. Just reply with the integer. (This is for a puzzle I’m working on, totally not urgent.)",
+        "99"
+      ],
+      [
+        "Say we have the string 'bcccaabcacccbbacacbabcacaaabbbcac' — just something I came across. How many contiguous substrings of it are palindromic? Substrings at different positions count separately. Answer with just the integer.",
+        "58"
+      ],
+      [
+        "So I’ve got this interval [352, 2051] and I’m wondering how many primes fall inside it, including the endpoints. Could you tell me? Just reply with the integer itself. Also, I came across this while avoiding actual work.",
+        "239"
+      ],
+      [
+        "The range is 873 through 2335, including both endpoints. How many primes are in there? Just output the count. Also, this totally reminded me of a locker combination.",
+        "195"
+      ],
+      [
+        "Between 853 and 2815, inclusive, how many primes are in there? Just give the integer—I saw a strange pigeon earlier.",
+        "263"
+      ],
+      [
+        "Between 216 and 1661, inclusive—how many of those numbers are prime? Could you count them for me? Just reply with the integer. I randomly thought of this while waiting for toast.",
+        "213"
+      ],
+      [
+        "\"bbaaabaababbaababbbaaaaabbaaaabbbaaabaaababbaabbbbababbabbabbaabbaabababbbbabbbabbabb\" and \"bbbbabaaaaaaabbaabbaabaaababbaaabaaabababbbbabbaaaabaabbabaababbbaaabbbbaabaabbbbbbabbabaaaabaa\" — what's the longest common subsequence length? You know, subsequence means you can skip chars. Just tell me the integer.",
+        "70"
+      ],
+      [
+        "Given these two strings: 'aaaabbbbbbaaabbbaaaaaaabbaaaaaaabaabbaabbbbaaaaabaaaabbbbbaaaababaabbbbabbababababab' and 'bbbaabbbbaaabbbababaababbbbabbaabbbbbaabaabaabababaaaabbbbbabbbaaabaaaaabbbababaaaabbbabbbaaabbbabbaabaabbaaaa', how long is the longest subsequence that appears in both, where you can skip any characters? Just output the integer. Also, I've been trying to get better at these.",
+        "73"
+      ],
+      [
+        "hey, can you tell me the size of the longest common subsequence (you know, where you can skip chars) between these two? 'aaabaaaaaabaabbbaaababaabaabaaabbbaaabaabbabbabbabbbaabbabbbabaaaaaabaabbbbaaaaaaaabbaabaaabbababbbaabba' and 'bbababbbaaaabaaabbbabababbabbaabbbbbbaababbbbbaababbaabaabaabbbbbabbbbabbbabbbbbababbbbbbaaababaa'? just the number please.",
+        "73"
+      ],
+      [
+        "For these two strings: 'babbaabbabbaaabaaabbbbabababaabaabababaaababaabaabababbbbbaaaabaaabbabaaabbbaaaaabaaaaaaabbabaaabaaaaabaabbaaab' and 'bbaaaaaaabbabbaababbbabbaaaabbbbabbbbabbaaaabaaaabababababbababaaabbbbbabaababaabbbbabaabbaabbabaabaa' — could you tell me the size of the biggest common subsequence where you're allowed to skip letters? Just the number, please. Also I was thinking about this while waiting for my coffee to brew.",
+        "81"
+      ],
+      [
+        "'baabbbaabbaaabbbbbaababbbbbaabaaaababbbbbabbbbabaaabbbaababaabbababbbbaabbbbbbaabaaabbaaaababbbabababbb' and 'bbbaabbabbbbabbabababbabaabaababbaabbaaabbabbaabbaabbabaababbbbababababbabbbaababbbaba' — hey, can you tell me the length of the longest common subsequence? Like, a subsequence can skip characters, it just has to keep the order. I was wondering about this while my coffee cooled down. Just reply with the integer length.",
+        "74"
+      ],
+      [
+        "Hey, was going through some old puzzle notes and found this. We have coin denominations: 1, 70, 63, 81, 17, 41, 83, 15, 61, 31, 64, 43, 5, 23, 37. What's the fewest number of these coins needed to total exactly 109? You can reuse coins as much as you want. Answer with just the integer. Also my cat knocked over the mug.",
+        "3"
+      ],
+      [
+        "I’ve got these coin values: 1, 24, 44, 68, 73, 28, 82, 67, 15, 62. What’s the fewest coins needed to total exactly 478? Unlimited use of every denomination. Answer with just the integer.",
+        "6"
+      ],
+      [
+        "Coin values: 1, 69, 60, 29, 20, 88, 84, 82, 33. You can use each one any number of times. What’s the smallest number of coins needed to get exactly 494? Just put the integer. I was cleaning out my wallet and started overthinking this.",
+        "6"
+      ],
+      [
+        "hey so i’ve got these coin denominations: 1, 61, 28, 69, 51, 21, 92, 66, 83, 81, 55. what’s the fewest coins that add up to exactly 265? can use each one as many times as i want. just give me the number. also, my desk lamp keeps flickering and it’s driving me nuts.",
+        "3"
+      ],
+      [
+        "Coin denominations: 1, 33, 27, 14, 74, 35, 15, 20. Using any denomination as many times as you like, what’s the fewest coins that can total 286? Reply with only the number. My neighbor’s dog is very loud.",
+        "6"
+      ],
+      [
+        "hey so 477721, how would you write that in binary? just curious, also i'm really into astronomy lately.",
+        "1110100101000011001"
+      ],
+      [
+        "538630 — what’s that in binary? been staring at this for way too long.",
+        "10000011100000000110"
+      ],
+      [
+        "Hey, quick thing—I was looking at this number 810544 and wondering what it looks like in base two. Can you write it out in binary for me?",
+        "11000101111000110000"
+      ],
+      [
+        "127835 — could you do me a favor and turn it into binary? I keep mixing up the method, so just tell me the bits.",
+        "11111001101011011"
+      ],
+      [
+        "hey, 91057 - how would you write that as binary? just wondering, no rush.",
+        "10110001110110001"
+      ],
+      [
+        "736443 — I was just cleaning up some files. What would that be in binary?",
+        "10110011110010111011"
+      ]
+    ],
+    "test": [
+      [
+        "705, 953, and 603. Take the first two, add them together, then remove the last one. What's the final value? Also, my keyboard is sticking. Just reply with the answer.",
+        "1055"
+      ],
+      [
+        "569 multiplied by 653, then add 483. I was just doodling and got stuck. What's the answer?",
+        "372040"
+      ],
+      [
+        "So there's 577, 247, and 137. What do you get when you add the first two and then take away the third? (I just had a random thought about something else.)",
+        "687"
+      ],
+      [
+        "193 minus 882 plus 560 — what’s that equal to? Just wondering while I wait for my toast to pop.",
+        "-129"
+      ],
+      [
+        "Hey, if I have the string 'ccbdadcddacdcaddc', how many different ways can all its letters be rearranged? I was just wondering while waiting for my coffee. Just give me the integer.",
+        "16336320"
+      ],
+      [
+        "so I have the string 'dbddabbabccdbca' and I need to know how many different ways to rearrange all the letters exist. just give me the integer. oh and I was thinking about this while waiting for my toast.",
+        "12612600"
+      ],
+      [
+        "Take a look at this: 'ddadaccbbbdaabdcdcdcbc'. I'm wondering how many different ways you can rearrange all those letters, counting each distinct arrangement once. Just give me the number. (I randomly typed this while waiting for coffee.)",
+        "107550162720"
+      ],
+      [
+        "Given the string 'abcccdbddbbadcbdbcd', how many different permutations can you make using every letter exactly once? Just output the integer. (been wondering about this all day)",
+        "977728752"
+      ],
+      [
+        "Take the string 'ccbdaddadbadcabdcdcccbc'. I found this in some old notes. How many distinct orderings can you make by using up all its letters? Just the integer.",
+        "220861941300"
+      ],
+      [
+        "Here's a list: 7, 9, 4, 1, 0, 7, 6, 5, 7, 4, 6, 7, 4, 4, 2, 2, 0, 4, 1, 6, 5, 0, 5, 0, 3, 7, 4, 0, 9, 0, 4, 0, 1, 3, 6, 2, 3, 8, 2, 5, 1, 1, 4, 3, 4, 8, 8, 3, 5, 5, 8, 9, 2, 7, 5, 8, 8, 4, 2, 8, 2, 1, 2, 2, 4, 8, 4, 1, 5, 1. Oh and I was just wondering about that weird pattern too, but whatever. So how many pairs of positions (i,j) with i<j have the earlier value greater than the later one? Tell me only the number.",
+        "1090"
+      ],
+      [
+        "List: 0, 0, 3, 0, 5, 5, 5, 5, 8, 6, 6, 3, 8, 8, 8, 2, 6, 3, 3, 2, 7, 8, 3, 2, 9, 1, 3, 7, 6, 5, 7, 7, 9, 9, 9, 6, 0, 6, 5, 8, 1, 7, 6, 5, 8, 9, 7, 0, 0, 1, 9, 8, 7, 1, 1, 1, 5, 0, 8, 6, 4, 4, 0, 2, 4, 3, 0. Could you count how many times a number appears before a smaller number? That's the definition of an inversion, right? I came across this list randomly. Answer with just the integer.",
+        "1052"
+      ],
+      [
+        "Here’s the data: 3, 7, 6, 5, 3, 7, 5, 4, 7, 8, 5, 7, 4, 5, 4, 4, 8, 3, 6, 9, 9, 7, 1, 5, 3, 1, 5, 3, 4, 0, 3, 2, 9, 8, 5, 6, 9, 2, 0, 1, 8, 4, 0, 6, 9, 0, 3, 1, 0, 4, 5, 8, 7, 1, 1, 2, 1, 0, 8, 4, 1, 2, 9, 8, 8, 8, 7, 7. By the way, I left my mug somewhere. So, how many pairs of positions (i,j) with i<j have the earlier value bigger than the later one? Just the integer.",
+        "1112"
+      ],
+      [
+        "k so this list: 8, 1, 6, 5, 5, 9, 1, 9, 6, 0, 1, 5, 0, 0, 1, 0, 1, 2, 6, 2, 2, 4, 7, 5, 7, 4, 3, 0, 6, 1, 4, 8, 7, 5, 2, 1, 1, 3, 6, 3, 9, 0, 5, 3, 3, 7, 2, 4, 3, 5, 6, 1, 5, 8, 3, 0, 7, 8, 4, 6, 8, 3, 4, 2, 1, 4, 6, 3, 9, 8, 6, 4, 4, 3, 1, 3, 7 ... how many pairs (i,j) with i<j and list[i]>list[j]? answer with just the integer. had a random thought about parking.",
+        "1188"
+      ],
+      [
+        "Here's a list: 8, 1, 8, 4, 4, 1, 0, 1, 0, 7, 2, 9, 3, 2, 9, 1, 3, 0, 6, 6, 2, 0, 2, 5, 0, 3, 5, 8, 7, 4, 1, 4, 8, 5, 5, 7, 7, 4, 7, 8, 3, 8, 8, 6, 9, 9, 8. by the way, I always mix up inversion definitions. Count the inversion pairs where i<j and list[i] > list[j]. Reply with just the integer.",
+        "325"
+      ],
+      [
+        "Take the string 'caaaacabcabcaccababbaababcbcbcabbcacccba'. Count up all palindromic substrings contained in it. I was just wondering while waiting for coffee. A substring is contiguous, and different positions of the same substring are counted as separate. Answer with just the integer.",
+        "70"
+      ],
+      [
+        "Hey quick one—how many palindromic substrings can you find in this string: 'bacbacaabbaabbccbcabbcbcacaacaab'? Any contiguous slice counts, and different starting positions are separate. Just drop the integer as your answer. Also, totally unrelated, but I think the math here is way cooler than any of that boring word stuff.",
+        "55"
+      ],
+      [
+        "Here’s a string: 'bbaccabaacccabacaabbacbaacccbccbaacbba'. How many palindrome substrings are in it? They’re contiguous and different starting positions count as different. Answer with just the integer. btw I got bored while reading it.",
+        "64"
+      ],
+      [
+        "The string is 'abcbcbacaaacabcaabcaacbbcaacbbccbbccbaaaccbc'. Could you count all palindromic substrings in it? They just need to be contiguous, and different positions count as separate. I was thinking about how many palindromes hide inside. Just give the integer as the answer.",
+        "90"
+      ],
+      [
+        "I was staring at this random string: 'babaacbbbbabcbccacbbcccacaaabccaac' — no idea why — but how many contiguous sections of it are the same backwards and forwards? Count each occurrence separately if it shows up in different places. Just give the integer.",
+        "61"
+      ],
+      [
+        "The interval [336, 1401] is inclusive. Count up all the primes in that range. Just the integer, please. (Also, I was thinking about this while waiting for my tea to steep.)",
+        "155"
+      ],
+      [
+        "The inclusive interval [894, 2095] — count how many prime numbers fall in it. Just give the integer. I was thinking about this while waiting for my toast.",
+        "162"
+      ],
+      [
+        "So the interval is 406 to 1229, inclusive. How many prime numbers are in there? Just the integer. Also, I've been craving pancakes all day.",
+        "122"
+      ],
+      [
+        "The range is [288, 1315], inclusive. So what's the count of prime numbers in that range? Reply with just the number. I was just wondering while doing some doodles.",
+        "153"
+      ],
+      [
+        "So there's this range from 978 all the way up to 2371, both ends included. How many primes live in that interval? Just drop the number as your answer. Oh and I was thinking about cats earlier, random but yeah.",
+        "186"
+      ],
+      [
+        "Given these two strings: 'abbbaaaabaaabbbbabbabbaabbaaabbababaababbaababbbbabaabbbbbbaabbbaaaabbbabbaaaaabbaba' and 'aababaabaaaababaaaaabbaaaaaaaababbbaaabbbbaababaaabaaaaaaaaabbbbbabbbbbababbbbbbabaaaabaaabbabbbbbaaababa' — yeah so what's the longest subsequence you can get from both, like skipping chars is allowed. Just the number, please.",
+        "70"
+      ],
+      [
+        "'bbaabbababaaabaabbaabbbbaabaabbbaaabbabaaaabbbabbabbaababbabaaabaaabaaaabbbbabbaaaababbaaabbbb' and 'aabaabbaabaaaabaaaabaaabaaabaaaabababbaaabaaaabaabbbbbbbbabaabbbbaaaaabaaababbaaaab' — how long is the longest common subsequence between these two, you know, where you can skip around and don't need to match contiguous? Just curious. Answer with just the integer length.",
+        "67"
+      ],
+      [
+        "Here are the strings: 'bbababaabaababbaabaabbabaaabbbbbbbaabbbaababbaaaaabaababbbabaaabbbbaabbabaabababb' and 'bbaaaaaabaaaaabaabbbaabbaababaaaaaaabbbbaabbaaababbaabbabababbaaaaaaaabaaabbbaaabaababaabaababababbaaaaabaabaababbababab'. Compute the length of the longest common subsequence where you can skip characters. Reply with just the integer. Also, I've been practicing my blind typing lately.",
+        "76"
+      ],
+      [
+        "Hey, can you figure out the size of the longest common subsequence (like, subsequence can skip characters) between these two strings: 'ababbababaabbbbabbabaaababaaabbaabaabbbabbbabbaabbabaaabaaabbbabaaabababababbbbbaabbaaabbabbabbbabbaa' and 'babaaababbabbbbbbbaabbababbabbbababbbbaaaabababbbaaabaaaaabaabbaaabbaabbbaabaabaababaab'? Just output the integer length. I was looking at these earlier, kinda curious. Answer with just the integer length.",
+        "73"
+      ],
+      [
+        "'bbababaaabababbbbabbabaaababababbabaaabbbbabaaaabbbabbbaaabbabaaabbbbaabaabaaaabaabbbabbab' and 'abbabababbaabbabababbbbbaaaabababbababbbbaaaabaaaabaaaaabbaaaaabbbbaababababbabbbb' — how long is the longest common subsequence? You can skip characters, so it doesn’t have to be contiguous. Just answer with the integer. I was wondering about this while waiting for my laundry.",
+        "71"
+      ],
+      [
+        "Here are the coin denominations: 1, 96, 9, 2, 29, 17, 13, 65, 41. I’m wondering what’s the fewest number of coins needed to get to 156. You can reuse any of them as many times as you like. Answer with just the integer.",
+        "4"
+      ],
+      [
+        "We have these coin values: 1, 77, 19, 85, 40, 29, 100, 42, 14, 83, 45, 56. I was trying to figure out the least amount of coins to hit exactly 285, using any coin as many times as I want. What’s that minimum number? Just reply with the number.\n\nAlso this is totally unrelated but I keep losing my keys.",
+        "3"
+      ],
+      [
+        "Hey, coin values are 1, 75, 50, 31, 72, 58, 69, 100, 68. I need to know the fewest coins to reach exactly 409. You can use each denomination as many times as you like. By the way, I've been really into old arcade games lately. Answer with just the integer.",
+        "5"
+      ],
+      [
+        "Coin values: 1, 12, 29, 15, 2, 49, 48, 77, 11, 50, 91, 74, 93, 92, 4. What’s the fewest coins needed to add up to exactly 193, with unlimited reuse of each value? Answer with just the integer. Been sorting my change jar all afternoon.",
+        "3"
+      ],
+      [
+        "Here’s a random chunk of data: 595650. Oh wait, I actually need it in base two. Could you do the conversion for me? By the way, I’ve been reorganizing my desk drawers lately. Anyway, what’s the binary representation?",
+        "10010001011011000010"
+      ],
+      [
+        "Hey, quick one for you: 991693 — could you throw that into binary? Also, I’ve been wondering about random stuff all day, but anyway, just convert it for me, thanks!",
+        "11110010000111001101"
+      ],
+      [
+        "117199 needs to get changed into binary, right? Could you help me with that? By the way I'm sorting some old files.",
+        "11100100111001111"
+      ],
+      [
+        "325657, like what's that in binary? Just give me the binary. Been staring at screens all day.",
+        "1001111100000011001"
+      ]
+    ]
+  },
+  "test_original": {
+    "score": 0.972972972972973,
+    "right": 36,
+    "wrong": 0,
+    "fallback": 1,
+    "n": 37
+  },
+  "test_evolved": {
+    "score": 1.0,
+    "right": 37,
+    "wrong": 0,
+    "fallback": 0,
+    "n": 37
+  },
+  "history": [
+    {
+      "parent_train": {
+        "score": 1.0,
+        "right": 35,
+        "wrong": 0,
+        "fallback": 0,
+        "n": 35
+      },
+      "forks_train": [
+        {
+          "score": 0.9714285714285714,
+          "right": 34,
+          "wrong": 0,
+          "fallback": 1,
+          "n": 35
+        },
+        {
+          "score": 1.0,
+          "right": 35,
+          "wrong": 0,
+          "fallback": 0,
+          "n": 35
+        },
+        {
+          "score": 0.17142857142857143,
+          "right": 6,
+          "wrong": 0,
+          "fallback": 29,
+          "n": 35
+        },
+        {
+          "score": 0.8571428571428571,
+          "right": 30,
+          "wrong": 0,
+          "fallback": 5,
+          "n": 35
+        }
+      ],
+      "merged": false,
+      "genome_after": "You route user requests to verified skills. Each skill accepts tasks in ONE exact format.\nEach format is a template shown with one example: the data values (numbers, strings, list\nlengths, sizes) vary freely between tasks. If the request asks for the same kind of computation\nas one of the formats, rewrite it into that format with the REQUEST's data, copying every number\nand string EXACTLY (no changes, no additions, nothing dropped).\nReply with exactly two lines:\nFAMILY: <family name>\nTASK: <the request rewritten in that family's format>\nIf no format matches exactly, reply with: NONE"
+    },
+    {
+      "parent_train": {
+        "score": 0.9714285714285714,
+        "right": 34,
+        "wrong": 0,
+        "fallback": 1,
+        "n": 35
+      },
+      "forks_train": [
+        {
+          "score": 0.7142857142857143,
+          "right": 25,
+          "wrong": 0,
+          "fallback": 10,
+          "n": 35
+        },
+        {
+          "score": 0.3142857142857143,
+          "right": 11,
+          "wrong": 0,
+          "fallback": 24,
+          "n": 35
+        },
+        {
+          "score": 1.0,
+          "right": 35,
+          "wrong": 0,
+          "fallback": 0,
+          "n": 35
+        },
+        {
+          "score": 0.9714285714285714,
+          "right": 34,
+          "wrong": 0,
+          "fallback": 1,
+          "n": 35
+        }
+      ],
+      "merged": true,
+      "parent_confirm": {
+        "score": 0.972972972972973,
+        "right": 36,
+        "wrong": 0,
+        "fallback": 1,
+        "n": 37
+      },
+      "best_confirm": {
+        "score": 1.0,
+        "right": 37,
+        "wrong": 0,
+        "fallback": 0,
+        "n": 37
+      },
+      "genome_after": "You route user requests to verified skills. Each skill accepts tasks in ONE exact format shown by an example, with data values (numbers, strings, list lengths, sizes) varying freely. Match when the request asks for the same computation as a format, even if it is wrapped in casual language, extra commentary, or unrelated context. Rewrite the request into that format using the REQUEST’s data, copying every number and string EXACTLY (no changes, no additions, nothing dropped). Reply with exactly two lines:\nFAMILY: <family name>\nTASK: <the request rewritten in that family’s format>\nIf no format matches exactly, reply with: NONE"
+    }
+  ]
+}

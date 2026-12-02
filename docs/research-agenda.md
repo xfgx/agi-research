@@ -24,11 +24,18 @@ tool-use) — the baselines every later change must beat.
 **Build:** adaptation / reinforcement fine-tuning via Adaption; a skill library.
 **Measure:** improvement from experience without catastrophic forgetting.
 **Exit:** net positive transfer; no regression on prior task families.
+**Status:** Stage 3b implements an eval-gated program-skill loop (`src/learner.py`,
+`evals/self_learning.py`). Offline mechanism checks pass; the exit criterion with a
+real base model is **not yet verified** (needs a bounded live run).
 
 ## Stage 4 — Generality evaluation
 **Build:** a broad, rotating suite of held-out task families.
 **Measure:** transfer / OOD performance; the in-distribution vs OOD gap.
 **Exit:** competent performance on task families introduced after build.
+**Status:** Stage 4a (`src/curriculum.py`) lets the agent invent new families after build;
+live run: OOD 59% -> 100% on 6 self-invented + 2 built-in families (see
+`docs/results-stage4a-curriculum.md`). Limited to algorithmic, programmatically checkable
+tasks, so the exit criterion for *broad* generality is **not** met.
 
 ## Cross-cutting: Safety & alignment (every stage)
 - Approval gates on all externally-effective actions; sandbox generated code.
