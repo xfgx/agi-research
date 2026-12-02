@@ -1,0 +1,303 @@
+{
+  "events": [],
+  "families": [
+    {
+      "name": "reduce_until_one",
+      "fn": "reduce_until_one",
+      "spec": "def reduce_until_one(xs: list[int]) -> list[int]: Repeatedly apply until the list has at most one element: if the first element is >0, subtract 1 from it and remove the last element; if the first element is 0, remove it; if the first element is <0, add 1 to it and move it to the end. Return the resulting list.",
+      "code": "FN = \"reduce_until_one\"\nSPEC = \"def reduce_until_one(xs: list[int]) -> list[int]: Repeatedly apply until the list has at most one element: if the first element is >0, subtract 1 from it and remove the last element; if the first element is 0, remove it; if the first element is <0, add 1 to it and move it to the end. Return the resulting list.\"\ndef reference(xs):\n    xs = list(xs)\n    while len(xs) > 1:\n        if xs[0] > 0:\n            xs[0] -= 1\n            xs.pop()\n        elif xs[0] == 0:\n            xs.pop(0)\n        else:\n            xs.append(xs.pop(0) + 1)\n    return xs\n\ndef gen_args(rng, hard):\n    if hard:\n        n = rng.randint(0, 100)\n        limit = 1000\n    else:\n        n = rng.randint(0, 8)\n        limit = 5\n    return ([rng.randint(-limit, limit) for _ in range(n)],)",
+      "checks": {
+        "distinct": 0.8666666666666667,
+        "grounded_easy": "12/12",
+        "hard_pass": "2/3"
+      },
+      "provenance": {
+        "code_sha256": "3611430689991b8f",
+        "attempt": 3
+      }
+    },
+    {
+      "name": "queue_shrink",
+      "fn": "queue_shrink",
+      "spec": "def queue_shrink(q: list[int]) -> int: Simulate a queue: at each step, let L = len(q). Pop the front element x. If x > L, push x-1 to the back. Count and return the number of steps until q is empty.",
+      "code": "FN = \"queue_shrink\"\nSPEC = \"def queue_shrink(q: list[int]) -> int: Simulate a queue: at each step, let L = len(q). Pop the front element x. If x > L, push x-1 to the back. Count and return the number of steps until q is empty.\"\ndef reference(q):\n    from collections import deque\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\ndef gen_args(rng, hard):\n    if hard:\n        n = rng.randint(0, 100)\n        lo, hi = -5, 1000\n    else:\n        n = rng.randint(0, 8)\n        lo, hi = -3, 8\n    return ([rng.randint(lo, hi) for _ in range(n)],)",
+      "checks": {
+        "distinct": 0.9,
+        "grounded_easy": "12/12",
+        "hard_pass": "2/3"
+      },
+      "provenance": {
+        "code_sha256": "38c7c1323ed9e4cf",
+        "attempt": 4
+      }
+    },
+    {
+      "name": "elementary_ca",
+      "fn": "elementary_ca",
+      "spec": "def elementary_ca(rule: int, initial: str, steps: int) -> str: Run a 1D elementary cellular automaton on a periodic ring for exactly `steps` generations. Each cell is '0' or '1'. At each generation, all cells update simultaneously: cell i's new value is bit n of `rule`, where n is the 3-bit integer formed by (left, cell_i, right) read as binary (e.g. '111'->7). The left/right neighbours wrap around. If `initial` is empty, return ''. `rule` is between 0 and 255; `steps` >= 0.",
+      "code": "FN = \"elementary_ca\"\nSPEC = \"def elementary_ca(rule: int, initial: str, steps: int) -> str: Run a 1D elementary cellular automaton on a periodic ring for exactly `steps` generations. Each cell is '0' or '1'. At each generation, all cells update simultaneously: cell i's new value is bit n of `rule`, where n is the 3-bit integer formed by (left, cell_i, right) read as binary (e.g. '111'->7). The left/right neighbours wrap around. If `initial` is empty, return ''. `rule` is between 0 and 255; `steps` >= 0.\"\ndef reference(rule, initial, steps):\n    s = initial\n    if s == \"\":\n        return \"\"\n    n = len(s)\n    for _ in range(steps):\n        new_chars = []\n        for i in range(n):\n            left = s[(i - 1) % n]\n            center = s[i]\n            right = s[(i + 1) % n]\n            idx = (1 if left == '1' else 0) * 4 + (1 if center == '1' else 0) * 2 + (1 if right == '1' else 0)\n            new_chars.append('1' if (rule >> idx) & 1 else '0')\n        s = ''.join(new_chars)\n    return s\n\ndef gen_args(rng, hard):\n    rule = rng.randint(0, 255)\n    if hard:\n        length = rng.randint(0, 100)\n        max_steps = 100\n    else:\n        length = rng.randint(0, 10)\n        max_steps = 6\n    initial = ''.join(rng.choice('01') for _ in range(length))\n    steps = rng.randint(0, max_steps)\n    return (rule, initial, steps)",
+      "checks": {
+        "distinct": 1.0,
+        "grounded_easy": "12/12",
+        "hard_pass": "2/3"
+      },
+      "provenance": {
+        "code_sha256": "4b962c7dbb0f19b8",
+        "attempt": 5
+      }
+    },
+    {
+      "name": "survive_prefix",
+      "fn": "survive_prefix",
+      "spec": "def survive_prefix(xs: list[int]) -> list[int]: Repeatedly scan xs from left to right and remove every element that is strictly greater than the sum of all elements currently to its left. A full scan that removes nothing ends the process. Return the final list.",
+      "code": "FN = \"survive_prefix\"\nSPEC = \"def survive_prefix(xs: list[int]) -> list[int]: Repeatedly scan xs from left to right and remove every element that is strictly greater than the sum of all elements currently to its left. A full scan that removes nothing ends the process. Return the final list.\"\ndef reference(xs):\n    xs = list(xs)\n    changed = True\n    while changed:\n        changed = False\n        total = 0\n        out = []\n        for x in xs:\n            if x > total:\n                changed = True\n            else:\n                out.append(x)\n                total += x\n        xs = out\n    return xs\n\ndef gen_args(rng, hard):\n    if hard:\n        n = rng.randint(0, 100)\n        lo, hi = -100, 100\n    else:\n        n = rng.randint(0, 10)\n        lo, hi = -5, 5\n    return ([rng.randint(lo, hi) for _ in range(n)],)",
+      "checks": {
+        "distinct": 0.8333333333333334,
+        "grounded_easy": "12/12",
+        "hard_pass": "2/3"
+      },
+      "provenance": {
+        "code_sha256": "ed56dbf36457d4e5",
+        "attempt": 9
+      }
+    }
+  ],
+  "results": {
+    "direct": {
+      "pass": 0.7083333333333334,
+      "per_family": {
+        "reduce_until_one": [
+          11,
+          12
+        ],
+        "queue_shrink": [
+          4,
+          12
+        ],
+        "elementary_ca": [
+          12,
+          12
+        ],
+        "survive_prefix": [
+          7,
+          12
+        ]
+      }
+    },
+    "memory": {
+      "pass": 1.0,
+      "per_family": {
+        "reduce_until_one": [
+          12,
+          12
+        ],
+        "queue_shrink": [
+          12,
+          12
+        ],
+        "elementary_ca": [
+          12,
+          12
+        ],
+        "survive_prefix": [
+          12,
+          12
+        ]
+      }
+    },
+    "lessons": {
+      "pass": 0.9375,
+      "per_family": {
+        "reduce_until_one": [
+          12,
+          12
+        ],
+        "queue_shrink": [
+          10,
+          12
+        ],
+        "elementary_ca": [
+          12,
+          12
+        ],
+        "survive_prefix": [
+          11,
+          12
+        ]
+      }
+    },
+    "memory+lessons": {
+      "pass": 1.0,
+      "per_family": {
+        "reduce_until_one": [
+          12,
+          12
+        ],
+        "queue_shrink": [
+          12,
+          12
+        ],
+        "elementary_ca": [
+          12,
+          12
+        ],
+        "survive_prefix": [
+          12,
+          12
+        ]
+      }
+    },
+    "gated_lessons": {
+      "pass": 0.7916666666666666,
+      "per_family": {
+        "reduce_until_one": [
+          8,
+          12
+        ],
+        "queue_shrink": [
+          10,
+          12
+        ],
+        "elementary_ca": [
+          11,
+          12
+        ],
+        "survive_prefix": [
+          9,
+          12
+        ]
+      }
+    },
+    "memory+gated_lessons": {
+      "pass": 1.0,
+      "per_family": {
+        "reduce_until_one": [
+          12,
+          12
+        ],
+        "queue_shrink": [
+          12,
+          12
+        ],
+        "elementary_ca": [
+          12,
+          12
+        ],
+        "survive_prefix": [
+          12,
+          12
+        ]
+      }
+    },
+    "repair": {
+      "pass": 0.9791666666666666,
+      "per_family": {
+        "reduce_until_one": [
+          12,
+          12
+        ],
+        "queue_shrink": [
+          11,
+          12
+        ],
+        "elementary_ca": [
+          12,
+          12
+        ],
+        "survive_prefix": [
+          12,
+          12
+        ]
+      }
+    },
+    "memory+repair": {
+      "pass": 1.0,
+      "per_family": {
+        "reduce_until_one": [
+          12,
+          12
+        ],
+        "queue_shrink": [
+          12,
+          12
+        ],
+        "elementary_ca": [
+          12,
+          12
+        ],
+        "survive_prefix": [
+          12,
+          12
+        ]
+      }
+    }
+  },
+  "train_verified": 29,
+  "n_train": 32,
+  "lessons": [
+    [
+      "Write a Python function.\ndef elementary_ca(rule: int, initial: str, steps: int) -> str: Run a 1D elementary cellular automaton on a periodic ring for exactly `steps` generations. Each cell is '0' or '1'. At each generation, all cells update simultaneously: cell i's new value is bit n of `rule`, where n is the 3-bit integer formed by (left, cell_i, right) read as binary (e.g. '111'->7). The left/right neighbours wrap around. If `initial` is empty, return ''. `rule` is between 0 and 255; `steps` >= 0.\nExamples:\n  elementary_ca(177, '100100000', 2) == '001001101'\n  elementary_ca(26, '10', 2) == '00'\n  elementary_ca(64, '01111000', 2) == '00000000'\n  elementary_ca(216, '1011', 4) == '1011'\n  elementary_ca(139, '110101000', 2) == '001111111'\nReply with only one python code block defining the function (standard library only).",
+      "When parsing a 3-bit neighborhood from characters, convert the string to an integer with `int(left+center+right, 2)` instead of trying bit shifts on strings. Always validate your code against the example tests before submitting.",
+      "elementary_ca"
+    ],
+    [
+      "Write a Python function.\ndef queue_shrink(q: list[int]) -> int: Simulate a queue: at each step, let L = len(q). Pop the front element x. If x > L, push x-1 to the back. Count and return the number of steps until q is empty.\nExamples:\n  queue_shrink([7]) == 7\n  queue_shrink([3, 8, 2, 6, -3, 3, -3]) == 18\n  queue_shrink([-2, 3, 1]) == 5\n  queue_shrink([8]) == 8\n  queue_shrink([6, 8, 4, -3]) == 15\nReply with only one python code block defining the function (standard library only).",
+      "I initially got wrong that L must be the queue length before popping, not after, and that x is compared to that original L. Always use the length at the start of the step when deciding to push x-1.",
+      "queue_shrink"
+    ],
+    [
+      "Write a Python function.\ndef queue_shrink(q: list[int]) -> int: Simulate a queue: at each step, let L = len(q). Pop the front element x. If x > L, push x-1 to the back. Count and return the number of steps until q is empty.\nExamples:\n  queue_shrink([7, 2, 1, -2, 7]) == 16\n  queue_shrink([6, 5, 2, 2]) == 12\n  queue_shrink([5, -3, 1, 3]) == 9\n  queue_shrink([6, 7, -2, 0, 5, 5, 8, 6]) == 22\n  queue_shrink([1, -1, 3, 7, 2, 5, 7, 1]) == 21\nReply with only one python code block defining the function (standard library only).",
+      "Use the queue’s length before popping as the threshold, not after popping; otherwise large elements can linger and inflate the count.",
+      "queue_shrink"
+    ],
+    [
+      "Write a Python function.\ndef queue_shrink(q: list[int]) -> int: Simulate a queue: at each step, let L = len(q). Pop the front element x. If x > L, push x-1 to the back. Count and return the number of steps until q is empty.\nExamples:\n  queue_shrink([]) == 0\n  queue_shrink([-1, -3, 4, -1, 3]) == 9\n  queue_shrink([-1, 7, 2, 1, 0, 5]) == 15\n  queue_shrink([5, 1, 7, -2]) == 13\n  queue_shrink([-2, 8, 6, 8]) == 20\nReply with only one python code block defining the function (standard library only).",
+      "The key rule is that L must be the length of the queue at the beginning of each step, before popping x, and the condition is strictly x > L. I initially compared incorrectly (using length after pop or >=), which breaks the examples.",
+      "queue_shrink"
+    ],
+    [
+      "Write a Python function.\ndef queue_shrink(q: list[int]) -> int: Simulate a queue: at each step, let L = len(q). Pop the front element x. If x > L, push x-1 to the back. Count and return the number of steps until q is empty.\nExamples:\n  queue_shrink([1, 1, 0, -2]) == 4\n  queue_shrink([0, 0, 8, -2, 4, 4, -3, 2]) == 15\n  queue_shrink([7, 1, 7]) == 14\n  queue_shrink([4, -1, 8, 3, 6, 3, 4, 2]) == 19\n  queue_shrink([2, 8, 4, 4, 7, 2, 0]) == 19\nReply with only one python code block defining the function (standard library only).",
+      "I initially compared x to L-1 (the length after popping) instead of to L, the length before popping. Always use the exact length value specified in the problem statement.",
+      "queue_shrink"
+    ],
+    [
+      "Write a Python function.\ndef queue_shrink(q: list[int]) -> int: Simulate a queue: at each step, let L = len(q). Pop the front element x. If x > L, push x-1 to the back. Count and return the number of steps until q is empty.\nExamples:\n  queue_shrink([-1, -1, 7, -1, -2, 4]) == 14\n  queue_shrink([7, 6, 2]) == 13\n  queue_shrink([3, 4, -2, 3, 2]) == 7\n  queue_shrink([5, 2, 5, -1, 6, -1, 3, -2]) == 13\n  queue_shrink([-2, 8, 3, 3, 7, 7]) == 22\nReply with only one python code block defining the function (standard library only).",
+      "Remember to count every step, not only requeues: each pop consumes one step, even if the element is not pushed back. Also, compare x to the queue length at that exact moment before any decrement and append.",
+      "queue_shrink"
+    ]
+  ],
+  "lesson_gate": {
+    "reduce_until_one": {
+      "baseline": 5,
+      "candidates": [],
+      "n": 6,
+      "kept": null
+    },
+    "queue_shrink": {
+      "baseline": 3,
+      "candidates": [
+        6,
+        4,
+        6,
+        6,
+        5
+      ],
+      "n": 6,
+      "kept": "I initially got wrong that L must be the queue length before popping, not after, and that x is compared to that original L. Always use the length at the start of the step when deciding to push x-1."
+    },
+    "elementary_ca": {
+      "baseline": 6,
+      "candidates": [
+        6
+      ],
+      "n": 6,
+      "kept": null
+    },
+    "survive_prefix": {
+      "baseline": 6,
+      "candidates": [],
+      "n": 6,
+      "kept": null
+    }
+  }
+}
