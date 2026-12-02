@@ -413,6 +413,16 @@ def test_memory_transfer_hides_own_family():
     assert m.retrieve_lessons("spec about queues", exclude_family="queue_shrink") == ["lesson r"]
 
 
+def test_self_verify_fuzzer_and_outputs():
+    from self_verify import fuzz_inputs, outputs
+    pub = [[[[1, 2, 3], 2], [3, 1, 2]], [[[], 5], []], [[[4, 4], -1], [4, 4]]]
+    fz = fuzz_inputs(pub, n=30, seed=1)
+    assert len(fz) == 30 and all(len(x) == 2 for x in fz)
+    assert len({str(x) for x in fz}) > 10                     # diverse
+    outs = outputs("def f(xs, k):\n    return len(xs) + k\n", "f", [[[1, 2], 3], [[], 0]])
+    assert outs == [["ok", 5], ["ok", 0]]
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:
