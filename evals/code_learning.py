@@ -43,20 +43,32 @@ class Memory:
         self.items = []          # (spec text, code)
         self.lessons = []        # (spec text, lesson, family) -- distilled from oracle-corrected mistakes
 
-    def add(self, task, code):
+    def add(self, task, code, family=None):
         self.items.append((task, code))
+        if family is not None:
+            if not hasattr(self, "fam_of"):
+                self.fam_of = {}
+            self.fam_of[task] = family
 
     def add_lesson(self, task, lesson, family=None):
         self.lessons.append((task, lesson, family))
 
-    def retrieve(self, task, k=2):
+    def retrieve(self, task, k=2, exclude_family=None):
+        """exclude_family: hide every stored solution of that family (transfer test)."""
+        items = self.items
+        if exclude_family is not None:
+            fam_of = getattr(self, "fam_of", {})
+            items = [it for it in items if fam_of.get(it[0]) != exclude_family]
         q = tokens(task)
-        scored = sorted(self.items, key=lambda it: -len(q & tokens(it[0])))
+        scored = sorted(items, key=lambda it: -len(q & tokens(it[0])))
         return [it for it in scored[:k] if q & tokens(it[0])]
 
-    def retrieve_lessons(self, task, k=3, family=None):
+    def retrieve_lessons(self, task, k=3, family=None, exclude_family=None):
         """Lessons are tagged with the task family they were learned on; when the family
-        is known, only that family's lessons are used (no cross-family leakage)."""
+        is known, only that family's lessons are used (no cross-family leakage).
+        exclude_family: only lessons learned on OTHER families (transfer test)."""
+        if exclude_family is not None:
+            return [l for _, l, f in self.lessons if f != exclude_family][:k]
         if family is not None:
             return [l for _, l, f in self.lessons if f == family][:k]
         q = tokens(task)
@@ -69,16 +81,17 @@ LESSON = ("Your first solution failed and a later one passed all hidden tests. I
           "Reply with only the advice.")
 
 
-def attempt(model, t, memory=None, rounds=1, lessons=False, learn_lessons=None):
+def attempt(model, t, memory=None, rounds=1, lessons=False, learn_lessons=None, transfer=False):
     msgs = []
     prefix = ""
     if lessons and memory is not None:
-        ls = memory.retrieve_lessons(t["task"], family=t.get("template"))
+        ls = (memory.retrieve_lessons(t["task"], exclude_family=t.get("template")) if transfer
+              else memory.retrieve_lessons(t["task"], family=t.get("template")))
         if ls:
             prefix += "Lessons from your own earlier mistakes on similar tasks (confirmed by tests):\n" + \
                       "\n".join(f"- {l}" for l in ls) + "\n\n"
     if memory is not None:
-        ex = memory.retrieve(t["task"])
+        ex = memory.retrieve(t["task"], exclude_family=t.get("template") if transfer else None)
         if ex:
             prefix = "Verified solutions you wrote earlier for similar tasks (they passed all tests):\n" + \
                      "\n\n".join(f"Task:\n{a}\nSolution:\n```python\n{c}\n```" for a, c in ex) + "\n\nNow the new task:\n"
