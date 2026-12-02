@@ -63,7 +63,7 @@ def main() -> int:
         if r["hidden_pass"]:
             mem.add(t["task"], r["code"])
     print(f"training stream: {sum(r['hidden_pass'] for r in tr)}/{len(train)} verified; lessons {len(mem.lessons)}")
-    for _, l in mem.lessons[:6]:
+    for _, l, _f in mem.lessons[:6]:
         print("  lesson:", l.replace("\n", " ")[:220])
     lessons_only = Memory.__new__(Memory)
     lessons_only.items, lessons_only.lessons = [], mem.lessons
