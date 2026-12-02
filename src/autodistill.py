@@ -75,6 +75,24 @@ class AutoDistill:
                     new.append((key, row))
         return list({k: r for k, r in new}.values()), {k for k, _ in new}
 
+    def retrain(self):
+        """Relaunch training on the current merged dataset (e.g. after a recipe fix),
+        without requiring new data. The result still has to win the champion gate."""
+        require_intact()
+        assert self.s["phase"] == "idle" and self.s.get("dataset"), "retrain only from idle with a dataset"
+        import adaption
+        c = adaption.Adaption(timeout=300)
+        self.s["version"] += 1
+        ds = c.datasets.upload_file(self.s["dataset"], name=f"agi-autodistill-{self.role}-v{self.s['version']}",
+                                    processing_mode="raw",
+                                    column_mapping={"prompt": "instruction", "completion": "response"})
+        c.datasets.wait_for_completion(ds.dataset_id)
+        run = c.autoscientist.create(dataset_id=ds.dataset_id, model=self.base, training_method="instruction",
+                                     max_iterations=self.iterations, idempotency_key=f"autodistill-{ds.dataset_id}")
+        self.s.update(phase="training", run_id=run.id)
+        self._log(f"retrain: v{self.s['version']} on {self.s['dataset']} ({self.iterations} iterations), run {run.id}")
+        return self.save()
+
     def tick(self, trace_files):
         require_intact()
         ph = self.s["phase"]
@@ -153,7 +171,7 @@ class AutoDistill:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["tick", "status"])
+    ap.add_argument("cmd", choices=["tick", "status", "retrain"])
     ap.add_argument("--role", default="answerer")
     ap.add_argument("--traces", nargs="*", default=[])
     ap.add_argument("--state", default=os.path.join(ROOT, "state", "autodistill"))
@@ -164,6 +182,9 @@ def main() -> int:
     ad = AutoDistill(a.role, a.state, a.registry, min_new_rows=a.min_new_rows, n_eval=a.n_eval)
     if a.cmd == "status":
         print(json.dumps({k: v for k, v in ad.s.items() if k != "consumed"}, indent=2))
+        return 0
+    if a.cmd == "retrain":
+        ad.retrain()
         return 0
     files = [f for pat in a.traces for f in glob.glob(pat)]
     ad.tick(files)
