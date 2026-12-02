@@ -59,8 +59,6 @@ def static_check(code: str, required: tuple[str, ...] = ("applies", "solve")) ->
             return CheckResult(False, f"private attribute access: {node.attr}")
         elif isinstance(node, ast.Name) and (node.id in FORBIDDEN_NAMES or node.id.startswith("__")):
             return CheckResult(False, f"forbidden name: {node.id}")
-        elif isinstance(node, (ast.Global, ast.Nonlocal)):
-            return CheckResult(False, "global/nonlocal not allowed")
         if isinstance(node, ast.FunctionDef):
             defined.add(node.name)
     for fn in required:

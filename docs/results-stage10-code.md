@@ -22,13 +22,36 @@ Hard templates, per template (direct -> memory -> repair -> memory+repair):
 | odd_calendar | 8/8 | 8/8 | 7/8 | 8/8 |
 | custom_edit, multikey_sort, stack_vm | 16/16 | 16/16 | 16/16 | 16/16 |
 
-## Reading
+## Correction (found on 2026-12-02, after the 60/60 run)
+
+The "swapped precedence" failures were **not** the model's precedence prior. A direct check of 8 first attempts:
+**8/8 were rejected by the sandbox's static check** ("global/nonlocal not allowed"). The model writes recursive-descent
+parsers with `nonlocal`, which my sandbox banned without saying so in the prompt. The lessons it distilled say
+exactly that ("avoid nonlocal/global; thread the index explicitly"). So part of the "learning" measured here was
+**learning an undocumented rule of the environment**. That is genuine adaptation, but an artifact of my setup,
+not a capability gain. The ban had no security value (the code already runs in an isolated process), so it was
+removed from the sealed core (re-sealed), and the experiment is re-run on the honest environment.
+
+Second run before the fix (60 training / 60 test tasks, with lessons):
+
+| arm | hard templates |
+|---|---|
+| direct | 72% |
+| repair | 100% |
+| memory | 92% |
+| lessons | 97% |
+| memory + lessons | 92% |
+| memory + repair | 100% |
+
+12 lessons were learned; most of them were about the nonlocal ban.
+
+## Reading (first run, superseded by the correction above)
 
 - **The easy templates are saturated** (100% direct): no learning can be measured there.
 - **On the hard templates, experience transfers:** one attempt with the agent's own verified past solutions goes
-  from 70% to 82% (+12 pp) on fresh tasks. With test feedback it reaches 100%. The gain is concentrated where the
-  model's prior is wrong: with swapped precedence, the model confidently implements normal precedence (0/10).
-  Its own past correct solution helps only partly (3/10); the failing public tests fix it (10/10).
+  from 70% to 82% (+12 pp) on fresh tasks. With test feedback it reaches 100%. ~~The gain is concentrated where the
+  model's prior is wrong: with swapped precedence, the model confidently implements normal precedence (0/10).~~
+  **Wrong. See the correction: those failures came from an undocumented sandbox ban on `nonlocal`.**
 - Caveats: n = 40 test tasks (6 templates); memory examples come from the same templates with different
   parameters, so this is **within-template transfer**, not transfer to new kinds of problems.
 

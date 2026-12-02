@@ -1,0 +1,13 @@
+training stream: 59/60 verified -> memory size 59, lessons 12
+  lesson: Avoid using `nonlocal`/`global` inside nested functions; instead, thread state explicitly by returning the current index alongside values.
+  lesson: Pass state by threading the position through arguments and return values, rather than using nonlocal or global variables. This avoids environment restrictions and makes the parser explicit and side-ef
+  lesson: Avoid relying on `nonlocal` or `global` inside nested functions, as some environments reject them. Instead, share mutable state like a single-element list to track the current position.
+  lesson: Avoid using `nonlocal` or `global` when nested functions are not allowed to modify enclosing scope; use a mutable holder like a list index to track parsing position.
+  lesson: Avoid using `nonlocal` or `global` inside nested helper functions, as many static graders disallow them. Use a mutable holder like a list index to share state instead.
+  lesson: The initial error was using `nonlocal` to mutate a shared index across nested functions, which the problem environment disallowed. Use explicit index passing and return updated positions with each par
+direct         hidden-test pass 72%  (mean fraction of hidden tests 72%)
+repair         hidden-test pass 100%  (mean fraction of hidden tests 100%)
+memory         hidden-test pass 92%  (mean fraction of hidden tests 92%)
+lessons        hidden-test pass 97%  (mean fraction of hidden tests 97%)
+memory+lessons hidden-test pass 92%  (mean fraction of hidden tests 92%)
+memory+repair  hidden-test pass 100%  (mean fraction of hidden tests 100%)
