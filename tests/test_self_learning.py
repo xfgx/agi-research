@@ -4,6 +4,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "evals"))
 
 from agent import Agent
 from learner import Learner, LearnerConfig
@@ -385,6 +386,19 @@ def test_code_curriculum_admits_only_corroborated_blind_spots():
     assert new[0].checks["hard_pass"] == "1/3"
     t = new[0].make_task(seed=200)
     assert len(t["hidden"]) == 25 and "alt_sum" in t["task"]
+
+
+def test_code_cycle_persists_memory_offline():
+    import shutil
+    import code_cycle
+    from code_learning import Memory
+    with tempfile.TemporaryDirectory() as tmp:
+        m = Memory(); m.families = {}
+        m.add("task A", "def f():\n    return 1\n"); m.families["task A"] = "fam"
+        m.add_lesson("task A", "a lesson", "fam")
+        code_cycle.save_memory(m, os.path.join(tmp, "memory.json"), [("fam", "a lesson")])
+        again = code_cycle.load_memory(os.path.join(tmp, "memory.json"))
+        assert again.items == m.items and again.lessons == m.lessons and again.families == {"task A": "fam"}
 
 
 if __name__ == "__main__":

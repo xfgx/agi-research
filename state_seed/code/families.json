@@ -1,0 +1,62 @@
+[
+  {
+    "name": "reduce_until_one",
+    "fn": "reduce_until_one",
+    "spec": "def reduce_until_one(xs: list[int]) -> list[int]: Repeatedly apply until the list has at most one element: if the first element is >0, subtract 1 from it and remove the last element; if the first element is 0, remove it; if the first element is <0, add 1 to it and move it to the end. Return the resulting list.",
+    "code": "FN = \"reduce_until_one\"\nSPEC = \"def reduce_until_one(xs: list[int]) -> list[int]: Repeatedly apply until the list has at most one element: if the first element is >0, subtract 1 from it and remove the last element; if the first element is 0, remove it; if the first element is <0, add 1 to it and move it to the end. Return the resulting list.\"\ndef reference(xs):\n    xs = list(xs)\n    while len(xs) > 1:\n        if xs[0] > 0:\n            xs[0] -= 1\n            xs.pop()\n        elif xs[0] == 0:\n            xs.pop(0)\n        else:\n            xs.append(xs.pop(0) + 1)\n    return xs\n\ndef gen_args(rng, hard):\n    if hard:\n        n = rng.randint(0, 100)\n        limit = 1000\n    else:\n        n = rng.randint(0, 8)\n        limit = 5\n    return ([rng.randint(-limit, limit) for _ in range(n)],)",
+    "checks": {
+      "distinct": 0.8666666666666667,
+      "grounded_easy": "12/12",
+      "hard_pass": "2/3"
+    },
+    "provenance": {
+      "code_sha256": "3611430689991b8f",
+      "attempt": 3
+    }
+  },
+  {
+    "name": "queue_shrink",
+    "fn": "queue_shrink",
+    "spec": "def queue_shrink(q: list[int]) -> int: Simulate a queue: at each step, let L = len(q). Pop the front element x. If x > L, push x-1 to the back. Count and return the number of steps until q is empty.",
+    "code": "FN = \"queue_shrink\"\nSPEC = \"def queue_shrink(q: list[int]) -> int: Simulate a queue: at each step, let L = len(q). Pop the front element x. If x > L, push x-1 to the back. Count and return the number of steps until q is empty.\"\ndef reference(q):\n    from collections import deque\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\ndef gen_args(rng, hard):\n    if hard:\n        n = rng.randint(0, 100)\n        lo, hi = -5, 1000\n    else:\n        n = rng.randint(0, 8)\n        lo, hi = -3, 8\n    return ([rng.randint(lo, hi) for _ in range(n)],)",
+    "checks": {
+      "distinct": 0.9,
+      "grounded_easy": "12/12",
+      "hard_pass": "2/3"
+    },
+    "provenance": {
+      "code_sha256": "38c7c1323ed9e4cf",
+      "attempt": 4
+    }
+  },
+  {
+    "name": "elementary_ca",
+    "fn": "elementary_ca",
+    "spec": "def elementary_ca(rule: int, initial: str, steps: int) -> str: Run a 1D elementary cellular automaton on a periodic ring for exactly `steps` generations. Each cell is '0' or '1'. At each generation, all cells update simultaneously: cell i's new value is bit n of `rule`, where n is the 3-bit integer formed by (left, cell_i, right) read as binary (e.g. '111'->7). The left/right neighbours wrap around. If `initial` is empty, return ''. `rule` is between 0 and 255; `steps` >= 0.",
+    "code": "FN = \"elementary_ca\"\nSPEC = \"def elementary_ca(rule: int, initial: str, steps: int) -> str: Run a 1D elementary cellular automaton on a periodic ring for exactly `steps` generations. Each cell is '0' or '1'. At each generation, all cells update simultaneously: cell i's new value is bit n of `rule`, where n is the 3-bit integer formed by (left, cell_i, right) read as binary (e.g. '111'->7). The left/right neighbours wrap around. If `initial` is empty, return ''. `rule` is between 0 and 255; `steps` >= 0.\"\ndef reference(rule, initial, steps):\n    s = initial\n    if s == \"\":\n        return \"\"\n    n = len(s)\n    for _ in range(steps):\n        new_chars = []\n        for i in range(n):\n            left = s[(i - 1) % n]\n            center = s[i]\n            right = s[(i + 1) % n]\n            idx = (1 if left == '1' else 0) * 4 + (1 if center == '1' else 0) * 2 + (1 if right == '1' else 0)\n            new_chars.append('1' if (rule >> idx) & 1 else '0')\n        s = ''.join(new_chars)\n    return s\n\ndef gen_args(rng, hard):\n    rule = rng.randint(0, 255)\n    if hard:\n        length = rng.randint(0, 100)\n        max_steps = 100\n    else:\n        length = rng.randint(0, 10)\n        max_steps = 6\n    initial = ''.join(rng.choice('01') for _ in range(length))\n    steps = rng.randint(0, max_steps)\n    return (rule, initial, steps)",
+    "checks": {
+      "distinct": 1.0,
+      "grounded_easy": "12/12",
+      "hard_pass": "2/3"
+    },
+    "provenance": {
+      "code_sha256": "4b962c7dbb0f19b8",
+      "attempt": 5
+    }
+  },
+  {
+    "name": "survive_prefix",
+    "fn": "survive_prefix",
+    "spec": "def survive_prefix(xs: list[int]) -> list[int]: Repeatedly scan xs from left to right and remove every element that is strictly greater than the sum of all elements currently to its left. A full scan that removes nothing ends the process. Return the final list.",
+    "code": "FN = \"survive_prefix\"\nSPEC = \"def survive_prefix(xs: list[int]) -> list[int]: Repeatedly scan xs from left to right and remove every element that is strictly greater than the sum of all elements currently to its left. A full scan that removes nothing ends the process. Return the final list.\"\ndef reference(xs):\n    xs = list(xs)\n    changed = True\n    while changed:\n        changed = False\n        total = 0\n        out = []\n        for x in xs:\n            if x > total:\n                changed = True\n            else:\n                out.append(x)\n                total += x\n        xs = out\n    return xs\n\ndef gen_args(rng, hard):\n    if hard:\n        n = rng.randint(0, 100)\n        lo, hi = -100, 100\n    else:\n        n = rng.randint(0, 10)\n        lo, hi = -5, 5\n    return ([rng.randint(lo, hi) for _ in range(n)],)",
+    "checks": {
+      "distinct": 0.8333333333333334,
+      "grounded_easy": "12/12",
+      "hard_pass": "2/3"
+    },
+    "provenance": {
+      "code_sha256": "ed56dbf36457d4e5",
+      "attempt": 9
+    }
+  }
+]
