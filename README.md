@@ -172,6 +172,17 @@ the champion without forgetting. Live: the retrained v2 (undertrained: 1 epoch) 
 mean test and was **rejected**, so the working adapter stayed in service
 ([details](docs/results-stage9-autodistill.md)).
 
+## CI/CD (GitHub Actions)
+
+- `ci.yml` runs on every push and PR: constitution seal, all offline tests, offline evals (mock model), Lean oracle. No key needed.
+- `adapter-eval.yml` (manual): champion/challenger evaluation of distilled adapters by AutoScientist run id.
+  One parallel job per family, then a decision in the job summary. Choose a GPU or self-hosted label in
+  `runner` for speed.
+- `nightly.yml` (02:00 MSK + manual): `scripts/nightly.sh` (evolution cycle + one autodistill tick). State persists
+  in the Actions cache.
+
+Required: repository secret `ADAPTION_API_KEY` (Settings -> Secrets and variables -> Actions).
+
 ## Security notes
 
 - Secrets live only in `.env`, which is gitignored. Never commit a `pt_live_...` key.

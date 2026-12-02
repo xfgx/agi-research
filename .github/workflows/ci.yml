@@ -1,0 +1,35 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Lean 4 (formal oracle)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:stable
+          ~/.elan/bin/lean --version
+      - name: Constitution (sealed core) intact
+        run: python src/constitution.py verify
+      - name: Unit tests (offline, no key)
+        run: |
+          python tests/test_stage0.py
+          python tests/test_self_learning.py
+      - name: Offline evals (mock model)
+        run: |
+          for e in benchmark recovery memory_eval learning self_learning open_curriculum \
+                   paraphrase_robustness composition blindspots_eval evolve_router orchestrator_eval; do
+            echo "== $e"; python evals/$e.py > /tmp/$e.log || { cat /tmp/$e.log; exit 1; }
+          done
+          python evals/self_learning.py --families arithmetic,lean_linear,lean_monotone --n-val 10 --n-test 10
+          python src/pipeline.py --model mock --state /tmp/cycle --distill
