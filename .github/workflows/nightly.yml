@@ -65,4 +65,6 @@ jobs:
             state/cycles/*/cycle_report.json
             state/autodistill/*.json
             state/adapters/registry.json
+            state/code/reports/*.json
+            state/code/families.json
           if-no-files-found: ignore
