@@ -103,6 +103,33 @@ def attempt(model, t, memory=None, rounds=1, lessons=False, learn_lessons=None):
     return {"code": code, "hidden_pass": ok, "hidden_frac": hid["passed"] / hid["total"]}
 
 
+def gate_lessons(model, memory, val_tasks_by_family, workers=8):
+    """Keep, per family, the single lesson that most raises the hidden-test pass rate on
+    held-out VALIDATION tasks, and only if it beats using no lesson. Lessons are model
+    text; this makes them earn their place against the oracle, like skills do."""
+    from concurrent.futures import ThreadPoolExecutor
+    kept = Memory.__new__(Memory)
+    kept.items, kept.lessons = [], []
+    report = {}
+    pool = ThreadPoolExecutor(workers)
+    for fam, vtasks in val_tasks_by_family.items():
+        spec_tokens = tokens(vtasks[0]["task"])
+        cands = [(t, l) for t, l in memory.lessons if len(spec_tokens & tokens(t)) >= 0.5 * len(spec_tokens)]
+        def score(lesson):
+            mm = Memory.__new__(Memory)
+            mm.items, mm.lessons = [], ([] if lesson is None else [(vtasks[0]["task"], lesson)])
+            rows = list(pool.map(lambda t: attempt(model, t, memory=mm, lessons=lesson is not None), vtasks))
+            return sum(r["hidden_pass"] for r in rows)
+        base = score(None)
+        scored = [(score(l), l) for _, l in cands]
+        best = max(scored, default=(None, None), key=lambda x: x[0])
+        report[fam] = {"baseline": base, "candidates": [s_ for s_, _ in scored], "n": len(vtasks),
+                       "kept": best[1] if best[0] is not None and best[0] > base else None}
+        if report[fam]["kept"]:
+            kept.lessons.append((vtasks[0]["task"], best[1]))
+    return kept, report
+
+
 class StubModel:
     """Offline mechanics only: wrong on the first try, then uses the failing example."""
     def generate(self, instructions, messages):

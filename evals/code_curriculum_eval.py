@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 sys.path.insert(0, os.path.dirname(__file__))
 
 from code_curriculum import CodeCurriculum   # noqa: E402
-from code_learning import Memory, attempt    # noqa: E402
+from code_learning import Memory, attempt, gate_lessons    # noqa: E402
 
 
 def main() -> int:
@@ -33,6 +33,7 @@ def main() -> int:
     ap.add_argument("--n-train", type=int, default=6, help="training tasks per admitted family")
     ap.add_argument("--n-test", type=int, default=8, help="test tasks per admitted family")
     ap.add_argument("--rounds", type=int, default=3)
+    ap.add_argument("--n-val", type=int, default=6, help="validation tasks per family for the lesson gate")
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--out", default="out/cc.json")
     ap.add_argument("--families", default=None, help="families.json to reuse instead of proposing")
@@ -66,9 +67,18 @@ def main() -> int:
         print("  lesson:", l.replace("\n", " ")[:220])
     lessons_only = Memory.__new__(Memory)
     lessons_only.items, lessons_only.lessons = [], mem.lessons
+    val = {f.name: [f.make_task(150 + i) for i in range(a.n_val)] for f in cur.families}
+    gated, gate_report = gate_lessons(model, mem, val, workers=a.workers)
+    print("lesson gate:", json.dumps({k: {kk: (vv[:80] if isinstance(vv, str) else vv) for kk, vv in v.items()}
+                                      for k, v in gate_report.items()}), flush=True)
+    mem_gated = Memory.__new__(Memory)
+    mem_gated.items, mem_gated.lessons = mem.items, gated.lessons
     res = {}
     for arm, kw in (("direct", {}), ("memory", {"memory": mem}), ("lessons", {"memory": lessons_only, "lessons": True}),
-                    ("memory+lessons", {"memory": mem, "lessons": True}), ("repair", {"rounds": a.rounds}),
+                    ("memory+lessons", {"memory": mem, "lessons": True}),
+                    ("gated_lessons", {"memory": gated, "lessons": True}),
+                    ("memory+gated_lessons", {"memory": mem_gated, "lessons": True}),
+                    ("repair", {"rounds": a.rounds}),
                     ("memory+repair", {"memory": mem, "rounds": a.rounds})):
         rows = list(pool.map(lambda t: attempt(model, t, **kw), test))
         per = {}
@@ -78,7 +88,7 @@ def main() -> int:
         print(f"{arm:<15} hidden-test pass {res[arm]['pass']:.0%}  {per}", flush=True)
     json.dump({"events": cur.events, "families": [f.__dict__ for f in cur.families], "results": res,
                "train_verified": sum(r["hidden_pass"] for r in tr), "n_train": len(train),
-               "lessons": mem.lessons}, open(a.out, "w"), indent=2, ensure_ascii=False)
+               "lessons": mem.lessons, "lesson_gate": gate_report}, open(a.out, "w"), indent=2, ensure_ascii=False)
     return 0
 
 
