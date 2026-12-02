@@ -47,7 +47,7 @@ def _family_of(task: str):
 
 class AutoDistill:
     def __init__(self, role, state_dir, registry_path, base_model="Qwen/Qwen3.5-2B", min_new_rows=300,
-                 n_eval=20, iterations=1):
+                 n_eval=20, iterations=2):
         self.role, self.dir = role, state_dir
         self.path = os.path.join(state_dir, f"{role}.json")
         self.registry = AdapterRegistry.load(registry_path)
@@ -118,8 +118,10 @@ class AutoDistill:
                 from distill import download
                 dest = os.path.join(self.dir, f"{self.role}_v{self.s['version']}_ckpt")
                 download(self.s["run_id"], dest)
-                self.s.update(phase="evaluating", candidate=dest, win_rate=run.best_win_rate)
-                self._log(f"training -> evaluating: {dest} (win rate {run.best_win_rate})")
+                ts = os.path.join(dest, "trainer_state.json")
+                train_info = {k: json.load(open(ts)).get(k) for k in ("epoch", "global_step")} if os.path.exists(ts) else {}
+                self.s.update(phase="evaluating", candidate=dest, win_rate=run.best_win_rate, train_info=train_info)
+                self._log(f"training -> evaluating: {dest} (win rate {run.best_win_rate}, {train_info})")
             else:
                 self.s["phase"] = "idle"
                 self._log(f"training failed: {run.status} {run.error}")

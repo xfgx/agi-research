@@ -165,6 +165,13 @@ registry (`src/adapters.py`) admits adapters only on held-out gains without forg
 live cycle found 2 blind spots, learned both, and rejected a weak fork
 ([details](docs/results-stage8-system1-router.md)).
 
+## Stage 9 — automatic re-distillation (implemented)
+
+`src/autodistill.py` (+ `scripts/nightly.sh`): collect verified traces -> retrain a LoRA -> promote only if it beats
+the champion without forgetting. Live: the retrained v2 (undertrained: 1 epoch) scored 33% vs the champion's 57%
+mean test and was **rejected**, so the working adapter stayed in service
+([details](docs/results-stage9-autodistill.md)).
+
 ## Security notes
 
 - Secrets live only in `.env`, which is gitignored. Never commit a `pt_live_...` key.

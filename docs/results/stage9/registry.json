@@ -1,0 +1,90 @@
+{
+  "answerer": {
+    "champion": {
+      "name": "qwen3.5-2b-lora-answers-v1",
+      "path": "state/distill/ckpt",
+      "metrics": {
+        "arithmetic/test": 0.75,
+        "arithmetic/ood": 0.4,
+        "letter_count/test": 0.75,
+        "letter_count/ood": 0.5,
+        "reverse_string/test": 0.6,
+        "reverse_string/ood": 0.25,
+        "sort_numbers/test": 1.0,
+        "sort_numbers/ood": 0.2,
+        "to_binary/test": 0.8,
+        "to_binary/ood": 0.0,
+        "digit_sum/test": 1.0,
+        "digit_sum/ood": 0.0,
+        "count_vowels/test": 0.2,
+        "count_vowels/ood": 0.05,
+        "run_length/test": 0.05,
+        "run_length/ood": 0.0,
+        "caesar_shift/test": 0.0,
+        "caesar_shift/ood": 0.0,
+        "mean_test": 0.5722222222222223
+      },
+      "wrong": 0
+    },
+    "history": [
+      {
+        "candidate": "qwen3.5-2b-lora-answers-v1",
+        "vs": "none",
+        "accepted": true,
+        "reason": "accepted",
+        "metrics": {
+          "test": 0.64375,
+          "ood": 0.175
+        }
+      },
+      {
+        "candidate": "answerer-v2",
+        "vs": "qwen3.5-2b-lora-answers-v1",
+        "accepted": false,
+        "reason": "mean_test 0.3333333333333333 does not beat 0.5722222222222223 by 0.02",
+        "metrics": {
+          "arithmetic/test": 0.4,
+          "arithmetic/ood": 0.3,
+          "caesar_shift/test": 0.0,
+          "caesar_shift/ood": 0.0,
+          "count_vowels/test": 0.1,
+          "count_vowels/ood": 0.05,
+          "digit_sum/test": 0.3,
+          "digit_sum/ood": 0.0,
+          "letter_count/test": 0.5,
+          "letter_count/ood": 0.3,
+          "reverse_string/test": 0.15,
+          "reverse_string/ood": 0.0,
+          "run_length/test": 0.0,
+          "run_length/ood": 0.0,
+          "sort_numbers/test": 0.95,
+          "sort_numbers/ood": 0.05,
+          "to_binary/test": 0.6,
+          "to_binary/ood": 0.0,
+          "mean_test": 0.3333333333333333
+        }
+      }
+    ]
+  },
+  "router": {
+    "champion": {
+      "name": "qwen3.5-2b-lora-router-v1",
+      "path": "state/drouter/ckpt",
+      "metrics": {
+        "routed": 0.9795918367346939
+      },
+      "wrong": 0
+    },
+    "history": [
+      {
+        "candidate": "qwen3.5-2b-lora-router-v1",
+        "vs": "none",
+        "accepted": true,
+        "reason": "accepted",
+        "metrics": {
+          "routed": 0.9795918367346939
+        }
+      }
+    ]
+  }
+}
