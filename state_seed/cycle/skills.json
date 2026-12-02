@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "skills": [
+    {
+      "name": "to_binary@v1",
+      "family": "to_binary",
+      "code": "import re\n\ndef applies(task: str) -> bool:\n    return re.fullmatch(r\"Convert \\d+ to binary\\.\", task) is not None\n\ndef solve(task: str) -> str:\n    n = int(re.search(r\"\\d+\", task).group())\n    return bin(n)[2:]",
+      "val_acc": 1.0,
+      "ood_acc": null,
+      "provenance": {
+        "model": "unknown",
+        "epoch": 0,
+        "attempt": 1,
+        "code_sha256": "676bba3993dd0218"
+      }
+    },
+    {
+      "name": "caesar_shift@v2",
+      "family": "caesar_shift",
+      "code": "import re\n\ndef applies(task: str) -> bool:\n    return re.fullmatch(\n        r\"Shift every letter of '[a-z]+' forward by \\d+ positions in the alphabet \\(wrapping z to a\\)\\.\",\n        task\n    ) is not None\n\ndef solve(task: str) -> str:\n    m = re.fullmatch(\n        r\"Shift every letter of '([a-z]+)' forward by (\\d+) positions in the alphabet \\(wrapping z to a\\)\\.\",\n        task\n    )\n    if not m:\n        return \"\"\n    text, shift = m.group(1), int(m.group(2))\n    return ''.join(chr((ord(c) - ord('a') + shift) % 26 + ord('a')) for c in text)",
+      "val_acc": 1.0,
+      "ood_acc": null,
+      "provenance": {
+        "model": "unknown",
+        "epoch": 0,
+        "attempt": 1,
+        "code_sha256": "fa73ff48dff597f8"
+      }
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "action": "add",
+      "skill": "to_binary@v1",
+      "family": "to_binary",
+      "note": "val 0.23->1.00"
+    },
+    {
+      "version": 2,
+      "action": "add",
+      "skill": "caesar_shift@v2",
+      "family": "caesar_shift",
+      "note": "val 0.70->1.00"
+    }
+  ]
+}

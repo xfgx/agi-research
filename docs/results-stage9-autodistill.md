@@ -41,3 +41,30 @@ from about 300 examples. That family still needs the verified skill.
 
 - The evaluation step is long (local CPU generation). Calling `tick` under a short timeout killed it mid-way
   several times. Run evaluating ticks without a timeout (in the background); the state machine resumes safely.
+
+## Re-run with the recipe fixed: v3 (GitHub Actions `adapter-eval`, run 46876712226)
+
+`retrain` relaunched training on the same 2,625 rows with 2 AutoScientist iterations: 4 epochs / 88 steps,
+win rate 0.78 (v1: 0.69). The champion/challenger evaluation ran in CI, one parallel job per family (n = 20):
+
+| family | v1 test / ood | v3 test / ood |
+|---|---|---|
+| arithmetic | 75% / 40% | 80% / 35% |
+| letter_count | 75% / 50% | 70% / 45% |
+| reverse_string | 65% / 15% | **50%** / 15% |
+| sort_numbers | 100% / 20% | 100% / 20% |
+| to_binary | 80% / 0% | 90% / 0% |
+| digit_sum | 100% / 0% | 100% / 5% |
+| count_vowels | 20% / 5% | 30% / 10% |
+| run_length | 5% / 0% | 15% / 0% |
+| caesar_shift | 0% / 0% | 0% / 0% |
+| **mean test** | **58%** | **59%** |
+
+**Decision: REJECT.** The mean gain (+1.7 pp) is below the 2 pp margin. reverse_string also dropped by 15 pp,
+which exceeds the 10 pp forgetting tolerance. v1 stays champion.
+
+Reading: with the recipe fixed, more data (+633 rows) brought v3 to **parity**, not to a gain. At n = 20 per
+cell, ±5–15 pp per family is noise, so neither "better" nor "worse" is established. The champion v1 numbers
+measured in CI matched the earlier local measurement exactly (e.g. digit_sum 100/0, letter_count 75/50), so the
+CI evaluation is reproducible. To detect gains this small, the evaluation needs a larger n (e.g. 100 per cell,
+practical only with a GPU runner).

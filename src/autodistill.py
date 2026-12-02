@@ -147,6 +147,13 @@ class AutoDistill:
             from distill import evaluate
             fams = self.s["families"]
             champ = self.registry.champion(self.role)
+            if champ and not os.path.exists(os.path.join(champ.get("path") or "", "adapter_model.safetensors")):
+                if not champ.get("run_id"):
+                    raise RuntimeError("champion adapter missing locally and no run_id to download it")
+                from distill import download
+                champ["path"] = os.path.join(self.dir, f"champion_{champ['run_id'][:8]}")
+                download(champ["run_id"], champ["path"])     # e.g. a fresh CI runner
+                self.registry.save()
             cand = evaluate(self.base, self.s["candidate"], self.n_eval, None, fams)
             if champ:
                 missing = [f for f in fams if f"{f}/test" not in champ["metrics"]]
@@ -159,7 +166,7 @@ class AutoDistill:
             if champ:
                 champ["metrics"]["mean_test"] = mean({k: v for k, v in champ["metrics"].items() if k.split("/")[0] in fams})
             candidate = {"name": f"{self.role}-v{self.s['version']}", "path": self.s["candidate"],
-                         "metrics": cand, "wrong": 0}
+                         "run_id": self.s.get("run_id"), "metrics": cand, "wrong": 0}
             if base_metrics:
                 base_metrics["mean_test"] = mean(base_metrics)
                 candidate["baseline"] = base_metrics
