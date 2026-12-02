@@ -1,0 +1,190 @@
+{
+  "results": {
+    "direct": {
+      "pass": 1.0,
+      "mean_hidden_frac": 1.0,
+      "per_template": {
+        "sum_divisible": [
+          5,
+          5
+        ],
+        "rotate": [
+          4,
+          4
+        ],
+        "balanced": [
+          3,
+          3
+        ],
+        "recurrence": [
+          5,
+          5
+        ],
+        "count_long_words": [
+          3,
+          3
+        ],
+        "merge_intervals": [
+          3,
+          3
+        ],
+        "longest_run": [
+          4,
+          4
+        ],
+        "kth_distinct": [
+          2,
+          2
+        ],
+        "digits_product": [
+          5,
+          5
+        ],
+        "caesar_decode": [
+          6,
+          6
+        ]
+      }
+    },
+    "repair": {
+      "pass": 1.0,
+      "mean_hidden_frac": 1.0,
+      "per_template": {
+        "sum_divisible": [
+          5,
+          5
+        ],
+        "rotate": [
+          4,
+          4
+        ],
+        "balanced": [
+          3,
+          3
+        ],
+        "recurrence": [
+          5,
+          5
+        ],
+        "count_long_words": [
+          3,
+          3
+        ],
+        "merge_intervals": [
+          3,
+          3
+        ],
+        "longest_run": [
+          4,
+          4
+        ],
+        "kth_distinct": [
+          2,
+          2
+        ],
+        "digits_product": [
+          5,
+          5
+        ],
+        "caesar_decode": [
+          6,
+          6
+        ]
+      }
+    },
+    "memory": {
+      "pass": 1.0,
+      "mean_hidden_frac": 1.0,
+      "per_template": {
+        "sum_divisible": [
+          5,
+          5
+        ],
+        "rotate": [
+          4,
+          4
+        ],
+        "balanced": [
+          3,
+          3
+        ],
+        "recurrence": [
+          5,
+          5
+        ],
+        "count_long_words": [
+          3,
+          3
+        ],
+        "merge_intervals": [
+          3,
+          3
+        ],
+        "longest_run": [
+          4,
+          4
+        ],
+        "kth_distinct": [
+          2,
+          2
+        ],
+        "digits_product": [
+          5,
+          5
+        ],
+        "caesar_decode": [
+          6,
+          6
+        ]
+      }
+    },
+    "memory+repair": {
+      "pass": 1.0,
+      "mean_hidden_frac": 1.0,
+      "per_template": {
+        "sum_divisible": [
+          5,
+          5
+        ],
+        "rotate": [
+          4,
+          4
+        ],
+        "balanced": [
+          3,
+          3
+        ],
+        "recurrence": [
+          5,
+          5
+        ],
+        "count_long_words": [
+          3,
+          3
+        ],
+        "merge_intervals": [
+          3,
+          3
+        ],
+        "longest_run": [
+          4,
+          4
+        ],
+        "kth_distinct": [
+          2,
+          2
+        ],
+        "digits_product": [
+          5,
+          5
+        ],
+        "caesar_decode": [
+          6,
+          6
+        ]
+      }
+    }
+  },
+  "train_verified": 39,
+  "n_train": 40
+}

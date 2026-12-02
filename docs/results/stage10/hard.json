@@ -1,0 +1,126 @@
+{
+  "results": {
+    "direct": {
+      "pass": 0.7,
+      "mean_hidden_frac": 0.7,
+      "per_template": {
+        "odd_calendar": [
+          8,
+          8
+        ],
+        "josephus_var": [
+          4,
+          6
+        ],
+        "multikey_sort": [
+          6,
+          6
+        ],
+        "custom_edit": [
+          5,
+          5
+        ],
+        "stack_vm": [
+          5,
+          5
+        ],
+        "swapped_precedence": [
+          0,
+          10
+        ]
+      }
+    },
+    "repair": {
+      "pass": 0.975,
+      "mean_hidden_frac": 0.993,
+      "per_template": {
+        "odd_calendar": [
+          7,
+          8
+        ],
+        "josephus_var": [
+          6,
+          6
+        ],
+        "multikey_sort": [
+          6,
+          6
+        ],
+        "custom_edit": [
+          5,
+          5
+        ],
+        "stack_vm": [
+          5,
+          5
+        ],
+        "swapped_precedence": [
+          10,
+          10
+        ]
+      }
+    },
+    "memory": {
+      "pass": 0.825,
+      "mean_hidden_frac": 0.825,
+      "per_template": {
+        "odd_calendar": [
+          8,
+          8
+        ],
+        "josephus_var": [
+          6,
+          6
+        ],
+        "multikey_sort": [
+          6,
+          6
+        ],
+        "custom_edit": [
+          5,
+          5
+        ],
+        "stack_vm": [
+          5,
+          5
+        ],
+        "swapped_precedence": [
+          3,
+          10
+        ]
+      }
+    },
+    "memory+repair": {
+      "pass": 1.0,
+      "mean_hidden_frac": 1.0,
+      "per_template": {
+        "odd_calendar": [
+          8,
+          8
+        ],
+        "josephus_var": [
+          6,
+          6
+        ],
+        "multikey_sort": [
+          6,
+          6
+        ],
+        "custom_edit": [
+          5,
+          5
+        ],
+        "stack_vm": [
+          5,
+          5
+        ],
+        "swapped_precedence": [
+          10,
+          10
+        ]
+      }
+    }
+  },
+  "train_verified": 40,
+  "n_train": 40
+}

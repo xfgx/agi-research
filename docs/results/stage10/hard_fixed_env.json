@@ -1,0 +1,200 @@
+{
+  "results": {
+    "direct": {
+      "pass": 0.9333333333333333,
+      "mean_hidden_frac": 0.9333333333333333,
+      "per_template": {
+        "odd_calendar": [
+          8,
+          8
+        ],
+        "josephus_var": [
+          5,
+          9
+        ],
+        "multikey_sort": [
+          11,
+          11
+        ],
+        "custom_edit": [
+          7,
+          7
+        ],
+        "stack_vm": [
+          9,
+          9
+        ],
+        "swapped_precedence": [
+          16,
+          16
+        ]
+      }
+    },
+    "repair": {
+      "pass": 0.9833333333333333,
+      "mean_hidden_frac": 0.9833333333333333,
+      "per_template": {
+        "odd_calendar": [
+          8,
+          8
+        ],
+        "josephus_var": [
+          8,
+          9
+        ],
+        "multikey_sort": [
+          11,
+          11
+        ],
+        "custom_edit": [
+          7,
+          7
+        ],
+        "stack_vm": [
+          9,
+          9
+        ],
+        "swapped_precedence": [
+          16,
+          16
+        ]
+      }
+    },
+    "memory": {
+      "pass": 1.0,
+      "mean_hidden_frac": 1.0,
+      "per_template": {
+        "odd_calendar": [
+          8,
+          8
+        ],
+        "josephus_var": [
+          9,
+          9
+        ],
+        "multikey_sort": [
+          11,
+          11
+        ],
+        "custom_edit": [
+          7,
+          7
+        ],
+        "stack_vm": [
+          9,
+          9
+        ],
+        "swapped_precedence": [
+          16,
+          16
+        ]
+      }
+    },
+    "lessons": {
+      "pass": 0.9666666666666667,
+      "mean_hidden_frac": 0.9666666666666667,
+      "per_template": {
+        "odd_calendar": [
+          8,
+          8
+        ],
+        "josephus_var": [
+          7,
+          9
+        ],
+        "multikey_sort": [
+          11,
+          11
+        ],
+        "custom_edit": [
+          7,
+          7
+        ],
+        "stack_vm": [
+          9,
+          9
+        ],
+        "swapped_precedence": [
+          16,
+          16
+        ]
+      }
+    },
+    "memory+lessons": {
+      "pass": 1.0,
+      "mean_hidden_frac": 1.0,
+      "per_template": {
+        "odd_calendar": [
+          8,
+          8
+        ],
+        "josephus_var": [
+          9,
+          9
+        ],
+        "multikey_sort": [
+          11,
+          11
+        ],
+        "custom_edit": [
+          7,
+          7
+        ],
+        "stack_vm": [
+          9,
+          9
+        ],
+        "swapped_precedence": [
+          16,
+          16
+        ]
+      }
+    },
+    "memory+repair": {
+      "pass": 1.0,
+      "mean_hidden_frac": 1.0,
+      "per_template": {
+        "odd_calendar": [
+          8,
+          8
+        ],
+        "josephus_var": [
+          9,
+          9
+        ],
+        "multikey_sort": [
+          11,
+          11
+        ],
+        "custom_edit": [
+          7,
+          7
+        ],
+        "stack_vm": [
+          9,
+          9
+        ],
+        "swapped_precedence": [
+          16,
+          16
+        ]
+      }
+    }
+  },
+  "train_verified": 59,
+  "n_train": 60,
+  "lessons": [
+    [
+      "Write a Python function.\ndef evaluate(expr: str) -> int: evaluate an expression of non-negative integers, '+', '*' and parentheses where '+' binds TIGHTER than '*' (so 2*3+4 = 2*(3+4) = 14). Spaces may appear anywhere. Both operators are left-associative.\nExamples:\n  evaluate('7') == 7\n  evaluate('9 * 9*1 + 0+6+6') == 1053\n  evaluate('7 * 0') == 0\n  evaluate('5*3') == 15\n  evaluate('7') == 7\nReply with only one python code block defining the function (standard library only).",
+      "Any helper function that assigns to the index variable must declare `nonlocal idx`; otherwise Python treats it as a local and raises `UnboundLocalError` when you try to read it."
+    ],
+    [
+      "Write a Python function.\ndef last_survivor(n: int, k: int) -> int: people 1..n stand in a circle; counting starts at person 1. In round t (t = 1, 2, ...), count k + t - 1 people (the person where counting starts is counted as 1) and remove the last one counted; the next count starts at the person after the removed one. Return the number of the last remaining person (n >= 1, k >= 1).\nExamples:\n  last_survivor(7, 3) == 5\n  last_survivor(7, 4) == 1\n  last_survivor(5, 4) == 2\n  last_survivor(4, 4) == 3\n  last_survivor(5, 4) == 2\nReply with only one python code block defining the function (standard library only).",
+      "I initially used a fixed step size k for every elimination, ignoring that the count increases by 1 each round. The correct recurrence must incorporate the round-dependent step (k + n - m) when reducing the circle size."
+    ],
+    [
+      "Write a Python function.\ndef last_survivor(n: int, k: int) -> int: people 1..n stand in a circle; counting starts at person 1. In round t (t = 1, 2, ...), count k + t - 1 people (the person where counting starts is counted as 1) and remove the last one counted; the next count starts at the person after the removed one. Return the number of the last remaining person (n >= 1, k >= 1).\nExamples:\n  last_survivor(9, 1) == 8\n  last_survivor(3, 4) == 3\n  last_survivor(7, 2) == 7\n  last_survivor(6, 2) == 3\n  last_survivor(7, 1) == 4\nReply with only one python code block defining the function (standard library only).",
+      "The step size changes each round, so when reducing the problem you must add the variable step (k + n - i) for size i, not a constant offset."
+    ]
+  ]
+}

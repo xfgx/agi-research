@@ -1,0 +1,236 @@
+{
+  "results": {
+    "direct": {
+      "pass": 0.7166666666666667,
+      "mean_hidden_frac": 0.7166666666666667,
+      "per_template": {
+        "odd_calendar": [
+          8,
+          8
+        ],
+        "josephus_var": [
+          6,
+          9
+        ],
+        "multikey_sort": [
+          11,
+          11
+        ],
+        "custom_edit": [
+          7,
+          7
+        ],
+        "stack_vm": [
+          9,
+          9
+        ],
+        "swapped_precedence": [
+          2,
+          16
+        ]
+      }
+    },
+    "repair": {
+      "pass": 1.0,
+      "mean_hidden_frac": 1.0,
+      "per_template": {
+        "odd_calendar": [
+          8,
+          8
+        ],
+        "josephus_var": [
+          9,
+          9
+        ],
+        "multikey_sort": [
+          11,
+          11
+        ],
+        "custom_edit": [
+          7,
+          7
+        ],
+        "stack_vm": [
+          9,
+          9
+        ],
+        "swapped_precedence": [
+          16,
+          16
+        ]
+      }
+    },
+    "memory": {
+      "pass": 0.9166666666666666,
+      "mean_hidden_frac": 0.9166666666666666,
+      "per_template": {
+        "odd_calendar": [
+          8,
+          8
+        ],
+        "josephus_var": [
+          9,
+          9
+        ],
+        "multikey_sort": [
+          11,
+          11
+        ],
+        "custom_edit": [
+          6,
+          7
+        ],
+        "stack_vm": [
+          9,
+          9
+        ],
+        "swapped_precedence": [
+          12,
+          16
+        ]
+      }
+    },
+    "lessons": {
+      "pass": 0.9666666666666667,
+      "mean_hidden_frac": 0.9666666666666667,
+      "per_template": {
+        "odd_calendar": [
+          8,
+          8
+        ],
+        "josephus_var": [
+          9,
+          9
+        ],
+        "multikey_sort": [
+          11,
+          11
+        ],
+        "custom_edit": [
+          7,
+          7
+        ],
+        "stack_vm": [
+          9,
+          9
+        ],
+        "swapped_precedence": [
+          14,
+          16
+        ]
+      }
+    },
+    "memory+lessons": {
+      "pass": 0.9166666666666666,
+      "mean_hidden_frac": 0.9166666666666666,
+      "per_template": {
+        "odd_calendar": [
+          8,
+          8
+        ],
+        "josephus_var": [
+          9,
+          9
+        ],
+        "multikey_sort": [
+          11,
+          11
+        ],
+        "custom_edit": [
+          7,
+          7
+        ],
+        "stack_vm": [
+          9,
+          9
+        ],
+        "swapped_precedence": [
+          11,
+          16
+        ]
+      }
+    },
+    "memory+repair": {
+      "pass": 1.0,
+      "mean_hidden_frac": 1.0,
+      "per_template": {
+        "odd_calendar": [
+          8,
+          8
+        ],
+        "josephus_var": [
+          9,
+          9
+        ],
+        "multikey_sort": [
+          11,
+          11
+        ],
+        "custom_edit": [
+          7,
+          7
+        ],
+        "stack_vm": [
+          9,
+          9
+        ],
+        "swapped_precedence": [
+          16,
+          16
+        ]
+      }
+    }
+  },
+  "train_verified": 59,
+  "n_train": 60,
+  "lessons": [
+    [
+      "Write a Python function.\ndef evaluate(expr: str) -> int: evaluate an expression of non-negative integers, '+', '*' and parentheses where '+' binds TIGHTER than '*' (so 2*3+4 = 2*(3+4) = 14). Spaces may appear anywhere. Both operators are left-associative.\nExamples:\n  evaluate('9') == 9\n  evaluate('(4+7) * (4) * (0)') == 0\n  evaluate('8') == 8\n  evaluate('7*9+9+(7)') == 175\n  evaluate('7+6 * 2 + 0 + 9 + 1') == 156\nReply with only one python code block defining the function (standard library only).",
+      "Avoid using `nonlocal`/`global` inside nested functions; instead, thread state explicitly by returning the current index alongside values."
+    ],
+    [
+      "Write a Python function.\ndef evaluate(expr: str) -> int: evaluate an expression of non-negative integers, '+', '*' and parentheses where '+' binds TIGHTER than '*' (so 2*3+4 = 2*(3+4) = 14). Spaces may appear anywhere. Both operators are left-associative.\nExamples:\n  evaluate('5') == 5\n  evaluate('6') == 6\n  evaluate('2 + 0 + 3*8+(9 * 0)') == 40\n  evaluate('7') == 7\n  evaluate('0') == 0\nReply with only one python code block defining the function (standard library only).",
+      "Pass state by threading the position through arguments and return values, rather than using nonlocal or global variables. This avoids environment restrictions and makes the parser explicit and side-effect-free."
+    ],
+    [
+      "Write a Python function.\ndef evaluate(expr: str) -> int: evaluate an expression of non-negative integers, '+', '*' and parentheses where '+' binds TIGHTER than '*' (so 2*3+4 = 2*(3+4) = 14). Spaces may appear anywhere. Both operators are left-associative.\nExamples:\n  evaluate('8 + (6 + 7)') == 21\n  evaluate('0') == 0\n  evaluate('9 + (9+5)') == 23\n  evaluate('7') == 7\n  evaluate('1*3 + 4 * 9+7 + 9*1') == 175\nReply with only one python code block defining the function (standard library only).",
+      "Avoid relying on `nonlocal` or `global` inside nested functions, as some environments reject them. Instead, share mutable state like a single-element list to track the current position."
+    ],
+    [
+      "Write a Python function.\ndef evaluate(expr: str) -> int: evaluate an expression of non-negative integers, '+', '*' and parentheses where '+' binds TIGHTER than '*' (so 2*3+4 = 2*(3+4) = 14). Spaces may appear anywhere. Both operators are left-associative.\nExamples:\n  evaluate('5 * 1 + 1 + 9') == 55\n  evaluate('8') == 8\n  evaluate('(7+4 * 7)') == 77\n  evaluate('1') == 1\n  evaluate('1 * 5*2 + 0') == 10\nReply with only one python code block defining the function (standard library only).",
+      "Avoid using `nonlocal` or `global` when nested functions are not allowed to modify enclosing scope; use a mutable holder like a list index to track parsing position."
+    ],
+    [
+      "Write a Python function.\ndef evaluate(expr: str) -> int: evaluate an expression of non-negative integers, '+', '*' and parentheses where '+' binds TIGHTER than '*' (so 2*3+4 = 2*(3+4) = 14). Spaces may appear anywhere. Both operators are left-associative.\nExamples:\n  evaluate('(7) + 2+3+3 + 7 * 0') == 0\n  evaluate('0*9*9 + 0*9+0*(8)') == 0\n  evaluate('3 + 9*1*(1)') == 12\n  evaluate('7 + 9+2 + 4*(5 + 3)') == 176\n  evaluate('2+5*7') == 49\nReply with only one python code block defining the function (standard library only).",
+      "Avoid using `nonlocal` or `global` inside nested helper functions, as many static graders disallow them. Use a mutable holder like a list index to share state instead."
+    ],
+    [
+      "Write a Python function.\ndef evaluate(expr: str) -> int: evaluate an expression of non-negative integers, '+', '*' and parentheses where '+' binds TIGHTER than '*' (so 2*3+4 = 2*(3+4) = 14). Spaces may appear anywhere. Both operators are left-associative.\nExamples:\n  evaluate('6') == 6\n  evaluate('(7 + 5+8)') == 20\n  evaluate('1') == 1\n  evaluate('7') == 7\n  evaluate('4') == 4\nReply with only one python code block defining the function (standard library only).",
+      "The initial error was using `nonlocal` to mutate a shared index across nested functions, which the problem environment disallowed. Use explicit index passing and return updated positions with each parse step instead."
+    ],
+    [
+      "Write a Python function.\ndef evaluate(expr: str) -> int: evaluate an expression of non-negative integers, '+', '*' and parentheses where '+' binds TIGHTER than '*' (so 2*3+4 = 2*(3+4) = 14). Spaces may appear anywhere. Both operators are left-associative.\nExamples:\n  evaluate('(2 + 6 * (4))') == 32\n  evaluate('6 + 8+5 + 4+0') == 23\n  evaluate('4 + 1*1*6 * 5+3 * 0+4') == 960\n  evaluate('7 * 4 * 9 * 9*(4) * 5 + 8') == 117936\n  evaluate('4*7+4+6') == 68\nReply with only one python code block defining the function (standard library only).",
+      "Avoid using `nonlocal` or `global` in nested functions when the environment forbids them; instead, track mutable state like a list position index. This makes the code compatible with stricter Python execution contexts."
+    ],
+    [
+      "Write a Python function.\ndef evaluate(expr: str) -> int: evaluate an expression of non-negative integers, '+', '*' and parentheses where '+' binds TIGHTER than '*' (so 2*3+4 = 2*(3+4) = 14). Spaces may appear anywhere. Both operators are left-associative.\nExamples:\n  evaluate('7') == 7\n  evaluate('9 * 9*1 + 0+6+6') == 1053\n  evaluate('7 * 0') == 0\n  evaluate('5*3') == 15\n  evaluate('7') == 7\nReply with only one python code block defining the function (standard library only).",
+      "Use explicit index passing and return the updated index rather than relying on `nonlocal` or `global`, which may be disallowed in restricted Python environments."
+    ],
+    [
+      "Write a Python function.\ndef evaluate(expr: str) -> int: evaluate an expression of non-negative integers, '+', '*' and parentheses where '+' binds TIGHTER than '*' (so 2*3+4 = 2*(3+4) = 14). Spaces may appear anywhere. Both operators are left-associative.\nExamples:\n  evaluate('(7 * 5)*4') == 140\n  evaluate('4+9+(7)') == 20\n  evaluate('4 * 8*1 * 4') == 128\n  evaluate('6') == 6\n  evaluate('5*1+(7)*3*5 + (9)') == 1680\nReply with only one python code block defining the function (standard library only).",
+      "Use a mutable container (like a list) or an iterative stack-based approach to manage parser state, because `nonlocal` and `global` are not permitted in this environment."
+    ],
+    [
+      "Write a Python function.\ndef last_survivor(n: int, k: int) -> int: people 1..n stand in a circle; counting starts at person 1. In round t (t = 1, 2, ...), count k + t - 1 people (the person where counting starts is counted as 1) and remove the last one counted; the next count starts at the person after the removed one. Return the number of the last remaining person (n >= 1, k >= 1).\nExamples:\n  last_survivor(2, 4) == 1\n  last_survivor(8, 3) == 4\n  last_survivor(1, 2) == 1\n  last_survivor(3, 5) == 3\n  last_survivor(2, 5) == 2\nReply with only one python code block defining the function (standard library only).",
+      "The step size in round t is k + t - 1, so when removing from a circle of size s, you must add k + (n - s) - 1, not just k."
+    ],
+    [
+      "Write a Python function.\ndef last_survivor(n: int, k: int) -> int: people 1..n stand in a circle; counting starts at person 1. In round t (t = 1, 2, ...), count k + t - 1 people (the person where counting starts is counted as 1) and remove the last one counted; the next count starts at the person after the removed one. Return the number of the last remaining person (n >= 1, k >= 1).\nExamples:\n  last_survivor(4, 3) == 2\n  last_survivor(8, 5) == 7\n  last_survivor(2, 2) == 1\n  last_survivor(2, 4) == 1\n  last_survivor(4, 2) == 3\nReply with only one python code block defining the function (standard library only).",
+      "I initially ignored that the counting length increases by 1 each round, so the recurrence must add k + n - m (mod m) when going from m-1 to m, not a constant k. Remember to account for the round-dependent step in the reverse process."
+    ],
+    [
+      "Write a Python function.\ndef last_survivor(n: int, k: int) -> int: people 1..n stand in a circle; counting starts at person 1. In round t (t = 1, 2, ...), count k + t - 1 people (the person where counting starts is counted as 1) and remove the last one counted; the next count starts at the person after the removed one. Return the number of the last remaining person (n >= 1, k >= 1).\nExamples:\n  last_survivor(7, 3) == 5\n  last_survivor(7, 4) == 1\n  last_survivor(5, 4) == 2\n  last_survivor(4, 4) == 3\n  last_survivor(5, 4) == 2\nReply with only one python code block defining the function (standard library only).",
+      "The step count increases each round forward, but for the survivor recurrence you must process eliminations backward: start with step = k + n - 1 and decrement it as you build from size 1 up to n."
+    ]
+  ]
+}

@@ -6,7 +6,10 @@ Arms, on the same fresh TEST tasks (hidden tests are the only grade):
   repair          up to R rounds; feedback = failing PUBLIC tests only
   memory          one attempt, prompt includes the 2 most similar VERIFIED solutions
                   from the agent's own past (a training stream it solved earlier)
-  memory+repair   both
+  lessons         one attempt, prompt includes short LESSONS the agent distilled from its
+                  own oracle-corrected mistakes (first try failed, repaired version passed)
+  memory+lessons  both kinds of experience, one attempt
+  memory+repair   memory and repair
 
 The memory is built only from training-stream solutions that passed ALL hidden
 tests of their own task, so nothing unverified is ever reused.
@@ -38,19 +41,38 @@ def tokens(s):
 class Memory:
     def __init__(self):
         self.items = []          # (spec text, code)
+        self.lessons = []        # (spec text, lesson) -- distilled from oracle-corrected mistakes
 
     def add(self, task, code):
         self.items.append((task, code))
+
+    def add_lesson(self, task, lesson):
+        self.lessons.append((task, lesson))
 
     def retrieve(self, task, k=2):
         q = tokens(task)
         scored = sorted(self.items, key=lambda it: -len(q & tokens(it[0])))
         return [it for it in scored[:k] if q & tokens(it[0])]
 
+    def retrieve_lessons(self, task, k=3):
+        q = tokens(task)
+        scored = sorted(self.lessons, key=lambda it: -len(q & tokens(it[0])))
+        return [l for t, l in scored[:k] if len(q & tokens(t)) >= 0.5 * len(q)]
 
-def attempt(model, t, memory=None, rounds=1):
+
+LESSON = ("Your first solution failed and a later one passed all hidden tests. In at most two sentences, "
+          "state the specific rule you initially got wrong, as advice for future tasks of this kind. "
+          "Reply with only the advice.")
+
+
+def attempt(model, t, memory=None, rounds=1, lessons=False, learn_lessons=None):
     msgs = []
     prefix = ""
+    if lessons and memory is not None:
+        ls = memory.retrieve_lessons(t["task"])
+        if ls:
+            prefix += "Lessons from your own earlier mistakes on similar tasks (confirmed by tests):\n" + \
+                      "\n".join(f"- {l}" for l in ls) + "\n\n"
     if memory is not None:
         ex = memory.retrieve(t["task"])
         if ex:
@@ -58,18 +80,27 @@ def attempt(model, t, memory=None, rounds=1):
                      "\n\n".join(f"Task:\n{a}\nSolution:\n```python\n{c}\n```" for a, c in ex) + "\n\nNow the new task:\n"
     msgs.append({"role": "user", "content": prefix + t["task"]})
     code = None
+    first_failed = False
     for r in range(rounds):
         out = model.generate(SYSTEM, msgs) or ""
         code = extract_code(out)
         pub = run_tests(code, t["fn"], t["public"])
+        if r == 0 and pub["passed"] < pub["total"]:
+            first_failed = True
         if pub["passed"] == pub["total"] or r == rounds - 1:
+            msgs.append({"role": "assistant", "content": out})
             break
         fb = pub["error"] or "\n".join(f"- {t['fn']}({', '.join(map(repr, a))}) should be {e!r}, got {g}"
                                        for a, e, g in pub["failures"][:3])
         msgs += [{"role": "assistant", "content": out},
                  {"role": "user", "content": f"Your function fails these example tests:\n{fb}\nFix it. Reply with only the code block."}]
     hid = run_tests(code, t["fn"], t["hidden"])
-    return {"code": code, "hidden_pass": hid["passed"] == hid["total"], "hidden_frac": hid["passed"] / hid["total"]}
+    ok = hid["passed"] == hid["total"]
+    if learn_lessons is not None and ok and first_failed:
+        lesson = (model.generate(SYSTEM, msgs + [{"role": "user", "content": LESSON}]) or "").strip()
+        if lesson:
+            learn_lessons.add_lesson(t["task"], lesson[:400])
+    return {"code": code, "hidden_pass": ok, "hidden_frac": hid["passed"] / hid["total"]}
 
 
 class StubModel:
@@ -103,17 +134,23 @@ def main() -> int:
     pool = ThreadPoolExecutor(a.workers)
 
     # 1. experience: solve the training stream with repair; keep only hidden-verified solutions
-    tr = list(pool.map(lambda t: attempt(model, t, rounds=a.rounds), train))
     mem = Memory()
+    tr = list(pool.map(lambda t: attempt(model, t, rounds=a.rounds, learn_lessons=mem), train))
     for t, r in zip(train, tr):
         if r["hidden_pass"]:
             mem.add(t["task"], r["code"])
-    print(f"training stream: {sum(r['hidden_pass'] for r in tr)}/{len(train)} verified -> memory size {len(mem.items)}",
-          flush=True)
+    print(f"training stream: {sum(r['hidden_pass'] for r in tr)}/{len(train)} verified -> memory size {len(mem.items)}, "
+          f"lessons {len(mem.lessons)}", flush=True)
+    for t, l in mem.lessons[:6]:
+        print("  lesson:", l.replace("\n", " ")[:200], flush=True)
 
     res = {}
     for arm, kw in (("direct", {}), ("repair", {"rounds": a.rounds}), ("memory", {"memory": mem}),
+                    ("lessons", {"memory": Memory.__new__(Memory), "lessons": True}),
+                    ("memory+lessons", {"memory": mem, "lessons": True}),
                     ("memory+repair", {"memory": mem, "rounds": a.rounds})):
+        if arm == "lessons":       # lessons only, no solutions
+            kw["memory"].items, kw["memory"].lessons = [], mem.lessons
         rows = list(pool.map(lambda t: attempt(model, t, **kw), test))
         res[arm] = {"pass": sum(r["hidden_pass"] for r in rows) / len(rows),
                     "mean_hidden_frac": sum(r["hidden_frac"] for r in rows) / len(rows),
@@ -124,7 +161,8 @@ def main() -> int:
         print(f"{arm:<14} hidden-test pass {res[arm]['pass']:.0%}  (mean fraction of hidden tests {res[arm]['mean_hidden_frac']:.0%})",
               flush=True)
     if a.out:
-        json.dump({"results": res, "train_verified": sum(r["hidden_pass"] for r in tr), "n_train": len(train)},
+        json.dump({"results": res, "train_verified": sum(r["hidden_pass"] for r in tr), "n_train": len(train),
+                   "lessons": mem.lessons},
                   open(a.out, "w"), indent=2)
     return 0
 
