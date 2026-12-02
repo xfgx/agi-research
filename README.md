@@ -182,6 +182,9 @@ mean test and was **rejected**, so the working adapter stayed in service
   in the Actions cache.
 
 Required: repository secret `ADAPTION_API_KEY` (Settings -> Secrets and variables -> Actions).
+On its first run, `nightly` starts from `state_seed/`: the champion adapters by AutoScientist run id
+(downloaded on demand), the autodistill bookkeeping, the merged training set, and the skill library. After
+that it uses the persisted Actions cache.
 
 ## Security notes
 

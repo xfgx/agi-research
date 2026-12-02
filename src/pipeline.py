@@ -63,7 +63,8 @@ def export_distill(lib, path, per_family=200, seed=7000):
     return rows
 
 
-def cycle(model, families, state, n_probe=8, forks=3, distill=False, workers=1, min_score=0.2):
+def cycle(model, families, state, n_probe=8, forks=3, distill=False, workers=1, min_score=0.2,
+          distill_seed=7000):
     require_intact()
     os.makedirs(state, exist_ok=True)
     rep = {"started": time.time()}
@@ -89,8 +90,9 @@ def cycle(model, families, state, n_probe=8, forks=3, distill=False, workers=1, 
                                 "forks": [f["score"] for f in rec["forks_train"]]}
 
     if distill and lib.skills:
-        path = os.path.join(state, "distill_train.jsonl")
-        rep["distill_rows"] = export_distill(lib, path)
+        # a new seed per cycle gives new verified traces; autodistill de-duplicates
+        path = os.path.join(state, f"distill_train_s{distill_seed}.jsonl")
+        rep["distill_rows"] = export_distill(lib, path, seed=distill_seed)
         rep["distill_dataset"] = path   # launch with: python evals/distill.py launch --data <path>
     rep["library_version"] = lib.version
     rep["model_calls"] = getattr(model, "calls", None)
@@ -110,6 +112,7 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--families-file", default=None, help="families.json of model-proposed families")
     ap.add_argument("--min-score", type=float, default=0.2)
+    ap.add_argument("--distill-seed", type=int, default=7000)
     a = ap.parse_args()
     inner = MockLearnerModel() if a.model == "mock" else AdaptionModel()
     extra = []
@@ -121,7 +124,7 @@ def main() -> int:
     fams = a.families.split(",") if a.families else (
         ["arithmetic", "reverse_string", "sort_numbers", "digit_sum"] if a.model == "mock" else list(FAMILIES) + extra)
     rep = cycle(BudgetedModel(inner, max_calls=a.max_calls), fams, a.state, a.n_probe, a.forks,
-                a.distill, a.workers, a.min_score)
+                a.distill, a.workers, a.min_score, a.distill_seed)
     print(json.dumps({k: v for k, v in rep.items() if k != "blind_spots"}, indent=2))
     return 0
 
