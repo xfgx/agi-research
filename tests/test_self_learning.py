@@ -351,6 +351,42 @@ def test_code_tasks_oracle_runs_hidden_tests():
     assert len(t["public"]) == 5 and len(t["hidden"]) == 25
 
 
+# --- Stage 11: code curriculum ---------------------------------------------------
+
+def test_code_curriculum_admits_only_corroborated_blind_spots():
+    from code_curriculum import CodeCurriculum
+    fam = ('FN = "alt_sum"\n'
+           'SPEC = "def alt_sum(xs: list[int]) -> int: sum of xs with alternating signs (+,-,+,...), skipping zeros entirely."\n'
+           'def reference(xs):\n'
+           '    s, sign = 0, 1\n'
+           '    for x in xs:\n'
+           '        if x == 0:\n'
+           '            continue\n'
+           '        s += sign * x\n'
+           '        sign = -sign\n'
+           '    return s\n'
+           'def gen_args(rng, hard):\n'
+           '    return ([rng.randint(-3, 3) for _ in range(rng.randint(0, 60 if hard else 6))],)\n')
+    good = ("def alt_sum(xs):\n    s, sign = 0, 1\n    for x in xs:\n        if x == 0:\n            continue\n"
+            "        s += sign * x\n        sign = -sign\n    return s\n")
+    naive = "def alt_sum(xs):\n    return sum(x if i % 2 == 0 else -x for i, x in enumerate(xs))\n"
+
+    class Stub:
+        def __init__(self):
+            self.n = 0
+        def generate(self, instructions, messages):
+            if instructions.startswith("You design new Python coding tasks"):
+                return "```python\n" + fam + "```"
+            self.n += 1
+            return "```python\n" + (good if self.n in (1, 2) else naive) + "```"
+    cur = CodeCurriculum(model=Stub(), workers=1)
+    new = cur.propose(target=1, max_attempts=1)
+    assert [f.fn for f in new] == ["alt_sum"], cur.events
+    assert new[0].checks["hard_pass"] == "1/3"
+    t = new[0].make_task(seed=200)
+    assert len(t["hidden"]) == 25 and "alt_sum" in t["task"]
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:
