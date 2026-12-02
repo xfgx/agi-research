@@ -68,3 +68,26 @@ cell, ±5–15 pp per family is noise, so neither "better" nor "worse" is establ
 measured in CI matched the earlier local measurement exactly (e.g. digit_sum 100/0, letter_count 75/50), so the
 CI evaluation is reproducible. To detect gains this small, the evaluation needs a larger n (e.g. 100 per cell,
 practical only with a GPU runner).
+
+## v4: first automatic promotion (CI, 2026-12-02)
+
+The nightly run learned 3 new skills (including the self-invented palindromic-substrings and primes-in-range
+families) and exported 1,250 verified traces. autodistill trained **v4 on 3,628 rows** (2 iterations, win rate 0.75).
+`autodistill-tick` then dispatched `adapter-eval` on 11 families in parallel (run 46907888582):
+
+| family | v1 test / ood | v4 test / ood |
+|---|---|---|
+| count_primes_in_range (new) | 10% / 0% | **60%** / 0% |
+| count_palindromic_substrings (new) | 0% / 0% | **25%** / 5% |
+| to_binary | 80% / 0% | **95%** / 0% |
+| count_vowels | 15% / 5% | 25% / 15% |
+| digit_sum | 100% / 0% | 95% / 10% |
+| arithmetic | 75% / 40% | 70% / 35% |
+| letter_count | 75% / 50% | 75% / 40% |
+| reverse_string | 65% / 15% | **55%** / 15% |
+| sort_numbers, caesar_shift, run_length | ≈ same | ≈ same |
+| **mean test** | **48%** | **55%** |
+
+**Decision: PROMOTE** (+7 pp mean). The new families' traces taught the student two new behaviours. Caveat:
+reverse_string (−10 pp) and letter_count OOD (−10 pp) sit **exactly at the 10 pp forgetting tolerance**, so the
+promotion is borderline on forgetting and should be watched in the next cycle (n = 20 per cell).

@@ -45,6 +45,28 @@ Second run before the fix (60 training / 60 test tasks, with lessons):
 
 12 lessons were learned; most of them were about the nonlocal ban.
 
+## Honest environment (ban removed): 60 training / 60 test tasks
+
+| arm | hard templates |
+|---|---|
+| direct | **93%** |
+| repair | 98% |
+| memory (own verified solutions) | **100%** |
+| lessons | 97% |
+| memory + lessons | 100% |
+| memory + repair | 100% |
+
+Training stream: 59/60 verified. 3 lessons learned, now about real mistakes: "the step size changes each round, so
+the recurrence must add the round-dependent step", plus a correct note on Python scoping.
+
+Per template: the only real weakness left is **josephus_var: direct 5/9 -> memory 9/9, lessons 7/9, repair 8/9**.
+Every other template is 100% direct, including swapped_precedence (16/16, so the model's precedence was never the problem).
+
+**Conclusion.** Learning from verified experience is real but small here: +7 pp, concentrated in one template. The
+hard templates are mostly saturated for this model. To measure substantial self-improvement, the curriculum must keep
+**finding tasks where the model actually fails** in an honest environment. That is exactly the job of the blind-spot map,
+which should drive the coding curriculum next.
+
 ## Reading (first run, superseded by the correction above)
 
 - **The easy templates are saturated** (100% direct): no learning can be measured there.
