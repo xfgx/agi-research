@@ -22,6 +22,10 @@ on:
         description: runner label (e.g. ubuntu-latest, or a GPU / self-hosted label)
         required: false
         default: ubuntu-latest
+      pr_number:
+        description: PR to post the decision to (empty = do not comment)
+        required: false
+        default: "2"
 permissions:
   contents: read
 concurrency:
@@ -62,6 +66,9 @@ jobs:
   decide:
     needs: eval
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -73,7 +80,29 @@ jobs:
           merge-multiple: true
           path: results
       - name: Champion/challenger decision
-        run: python evals/adapter_decide.py "results/*.json" --summary "$GITHUB_STEP_SUMMARY" --out decision.json
+        run: |
+          python evals/adapter_decide.py "results/*.json" --summary summary.md --out decision.json
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Post decision to the PR
+        if: inputs.pr_number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr_number }}
+        run: |
+          {
+            echo "<!-- adapter-eval -->"
+            cat summary.md
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo "<details><summary>decision.json</summary>"
+            echo
+            echo '```json'
+            cat decision.json
+            echo '```'
+            echo "</details>"
+          } > comment.md
+          gh pr comment "$PR" --repo "${{ github.repository }}" --body-file comment.md
       - uses: actions/upload-artifact@v4
         with:
           name: decision
