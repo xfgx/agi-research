@@ -1,0 +1,41 @@
+name: experiment
+# Run one live experiment in CI (robust to long runtimes), results as an artifact.
+run-name: experiment ${{ inputs.experiment }} ${{ inputs.args }}
+on:
+  workflow_dispatch:
+    inputs:
+      experiment:
+        type: choice
+        options: [code_learning, self_learning, blindspots_eval, paraphrase_robustness, open_curriculum, evolve_router]
+        default: code_learning
+      args:
+        description: extra CLI arguments (e.g. --n-train 40 --n-test 40 --workers 16 --out out/result.json)
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Run
+        env:
+          ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
+          EXP: ${{ inputs.experiment }}
+          ARGS: ${{ inputs.args }}
+        run: |
+          mkdir -p out
+          case "$ARGS" in *[\;\&\|\$\`]*) echo "refusing shell metacharacters in args"; exit 1;; esac
+          python3 "evals/$EXP.py" --model adaption $ARGS 2>&1 | tee out/log.txt   # pass --out out/x.json or --state out/... in args
+          { echo '## experiment' "$EXP" "$ARGS"; echo '```'; tail -40 out/log.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experiment-${{ inputs.experiment }}
+          path: out
