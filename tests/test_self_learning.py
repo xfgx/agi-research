@@ -298,6 +298,21 @@ def test_adapter_registry_champion_challenger():
         assert not ok and "wrong" in why
 
 
+def test_autodistill_waits_for_enough_verified_data():
+    import json as _json
+    from autodistill import AutoDistill
+    with tempfile.TemporaryDirectory() as tmp:
+        traces = os.path.join(tmp, "t.jsonl")
+        with open(traces, "w") as fh:
+            for i in range(5):
+                fh.write(_json.dumps({"instruction": f"Convert {i + 2} to binary.", "response": bin(i + 2)[2:]}) + "\n")
+        ad = AutoDistill("answerer", os.path.join(tmp, "ad"), os.path.join(tmp, "reg.json"), min_new_rows=10)
+        ad.tick([traces])
+        assert ad.s["phase"] == "idle" and "waiting" in ad.s["log"][-1]
+        rows, keys = ad.collect([traces])
+        assert len(rows) == 5 and len(keys) == 5
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

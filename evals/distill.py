@@ -107,11 +107,11 @@ def _text_only_adapter(adapter: str) -> str:
     return dst
 
 
-def evaluate(base: str, adapter: str | None, n: int, out: str | None) -> None:
+def evaluate(base: str, adapter: str | None, n: int, out: str | None, families=None) -> dict:
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(adapter or base)
-    model = AutoModelForCausalLM.from_pretrained(base, torch_dtype=torch.bfloat16)
+    model = AutoModelForCausalLM.from_pretrained(base, dtype=torch.bfloat16)
     if adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, _text_only_adapter(adapter))
@@ -120,7 +120,7 @@ def evaluate(base: str, adapter: str | None, n: int, out: str | None) -> None:
         assert n_lora > 0, "adapter did not attach"
     model.eval()
     res = {}
-    for f in FAMILIES:
+    for f in families or FAMILIES:
         for split, seed, hard in (("test", TEST_SEED, False), ("ood", OOD_SEED, True)):
             ok = 0
             for t, a in sample(f, n, seed, hard=hard):
@@ -135,6 +135,7 @@ def evaluate(base: str, adapter: str | None, n: int, out: str | None) -> None:
             print(f"{f:<16}{split:<5}{ok / n:.0%}", flush=True)
     if out:
         json.dump(res, open(out, "w"), indent=2)
+    return res
 
 
 def main() -> int:

@@ -49,12 +49,12 @@ def paraphrase_set(model, lib, seed, n, workers=1):
     return [(p, g) for (t, g), p in zip(items, paras) if p and p != t and data_tokens(p) == data_tokens(t)]
 
 
-def export_distill(lib, path, per_family=200):
+def export_distill(lib, path, per_family=200, seed=7000):
     """Oracle-verified (task, answer) pairs from accepted skills, for SFT."""
     rows = 0
     with open(path, "w", encoding="utf-8") as fh:
         for s in lib.skills:
-            tasks = sample(s.family, per_family, 7000) + sample(s.family, per_family // 4, 7000, hard=True)
+            tasks = sample(s.family, per_family, seed) + sample(s.family, per_family // 4, seed, hard=True)
             answers = lib.solve_batch([t for t, _ in tasks])
             for (t, g), (a, _) in zip(tasks, answers):
                 if a is not None and a.strip() == g:      # keep only oracle-confirmed traces
