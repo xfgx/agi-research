@@ -337,6 +337,20 @@ def test_autodistill_applies_delegated_decision():
         assert ad.registry.champion("answerer")["run_id"] == "new-run-123"
 
 
+# --- Stage 10: coding tasks graded by hidden tests --------------------------------
+
+def test_code_tasks_oracle_runs_hidden_tests():
+    from codetasks import sample_code_tasks, run_tests
+    t = next(x for x in sample_code_tasks(60, 3) if x["template"] == "rotate")
+    good = ("def rotate_right(xs, r):\n    if not xs:\n        return []\n    r %= len(xs)\n"
+            "    return xs[-r:] + xs[:-r] if r else list(xs)\n")
+    naive = "def rotate_right(xs, r):\n    return xs[-r:] + xs[:-r]\n"      # breaks on r > len, empty, r == 0
+    assert run_tests(good, "rotate_right", t["hidden"])["passed"] == len(t["hidden"])
+    assert run_tests(naive, "rotate_right", t["hidden"])["passed"] < len(t["hidden"])
+    assert run_tests("import os\n" + good, "rotate_right", t["hidden"])["error"].startswith("static")
+    assert len(t["public"]) == 5 and len(t["hidden"]) == 25
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:
