@@ -401,6 +401,18 @@ def test_code_cycle_persists_memory_offline():
         assert again.items == m.items and again.lessons == m.lessons and again.families == {"task A": "fam"}
 
 
+def test_memory_transfer_hides_own_family():
+    from code_learning import Memory
+    m = Memory()
+    m.add("spec about queues", "code q", "queue_shrink")
+    m.add("spec about queues and lists", "code r", "reduce_until_one")
+    m.add_lesson("spec about queues", "lesson q", "queue_shrink")
+    m.add_lesson("spec x", "lesson r", "reduce_until_one")
+    got = m.retrieve("spec about queues", exclude_family="queue_shrink")
+    assert [c for _, c in got] == ["code r"]
+    assert m.retrieve_lessons("spec about queues", exclude_family="queue_shrink") == ["lesson r"]
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

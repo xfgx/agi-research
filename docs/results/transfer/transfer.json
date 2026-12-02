@@ -1,0 +1,202 @@
+{
+  "results": {
+    "direct": {
+      "pass": 0.8055555555555556,
+      "per_family": {
+        "reduce_until_one": [
+          11,
+          12
+        ],
+        "queue_shrink": [
+          7,
+          12
+        ],
+        "elementary_ca": [
+          12,
+          12
+        ],
+        "survive_prefix": [
+          9,
+          12
+        ],
+        "instant_runoff": [
+          12,
+          12
+        ],
+        "memory_game": [
+          7,
+          12
+        ]
+      }
+    },
+    "memory_same": {
+      "pass": 1.0,
+      "per_family": {
+        "reduce_until_one": [
+          12,
+          12
+        ],
+        "queue_shrink": [
+          12,
+          12
+        ],
+        "elementary_ca": [
+          12,
+          12
+        ],
+        "survive_prefix": [
+          12,
+          12
+        ],
+        "instant_runoff": [
+          12,
+          12
+        ],
+        "memory_game": [
+          12,
+          12
+        ]
+      }
+    },
+    "memory_other": {
+      "pass": 0.7361111111111112,
+      "per_family": {
+        "reduce_until_one": [
+          6,
+          12
+        ],
+        "queue_shrink": [
+          5,
+          12
+        ],
+        "elementary_ca": [
+          12,
+          12
+        ],
+        "survive_prefix": [
+          12,
+          12
+        ],
+        "instant_runoff": [
+          11,
+          12
+        ],
+        "memory_game": [
+          7,
+          12
+        ]
+      }
+    },
+    "lessons_other": {
+      "pass": 0.6666666666666666,
+      "per_family": {
+        "reduce_until_one": [
+          6,
+          12
+        ],
+        "queue_shrink": [
+          5,
+          12
+        ],
+        "elementary_ca": [
+          12,
+          12
+        ],
+        "survive_prefix": [
+          8,
+          12
+        ],
+        "instant_runoff": [
+          12,
+          12
+        ],
+        "memory_game": [
+          5,
+          12
+        ]
+      }
+    },
+    "memory_other+lessons_other": {
+      "pass": 0.8611111111111112,
+      "per_family": {
+        "reduce_until_one": [
+          9,
+          12
+        ],
+        "queue_shrink": [
+          8,
+          12
+        ],
+        "elementary_ca": [
+          12,
+          12
+        ],
+        "survive_prefix": [
+          12,
+          12
+        ],
+        "instant_runoff": [
+          12,
+          12
+        ],
+        "memory_game": [
+          9,
+          12
+        ]
+      }
+    }
+  },
+  "lessons": [
+    [
+      "Write a Python function.\ndef queue_shrink(q: list[int]) -> int: Simulate a queue: at each step, let L = len(q). Pop the front element x. If x > L, push x-1 to the back. Count and return the number of steps until q is empty.\nExamples:\n  queue_shrink([]) == 0\n  queue_shrink([1]) == 1\n  queue_shrink([5, 8, 4, 1]) == 14\n  queue_shrink([-2, 8, 7, 6, 2, 1, 2, -2]) == 15\n  queue_shrink([-1, -3, -1, 2, 0, 1, 7]) == 13\nReply with only one python code block defining the function (standard library only).",
+      "I initially mishandled the threshold by comparing x to L after the pop and reinserting x instead of x-1; the correct rule is to use the queue length before popping and append x-1 only when x > L.",
+      "queue_shrink"
+    ],
+    [
+      "Write a Python function.\ndef queue_shrink(q: list[int]) -> int: Simulate a queue: at each step, let L = len(q). Pop the front element x. If x > L, push x-1 to the back. Count and return the number of steps until q is empty.\nExamples:\n  queue_shrink([-1, 7, -1, -1, -2, 5]) == 15\n  queue_shrink([8, 0, -3]) == 10\n  queue_shrink([5, 2, 7, 8, -1, -2, 3, 7]) == 24\n  queue_shrink([2]) == 2\n  queue_shrink([1, 4, 3, 6, 5, 0, 5]) == 17\nReply with only one python code block defining the function (standard library only).",
+      "The rule: after popping the front element, L must be the current queue length, and x is pushed back only when x > L (strictly greater), not when x >= L. Recompute L each step after the pop.",
+      "queue_shrink"
+    ],
+    [
+      "Write a Python function.\ndef queue_shrink(q: list[int]) -> int: Simulate a queue: at each step, let L = len(q). Pop the front element x. If x > L, push x-1 to the back. Count and return the number of steps until q is empty.\nExamples:\n  queue_shrink([0, 2, -2, 2, 1, 7]) == 12\n  queue_shrink([-2, 3, 6, 4, 5]) == 14\n  queue_shrink([]) == 0\n  queue_shrink([8, 5, 2, 7, 5, 3]) == 20\n  queue_shrink([7, 6, 2, 2, -1]) == 15\nReply with only one python code block defining the function (standard library only).",
+      "The condition must compare x to the queue length before popping, not after. Reinsert x-1 only when x exceeds that original L.",
+      "queue_shrink"
+    ],
+    [
+      "Write a Python function.\ndef queue_shrink(q: list[int]) -> int: Simulate a queue: at each step, let L = len(q). Pop the front element x. If x > L, push x-1 to the back. Count and return the number of steps until q is empty.\nExamples:\n  queue_shrink([-2]) == 1\n  queue_shrink([1, -2, -1, 4, -1, 7, 4]) == 15\n  queue_shrink([2, 3, 6]) == 9\n  queue_shrink([]) == 0\n  queue_shrink([7, -2, -2]) == 9\nReply with only one python code block defining the function (standard library only).",
+      "Always use the current queue length after popping to decide: push only if x > L. I initially misused the original length or comparison, causing wrong counts.",
+      "queue_shrink"
+    ],
+    [
+      "Write a Python function.\ndef queue_shrink(q: list[int]) -> int: Simulate a queue: at each step, let L = len(q). Pop the front element x. If x > L, push x-1 to the back. Count and return the number of steps until q is empty.\nExamples:\n  queue_shrink([6]) == 6\n  queue_shrink([-2, 1, 5, -2]) == 8\n  queue_shrink([]) == 0\n  queue_shrink([]) == 0\n  queue_shrink([8, 5]) == 12\nReply with only one python code block defining the function (standard library only).",
+      "Use `L = len(q)` *before* popping, and push `x-1` only when `x > L` strictly.",
+      "queue_shrink"
+    ],
+    [
+      "Write a Python function.\ndef memory_game(starting: list[int], turns: int) -> int: The spoken sequence starts with the given numbers, one per turn (1-indexed). For each turn after the initial list, look at the number spoken on the previous turn. If that number had never been spoken before that previous turn, speak 0. Otherwise speak the number of turns elapsed since its immediately previous occurrence (current turn index minus the index of its last occurrence strictly before the previous turn). Return the number spoken on turn `turns`.\nExamples:\n  memory_game([1], 39) == 25\n  memory_game([0, 11, 7, 3, 18], 4) == 3\n  memory_game([17, 13, 13, 7], 14) == 6\n  memory_game([9, 5, 0, 19], 44) == 5\n  memory_game([3, 12, 5], 50) == 11\nReply with only one python code block defining the function (standard library only).",
+      "The key rule is to compare against the number's last occurrence strictly before the previous turn, using the previous turn's index as the baseline for the gap. Don't update the occurrence record until after calculating the next number.",
+      "memory_game"
+    ],
+    [
+      "Write a Python function.\ndef memory_game(starting: list[int], turns: int) -> int: The spoken sequence starts with the given numbers, one per turn (1-indexed). For each turn after the initial list, look at the number spoken on the previous turn. If that number had never been spoken before that previous turn, speak 0. Otherwise speak the number of turns elapsed since its immediately previous occurrence (current turn index minus the index of its last occurrence strictly before the previous turn). Return the number spoken on turn `turns`.\nExamples:\n  memory_game([13], 45) == 11\n  memory_game([4], 4) == 1\n  memory_game([17], 5) == 0\n  memory_game([13, 9], 45) == 3\n  memory_game([19], 36) == 15\nReply with only one python code block defining the function (standard library only).",
+      "The key rule: on each new turn, check if the previous number appeared *before* the previous turn, and if so, speak the difference between the current turn number and that earlier occurrence index—not the previous turn's index. Ensure you don't count the previous turn itself as a prior occurrence.",
+      "memory_game"
+    ],
+    [
+      "Write a Python function.\ndef memory_game(starting: list[int], turns: int) -> int: The spoken sequence starts with the given numbers, one per turn (1-indexed). For each turn after the initial list, look at the number spoken on the previous turn. If that number had never been spoken before that previous turn, speak 0. Otherwise speak the number of turns elapsed since its immediately previous occurrence (current turn index minus the index of its last occurrence strictly before the previous turn). Return the number spoken on turn `turns`.\nExamples:\n  memory_game([17, 15], 21) == 5\n  memory_game([2], 42) == 1\n  memory_game([13, 13, 19, 17, 9], 20) == 6\n  memory_game([10, 9, 1, 7], 24) == 19\n  memory_game([4], 24) == 1\nReply with only one python code block defining the function (standard library only).",
+      "Ensure you store a number’s last spoken turn before using it for the next number; the elapsed turns count excludes the current turn itself, so use `turn - 1 - last[prev]`.",
+      "memory_game"
+    ],
+    [
+      "Write a Python function.\ndef memory_game(starting: list[int], turns: int) -> int: The spoken sequence starts with the given numbers, one per turn (1-indexed). For each turn after the initial list, look at the number spoken on the previous turn. If that number had never been spoken before that previous turn, speak 0. Otherwise speak the number of turns elapsed since its immediately previous occurrence (current turn index minus the index of its last occurrence strictly before the previous turn). Return the number spoken on turn `turns`.\nExamples:\n  memory_game([7, 6, 8], 40) == 3\n  memory_game([9, 1, 11, 7], 35) == 0\n  memory_game([19], 13) == 5\n  memory_game([6], 44) == 11\n  memory_game([5], 29) == 7\nReply with only one python code block defining the function (standard library only).",
+      "The key rule I got wrong: you must check if the previous number was spoken *before* that previous turn, so don't include the last starting number in your initial map. Initialize the seen dict with all starting numbers except the last, then update after computing each new turn.",
+      "memory_game"
+    ],
+    [
+      "Write a Python function.\ndef memory_game(starting: list[int], turns: int) -> int: The spoken sequence starts with the given numbers, one per turn (1-indexed). For each turn after the initial list, look at the number spoken on the previous turn. If that number had never been spoken before that previous turn, speak 0. Otherwise speak the number of turns elapsed since its immediately previous occurrence (current turn index minus the index of its last occurrence strictly before the previous turn). Return the number spoken on turn `turns`.\nExamples:\n  memory_game([0, 2, 15, 9], 3) == 15\n  memory_game([3, 12, 15, 13, 0], 45) == 0\n  memory_game([3, 4, 6], 43) == 4\n  memory_game([9, 3, 7, 11, 10], 9) == 0\n  memory_game([8, 18, 17], 9) == 0\nReply with only one python code block defining the function (standard library only).",
+      "Remember: the previous turn's number must be checked against history **before** that turn itself, not including it. Record the current turn only after computing the gap, so new numbers correctly yield 0.",
+      "memory_game"
+    ]
+  ],
+  "train_verified": 46
+}

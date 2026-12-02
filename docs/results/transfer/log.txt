@@ -1,0 +1,6 @@
+training: 46/48 verified, lessons 10
+direct                       81%  {'reduce_until_one': [11, 12], 'queue_shrink': [7, 12], 'elementary_ca': [12, 12], 'survive_prefix': [9, 12], 'instant_runoff': [12, 12], 'memory_game': [7, 12]}
+memory_same                  100%  {'reduce_until_one': [12, 12], 'queue_shrink': [12, 12], 'elementary_ca': [12, 12], 'survive_prefix': [12, 12], 'instant_runoff': [12, 12], 'memory_game': [12, 12]}
+memory_other                 74%  {'reduce_until_one': [6, 12], 'queue_shrink': [5, 12], 'elementary_ca': [12, 12], 'survive_prefix': [12, 12], 'instant_runoff': [11, 12], 'memory_game': [7, 12]}
+lessons_other                67%  {'reduce_until_one': [6, 12], 'queue_shrink': [5, 12], 'elementary_ca': [12, 12], 'survive_prefix': [8, 12], 'instant_runoff': [12, 12], 'memory_game': [5, 12]}
+memory_other+lessons_other   86%  {'reduce_until_one': [9, 12], 'queue_shrink': [8, 12], 'elementary_ca': [12, 12], 'survive_prefix': [12, 12], 'instant_runoff': [12, 12], 'memory_game': [9, 12]}
