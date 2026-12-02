@@ -1,4 +1,5 @@
 name: adapter-eval
+run-name: adapter-eval ${{ inputs.candidate_run }}
 # Champion/challenger evaluation of distilled adapters, one parallel job per family.
 on:
   workflow_dispatch:

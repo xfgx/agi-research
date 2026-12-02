@@ -8,6 +8,8 @@ State machine per role, persisted in state/autodistill/<role>.json, advanced by
   idle        collect new oracle-verified traces; if >= min_new_rows, merge with
               everything consumed so far, upload, launch AutoScientist -> training
   training    poll the run; on success download the adapter -> evaluating
+              (in CI with AUTODISTILL_DELEGATE=1: dispatch the parallel adapter-eval
+              workflow instead -> awaiting_eval, then apply its decision)
   evaluating  score challenger (and champion where missing) on every suite:
               all families ever trained, test + OOD splits, held-out seeds;
               AdapterRegistry decides (margin on mean test, no extra wrong,
@@ -62,6 +64,37 @@ def families_in(path: str) -> set:
         if f:
             out.add(f)
     return out
+
+
+def _gh(method, path, body=None, raw=False):
+    """Minimal GitHub REST call with the workflow's GITHUB_TOKEN (CI only)."""
+    import urllib.request
+    url = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}{path}"
+    req = urllib.request.Request(url, method=method, data=None if body is None else json.dumps(body).encode(),
+                                 headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                                          "Accept": "application/vnd.github+json"})
+    with urllib.request.urlopen(req) as r:
+        data = r.read()
+        return data if raw else (json.loads(data) if data else None)
+
+
+def _download_artifact(artifact_id) -> dict:
+    """Artifact zips redirect to blob storage, which must not receive the token."""
+    import io
+    import urllib.request
+    import zipfile
+
+    class NoAuthRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            new = super().redirect_request(req, fp, code, msg, headers, newurl)
+            if new is not None:
+                new.remove_header("Authorization")
+            return new
+    url = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{artifact_id}/zip"
+    req = urllib.request.Request(url, headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"]})
+    data = urllib.request.build_opener(NoAuthRedirect).open(req).read()
+    z = zipfile.ZipFile(io.BytesIO(data))
+    return {n: z.read(n) for n in z.namelist()}
 
 
 class AutoDistill:
@@ -151,6 +184,16 @@ class AutoDistill:
             run = adaption.Adaption(timeout=120).autoscientist.get(self.s["run_id"])
             if run.status in ("pending", "running"):
                 self._log(f"training: {run.status}, iterations {run.iterations_completed}")
+            elif run.status == "succeeded" and run.download_available and os.environ.get("AUTODISTILL_DELEGATE"):
+                # CI: evaluate in parallel via the adapter-eval workflow instead of serially here
+                champ = self.registry.champion(self.role)
+                fams = sorted(set(self.s["families"]) | families_in(self.s["dataset"]))
+                _gh("POST", "/actions/workflows/adapter-eval.yml/dispatches",
+                    {"ref": os.environ.get("GITHUB_REF_NAME", "main"),
+                     "inputs": {"candidate_run": self.s["run_id"], "champion_run": (champ or {}).get("run_id") or "",
+                                "families": json.dumps(fams), "pr_number": ""}})
+                self.s.update(phase="awaiting_eval", families=fams, win_rate=run.best_win_rate)
+                self._log(f"training -> awaiting_eval: dispatched adapter-eval for {self.s['run_id']} on {len(fams)} families")
             elif run.status == "succeeded" and run.download_available:
                 from distill import download
                 dest = os.path.join(self.dir, f"{self.role}_v{self.s['version']}_ckpt")
@@ -162,6 +205,28 @@ class AutoDistill:
             else:
                 self.s["phase"] = "idle"
                 self._log(f"training failed: {run.status} {run.error}")
+        elif ph == "awaiting_eval":
+            runs = _gh("GET", "/actions/workflows/adapter-eval.yml/runs?per_page=30")["workflow_runs"]
+            mine = [r for r in runs if self.s["run_id"] in (r.get("display_title") or "")]
+            if not mine or mine[0]["status"] != "completed":
+                self._log(f"awaiting_eval: {mine[0]['status'] if mine else 'not started yet'}")
+            elif mine[0]["conclusion"] != "success":
+                self.s["phase"] = "idle"
+                self._log(f"awaiting_eval: adapter-eval {mine[0]['conclusion']}; back to idle")
+            else:
+                arts = _gh("GET", f"/actions/runs/{mine[0]['id']}/artifacts")["artifacts"]
+                dec = json.loads(_download_artifact(next(a["id"] for a in arts if a["name"] == "decision"))["decision.json"])
+                champ = self.registry.champion(self.role)
+                if champ:
+                    champ["metrics"] = dec["champion_metrics"]
+                cand = {"name": f"{self.role}-v{self.s['version']}", "path": None, "run_id": self.s["run_id"],
+                        "metrics": dec["candidate_metrics"], "wrong": 0}
+                if not champ:
+                    cand["baseline"] = dec["champion_metrics"]       # champion_run empty -> base model
+                ok, why = self.registry.propose(self.role, cand, "mean_test")
+                self.s["phase"] = "idle"
+                self._log(f"awaiting_eval -> idle: {cand['name']} {'PROMOTED' if ok else 'rejected'}: {why} "
+                          f"(adapter-eval run {mine[0]['id']})")
         elif ph == "evaluating":
             from distill import evaluate
             # every family present in the training set gets a held-out suite

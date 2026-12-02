@@ -15,6 +15,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
+from autodistill import register_known_families  # noqa: E402
 from distill import download, evaluate  # noqa: E402
 
 
@@ -27,6 +28,7 @@ def main() -> int:
     ap.add_argument("--base", default="Qwen/Qwen3.5-2B")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    register_known_families()   # model-proposed families need their generators
     res = {"family": a.family, "n": a.n}
     arms = [("candidate", a.candidate_run), ("champion", a.champion_run or None)]
     for name, run in arms:

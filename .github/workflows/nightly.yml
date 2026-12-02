@@ -12,6 +12,7 @@ on:
         default: "3000"
 permissions:
   contents: read
+  actions: write        # autodistill dispatches adapter-eval and reads its decision
 concurrency:
   group: nightly
   cancel-in-progress: false
@@ -43,6 +44,8 @@ jobs:
       - name: Night shift
         env:
           ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          AUTODISTILL_DELEGATE: "1"
           MAX_CALLS: ${{ inputs.max_calls || '3000' }}
         run: |
           test -n "$ADAPTION_API_KEY" || { echo "secret ADAPTION_API_KEY is not set"; exit 1; }
