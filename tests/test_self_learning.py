@@ -423,6 +423,14 @@ def test_self_verify_fuzzer_and_outputs():
     assert outs == [["ok", 5], ["ok", 0]]
 
 
+def test_paired_bootstrap():
+    from stats import paired_bootstrap
+    same = paired_bootstrap([1, 0] * 30, [1, 0] * 30)
+    assert same["diff"] == 0 and not same["significant"]
+    big = paired_bootstrap([0] * 60, [1] * 40 + [0] * 20)
+    assert big["significant"] and big["ci95"][0] > 0.4
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

@@ -1,0 +1,121 @@
+{
+  "direct": {
+    "pass": 0.7222222222222222,
+    "per_family": {
+      "reduce_until_one": [
+        11,
+        12
+      ],
+      "queue_shrink": [
+        2,
+        12
+      ],
+      "elementary_ca": [
+        12,
+        12
+      ],
+      "survive_prefix": [
+        11,
+        12
+      ],
+      "instant_runoff": [
+        12,
+        12
+      ],
+      "memory_game": [
+        4,
+        12
+      ]
+    }
+  },
+  "self_verify": {
+    "pass": 0.8055555555555556,
+    "per_family": {
+      "reduce_until_one": [
+        10,
+        12
+      ],
+      "queue_shrink": [
+        9,
+        12
+      ],
+      "elementary_ca": [
+        12,
+        12
+      ],
+      "survive_prefix": [
+        10,
+        12
+      ],
+      "instant_runoff": [
+        11,
+        12
+      ],
+      "memory_game": [
+        6,
+        12
+      ]
+    },
+    "tasks_with_disagreement": 7
+  },
+  "cross_verify[glm-5.2]": {
+    "pass": 0.7638888888888888,
+    "per_family": {
+      "reduce_until_one": [
+        12,
+        12
+      ],
+      "queue_shrink": [
+        5,
+        12
+      ],
+      "elementary_ca": [
+        11,
+        12
+      ],
+      "survive_prefix": [
+        10,
+        12
+      ],
+      "instant_runoff": [
+        12,
+        12
+      ],
+      "memory_game": [
+        5,
+        12
+      ]
+    },
+    "tasks_with_disagreement": 3
+  },
+  "cross_verify[qwen3.5-397b]": {
+    "pass": 0.7916666666666666,
+    "per_family": {
+      "reduce_until_one": [
+        11,
+        12
+      ],
+      "queue_shrink": [
+        6,
+        12
+      ],
+      "elementary_ca": [
+        12,
+        12
+      ],
+      "survive_prefix": [
+        9,
+        12
+      ],
+      "instant_runoff": [
+        12,
+        12
+      ],
+      "memory_game": [
+        7,
+        12
+      ]
+    },
+    "tasks_with_disagreement": 5
+  }
+}
