@@ -1,0 +1,3 @@
+direct       82%  {'reduce_until_one': [11, 12], 'queue_shrink': [8, 12], 'elementary_ca': [12, 12], 'survive_prefix': [9, 12], 'instant_runoff': [12, 12], 'memory_game': [7, 12]}
+self_verify  81%  {'reduce_until_one': [12, 12], 'queue_shrink': [5, 12], 'elementary_ca': [12, 12], 'survive_prefix': [10, 12], 'instant_runoff': [12, 12], 'memory_game': [7, 12]}
+self_verify: tasks where A and B disagreed at first: 2

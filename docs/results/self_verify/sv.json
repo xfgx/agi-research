@@ -1,0 +1,61 @@
+{
+  "direct": {
+    "pass": 0.8194444444444444,
+    "per_family": {
+      "reduce_until_one": [
+        11,
+        12
+      ],
+      "queue_shrink": [
+        8,
+        12
+      ],
+      "elementary_ca": [
+        12,
+        12
+      ],
+      "survive_prefix": [
+        9,
+        12
+      ],
+      "instant_runoff": [
+        12,
+        12
+      ],
+      "memory_game": [
+        7,
+        12
+      ]
+    }
+  },
+  "self_verify": {
+    "pass": 0.8055555555555556,
+    "per_family": {
+      "reduce_until_one": [
+        12,
+        12
+      ],
+      "queue_shrink": [
+        5,
+        12
+      ],
+      "elementary_ca": [
+        12,
+        12
+      ],
+      "survive_prefix": [
+        10,
+        12
+      ],
+      "instant_runoff": [
+        12,
+        12
+      ],
+      "memory_game": [
+        7,
+        12
+      ]
+    },
+    "tasks_with_disagreement": 2
+  }
+}
