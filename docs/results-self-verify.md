@@ -23,3 +23,20 @@ What did help, in every experiment, was an **external** signal: hidden or public
 oracle-verified memory. For generality this points to procedures that obtain *external* evidence on a new family:
 asking for clarifying examples, executing the spec's own worked examples more aggressively, or consulting a
 different model as B (decorrelated errors). Not a procedure that only re-reads its own interpretation.
+
+## Cross-model B (run 47067005037, same 72 tasks, same seed as the run above)
+
+| arm | pass | A/B disagreed at first |
+|---|---|---|
+| direct | **72%** (82% on the identical tasks in the previous run) | – |
+| self_verify (same model as B) | 81% | 7 tasks |
+| cross_verify, B = glm-5.2 | 76% | 3 tasks |
+| cross_verify, B = qwen3.5-397b | 79% | 5 tasks |
+
+**The biggest number here is the noise.** "direct" on the *identical* 72 tasks scored 82% in one run and 72% in the
+next (queue_shrink 8/12 vs 2/12). With aggregate run-to-run noise of about ±10 pp, none of the verification arms is
+distinguishable from direct, and a different model as B did not produce more disagreements (3–5 of 72). Other models
+apparently share the same misreadings of these specs.
+
+**Methodology consequence:** effects under ~10 pp cannot be claimed from single runs of this size. From now on,
+procedure comparisons use repeated runs and report a bootstrap confidence interval (`src/stats.py`).
