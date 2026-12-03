@@ -431,6 +431,45 @@ def test_paired_bootstrap():
     assert big["significant"] and big["ci95"][0] > 0.4
 
 
+def test_active_query_asks_owner_only_on_disagreement():
+    from active_query import arm_active, arm_passive, fresh, owner_labels
+    fam = "def reference(xs):\n    return sum(x for x in xs if x > 0)\n"
+    wrong = "def f(xs):\n    return sum(xs)\n"            # a misreading: ignores 'positive only'
+    right = "def f(xs):\n    return sum(x for x in xs if x > 0)\n"
+    assert owner_labels(fam, [[[1, -2, 3]], [5]]) == [[[[1, -2, 3]], 4]]   # invalid input declined
+    pub = [[[[1, 2]], 3], [[[]], 0]]                     # public examples cannot tell the readings apart
+    hidden = [[[[-1, 2]], 2], [[[3, -3, 1]], 4]]
+    t = {"fn": "f", "task": "f sums the positive numbers", "public": pub, "hidden": hidden}
+    assert fresh([[[1, 2]], [[-1, 2]], [[9, -1]], [[9, -1]]], t, 5) == [[[9, -1]]]   # no public/hidden/dups
+
+    class Misreader:                                     # A misreads; B (literal) is right; fixes when told
+        def generate(self, system, msgs):
+            last = msgs[-1]["content"]
+            if "SECOND, independent" in last or "task author answered" in last or "confirmed" in last:
+                return "```python\n" + right + "```"
+            return "```python\n" + wrong + "```"
+    r = arm_active(Misreader(), t, fam, 3, 1)
+    assert r["hidden_pass"] and 1 <= r["queries"] <= 3
+
+    class Agreeing:                                      # A and B share the misreading -> no questions
+        def generate(self, system, msgs):
+            return "```python\n" + wrong + "```"
+    r = arm_active(Agreeing(), t, fam, 3, 1)
+    assert not r["hidden_pass"] and r["queries"] == 0
+    r = arm_passive(Agreeing(), t, fam, 3, 1)            # passive spends its budget regardless
+    assert r["queries"] >= 1
+
+
+def test_active_query_summary_has_paired_ci():
+    from active_query import summarize
+    tasks = [{"template": "a"}, {"template": "b"}] * 10
+    mk = lambda v: [{"hidden_pass": v[i % len(v)], "queries": 1} for i in range(len(tasks))]
+    res = summarize({"direct": [mk([0, 1])] * 2, "public_repair": [mk([0, 1])] * 2,
+                     "active[3]": [mk([1, 1])] * 2}, tasks, 2)
+    assert res["direct"]["pass"] == 0.5 and res["active[3]"]["pass"] == 1.0
+    assert res["active[3]"]["vs_direct"]["significant"] and res["active[3]"]["queries_per_task"] == 1
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:
