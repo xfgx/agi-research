@@ -206,11 +206,24 @@ class CodeCurriculum:
                 self.events.append({"event": "accept", "fn": fam.fn, "attempt": attempt, "checks": fam.checks})
                 fb = f"Accepted. Propose another, different task family.\n{self._prompt()}"
             else:
-                self.events.append({"event": "reject", "attempt": attempt, "reason": why})
-                fb = f"Rejected: {why}. Propose a corrected or different task family."
+                spec = re.search(r'SPEC\s*=\s*["\'](.{0,200})', code or "")
+                self.events.append({"event": "reject", "attempt": attempt, "reason": why,
+                                    "spec": spec.group(1) if spec else ""})
+                fb = f"Rejected: {why}. Propose a corrected or different task family.\n{self._prompt()}"
             msgs.append({"role": "user", "content": fb})
         return new
 
     def _prompt(self):
         lines = [f"- {n}: {s[:140]}" for n, s in existing_specs() + [(f.fn, f.spec) for f in self.families]]
-        return "Existing tasks (do NOT duplicate):\n" + "\n".join(lines) + "\nPropose one new task family."
+        out = "Existing tasks (do NOT duplicate):\n" + "\n".join(lines)
+        # Difficulty steering: show what actually turned out to be hard vs too easy for you.
+        if self.families:
+            out += ("\n\nThese families were CONFIRMED HARD for you (independent attempts disagreed on large inputs); "
+                    "aim for this kind of difficulty: subtle state that evolves over steps, rules whose meaning depends "
+                    "on timing or on the current size, and easy-to-miss edge cases:\n"
+                    + "\n".join(f"- {f.fn} ({f.checks.get('hard_pass', '?')} hard tasks solved)" for f in self.families))
+        easy = [e.get("spec", "") for e in self.events if e.get("reason", "").startswith("not a blind spot")]
+        if easy:
+            out += ("\n\nThese proposals were TOO EASY (you solved every hard instance); avoid this kind:\n"
+                    + "\n".join(f"- {x[:120]}" for x in easy[-6:]))
+        return out + "\nPropose one new task family."

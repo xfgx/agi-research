@@ -37,13 +37,17 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--out", default="out/cc.json")
     ap.add_argument("--families", default=None, help="families.json to reuse instead of proposing")
+    ap.add_argument("--propose", action="store_true", help="with --families: propose MORE families on top")
+    ap.add_argument("--save-to", default=None, help="write the curriculum here instead of overwriting --families")
     a = ap.parse_args()
     from model_port import AdaptionModel
     model = AdaptionModel()
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     fam_path = a.families or os.path.join(os.path.dirname(os.path.abspath(a.out)), "code_families.json")
     cur = CodeCurriculum(model=model, path=fam_path, workers=a.workers).load()
-    if not a.families:
+    if a.save_to:
+        cur.path = a.save_to
+    if not a.families or a.propose:
         cur.propose(target=a.target, max_attempts=a.attempts)
     for e in cur.events:
         print(e["event"], e.get("fn", ""), e.get("checks") or e.get("reason"), flush=True)
