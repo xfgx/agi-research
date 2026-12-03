@@ -172,6 +172,12 @@ the champion without forgetting. Live: the retrained v2 (undertrained: 1 epoch) 
 mean test and was **rejected**, so the working adapter stayed in service
 ([details](docs/results-stage9-autodistill.md)).
 
+## Active clarification (live, 72 tasks x 3 repeats)
+
+[docs/results-active-query.md](docs/results-active-query.md): repairing against the spec's own public examples lifts
+direct 72% -> 94% (paired 95% CI +15.7..+28.7 pp). Asking the task owner (simulated by the reference) adds +2 pp,
+which is not significant. Disagreement-targeted questions matched random owner labels with ~50x fewer questions (descriptive only).
+
 ## CI/CD (GitHub Actions)
 
 - `ci.yml` runs on every push and PR: constitution seal, all offline tests, offline evals (mock model), Lean oracle. No key needed.

@@ -468,6 +468,9 @@ def test_active_query_summary_has_paired_ci():
                      "active[3]": [mk([1, 1])] * 2}, tasks, 2)
     assert res["direct"]["pass"] == 0.5 and res["active[3]"]["pass"] == 1.0
     assert res["active[3]"]["vs_direct"]["significant"] and res["active[3]"]["queries_per_task"] == 1
+    assert res["_per_task"]["direct"][:2] == [0, 1]
+    res = summarize({"direct": [mk([0, 1])], "passive[3]": [mk([0, 1])], "active[3]": [mk([1, 1])]}, tasks, 1)
+    assert "vs_passive[3]" in res["active[3]"] and "vs_passive[3]" not in res["passive[3]"]
 
 
 if __name__ == "__main__":

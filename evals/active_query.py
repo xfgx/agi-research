@@ -168,9 +168,10 @@ def summarize(rows_by_arm, tasks, repeats):
         res[arm] = {"pass": sum(per_task[arm]) / len(tasks), "per_run": per_run,
                     "queries_per_task": sum(r["queries"] for rr in runs for r in rr) / (len(tasks) * repeats),
                     "per_family": {k: round(v[0] / v[1], 3) for k, v in fam.items()}}
-        for base in ("direct", "public_repair"):
-            if arm != base and base in per_task:
+        for base in ("direct", "public_repair") + tuple(b for b in per_task if b.startswith("passive")):
+            if arm != base and base in per_task and not (arm.startswith("passive") and base.startswith("passive")):
                 res[arm][f"vs_{base}"] = paired_bootstrap(per_task[base], per_task[arm])
+    res["_per_task"] = {arm: [round(s, 4) for s in v] for arm, v in per_task.items()}   # for later re-analysis
     return res
 
 

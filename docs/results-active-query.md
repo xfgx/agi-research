@@ -1,7 +1,7 @@
-# Active clarification: asking the task owner (pre-registered, not yet run live)
+# Active clarification: asking the task owner (pre-registered, then run live)
 
-**Status: implemented and tested offline only. No live result yet.** The live run needs explicit approval
-(paid Adaption API calls).
+**Status: live run done** (GitHub Actions run 47105641421, `deepseek-v4-flash`, 2026-12-01, owner-approved).
+Raw outputs: [results/active_query/](results/active_query/). The analysis rules below were written before the run.
 
 ## Why
 
@@ -40,3 +40,39 @@ public or hidden-test inputs are never queried. Hidden tests are used only for t
 \`experiment\` workflow, \`active_query\`, args:
 \`--families docs/results/transfer/code_families_6.json --n-test 12 --repeats 3 --k 3 --rounds 2 --max-calls 3000 --out out/aq.json\`
 Upper bound: about 12 model calls per task-repeat (72 x 3 x 12 = 2,592), hard-capped by \`--max-calls\`.
+
+## Result (run 47105641421; 72 tasks x 3 repeats; 1,270 model calls, 0 failed calls)
+
+| arm | pass (mean of 3) | per run | owner questions / task | vs direct, diff [95% CI] | vs public_repair, diff [95% CI] |
+|---|---|---|---|---|---|
+| direct | 72.2% | 69 / 71 / 76% | 0 | – | -22.2 pp [-28.7, -15.7] |
+| public_repair | **94.4%** | 96 / 94 / 93% | 0 | **+22.2 pp [+15.7, +28.7]** | – |
+| passive[3] | 96.3% | 96 / 97 / 96% | 2.94 | +24.1 pp [+17.6, +30.6] | +1.9 pp [-1.4, +5.1] |
+| active[3] | 96.8% | 97 / 97 / 96% | **0.06** | +24.5 pp [+17.6, +31.5] | +2.3 pp [-0.9, +6.0] |
+
+Per family (mean pass): queue_shrink: direct 42% -> public_repair 89% -> passive 94% -> active 100%;
+memory_game: 53% -> 78% -> 89% -> 83%. The other four families are at 97-100% with any repair.
+
+## Verdict (by the pre-registered rules)
+
+1. **Confirmed, large: repair against the spec's own public examples.** 72% -> 94%, with the whole CI far above 0, and
+   stable across repeats. This needs no new information, since the examples were already in the prompt. Running the
+   code on them, though, gives the external signal that re-reading the spec did not: in the earlier self-verification
+   arms the model saw the same examples in the prompt but never ran its code on them. Most of the blind-spot gap
+   on these families was "not checking the given examples", not "missing information".
+2. **Not confirmed: owner questions on top of repair.** passive +1.9 pp and active +2.3 pp vs public_repair. Both CIs
+   include 0, so no gain is claimed.
+3. **Active vs passive: no claim.** The pre-registered paired CI for active - passive could not be computed, because
+   this run saved only aggregates. Per-task outcomes are now saved (`_per_task`, `vs_passive[k]`) for the next run.
+   The means differ by 0.5 pp, so no difference is expected. One observation is notable and descriptive only:
+   active reached the same level with **0.06 questions per task versus 2.94**, about 50x fewer owner labels. A and B
+   rarely disagreed (as predicted), so active mostly behaved like public_repair.
+4. Methodology check: direct varied 69-76% across repeats (consistent with the ~±10 pp noise seen before). The repaired
+   arms varied only 93-97%.
+
+## Consequences
+
+- Baselines that report "direct" without example-repair understate the model. From now on public_repair is the
+  baseline that every procedure has to beat.
+- The residual errors (about 3-6%) sit in memory_game and queue_shrink. Testing whether targeted owner questions help
+  *there* needs more tasks from those families, a larger k, and per-task outcomes for the active - passive CI.
