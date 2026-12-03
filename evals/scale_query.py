@@ -39,7 +39,7 @@ from self_verify import NAIVE, SYSTEM            # noqa: E402
 from stats import paired_bootstrap               # noqa: E402
 
 PER_CALL = 2.0       # seconds per input (scaled probes and repair feedback)
-GRADE_CALL = 5.0     # seconds per hidden test in the diagnostic pass
+GRADE_CALL = 4.0     # seconds per hidden test in the diagnostic pass (below the 5 s CPU cap per child)
 
 _TIMED_RUNNER = r'''
 import json, sys, copy, signal
@@ -71,11 +71,18 @@ sys.stdout.write(json.dumps({"error": None, "outs": outs}))
 
 
 def timed_outputs(code, fn, inputs, per=PER_CALL):
-    """[[status, value], ...] per input (status ok / raise / timeout), or None if the code does not load."""
+    """[[status, value], ...] per input (ok / raise / timeout / killed), or None if the code does not load.
+    Each input runs in its OWN child: the sandbox caps CPU at 5 s per child (RLIMIT_CPU), so running all inputs in
+    one child made a few slow inputs kill the whole batch (bug in run 47167712967, reported as 'load_error')."""
     if not code or not inputs or not static_check(code, required=(fn,)).ok:
         return None
-    r = _spawn(_TIMED_RUNNER, {"code": code, "fn": fn, "inputs": inputs, "per": per}, per * len(inputs) + 15)
-    return None if (r is None or r["outs"] is None) else r["outs"]
+    outs = []
+    for x in inputs:
+        r = _spawn(_TIMED_RUNNER, {"code": code, "fn": fn, "inputs": [x], "per": per}, per + 15)
+        if r is not None and r["outs"] is None:
+            return None                                   # genuinely does not load
+        outs.append(["killed", None] if r is None else r["outs"][0])   # CPU/memory limit or crash
+    return outs
 
 
 def owner_scaled(family_code, inputs, per=PER_CALL):
@@ -87,9 +94,7 @@ def owner_scaled(family_code, inputs, per=PER_CALL):
 
 
 def _owner(family_code, inputs, per):
-    r = _spawn(_TIMED_RUNNER, {"code": family_code, "fn": "reference", "inputs": inputs, "per": per},
-               per * len(inputs) + 15)
-    return None if (r is None or r["outs"] is None) else r["outs"]
+    return timed_outputs(family_code, "reference", inputs, per)
 
 
 def _grow(v, rng, f):
@@ -135,7 +140,8 @@ def check(code, fn, tests, per=PER_CALL):
     for (a, e), (st, v) in zip(tests, outs):
         if st == "ok" and v == e:
             continue
-        got = repr(v) if st == "ok" else (f"raised {v}" if st == "raise" else f"timed out (> {per:.0f} s)")
+        got = (repr(v) if st == "ok" else f"raised {v}" if st == "raise" else
+               f"timed out (> {per:.0f} s)" if st == "timeout" else "was killed (CPU or memory limit)")
         fails.append((a, e, got))
     return fails
 
@@ -167,7 +173,8 @@ def diagnose(t, code):
         return d
     kinds = []
     for (a, e), (st, v) in zip(t["hidden"], outs):
-        kinds.append("ok" if st == "ok" and v == e else ("wrong" if st == "ok" else st))
+        kinds.append("ok" if st == "ok" and v == e else ("wrong" if st == "ok" else
+                     "timeout" if st in ("timeout", "killed") else st))
     d.update(load_error=False, easy_ok=all(k == "ok" for k in kinds[:n_easy]),
              hard_ok=all(k == "ok" for k in kinds[n_easy:]),
              wrong=kinds.count("wrong"), raised=kinds.count("raise"), timeout=kinds.count("timeout"))

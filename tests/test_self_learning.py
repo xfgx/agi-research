@@ -481,6 +481,9 @@ def test_scale_query_probes_and_diagnostics():
     slow = "def f(xs, n):\n    while True:\n        pass\n"
     outs = timed_outputs(slow, "f", [[[1], 1], [[2], 2]], per=0.2)
     assert [o[0] for o in outs] == ["timeout", "timeout"]                 # per-input limit, no hang
+    outs = timed_outputs(slow.replace("def f", "def g") + "def f(xs, n):\n    return g(xs, n) if n == 7 else n\n", "f",
+                         [[[1], 7], [[1], 7], [[1], 7], [[1], 3]], per=2.0)
+    assert outs[-1] == ["ok", 3]          # slow inputs no longer kill the batch (5 s CPU cap per child)
     fam = "def reference(xs, n):\n    if n > 100:\n        raise ValueError\n    return sum(xs)\n"
     assert owner_scaled(fam, [[[1, 2], 5], [[1], 500]]) == [[[[1, 2], 5], 3]]   # owner declines invalid input
     fails = check("def f(xs, n):\n    return len(xs)\n", "f", [[[[1, 2], 5], 3], [[[1], 1], 1]])

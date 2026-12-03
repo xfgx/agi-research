@@ -25,3 +25,19 @@ times out.
   only hard ones ("hard_only" > half of the failures).
 - H2 (fix): scale_passive or scale_active > public_repair only if the paired 95% CI is above 0; scale_active >
   scale_passive only if \`vs_scale_passive\` has its CI above 0.
+
+## Run 47167712967: INVALID (instrument bug), kept for the record
+
+The sandbox caps CPU at 5 s per child process (RLIMIT_CPU). `timed_outputs` ran all inputs in one child with a 2-5 s
+alarm *per input*, so a few slow inputs killed the whole batch. That had two effects:
+- the diagnostics reported 68-79 "load_error"s per arm, which mostly mean "slow or looping", not "does not load";
+- repair feedback in all arms could say "the code does not load" for code that was only slow, which is **false
+  feedback**. The official grade (`run_tests`) was unaffected, but every arm's repair loop was.
+
+Observed (not interpretable as an arm comparison): public_repair 67.9%, scale_passive 69.6%, scale_active 65.0%; all
+differences n.s. queue_shrink public_repair fell to 43% (89-92% in earlier runs). Whether this comes from the false
+feedback or from the different tasks (seed 9000) is **not known**.
+Raw: [results/active_query/scale.json](results/active_query/scale.json).
+
+**Fix:** every input runs in its own child, and the diagnostic limit is 4 s, below the cap. A regression test
+covers this. **Re-run:** same pre-registered design, same seed 9000.
