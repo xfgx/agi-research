@@ -176,7 +176,8 @@ mean test and was **rejected**, so the working adapter stayed in service
 
 [docs/results-active-query.md](docs/results-active-query.md): repairing against the spec's own public examples lifts
 direct 72% -> 94% (paired 95% CI +15.7..+28.7 pp). Asking the task owner (simulated by the reference) adds +2 pp,
-which is not significant. Disagreement-targeted questions matched random owner labels with ~50x fewer questions (descriptive only).
+which is not significant. A follow-up on the two hardest families (80 fresh tasks x 3) replicated repair (45% -> 89%).
+Owner questions with k = 6 gave no gain (-1 to -3 pp, n.s.), and active vs passive showed no difference.
 
 ## CI/CD (GitHub Actions)
 

@@ -88,3 +88,29 @@ and does asking where readings disagree beat random owner labels for the same bu
   `vs_passive[6]` has its CI above 0. Per-task outcomes are saved.
 - Expectation stated in advance: A and B rarely disagree, so active will ask few questions; if active ~ public_repair
   while passive > public_repair, then disagreement is a poor question selector for shared misreadings.
+
+### Follow-up result (run 47127726763; 80 fresh tasks x 3 repeats; 1,729 calls, 0 failed calls)
+
+| arm | pass (mean of 3) | per run | questions / task | vs public_repair, diff [95% CI] |
+|---|---|---|---|---|
+| direct | 44.6% | 40 / 57 / 36% | 0 | -44.6 pp [-52.1, -37.1] |
+| public_repair | **89.2%** | 90 / 86 / 91% | 0 | – |
+| passive[6] | 85.8% | 86 / 81 / 90% | 5.60 | -3.3 pp [-10.0, +3.3] |
+| active[6] | 87.9% | 90 / 84 / 90% | 0.58 | -1.3 pp [-7.1, +4.2] |
+
+active - passive: +2.1 pp [-4.6, +8.7]. Per family: queue_shrink 36% -> 92% (repair) / 90% (passive) / 88% (active);
+memory_game 53% -> 87% / 82% / 88%.
+
+**Verdict (pre-registered rules):**
+- Repair against public examples **replicates** on fresh tasks of the hardest families: +44.6 pp, CI far above 0.
+- Owner questions **do not help**, even with k = 6 on exactly the families where errors remain. passive and active are
+  at or slightly below public_repair; neither CI excludes 0. **No gain is claimed for active vs passive.**
+- The prediction was partly wrong: active asked more often here (0.58 questions/task), but the answers did not
+  turn into higher pass rates.
+- Unconfirmed hypothesis for why: all questions are about *small* inputs, mutated from the easy public examples,
+  while half of the hidden tests use large "hard" inputs. The remaining errors may only appear at scale (rare branches
+  or timeouts). These runs did not save per-test failure types, so this is not verified.
+
+**Overall conclusion of this line:** among the family-independent procedures tried here (self-verification,
+cross-model B, owner questions), the only reliable gain is to *execute the code on the examples you already have,
+then repair*. Extra information about small inputs adds nothing measurable on top.
