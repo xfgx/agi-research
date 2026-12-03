@@ -1,0 +1,39 @@
+name: run-scale-query-2
+# One-shot bounded live RE-run of evals/scale_query.py after the instrument fix (owner-approved 2026-12-01).
+# Triggered only by a push to this run branch; results are committed back to the same branch.
+# Pushes made with GITHUB_TOKEN do not trigger workflows, so this cannot re-trigger itself.
+on:
+  push:
+    branches: [claude/run-scale-query-2]
+    paths: [".github/workflows/run-scale-query-2.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: run-scale-query-2
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Run (bounded)
+        env:
+          ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
+        run: |
+          mkdir -p docs/results/active_query
+          python3 evals/scale_query.py --model adaption \
+            --families docs/results/active_query/families_residual2.json --n-test 40 --repeats 3 --k 6 --rounds 2 \
+            --seed 9000 --max-calls 4000 --workers 12 --out docs/results/active_query/scale2.json 2>&1 | tee docs/results/active_query/scale2_log.txt
+          { echo '## scale_query'; echo '```'; tail -40 docs/results/active_query/scale2_log.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit results back to the run branch
+        if: always()
+        run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          echo "run_id=${{ github.run_id }}" > docs/results/active_query/scale2_run.txt
+          git add docs/results/active_query
+          git commit -m "scale_query live results (run ${{ github.run_id }}) [skip ci]" && git push origin HEAD:claude/run-scale-query-2
