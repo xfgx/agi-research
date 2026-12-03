@@ -76,3 +76,15 @@ memory_game: 53% -> 78% -> 89% -> 83%. The other four families are at 97-100% wi
   baseline that every procedure has to beat.
 - The residual errors (about 3-6%) sit in memory_game and queue_shrink. Testing whether targeted owner questions help
   *there* needs more tasks from those families, a larger k, and per-task outcomes for the active - passive CI.
+
+## Follow-up (pre-registered before the run): the residual families only
+
+Question: on the two families where public_repair leaves errors (queue_shrink, memory_game), do owner questions help,
+and does asking where readings disagree beat random owner labels for the same budget?
+
+- Fresh tasks: seed 7000, 40 per family (80 tasks), 3 repeats, k = 6, rounds = 2, `--max-calls 3500`.
+  Families file: `docs/results/active_query/families_residual2.json` (the same two family definitions).
+- Claims: passive or active > public_repair only if the paired 95% CI is above 0, and active > passive only if
+  `vs_passive[6]` has its CI above 0. Per-task outcomes are saved.
+- Expectation stated in advance: A and B rarely disagree, so active will ask few questions; if active ~ public_repair
+  while passive > public_repair, then disagreement is a poor question selector for shared misreadings.
