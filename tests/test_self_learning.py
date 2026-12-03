@@ -473,6 +473,27 @@ def test_active_query_summary_has_paired_ci():
     assert "vs_passive[3]" in res["active[3]"] and "vs_passive[3]" not in res["passive[3]"]
 
 
+def test_scale_query_probes_and_diagnostics():
+    from scale_query import check, diagnose, owner_scaled, scale_inputs, summarize, timed_outputs
+    pub = [[[[1, 2, 3], 4], 6], [[[5], 2], 5]]
+    sc = scale_inputs(pub, n=20, seed=3)
+    assert len(sc) == 20 and max(len(x[0]) for x in sc) > 3 and max(x[1] for x in sc) > 4   # actually larger
+    slow = "def f(xs, n):\n    while True:\n        pass\n"
+    outs = timed_outputs(slow, "f", [[[1], 1], [[2], 2]], per=0.2)
+    assert [o[0] for o in outs] == ["timeout", "timeout"]                 # per-input limit, no hang
+    fam = "def reference(xs, n):\n    if n > 100:\n        raise ValueError\n    return sum(xs)\n"
+    assert owner_scaled(fam, [[[1, 2], 5], [[1], 500]]) == [[[[1, 2], 5], 3]]   # owner declines invalid input
+    fails = check("def f(xs, n):\n    return len(xs)\n", "f", [[[[1, 2], 5], 3], [[[1], 1], 1]])
+    assert len(fails) == 1 and fails[0][2] == "2"
+    t = {"fn": "f", "hidden": [[[[1, 2], 1], 3], [[[4], 1], 4], [[[1] * 50, 9], 50], [[[2] * 9, 9], 18]], "n_easy": 2}
+    d = diagnose(t, "def f(xs, n):\n    return sum(xs) if len(xs) < 5 else 0\n")
+    assert not d["hidden_pass"] and d["easy_ok"] and not d["hard_ok"] and d["wrong"] == 2
+    rows = {"public_repair": [[{**d, "queries": 0}] * 2], "scale_passive": [[{**d, "queries": 3}] * 2],
+            "scale_active": [[{**d, "queries": 1}] * 2]}
+    res = summarize(rows, [{"template": "a"}] * 2, 1)
+    assert res["public_repair"]["failures"]["hard_only"] == 2 and "vs_scale_passive" in res["scale_active"]
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:
