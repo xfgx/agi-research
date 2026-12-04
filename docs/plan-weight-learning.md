@@ -34,3 +34,20 @@ specifications better?**
 3. `build` (API): about 6 train families x 30 tasks x k=4, roughly 720 teacher calls.
 4. Launch AutoScientist runs (SFT through the existing `evals/distill.py launch`; the DPO launch with a preference-pairs dataset is still to be written).
 5. Local held-out evaluation on a self-hosted runner.
+
+## Pre-registered first training run (written before any training)
+
+- **Student:** Qwen/Qwen3.5-4B with a LoRA adapter, AutoScientist `instruction` (SFT), 1 iteration. The floor check
+  (run 47323900557, CPU, greedy, no thinking, 3,072 new tokens, 5 tasks per family) passed 28/60 tasks: not at floor,
+  not at ceiling. Qwen3.5-2B passed 9/65.
+- **Held-out families** (never in training): elementary_ca, instant_runoff, move_2048, queue_shrink, memory_game,
+  remove_dominant. They were chosen *before training* as the families where the 4B base has room (mean hidden-test
+  fraction 0.12-0.64) and to mix the teacher's kinds (easy / non-termination / true blind spot).
+- **Train families:** chip_fire, parity_merge, prune_cyclic_peaks, reduce_coprime, reduce_until_one, remove_triplets,
+  survive_prefix. That is 7 x up to 20 verified teacher solutions (seed 20000+), so nothing from the held-out families.
+- **Evaluation:** base vs base + adapter, the same 8 tasks per family (seed 30000+), greedy, the same settings as the
+  floor check. 6 held-out families plus 2 train families (reduce_until_one, remove_triplets) as an in-family sanity check.
+- **Metrics:** per-task full pass and the hidden-test fraction. Paired bootstrap 95% CI over held-out tasks for
+  (adapter - base). **Transfer is claimed only if the CI of the hidden-test fraction or of the pass rate is above 0.**
+  A gain on train families alone is memorisation. With 48 held-out tasks, only large effects are detectable;
+  a null result is "no detectable transfer", not "no transfer".

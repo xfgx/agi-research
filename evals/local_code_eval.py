@@ -44,7 +44,11 @@ def main() -> int:
     model = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.bfloat16)
     if a.adapter:
         from peft import PeftModel
-        model = PeftModel.from_pretrained(model, a.adapter)
+        from distill import _text_only_adapter
+        model = PeftModel.from_pretrained(model, _text_only_adapter(a.adapter, a.model))
+        n_lora = sum(1 for n, _ in model.named_modules() if n.endswith("lora_A"))
+        print(f"LoRA modules attached: {n_lora}", flush=True)
+        assert n_lora > 0, "adapter did not attach"
     model.eval()
     rows = []
     for i in range(a.n):

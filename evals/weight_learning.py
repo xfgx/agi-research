@@ -124,6 +124,21 @@ def launch(out_dir, model, method, iterations):
     return run.id
 
 
+def wait(run_id, max_hours=5.5, every=60):
+    """Poll an AutoScientist run until it is terminal; print the final status. Exit code 0 only on success."""
+    import time
+    import adaption
+    c = adaption.Adaption(timeout=300)
+    t0 = time.time()
+    while True:
+        d = c.autoscientist.get(run_id).model_dump()
+        print({k: d.get(k) for k in ("status", "iterations_completed", "best_win_rate", "download_available",
+                                     "error")}, flush=True)
+        if d["status"] in ("succeeded", "failed", "cancelled") or time.time() - t0 > max_hours * 3600:
+            return d["status"] == "succeeded" and d.get("download_available")
+        time.sleep(every)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -142,6 +157,9 @@ def main() -> int:
     s3.add_argument("--model", required=True)
     s3.add_argument("--method", choices=["instruction", "alignment"], default="instruction")
     s3.add_argument("--iterations", type=int, default=1)
+    s3.add_argument("--run-id-file", default=None)
+    s4 = sub.add_parser("wait")
+    s4.add_argument("--run", required=True)
     b.add_argument("--heldout", default="", help="comma-separated held-out families (pre-registered split), or 'none' to collect for all")
     b.add_argument("--out", default="state/wl")
     a = ap.parse_args()
@@ -149,8 +167,12 @@ def main() -> int:
         print(assemble(a.data, set(a.heldout.split(",")), a.out))
         return 0
     if a.cmd == "launch":
-        launch(a.dir, a.model, a.method, a.iterations)
+        rid = launch(a.dir, a.model, a.method, a.iterations)
+        if a.run_id_file:
+            open(a.run_id_file, "w").write(rid)
         return 0
+    if a.cmd == "wait":
+        return 0 if wait(a.run) else 1
     if a.cmd == "build":
         import threading
         import adaption
