@@ -1,0 +1,297 @@
+{
+  "start": 6,
+  "end": 13,
+  "families": [
+    "reduce_until_one",
+    "queue_shrink",
+    "elementary_ca",
+    "survive_prefix",
+    "instant_runoff",
+    "memory_game",
+    "move_2048",
+    "prune_cyclic_peaks",
+    "chip_fire",
+    "remove_triplets",
+    "parity_merge",
+    "reduce_coprime",
+    "remove_dominant"
+  ],
+  "model_calls": 185,
+  "events": [
+    {
+      "event": "reject",
+      "attempt": 1,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "accept",
+      "fn": "move_2048",
+      "attempt": 2,
+      "checks": {
+        "distinct": 1.0,
+        "grounded_easy": "12/12",
+        "hard_pass": "2/3"
+      }
+    },
+    {
+      "event": "reject",
+      "attempt": 3,
+      "reason": "inputs not diverse (53% distinct)"
+    },
+    {
+      "event": "reject",
+      "attempt": 4,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 5,
+      "reason": "inputs not diverse (70% distinct)"
+    },
+    {
+      "event": "reject",
+      "attempt": 6,
+      "reason": "not grounded: independent solution agrees on 0/12 easy cases (static: forbidden name: __)"
+    },
+    {
+      "event": "reject",
+      "attempt": 7,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 8,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 1,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 2,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 3,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 4,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 5,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 6,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 7,
+      "reason": "no code block"
+    },
+    {
+      "event": "accept",
+      "fn": "prune_cyclic_peaks",
+      "attempt": 8,
+      "checks": {
+        "distinct": 0.9333333333333333,
+        "grounded_easy": "12/12",
+        "hard_pass": "2/3"
+      }
+    },
+    {
+      "event": "reject",
+      "attempt": 1,
+      "reason": "no code block"
+    },
+    {
+      "event": "reject",
+      "attempt": 2,
+      "reason": "inputs not diverse (70% distinct)"
+    },
+    {
+      "event": "accept",
+      "fn": "chip_fire",
+      "attempt": 3,
+      "checks": {
+        "distinct": 0.9666666666666667,
+        "grounded_easy": "12/12",
+        "hard_pass": "2/3"
+      }
+    },
+    {
+      "event": "reject",
+      "attempt": 4,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 5,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 6,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "accept",
+      "fn": "remove_triplets",
+      "attempt": 7,
+      "checks": {
+        "distinct": 0.8333333333333334,
+        "grounded_easy": "12/12",
+        "hard_pass": "2/3"
+      }
+    },
+    {
+      "event": "reject",
+      "attempt": 8,
+      "reason": "not grounded: independent solution agrees on 0/12 easy cases (no code)"
+    },
+    {
+      "event": "reject",
+      "attempt": 1,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 2,
+      "reason": "inputs not diverse (63% distinct)"
+    },
+    {
+      "event": "reject",
+      "attempt": 3,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 4,
+      "reason": "no code block"
+    },
+    {
+      "event": "reject",
+      "attempt": 5,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 6,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 7,
+      "reason": "not grounded: independent solution agrees on 0/12 easy cases (no code)"
+    },
+    {
+      "event": "reject",
+      "attempt": 8,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 1,
+      "reason": "not grounded: independent solution agrees on 0/12 easy cases (static: import not allowed: heapq)"
+    },
+    {
+      "event": "reject",
+      "attempt": 2,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 3,
+      "reason": "inputs not diverse (63% distinct)"
+    },
+    {
+      "event": "accept",
+      "fn": "parity_merge",
+      "attempt": 4,
+      "checks": {
+        "distinct": 1.0,
+        "grounded_easy": "12/12",
+        "hard_pass": "1/3"
+      }
+    },
+    {
+      "event": "reject",
+      "attempt": 5,
+      "reason": "no code block"
+    },
+    {
+      "event": "accept",
+      "fn": "reduce_coprime",
+      "attempt": 6,
+      "checks": {
+        "distinct": 1.0,
+        "grounded_easy": "12/12",
+        "hard_pass": "2/3"
+      }
+    },
+    {
+      "event": "reject",
+      "attempt": 7,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 8,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 1,
+      "reason": "not grounded: independent solution agrees on 0/12 easy cases (no code)"
+    },
+    {
+      "event": "reject",
+      "attempt": 2,
+      "reason": "no code block"
+    },
+    {
+      "event": "reject",
+      "attempt": 3,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 4,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 5,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "accept",
+      "fn": "remove_dominant",
+      "attempt": 6,
+      "checks": {
+        "distinct": 0.9333333333333333,
+        "grounded_easy": "12/12",
+        "hard_pass": "2/3"
+      }
+    },
+    {
+      "event": "reject",
+      "attempt": 7,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    },
+    {
+      "event": "reject",
+      "attempt": 8,
+      "reason": "not a blind spot: solved 3/3 hard tasks"
+    }
+  ]
+}
