@@ -508,6 +508,18 @@ def test_load_audit_normalise_and_check_reason():
     assert "import not allowed: typing" in check(code, "f", [[[[1]], 2]])[0][2]   # repair feedback names the reason
 
 
+def test_weight_learning_split_and_verified_pairs():
+    from weight_learning import rows_for_task, split_families
+    tr, ho = split_families(["a", "b", "c", "d", "e", "f"], 0.5)
+    assert len(tr) == 3 and not set(tr) & set(ho) and split_families(list("fedcba"), 0.5) == (tr, ho)
+    t = {"template": "a", "fn": "f", "task": "sum positives", "public": [[[[1, 2]], 3]], "hidden": [[[[-1, 2]], 2]]}
+    good = "def f(xs):\n    return sum(x for x in xs if x > 0)\n"
+    bad = "def f(xs):\n    return sum(xs)\n"
+    sft, dpo = rows_for_task(t, [("G", good), ("B", bad), ("B2", bad)])
+    assert [r["completion"] for r in sft] == ["G"]
+    assert [(r["chosen"], r["rejected"]) for r in dpo] == [("G", "B")]
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:
