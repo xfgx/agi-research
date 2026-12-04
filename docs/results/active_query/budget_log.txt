@@ -1,0 +1,4 @@
+default    pass 46% | with code 41/80 | calls/task 1.00 | tokens/task 11896 | {'queue_shrink': [9, 40], 'memory_game': [28, 40]}
+retry3     pass 76% | with code 67/80 | calls/task 1.74 | tokens/task 19559 | {'queue_shrink': [30, 40], 'memory_game': [31, 40]} | vs default +0.300 (0.163, 0.438)
+brief      pass 70% | with code 64/80 | calls/task 1.00 | tokens/task 6865 | {'queue_shrink': [39, 40], 'memory_game': [17, 40]} | vs default +0.237 (0.062, 0.4)
+budget64k  pass 68% | with code 58/80 | calls/task 1.00 | tokens/task 8258 | {'queue_shrink': [19, 40], 'memory_game': [35, 40]} | vs default +0.212 (0.075, 0.35)

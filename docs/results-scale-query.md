@@ -108,3 +108,27 @@ correct. Doubling the budget recovers only part of the loss (+13 pp). The rest k
 
 Pre-registered follow-up, `evals/budget_arms.py` (same 80 tasks): default vs retry-while-incomplete (<= 3 calls) vs
 a brief-reasoning instruction vs a 64k budget. Report pass rate, reasoning tokens per task, and the paired CI vs default.
+
+## Remedies for non-terminating reasoning (run 47310563538; same 80 tasks)
+
+| arm | pass | vs default [95% CI] | replies with code | calls / task | queue_shrink | memory_game |
+|---|---|---|---|---|---|---|
+| default | 46% | – | 41/80 | 1.00 | 9/40 | 28/40 |
+| retry3 (re-ask while incomplete) | **76%** | **+30.0 pp [+16.3, +43.8]** | 67/80 | 1.74 | 30/40 | 31/40 |
+| brief (short reasoning + literal simulation) | 70% | +23.7 pp [+6.2, +40.0] | 64/80 | 1.00 | **39/40** | 17/40 |
+| budget64k | 68% | +21.2 pp [+7.5, +35.0] | 58/80 | 1.00 | 19/40 | **35/40** |
+
+(The "tokens per task" printed in the log comes from the API usage field. It is not used for conclusions.)
+
+**Verdict (CI rule):** all three remedies beat default. The best single change is to re-ask while incomplete:
++30 pp for 1.74 calls per task. The effect depends on the family:
+- queue_shrink: in default, replies with code were **9/9 correct**, so its whole "blind spot" was non-termination. The brief
+  instruction removes it (39/40).
+- memory_game: the brief instruction **hurts** (17/40: fewer complete replies and 8 wrong). The large budget helps most (35/40).
+  So a long reasoning is sometimes *needed* there, and on queue_shrink it is a loop.
+
+**What this means for the research line:** the dominant failure on our self-found "blind spots" is a reasoning *control*
+problem (when to stop, how much to think), not missing knowledge or a misread spec. That is a property of the weights
+and their training, which makes it a concrete target for Plan B: teach the model to finish. Distilling complete,
+verified answers obtained by retry / brief / large budget should, in principle, transfer across families, because
+"stop looping" is not family-specific. This is a hypothesis to test on held-out families.
