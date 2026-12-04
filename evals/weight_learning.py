@@ -62,7 +62,9 @@ def build(sample_fn, families, train_frac, k, n_tasks, out_dir, workers=12, held
     """sample_fn(task) -> raw reply text. heldout: explicit list of held-out family names (pre-registered);
     otherwise a deterministic random split with train_frac."""
     names = [f.name for f in families]
-    if heldout:
+    if heldout == []:                    # collect for every family; the split is applied when training data is assembled
+        held, train = [], sorted(names)
+    elif heldout:
         assert set(heldout) <= set(names), "unknown held-out family"
         held, train = sorted(heldout), sorted(n for n in names if n not in heldout)
     else:
@@ -98,7 +100,7 @@ def main() -> int:
     b.add_argument("--k", type=int, default=4)
     b.add_argument("--n-tasks", type=int, default=30)
     b.add_argument("--max-calls", type=int, default=3000)
-    b.add_argument("--heldout", default="", help="comma-separated held-out families (pre-registered split)")
+    b.add_argument("--heldout", default="", help="comma-separated held-out families (pre-registered split), or 'none' to collect for all")
     b.add_argument("--out", default="state/wl")
     a = ap.parse_args()
     if a.cmd == "build":
@@ -119,8 +121,8 @@ def main() -> int:
                 used[0] -= 3 - len(rows)
             return rows[-1]["text"] if rows[-1]["has_code"] else ""
         fams = CodeCurriculum(model=None, path=a.families).load().families
-        held = [x for x in a.heldout.split(",") if x]
-        meta = build(sample_fn, fams, a.train_frac, a.k, a.n_tasks, a.out, heldout=held or None)
+        held = [] if a.heldout == "none" else ([x for x in a.heldout.split(",") if x] or None)
+        meta = build(sample_fn, fams, a.train_frac, a.k, a.n_tasks, a.out, heldout=held)
         meta["model_calls_upper_bound"] = used[0]
         print(json.dumps(meta, indent=2))
     return 0
