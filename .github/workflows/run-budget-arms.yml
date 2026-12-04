@@ -1,0 +1,37 @@
+name: run-budget-arms
+# One-shot bounded live run of evals/budget_arms.py (owner-approved 2026-12-01).
+# Triggered only by a push to this run branch; results are committed back to the same branch.
+# Pushes made with GITHUB_TOKEN do not trigger workflows, so this cannot re-trigger itself.
+on:
+  push:
+    branches: [claude/run-budget-arms]
+    paths: [".github/workflows/run-budget-arms.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: run-budget-arms
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Run (bounded)
+        env:
+          ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
+        run: |
+          mkdir -p docs/results/active_query
+          python3 evals/budget_arms.py --model adaption --workers 16 --out docs/results/active_query/budget.json 2>&1 | tee docs/results/active_query/budget_log.txt
+          { echo '## budget_arms'; echo '```'; tail -40 docs/results/active_query/budget_log.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit results back to the run branch
+        if: always()
+        run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          echo "run_id=${{ github.run_id }}" > docs/results/active_query/budget_run.txt
+          git add docs/results/active_query
+          git commit -m "budget_arms live results (run ${{ github.run_id }}) [skip ci]" && git push origin HEAD:claude/run-budget-arms
