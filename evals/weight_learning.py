@@ -58,14 +58,20 @@ def rows_for_task(t, samples):
     return sft, dpo
 
 
-def build(model, families, train_frac, k, n_tasks, out_dir, workers=12):
+def build(sample_fn, families, train_frac, k, n_tasks, out_dir, workers=12, heldout=None):
+    """sample_fn(task) -> raw reply text. heldout: explicit list of held-out family names (pre-registered);
+    otherwise a deterministic random split with train_frac."""
     names = [f.name for f in families]
-    train, held = split_families(names, train_frac)
+    if heldout:
+        assert set(heldout) <= set(names), "unknown held-out family"
+        held, train = sorted(heldout), sorted(n for n in names if n not in heldout)
+    else:
+        train, held = split_families(names, train_frac)
     tasks = [f.make_task(TRAIN_SEED + i) for f in families if f.name in train for i in range(n_tasks)]
     def sample(t):
         out = []
         for _ in range(k):
-            raw = model.generate(SYSTEM, [{"role": "user", "content": t["task"]}]) or ""
+            raw = sample_fn(t) or ""
             out.append((raw, extract_code(raw)))
         return rows_for_task(t, out)
     res = list(ThreadPoolExecutor(workers).map(sample, tasks))
@@ -92,14 +98,31 @@ def main() -> int:
     b.add_argument("--k", type=int, default=4)
     b.add_argument("--n-tasks", type=int, default=30)
     b.add_argument("--max-calls", type=int, default=3000)
+    b.add_argument("--heldout", default="", help="comma-separated held-out families (pre-registered split)")
     b.add_argument("--out", default="state/wl")
     a = ap.parse_args()
     if a.cmd == "build":
+        import threading
+        import adaption
         from code_curriculum import CodeCurriculum
-        from model_port import AdaptionModel, BudgetedModel
-        model = BudgetedModel(AdaptionModel(), max_calls=a.max_calls)
-        fams = CodeCurriculum(model=model, path=a.families).load().families
-        print(json.dumps(build(model, fams, a.train_frac, a.k, a.n_tasks, a.out), indent=2))
+        from model_port import AdaptionModel
+        from reassess_families import complete_call
+        client, name = adaption.Adaption(timeout=900, max_retries=2), AdaptionModel().model
+        lock, used = threading.Lock(), [0]
+        def sample_fn(t):              # complete replies only: re-ask while incomplete (run 47310563538)
+            with lock:
+                if used[0] >= a.max_calls:
+                    return ""
+                used[0] += 3
+            rows = complete_call(client, name, t)
+            with lock:
+                used[0] -= 3 - len(rows)
+            return rows[-1]["text"] if rows[-1]["has_code"] else ""
+        fams = CodeCurriculum(model=None, path=a.families).load().families
+        held = [x for x in a.heldout.split(",") if x]
+        meta = build(sample_fn, fams, a.train_frac, a.k, a.n_tasks, a.out, heldout=held or None)
+        meta["model_calls_upper_bound"] = used[0]
+        print(json.dumps(meta, indent=2))
     return 0
 
 

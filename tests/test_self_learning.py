@@ -520,6 +520,23 @@ def test_weight_learning_split_and_verified_pairs():
     assert [(r["chosen"], r["rejected"]) for r in dpo] == [("G", "B")]
 
 
+def test_weight_learning_build_explicit_heldout_no_leak():
+    import json as _j, tempfile as _tf
+    from code_curriculum import CodeCurriculum
+    from weight_learning import build
+    fams = CodeCurriculum(model=None, path=os.path.join(os.path.dirname(__file__), "..",
+                          "docs/results/weight_learning/families.json")).load().families[:3]
+    good = {f.name: f for f in fams}
+    def sample_fn(t):                                    # "teacher" = wrong constant function
+        return "```python\ndef " + t["fn"] + "(*a):\n    return 0\n```"
+    with _tf.TemporaryDirectory() as d:
+        meta = build(sample_fn, fams, 0.5, 2, 2, d, workers=2, heldout=[fams[0].name])
+        assert meta["heldout_families"] == [fams[0].name] and fams[0].name not in meta["train_families"]
+        rows = [_j.loads(l) for l in open(os.path.join(d, "dpo.jsonl"))] + \
+               [_j.loads(l) for l in open(os.path.join(d, "sft.jsonl"))]
+        assert all(r["family"] != fams[0].name for r in rows)
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:
