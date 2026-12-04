@@ -13,7 +13,8 @@ Split (the point of the experiment): families are divided into TRAIN and HELD-OU
 bootstrap CI over held-out tasks (student base vs student + adapter), plus no regression on the old families.
 
     python evals/weight_learning.py build --families F.json --train-frac 0.5 --k 4 --out state/wl   # API: teacher samples
-    python evals/weight_learning.py launch --dir state/wl --model Qwen/Qwen3.5-2B --method alignment
+Training launch (next step, not implemented here yet): SFT via evals/distill.py launch on sft.jsonl; DPO needs a
+preference-pairs dataset (chosen/rejected columns) and training_method="alignment".
 """
 from __future__ import annotations
 

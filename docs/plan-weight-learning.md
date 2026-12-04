@@ -32,5 +32,5 @@ specifications better?**
 1. Get the load audit result (separates the sandbox artefact from real repair gains).
 2. Generate more coding families so that held-out has >= 6 families.
 3. `build` (API): about 6 train families x 30 tasks x k=4, roughly 720 teacher calls.
-4. `launch` AutoScientist runs (SFT; SFT+DPO).
+4. Launch AutoScientist runs (SFT through the existing `evals/distill.py launch`; the DPO launch with a preference-pairs dataset is still to be written).
 5. Local held-out evaluation on a self-hosted runner.
