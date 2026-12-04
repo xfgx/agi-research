@@ -85,3 +85,26 @@ and annotations). If normalised-direct is close to public_repair, the repair gai
   incomplete reason, output tokens and reply tail, with the default output budget vs `max_output_tokens=32000`.
   If no-code replies are "incomplete" and disappear with the larger budget, the blind spots were mostly an output-budget
   artefact.
+
+## Why there is no code (run 47306071453; residual @ 7000, 80 tasks x 2 arms)
+
+| output budget | pass | replies with code | no-code replies | pass among replies with code |
+|---|---|---|---|---|
+| default (16,384 tokens) | 44% | 37/80 | 43, **all** `incomplete: max_output_tokens`, 16,384 reasoning tokens, 0 characters of text | 35/37 |
+| max_output_tokens = 32,000 | 57% | 48/80 | 32, all incomplete at 32,000 reasoning tokens | 46/48 |
+
+**Verdict:** on these "blind-spot" families the model mostly does **not** misread the spec. It **reasons without
+terminating** until the output budget is spent and returns no answer. When it does answer, 95-96% of answers are
+correct. Doubling the budget recovers only part of the loss (+13 pp). The rest keeps reasoning past 32k tokens.
+
+**Consequences for earlier results (corrections):**
+- The stage 11 "blind-spot" admission and the families built on it measured non-termination under a token budget as
+  well as wrong code. The two cannot be told apart from the pass rate alone.
+- "Repair" (72 -> 94%, 45 -> 89%) works mostly because a second call after an empty reply usually terminates.
+- Self-verification, cross-model B and owner questions all start from a first reply that often does not exist, which
+  explains part of why they could not help. The "correlated spec misreadings" explanation in results-self-verify.md
+  is **at best partial** and should be re-tested with complete replies.
+- The large run-to-run noise of "direct" is consistent with random non-termination.
+
+Pre-registered follow-up, `evals/budget_arms.py` (same 80 tasks): default vs retry-while-incomplete (<= 3 calls) vs
+a brief-reasoning instruction vs a 64k budget. Report pass rate, reasoning tokens per task, and the paired CI vs default.

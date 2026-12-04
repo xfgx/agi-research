@@ -1,0 +1,2 @@
+default: pass 44% | with code 37/80 | {'incomplete': 43, 'fenced': 37} | output tokens median 16384 max 16384
+max_output_tokens=32000: pass 57% | with code 48/80 | {'incomplete': 32, 'fenced': 48} | output tokens median 17930 max 32000
