@@ -1,0 +1,25 @@
+{
+  "train_families": [
+    "chip_fire",
+    "parity_merge",
+    "prune_cyclic_peaks",
+    "reduce_coprime",
+    "reduce_until_one",
+    "remove_triplets",
+    "survive_prefix"
+  ],
+  "heldout_families": [
+    "elementary_ca",
+    "instant_runoff",
+    "memory_game",
+    "move_2048",
+    "queue_shrink",
+    "remove_dominant"
+  ],
+  "train_tasks": 1225,
+  "k": 1,
+  "sft_rows": 1074,
+  "dpo_pairs": 0,
+  "train_seed": 20000,
+  "heldout_seed": 30000
+}
