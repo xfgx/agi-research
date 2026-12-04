@@ -179,6 +179,13 @@ direct 72% -> 94% (paired 95% CI +15.7..+28.7 pp). Asking the task owner (simula
 which is not significant. A follow-up on the two hardest families (80 fresh tasks x 3) replicated repair (45% -> 89%).
 Owner questions with k = 6 gave no gain (-1 to -3 pp, n.s.), and active vs passive showed no difference.
 
+## Correction: the "blind spots" are mostly non-terminating reasoning
+
+[docs/results-scale-query.md](docs/results-scale-query.md): 92% of direct failures returned no code. Every one of
+those replies was `incomplete`: the whole output budget (16k tokens) went on reasoning. When code came back, 95% of it
+was correct. Re-asking while incomplete gives +30 pp [16, 44]. Earlier "repair" gains and "spec misreading"
+interpretations should be read in this light.
+
 ## CI/CD (GitHub Actions)
 
 - `ci.yml` runs on every push and PR: constitution seal, all offline tests, offline evals (mock model), Lean oracle. No key needed.
