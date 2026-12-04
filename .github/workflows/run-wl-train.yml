@@ -1,0 +1,94 @@
+name: run-wl-train
+# One-shot Plan B run (owner-approved 2026-12-01): train a Qwen3.5-4B LoRA by SFT on verified teacher solutions of the
+# TRAIN families only, then evaluate base vs adapter on CPU (held-out + 2 train families). Pre-registered in
+# docs/plan-weight-learning.md. Triggered only by a push to this run branch; results are committed back to it.
+on:
+  push:
+    branches: [claude/run-wl-train]
+    paths: [".github/workflows/run-wl-train.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: run-wl-train
+  cancel-in-progress: false
+env:
+  HELDOUT: elementary_ca,instant_runoff,move_2048,queue_shrink,memory_game,remove_dominant
+  STUDENT: Qwen/Qwen3.5-4B
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      run_id: ${{ steps.launch.outputs.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - id: launch
+        env:
+          ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
+        run: |
+          python3 evals/weight_learning.py assemble --data docs/results/weight_learning/data --heldout "$HELDOUT" --out wl_train
+          python3 evals/weight_learning.py launch --dir wl_train --model "$STUDENT" --method instruction --iterations 1 --run-id-file run_id.txt
+          echo "run_id=$(cat run_id.txt)" >> "$GITHUB_OUTPUT"
+      - name: Wait for training
+        env:
+          ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
+        run: python3 evals/weight_learning.py wait --run "${{ steps.launch.outputs.run_id }}"
+  eval:
+    needs: train
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        family: [elementary_ca, instant_runoff, move_2048, queue_shrink, memory_game, remove_dominant, reduce_until_one, remove_triplets]
+        arm: [base, adapter]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install -r requirements.txt
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "transformers>=5.0" peft safetensors zstandard
+      - name: Evaluate
+        env:
+          ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
+          F: ${{ matrix.family }}
+          ARM: ${{ matrix.arm }}
+          RUN: ${{ needs.train.outputs.run_id }}
+        run: |
+          extra=""
+          if [ "$ARM" = adapter ]; then
+            python3 -c "import sys; sys.path[:0]=['evals','src']; from distill import download; download('$RUN', 'adapters/wl')"
+            extra="--adapter adapters/wl"
+          fi
+          python3 evals/local_code_eval.py --model "$STUDENT" $extra --families docs/results/weight_learning/families.json \
+            --family "$F" --n 8 --max-new-tokens 3072 --out "out/wl_${ARM}_${F}.json" 2>&1 | tail -12
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wl-${{ strategy.job-index }}
+          path: out
+  collect:
+    needs: [train, eval]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+      - name: Commit results back to the run branch
+        run: |
+          mkdir -p docs/results/weight_learning/train1
+          find art -name 'wl_*.json' -exec cp {} docs/results/weight_learning/train1/ \;
+          echo "workflow_run=${{ github.run_id }} autoscientist_run=${{ needs.train.outputs.run_id }}" > docs/results/weight_learning/train1/run.txt
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add docs/results/weight_learning/train1
+          git commit -m "Plan B train1 results (run ${{ github.run_id }}) [skip ci]" && git push origin HEAD:claude/run-wl-train
