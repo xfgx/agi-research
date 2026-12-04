@@ -13,6 +13,7 @@ are API-bound, and each one takes 1-3 h of runner time. Options, cheapest to set
    Secrets and variables -> Actions -> Variables). Every workflow uses `runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}`,
    so it switches with no code change. Delete the variable to go back to hosted runners.
    The machine needs Python 3.11 and `git`. Lean and Docker are only needed for the CI Lean step or the Docker sandbox backend.
+   **Never attach a self-hosted runner to a public repository**: pull requests from forks could run code on it.
 3. **Public repository.** Standard hosted runners are free without limit for public repositories, and secrets stay
    protected. This publishes the research code, so it is the owner's decision.
 
