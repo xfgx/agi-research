@@ -1,0 +1,52 @@
+name: run-wl-train2
+# One-shot Plan B training (owner-approved 2026-12-01), attempt 2: the first attempt (run 47374725253) failed in the
+# train job, and its logs are not readable without auth. Every step now writes to a log that is committed back.
+# Training only: evaluation is a separate run once the adapter exists.
+on:
+  push:
+    branches: [claude/run-wl-train2]
+    paths: [".github/workflows/run-wl-train2.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: run-wl-train2
+  cancel-in-progress: false
+env:
+  HELDOUT: elementary_ca,instant_runoff,move_2048,queue_shrink,memory_game,remove_dominant
+  STUDENT: Qwen/Qwen3.5-4B
+  OUT: docs/results/weight_learning/train2
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: mkdir -p "$OUT" && pip install -r requirements.txt > "$OUT/pip.log" 2>&1; tail -3 "$OUT/pip.log"
+      - name: Assemble + launch
+        env:
+          ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
+        run: |
+          set -o pipefail
+          python3 evals/weight_learning.py assemble --data docs/results/weight_learning/data --heldout "$HELDOUT" --out "$OUT/train_set" 2>&1 | tee "$OUT/assemble.log"
+          python3 evals/weight_learning.py launch --dir "$OUT/train_set" --model "$STUDENT" --method instruction --iterations 1 --run-id-file "$OUT/autoscientist_run_id.txt" 2>&1 | tee "$OUT/launch.log"
+      - name: Commit launch state
+        if: always()
+        run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          rm -f "$OUT"/train_set/*.jsonl
+          git add "$OUT" && git commit -m "Plan B train2: launch state (run ${{ github.run_id }}) [skip ci]" && git push origin HEAD:claude/run-wl-train2 || true
+      - name: Wait for training
+        env:
+          ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
+        run: |
+          set -o pipefail
+          python3 evals/weight_learning.py wait --run "$(cat "$OUT/autoscientist_run_id.txt")" 2>&1 | tail -200 > "$OUT/wait.log"
+      - name: Commit results
+        if: always()
+        run: |
+          git pull -q --rebase origin claude/run-wl-train2 || true
+          echo "workflow_run=${{ github.run_id }}" > "$OUT/run.txt"
+          git add "$OUT" && git commit -m "Plan B train2 results (run ${{ github.run_id }}) [skip ci]" && git push origin HEAD:claude/run-wl-train2
