@@ -133,9 +133,14 @@ def _fmt(fn, args, exp, got):
 
 def check(code, fn, tests, per=PER_CALL):
     """Failures as (args, expected, got-description) using per-input time limits."""
+    if not code:
+        return [(None, None, "no python code block found")]
+    chk = static_check(code, required=(fn,))
+    if not chk.ok:                       # give the real reason, as run_tests does (e.g. a disallowed import)
+        return [(None, None, "static check failed: " + chk.reason)]
     outs = timed_outputs(code, fn, [a for a, _ in tests], per)
     if outs is None:
-        return [(None, None, "the code does not load / defines no function " + fn)]
+        return [(None, None, "the code raises while loading (definitions must run without error)")]
     fails = []
     for (a, e), (st, v) in zip(tests, outs):
         if st == "ok" and v == e:

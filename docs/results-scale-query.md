@@ -41,3 +41,27 @@ Raw: [results/active_query/scale.json](results/active_query/scale.json).
 
 **Fix:** every input runs in its own child, and the diagnostic limit is 4 s, below the cap. A regression test
 covers this. **Re-run:** same pre-registered design, same seed 9000.
+
+## Re-run 47208100959 (instrument fixed; 1,528 calls, 0 failed calls)
+
+| arm | pass | per run | questions / task | vs public_repair [95% CI] |
+|---|---|---|---|---|
+| public_repair | 68.3% | 66 / 68 / 71% | 0 | – |
+| scale_passive[6] | 75.0% | 80 / 74 / 71% | 6.0 | +6.7 pp [+0.4, +12.9] |
+| scale_active[6] | 67.5% | 65 / 71 / 66% | 0.36 | -0.8 pp [-7.5, +6.2]; vs passive -7.5 [-14.2, -0.4] |
+
+**H1 (scale errors) is rejected.** Of 76 failing public_repair solutions, 0 failed only on hard tests, and 0 timed out.
+68 of them **did not load at all** (`load_error`), even with per-input children.
+
+**Second instrument problem, found by this diagnosis:** `check()` in scale_query reported a failed static check only
+as "the code does not load", without the reason. `run_tests`, which runs the repair in active_query, passes the reason
+on (e.g. `import not allowed: typing`; the sandbox whitelist rejects `from typing import List`). That fits
+public_repair on queue_shrink at 46-47% here versus 89-92% with the reason-giving loop. So the arm comparison above
+again ran with degraded feedback in **all** arms. The +6.7 pp for scale_passive meets the pre-registered CI rule,
+but it is **not claimed** as a gain while this confound is open.
+
+**A larger question this raises:** part of the earlier "repair" gain (72 -> 94%, 45 -> 89%) may be the model removing
+imports the sandbox disallows, rather than fixing its reading of the spec. Pre-registered check, `evals/load_audit.py`:
+one direct attempt per task on the same task sets (6 families @ seed 500; residual families @ 7000 and @ 9000).
+Record the static-check reasons, and the grade after a purely mechanical normalisation (drop typing/__future__ imports
+and annotations). If normalised-direct is close to public_repair, the repair gain is mostly an artefact.

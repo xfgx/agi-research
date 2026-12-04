@@ -497,6 +497,17 @@ def test_scale_query_probes_and_diagnostics():
     assert res["public_repair"]["failures"]["hard_only"] == 2 and "vs_scale_passive" in res["scale_active"]
 
 
+def test_load_audit_normalise_and_check_reason():
+    from load_audit import normalise
+    from scale_query import check
+    from sandbox import static_check
+    code = "from typing import List\ndef f(xs: List[int]) -> int:\n    y: int = 1\n    return len(xs) + y\n"
+    assert not static_check(code, required=("f",)).ok
+    n = normalise(code)
+    assert static_check(n, required=("f",)).ok and "List" not in n and "y = 1" in n
+    assert "import not allowed: typing" in check(code, "f", [[[[1]], 2]])[0][2]   # repair feedback names the reason
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:
