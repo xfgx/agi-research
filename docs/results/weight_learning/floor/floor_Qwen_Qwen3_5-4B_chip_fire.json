@@ -1,0 +1,55 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "adapter": null,
+  "family": "chip_fire",
+  "thinking": false,
+  "max_new_tokens": 3072,
+  "pass": 1.0,
+  "rows": [
+    {
+      "i": 0,
+      "tokens": 161,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": true,
+      "hidden_frac": 1.0,
+      "seconds": 377.2
+    },
+    {
+      "i": 1,
+      "tokens": 161,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": true,
+      "hidden_frac": 1.0,
+      "seconds": 401.7
+    },
+    {
+      "i": 2,
+      "tokens": 161,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": true,
+      "hidden_frac": 1.0,
+      "seconds": 388.0
+    },
+    {
+      "i": 3,
+      "tokens": 161,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": true,
+      "hidden_frac": 1.0,
+      "seconds": 390.5
+    },
+    {
+      "i": 4,
+      "tokens": 110,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": true,
+      "hidden_frac": 1.0,
+      "seconds": 299.2
+    }
+  ]
+}

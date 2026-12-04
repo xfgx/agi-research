@@ -1,0 +1,55 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "adapter": null,
+  "family": "memory_game",
+  "thinking": false,
+  "max_new_tokens": 3072,
+  "pass": 0.0,
+  "rows": [
+    {
+      "i": 0,
+      "tokens": 491,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": false,
+      "hidden_frac": 0.24,
+      "seconds": 156.5
+    },
+    {
+      "i": 1,
+      "tokens": 527,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": false,
+      "hidden_frac": 0.0,
+      "seconds": 167.3
+    },
+    {
+      "i": 2,
+      "tokens": 3072,
+      "hit_cap": true,
+      "has_code": false,
+      "pass": false,
+      "hidden_frac": 0.0,
+      "seconds": 979.0
+    },
+    {
+      "i": 3,
+      "tokens": 420,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": false,
+      "hidden_frac": 0.08,
+      "seconds": 133.0
+    },
+    {
+      "i": 4,
+      "tokens": 1037,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": false,
+      "hidden_frac": 0.32,
+      "seconds": 326.6
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "model": "Qwen/Qwen3.5-2B",
+  "adapter": null,
+  "family": "parity_merge",
+  "thinking": false,
+  "max_new_tokens": 3072,
+  "pass": 0.0,
+  "rows": [
+    {
+      "i": 0,
+      "tokens": 237,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": false,
+      "hidden_frac": 0.04,
+      "seconds": 233.1
+    },
+    {
+      "i": 1,
+      "tokens": 247,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": false,
+      "hidden_frac": 0.12,
+      "seconds": 242.2
+    },
+    {
+      "i": 2,
+      "tokens": 247,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": false,
+      "hidden_frac": 0.12,
+      "seconds": 243.3
+    },
+    {
+      "i": 3,
+      "tokens": 247,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": false,
+      "hidden_frac": 0.08,
+      "seconds": 241.7
+    },
+    {
+      "i": 4,
+      "tokens": 245,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": false,
+      "hidden_frac": 0.08,
+      "seconds": 239.3
+    }
+  ]
+}
