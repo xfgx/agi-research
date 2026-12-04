@@ -1,0 +1,3 @@
+code_families_6.json@500: direct 83% | after mechanical normalisation 83% | static failures 11/72 {'no code': 11} | {'reduce_until_one': [11, 11, 12], 'queue_shrink': [7, 7, 12], 'elementary_ca': [12, 12, 12], 'survive_prefix': [9, 9, 12], 'instant_runoff': [12, 12, 12], 'memory_game': [9, 9, 12]}
+families_residual2.json@7000: direct 39% | after mechanical normalisation 39% | static failures 47/80 {'no code': 47} | {'queue_shrink': [11, 11, 40], 'memory_game': [20, 20, 40]}
+families_residual2.json@9000: direct 49% | after mechanical normalisation 49% | static failures 36/80 {'no code': 36} | {'queue_shrink': [22, 22, 40], 'memory_game': [17, 17, 40]}

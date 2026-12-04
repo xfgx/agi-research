@@ -65,3 +65,23 @@ imports the sandbox disallows, rather than fixing its reading of the spec. Pre-r
 one direct attempt per task on the same task sets (6 families @ seed 500; residual families @ 7000 and @ 9000).
 Record the static-check reasons, and the grade after a purely mechanical normalisation (drop typing/__future__ imports
 and annotations). If normalised-direct is close to public_repair, the repair gain is mostly an artefact.
+
+## Load audit result (run 47301831165; 232 direct calls, 0 failed calls)
+
+| task set | direct | after normalisation | failures | of which "no code" |
+|---|---|---|---|---|
+| 6 families @ seed 500 | 83% | 83% | 12 | **11** |
+| residual @ seed 7000 | 39% | 39% | 49 | **47** |
+| residual @ seed 9000 | 49% | 49% | 41 | **36** |
+
+- **The typing-import hypothesis is rejected.** There are no disallowed imports, and normalisation rescues 0 tasks.
+- **New finding: 94 of 102 direct failures (92%) are replies from which no code block could be extracted.** When the
+  model does return code, it is almost always correct here. This changes the reading of earlier results:
+  - the "repair" gain (72 -> 94%, 45 -> 89%) is mostly the repair loop asking again after a reply with no code, not a
+    better reading of the spec;
+  - the "blind-spot" families and the self-verification / owner-question findings may partly measure a reply-format or
+    output-budget failure, not spec misreading. This is not settled until we know *why* there is no code.
+- Next pre-registered diagnostic, `evals/no_code_diag.py`: residual @ 7000 (80 tasks). Record the response status,
+  incomplete reason, output tokens and reply tail, with the default output budget vs `max_output_tokens=32000`.
+  If no-code replies are "incomplete" and disappear with the larger budget, the blind spots were mostly an output-budget
+  artefact.

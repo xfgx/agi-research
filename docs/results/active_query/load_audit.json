@@ -1,0 +1,1951 @@
+{
+  "code_families_6.json@500": {
+    "n": 72,
+    "pass": 0.8333333333333334,
+    "pass_normalised": 0.8333333333333334,
+    "static_fail": 11,
+    "reasons": {
+      "no code": 11
+    },
+    "per_family_pass_normalised_n": {
+      "reduce_until_one": [
+        11,
+        11,
+        12
+      ],
+      "queue_shrink": [
+        7,
+        7,
+        12
+      ],
+      "elementary_ca": [
+        12,
+        12,
+        12
+      ],
+      "survive_prefix": [
+        9,
+        9,
+        12
+      ],
+      "instant_runoff": [
+        12,
+        12,
+        12
+      ],
+      "memory_game": [
+        9,
+        9,
+        12
+      ]
+    },
+    "rows": [
+      {
+        "template": "reduce_until_one",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def reduce_until_one(xs: list[int]) -> list[int]:\n    xs = xs[:]\n    while len(xs) > 1:\n        first = xs[0]\n        if first > 0:\n            xs[0] = first - 1\n            xs.pop()\n        elif first == 0:\n            xs.pop(0)\n        else:\n            xs[0] = first + 1\n            xs.append(xs.pop(0))\n    return xs"
+      },
+      {
+        "template": "reduce_until_one",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def reduce_until_one(xs: list[int]) -> list[int]:\n    xs = xs[:]\n    while len(xs) > 1:\n        x = xs[0]\n        if x > 0:\n            xs[0] = x - 1\n            xs.pop()\n        elif x == 0:\n            xs.pop(0)\n        else:\n            xs[0] = x + 1\n            xs.append(xs.pop(0))\n    return xs"
+      },
+      {
+        "template": "reduce_until_one",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def reduce_until_one(xs: list[int]) -> list[int]:\n    xs = xs[:]\n    while len(xs) > 1:\n        x = xs[0]\n        if x > 0:\n            xs[0] = x - 1\n            xs.pop()\n        elif x == 0:\n            xs.pop(0)\n        else:\n            xs[0] = x + 1\n            xs.append(xs.pop(0))\n    return xs"
+      },
+      {
+        "template": "reduce_until_one",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def reduce_until_one(xs: list[int]) -> list[int]:\n    while len(xs) > 1:\n        if xs[0] > 0:\n            xs[0] -= 1\n            xs.pop()\n        elif xs[0] == 0:\n            xs.pop(0)\n        else:\n            xs[0] += 1\n            xs.append(xs.pop(0))\n    return xs"
+      },
+      {
+        "template": "reduce_until_one",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "reduce_until_one",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def reduce_until_one(xs: list[int]) -> list[int]:\n    while len(xs) > 1:\n        first = xs[0]\n        if first > 0:\n            xs[0] = first - 1\n            xs.pop()\n        elif first == 0:\n            xs.pop(0)\n        else:  # first < 0\n            xs.append(first + 1)\n            xs.pop(0)\n    return xs"
+      },
+      {
+        "template": "reduce_until_one",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def reduce_until_one(xs: list[int]) -> list[int]:\n    while len(xs) > 1:\n        if xs[0] > 0:\n            xs[0] -= 1\n            xs.pop()\n        elif xs[0] == 0:\n            xs.pop(0)\n        else:\n            xs[0] += 1\n            xs.append(xs.pop(0))\n    return xs"
+      },
+      {
+        "template": "reduce_until_one",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def reduce_until_one(xs: list[int]) -> list[int]:\n    xs = xs[:]\n    while len(xs) > 1:\n        if xs[0] > 0:\n            xs[0] -= 1\n            xs.pop()\n        elif xs[0] == 0:\n            xs.pop(0)\n        else:\n            xs.append(xs.pop(0) + 1)\n    return xs"
+      },
+      {
+        "template": "reduce_until_one",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def reduce_until_one(xs: list[int]) -> list[int]:\n    while len(xs) > 1:\n        if xs[0] > 0:\n            xs[0] -= 1\n            xs.pop()\n        elif xs[0] == 0:\n            xs.pop(0)\n        else:  # xs[0] < 0\n            xs[0] += 1\n            xs.append(xs.pop(0))\n    return xs"
+      },
+      {
+        "template": "reduce_until_one",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def reduce_until_one(xs: list[int]) -> list[int]:\n    xs = xs[:]\n    while len(xs) > 1:\n        if xs[0] > 0:\n            xs[0] -= 1\n            xs.pop()\n        elif xs[0] == 0:\n            xs.pop(0)\n        else:\n            xs.append(xs.pop(0) + 1)\n    return xs"
+      },
+      {
+        "template": "reduce_until_one",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def reduce_until_one(xs: list[int]) -> list[int]:\n    xs = xs[:]\n    while len(xs) > 1:\n        first = xs[0]\n        if first > 0:\n            xs[0] = first - 1\n            xs.pop()\n        elif first == 0:\n            xs.pop(0)\n        else:\n            xs.pop(0)\n            xs.append(first + 1)\n    return xs"
+      },
+      {
+        "template": "reduce_until_one",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def reduce_until_one(xs: list[int]) -> list[int]:\n    while len(xs) > 1:\n        first = xs[0]\n        if first > 0:\n            xs[0] = first - 1\n            xs.pop()\n        elif first == 0:\n            xs.pop(0)\n        else:\n            xs[0] = first + 1\n            xs.append(xs.pop(0))\n    return xs"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n\n        if x > L:\n            dq.append(x - 1)\n\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    if not q:\n        return 0\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    queue = deque(q)\n    steps = 0\n    while queue:\n        L = len(queue)\n        x = queue.popleft()\n        if x > L:\n            queue.append(x - 1)\n        steps += 1\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def queue_shrink(q: list[int]) -> int:\n    front = 0\n    steps = 0\n    while front < len(q):\n        L = len(q) - front\n        x = q[front]\n        front += 1\n        steps += 1\n        if x > L:\n            q.append(x - 1)\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "elementary_ca",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def elementary_ca(rule: int, initial: str, steps: int) -> str:\n    if not initial:\n        return ''\n    cells = list(initial)\n    n = len(cells)\n    for _ in range(steps):\n        new = []\n        for i in range(n):\n            left = cells[(i - 1) % n]\n            center = cells[i]\n            right = cells[(i + 1) % n]\n            neighborhood = int(left + center + right, 2)\n            new.append(str((rule >> neighborhood) & 1))\n        cells = new\n    return ''.join(cells)"
+      },
+      {
+        "template": "elementary_ca",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def elementary_ca(rule: int, initial: str, steps: int) -> str:\n    if not initial:\n        return ''\n    s = initial\n    n = len(s)\n    for _ in range(steps):\n        s = ''.join(\n            str((rule >> int(s[(i - 1) % n] + s[i] + s[(i + 1) % n], 2)) & 1)\n            for i in range(n)\n        )\n    return s"
+      },
+      {
+        "template": "elementary_ca",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def elementary_ca(rule: int, initial: str, steps: int) -> str:\n    if not initial:\n        return \"\"\n\n    cells = list(initial)\n    n_cells = len(cells)\n\n    for _ in range(steps):\n        new_cells = []\n        for i in range(n_cells):\n            left = cells[(i - 1) % n_cells]\n            center = cells[i]\n            right = cells[(i + 1) % n_cells]\n            neighborhood = (int(left) << 2) | (int(center) << 1) | int(right)\n            new_cells.append(str((rule >> neighborhood) & 1))\n        cells = new_cells\n\n    return \"\".join(cells)"
+      },
+      {
+        "template": "elementary_ca",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def elementary_ca(rule: int, initial: str, steps: int) -> str:\n    if not initial:\n        return \"\"\n\n    state = initial\n    length = len(state)\n\n    for _ in range(steps):\n        next_state = []\n        for i in range(length):\n            triple = state[(i - 1) % length] + state[i] + state[(i + 1) % length]\n            n = int(triple, 2)\n            next_state.append(str((rule >> n) & 1))\n        state = \"\".join(next_state)\n\n    return state"
+      },
+      {
+        "template": "elementary_ca",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def elementary_ca(rule: int, initial: str, steps: int) -> str:\n    if not initial:\n        return \"\"\n    cells = list(initial)\n    length = len(cells)\n    for _ in range(steps):\n        new_cells = []\n        for i in range(length):\n            left = cells[(i - 1) % length]\n            centre = cells[i]\n            right = cells[(i + 1) % length]\n            n = int(left + centre + right, 2)\n            new_cells.append(str((rule >> n) & 1))\n        cells = new_cells\n    return \"\".join(cells)"
+      },
+      {
+        "template": "elementary_ca",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def elementary_ca(rule: int, initial: str, steps: int) -> str:\n    if not initial:\n        return ''\n    cells = list(initial)\n    n_cells = len(cells)\n    for _ in range(steps):\n        new_cells = []\n        for i in range(n_cells):\n            left = cells[(i - 1) % n_cells]\n            center = cells[i]\n            right = cells[(i + 1) % n_cells]\n            pattern = int(left + center + right, 2)\n            new_cells.append('1' if (rule >> pattern) & 1 else '0')\n        cells = new_cells\n    return ''.join(cells)"
+      },
+      {
+        "template": "elementary_ca",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def elementary_ca(rule: int, initial: str, steps: int) -> str:\n    if not initial:\n        return \"\"\n\n    table = [(rule >> n) & 1 for n in range(8)]\n    length = len(initial)\n    state = initial\n\n    for _ in range(steps):\n        new_state = []\n        for i in range(length):\n            left = int(state[(i - 1) % length])\n            center = int(state[i])\n            right = int(state[(i + 1) % length])\n            n = (left << 2) | (center << 1) | right\n            new_state.append(str(table[n]))\n        state = \"\".join(new_state)\n\n    return state"
+      },
+      {
+        "template": "elementary_ca",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def elementary_ca(rule: int, initial: str, steps: int) -> str:\n    if not initial:\n        return ''\n    cells = [int(c) for c in initial]\n    length = len(cells)\n    for _ in range(steps):\n        new_cells = []\n        for i in range(length):\n            n = (cells[(i - 1) % length] << 2) | (cells[i] << 1) | cells[(i + 1) % length]\n            new_cells.append((rule >> n) & 1)\n        cells = new_cells\n    return ''.join(str(c) for c in cells)"
+      },
+      {
+        "template": "elementary_ca",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def elementary_ca(rule: int, initial: str, steps: int) -> str:\n    if not initial:\n        return \"\"\n    cells = [int(c) for c in initial]\n    length = len(cells)\n    for _ in range(steps):\n        new_cells = []\n        for i in range(length):\n            left = cells[(i - 1) % length]\n            center = cells[i]\n            right = cells[(i + 1) % length]\n            n = (left << 2) | (center << 1) | right\n            new_cells.append((rule >> n) & 1)\n        cells = new_cells\n    return \"\".join(str(c) for c in cells)"
+      },
+      {
+        "template": "elementary_ca",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def elementary_ca(rule: int, initial: str, steps: int) -> str:\n    if not initial:\n        return \"\"\n\n    cells = list(initial)\n    n = len(cells)\n\n    for _ in range(steps):\n        new_cells = []\n        for i in range(n):\n            left = cells[(i - 1) % n]\n            center = cells[i]\n            right = cells[(i + 1) % n]\n            triplet = int(left + center + right, 2)\n            new_cells.append(str((rule >> triplet) & 1))\n        cells = new_cells\n\n    return \"\".join(cells)"
+      },
+      {
+        "template": "elementary_ca",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def elementary_ca(rule: int, initial: str, steps: int) -> str:\n    if not initial:\n        return \"\"\n    state = initial\n    n = len(state)\n    for _ in range(steps):\n        next_state = []\n        for i in range(n):\n            left = state[(i - 1) % n]\n            center = state[i]\n            right = state[(i + 1) % n]\n            value = (ord(left) - 48) * 4 + (ord(center) - 48) * 2 + (ord(right) - 48)\n            next_state.append(str((rule >> value) & 1))\n        state = \"\".join(next_state)\n    return state"
+      },
+      {
+        "template": "elementary_ca",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def elementary_ca(rule: int, initial: str, steps: int) -> str:\n    if not initial:\n        return ''\n    if steps == 0:\n        return initial\n\n    lookup = [str((rule >> n) & 1) for n in range(8)]\n    cells = list(initial)\n    length = len(cells)\n\n    for _ in range(steps):\n        new_cells = []\n        for i in range(length):\n            left = cells[(i - 1) % length]\n            center = cells[i]\n            right = cells[(i + 1) % length]\n            n = (ord(left) - 48) * 4 + (ord(center) - 48) * 2 + (ord(right) - 48)\n            new_cells.append(lookup[n])\n        cells = new_cells\n\n    return ''.join(cells)"
+      },
+      {
+        "template": "survive_prefix",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def survive_prefix(xs: list[int]) -> list[int]:\n    while True:\n        new_xs = []\n        sum_left = 0\n        changed = False\n        for x in xs:\n            if x > sum_left:\n                changed = True\n            else:\n                new_xs.append(x)\n                sum_left += x\n        if not changed:\n            return xs\n        xs = new_xs"
+      },
+      {
+        "template": "survive_prefix",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def survive_prefix(xs: list[int]) -> list[int]:\n    changed = True\n    while changed:\n        changed = False\n        new_xs = []\n        left_sum = 0\n        for x in xs:\n            if x > left_sum:\n                changed = True\n            else:\n                new_xs.append(x)\n                left_sum += x\n        xs = new_xs\n    return xs"
+      },
+      {
+        "template": "survive_prefix",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def survive_prefix(xs: list[int]) -> list[int]:\n    xs = xs[:]\n    while True:\n        changed = False\n        i = 0\n        left_sum = 0\n        while i < len(xs):\n            if xs[i] > left_sum:\n                del xs[i]\n                changed = True\n            else:\n                left_sum += xs[i]\n                i += 1\n        if not changed:\n            return xs"
+      },
+      {
+        "template": "survive_prefix",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def survive_prefix(xs: list[int]) -> list[int]:\n    changed = True\n    while changed:\n        changed = False\n        new_xs = []\n        left_sum = 0\n        for x in xs:\n            if x > left_sum:\n                changed = True\n            else:\n                new_xs.append(x)\n                left_sum += x\n        xs = new_xs\n    return xs"
+      },
+      {
+        "template": "survive_prefix",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def survive_prefix(xs: list[int]) -> list[int]:\n    current = xs[:]\n    changed = True\n    while changed:\n        changed = False\n        new_list = []\n        left_sum = 0\n        for x in current:\n            if x > left_sum:\n                changed = True\n            else:\n                new_list.append(x)\n                left_sum += x\n        current = new_list\n    return current"
+      },
+      {
+        "template": "survive_prefix",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def survive_prefix(xs: list[int]) -> list[int]:\n    while True:\n        new_xs = []\n        sum_left = 0\n        changed = False\n        for x in xs:\n            if x > sum_left:\n                changed = True\n            else:\n                new_xs.append(x)\n                sum_left += x\n        if not changed:\n            return new_xs\n        xs = new_xs"
+      },
+      {
+        "template": "survive_prefix",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def survive_prefix(xs: list[int]) -> list[int]:\n    result = xs[:]\n    while True:\n        new_result = []\n        left_sum = 0\n        removed = False\n        for x in result:\n            if x > left_sum:\n                removed = True\n                continue\n            new_result.append(x)\n            left_sum += x\n        if not removed:\n            break\n        result = new_result\n    return result"
+      },
+      {
+        "template": "survive_prefix",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "survive_prefix",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def survive_prefix(xs: list[int]) -> list[int]:\n    while True:\n        new_xs = []\n        left_sum = 0\n        changed = False\n\n        for x in xs:\n            if x > left_sum:\n                changed = True\n            else:\n                new_xs.append(x)\n                left_sum += x\n\n        if not changed:\n            return xs\n\n        xs = new_xs"
+      },
+      {
+        "template": "survive_prefix",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "survive_prefix",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": false,
+        "pass_normalised": false,
+        "code": "def survive_prefix(xs: list[int]) -> list[int]:\n    while True:\n        new = []\n        prefix = 0\n        removed = False\n        for x in xs:\n            if x > prefix:\n                removed = True\n            else:\n                new.append(x)\n            prefix += x\n        if not removed:\n            return xs\n        xs = new"
+      },
+      {
+        "template": "survive_prefix",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def survive_prefix(xs: list[int]) -> list[int]:\n    result = []\n    left_sum = 0\n    for x in xs:\n        if x > left_sum:\n            continue\n        result.append(x)\n        left_sum += x\n    return result"
+      },
+      {
+        "template": "instant_runoff",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def instant_runoff(ballots: list[list[str]]) -> str:\n    # All candidates are names that appear on any ballot\n    candidates = {name for ballot in ballots for name in ballot}\n    if not candidates:\n        return \"\"\n\n    race = set(candidates)\n\n    while True:\n        counts = {c: 0 for c in race}\n        total = 0\n\n        # Count first choices among still-active candidates\n        for ballot in ballots:\n            for name in ballot:\n                if name in race:\n                    counts[name] += 1\n                    total += 1\n                    break\n\n        if total == 0:\n            return \"\"\n\n        # Check for strict majority\n        for c in sorted(race):\n            if counts[c] * 2 > total:\n                return c\n\n        # Eliminate candidate with fewest first-choice votes, tie-break lexicographically\n        min_votes = min(counts.values())\n        to_eliminate = min(c for c in race if counts[c] == min_votes)\n        race.remove(to_eliminate)"
+      },
+      {
+        "template": "instant_runoff",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def instant_runoff(ballots: list[list[str]]) -> str:\n    candidates = sorted({name for ballot in ballots for name in ballot})\n    in_race = set(candidates)\n\n    while True:\n        votes = {c: 0 for c in candidates}\n        total = 0\n\n        for ballot in ballots:\n            for c in ballot:\n                if c in in_race:\n                    votes[c] += 1\n                    total += 1\n                    break\n\n        if total == 0:\n            return \"\"\n\n        for c in candidates:\n            if votes[c] * 2 > total:\n                return c\n\n        loser = min(\n            (c for c in candidates if c in in_race),\n            key=lambda c: (votes[c], c)\n        )\n        in_race.remove(loser)"
+      },
+      {
+        "template": "instant_runoff",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def instant_runoff(ballots: list[list[str]]) -> str:\n    candidates = sorted({name for ballot in ballots for name in ballot})\n    eliminated = set()\n\n    while True:\n        counts = {c: 0 for c in candidates if c not in eliminated}\n        total = 0\n\n        for ballot in ballots:\n            for name in ballot:\n                if name not in eliminated:\n                    counts[name] += 1\n                    total += 1\n                    break\n\n        if total == 0:\n            return \"\"\n\n        for c in counts:\n            if counts[c] * 2 > total:\n                return c\n\n        min_votes = min(counts.values())\n        tied = [c for c in counts if counts[c] == min_votes]\n        eliminated.add(min(tied))"
+      },
+      {
+        "template": "instant_runoff",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def instant_runoff(ballots: list[list[str]]) -> str:\n    candidates = {name for ballot in ballots for name in ballot}\n\n    while candidates:\n        non_empty = [\n            ballot for ballot in ballots\n            if any(name in candidates for name in ballot)\n        ]\n\n        if not non_empty:\n            return ''\n\n        counts = {name: 0 for name in candidates}\n\n        for ballot in non_empty:\n            for name in ballot:\n                if name in candidates:\n                    counts[name] += 1\n                    break\n\n        total = len(non_empty)\n\n        for name, votes in counts.items():\n            if votes * 2 > total:\n                return name\n\n        min_votes = min(counts.values())\n        losers = [name for name, votes in counts.items() if votes == min_votes]\n        candidates.remove(min(losers))\n\n    return ''"
+      },
+      {
+        "template": "instant_runoff",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def instant_runoff(ballots: list[list[str]]) -> str:\n    candidates = set()\n    for ballot in ballots:\n        candidates.update(ballot)\n    if not candidates:\n        return \"\"\n\n    while True:\n        votes = {candidate: 0 for candidate in candidates}\n        total = 0\n\n        for ballot in ballots:\n            for name in ballot:\n                if name in candidates:\n                    votes[name] += 1\n                    total += 1\n                    break\n\n        if total == 0:\n            return \"\"\n\n        for candidate, count in votes.items():\n            if count * 2 > total:\n                return candidate\n\n        min_votes = min(votes.values())\n        losers = [candidate for candidate, count in votes.items() if count == min_votes]\n        to_eliminate = min(losers)\n        candidates.remove(to_eliminate)"
+      },
+      {
+        "template": "instant_runoff",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def instant_runoff(ballots: list[list[str]]) -> str:\n    candidates = {name for ballot in ballots for name in ballot}\n    \n    while candidates:\n        counts = {c: 0 for c in candidates}\n        non_empty = 0\n        \n        for ballot in ballots:\n            for name in ballot:\n                if name in candidates:\n                    counts[name] += 1\n                    non_empty += 1\n                    break\n        \n        if non_empty == 0:\n            return ''\n        \n        for c in candidates:\n            if counts[c] * 2 > non_empty:\n                return c\n        \n        min_votes = min(counts.values())\n        to_eliminate = sorted(c for c in candidates if counts[c] == min_votes)[0]\n        candidates.remove(to_eliminate)\n    \n    return ''"
+      },
+      {
+        "template": "instant_runoff",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def instant_runoff(ballots: list[list[str]]) -> str:\n    candidates = {name for ballot in ballots for name in ballot}\n    if not candidates:\n        return \"\"\n\n    active = set(candidates)\n\n    while True:\n        votes = {c: 0 for c in active}\n        total = 0\n\n        for ballot in ballots:\n            for name in ballot:\n                if name in active:\n                    votes[name] += 1\n                    total += 1\n                    break\n\n        if total == 0:\n            return \"\"\n\n        for c, v in votes.items():\n            if v * 2 > total:\n                return c\n\n        min_votes = min(votes.values())\n        to_eliminate = min(\n            (c for c in active if votes[c] == min_votes),\n            key=lambda x: x\n        )\n        active.remove(to_eliminate)"
+      },
+      {
+        "template": "instant_runoff",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def instant_runoff(ballots: list[list[str]]) -> str:\n    # All candidates are the distinct names appearing on any ballot\n    candidates = {name for ballot in ballots for name in ballot}\n    active = set(candidates)\n\n    while True:\n        # Count first choices among active candidates\n        first_choice_counts = {candidate: 0 for candidate in active}\n        non_empty = 0\n\n        for ballot in ballots:\n            for name in ballot:\n                if name in active:\n                    first_choice_counts[name] += 1\n                    non_empty += 1\n                    break\n\n        if non_empty == 0:\n            return ''\n\n        # Check for majority (> half of non-empty ballots)\n        for candidate, count in first_choice_counts.items():\n            if count * 2 > non_empty:\n                return candidate\n\n        # Eliminate the candidate with the fewest first-choice votes\n        # Ties are broken by lexicographic name order (smallest name eliminated first)\n        min_count = min(first_choice_counts.values())\n        tied_candidates = [c for c in active if first_choice_counts[c] == min_count]\n        to_eliminate = min(tied_candidates)\n        active.remove(to_eliminate)"
+      },
+      {
+        "template": "instant_runoff",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def instant_runoff(ballots: list[list[str]]) -> str:\n    candidates = sorted({name for ballot in ballots for name in ballot})\n    remaining = set(candidates)\n\n    while True:\n        # Count first choices among remaining candidates\n        counts = {c: 0 for c in remaining}\n        non_empty = 0\n        for ballot in ballots:\n            for name in ballot:\n                if name in remaining:\n                    counts[name] += 1\n                    non_empty += 1\n                    break\n\n        if non_empty == 0:\n            return \"\"\n\n        # Check for strict majority\n        for c in sorted(remaining):\n            if counts[c] * 2 > non_empty:\n                return c\n\n        # Eliminate candidate with fewest votes, tie-break lexicographically\n        min_votes = min(counts[c] for c in remaining)\n        to_eliminate = min(\n            (c for c in remaining if counts[c] == min_votes),\n            key=lambda x: x\n        )\n        remaining.remove(to_eliminate)"
+      },
+      {
+        "template": "instant_runoff",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def instant_runoff(ballots: list[list[str]]) -> str:\n    candidates = {name for ballot in ballots for name in ballot}\n    active = set(candidates)\n    if not active:\n        return \"\"\n\n    while True:\n        counts = {c: 0 for c in active}\n        non_empty = 0\n\n        for ballot in ballots:\n            for name in ballot:\n                if name in active:\n                    counts[name] += 1\n                    non_empty += 1\n                    break\n\n        if non_empty == 0:\n            return \"\"\n\n        for candidate, votes in counts.items():\n            if votes * 2 > non_empty:\n                return candidate\n\n        min_votes = min(counts.values())\n        to_eliminate = min(\n            candidate for candidate in active if counts[candidate] == min_votes\n        )\n        active.remove(to_eliminate)"
+      },
+      {
+        "template": "instant_runoff",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def instant_runoff(ballots: list[list[str]]) -> str:\n    candidates = set()\n    for ballot in ballots:\n        candidates.update(ballot)\n\n    if not candidates:\n        return \"\"\n\n    active = set(candidates)\n\n    while True:\n        counts = {c: 0 for c in active}\n        non_empty = 0\n\n        for ballot in ballots:\n            for name in ballot:\n                if name in active:\n                    counts[name] += 1\n                    non_empty += 1\n                    break\n\n        if non_empty == 0:\n            return \"\"\n\n        for c, v in counts.items():\n            if v * 2 > non_empty:\n                return c\n\n        min_votes = min(counts.values())\n        to_eliminate = min(\n            c for c in active if counts[c] == min_votes\n        )\n        active.remove(to_eliminate)"
+      },
+      {
+        "template": "instant_runoff",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def instant_runoff(ballots: list[list[str]]) -> str:\n    candidates = {name for ballot in ballots for name in ballot}\n\n    while True:\n        counts = {candidate: 0 for candidate in candidates}\n        non_empty = 0\n\n        for ballot in ballots:\n            for name in ballot:\n                if name in candidates:\n                    counts[name] += 1\n                    non_empty += 1\n                    break\n\n        if non_empty == 0:\n            return \"\"\n\n        for candidate, votes in counts.items():\n            if votes * 2 > non_empty:\n                return candidate\n\n        min_votes = min(counts.values())\n        to_eliminate = min(\n            candidate for candidate, votes in counts.items()\n            if votes == min_votes\n        )\n        candidates.remove(to_eliminate)"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    last = {num: idx for idx, num in enumerate(starting[:-1], 1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            spoken = (turn - 1) - last[prev]\n        else:\n            spoken = 0\n        last[prev] = turn - 1\n        prev = spoken\n\n    return prev"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_seen = {n: i for i, n in enumerate(starting[:-1], start=1)}\n    current = starting[-1]\n\n    for turn in range(len(starting), turns):\n        if current in last_seen:\n            nxt = turn - last_seen[current]\n        else:\n            nxt = 0\n        last_seen[current] = turn\n        current = nxt\n\n    return current"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    spoken = {n: i + 1 for i, n in enumerate(starting[:-1])}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in spoken:\n            num = turn - 1 - spoken[last]\n        else:\n            num = 0\n        spoken[last] = turn - 1\n        last = num\n\n    return last"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {}\n    for i, num in enumerate(starting[:-1]):\n        last[num] = i + 1\n\n    prev = starting[-1]\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            cur = (turn - 1) - last[prev]\n        else:\n            cur = 0\n        last[prev] = turn - 1\n        prev = cur\n\n    return prev"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_spoken = {num: idx for idx, num in enumerate(starting[:-1], start=1)}\n    spoken = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if spoken in last_spoken:\n            next_num = (turn - 1) - last_spoken[spoken]\n        else:\n            next_num = 0\n\n        last_spoken[spoken] = turn - 1\n        spoken = next_num\n\n    return spoken"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {}\n    for i, num in enumerate(starting[:-1], 1):\n        last[num] = i\n\n    previous = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if previous in last:\n            spoken = (turn - 1) - last[previous]\n        else:\n            spoken = 0\n\n        last[previous] = turn - 1\n        previous = spoken\n\n    return previous"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_seen = {n: i for i, n in enumerate(starting[:-1], 1)}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in last_seen:\n            speak = (turn - 1) - last_seen[last]\n        else:\n            speak = 0\n        last_seen[last] = turn - 1\n        last = speak\n\n    return last"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    # Map each number to the turn when it was last spoken,\n    # for all starting numbers except the very last one.\n    last_seen = {n: i + 1 for i, n in enumerate(starting[:-1])}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in last_seen:\n            n = (turn - 1) - last_seen[last]\n        else:\n            n = 0\n        last_seen[last] = turn - 1\n        last = n\n\n    return last"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = starting[-1]\n    seen = {num: idx for idx, num in enumerate(starting[:-1], 1)}\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in seen:\n            speak = (turn - 1) - seen[last]\n        else:\n            speak = 0\n        seen[last] = turn - 1\n        last = speak\n\n    return last"
+      }
+    ]
+  },
+  "families_residual2.json@7000": {
+    "n": 80,
+    "pass": 0.3875,
+    "pass_normalised": 0.3875,
+    "static_fail": 47,
+    "reasons": {
+      "no code": 47
+    },
+    "per_family_pass_normalised_n": {
+      "queue_shrink": [
+        11,
+        11,
+        40
+      ],
+      "memory_game": [
+        20,
+        20,
+        40
+      ]
+    },
+    "rows": [
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    queue = deque(q)\n    steps = 0\n\n    while queue:\n        L = len(queue)\n        x = queue.popleft()\n        if x > L:\n            queue.append(x - 1)\n        steps += 1\n\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    queue = deque(q)\n    steps = 0\n    while queue:\n        L = len(queue)\n        x = queue.popleft()\n        if x > L:\n            queue.append(x - 1)\n        steps += 1\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": false,
+        "pass_normalised": false,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {num: idx for idx, num in enumerate(starting[:-1], start=1)}\n    prev = starting[-1]\n\n    for t in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            speak = t - last[prev]\n        else:\n            speak = 0\n        last[prev] = t - 1\n        prev = speak\n\n    return prev"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {}\n    prev = starting[0]\n\n    for i in range(1, len(starting)):\n        last[prev] = i\n        prev = starting[i]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            new = (turn - 1) - last[prev]\n        else:\n            new = 0\n        last[prev] = turn - 1\n        prev = new\n\n    return prev"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    # Track the last turn (1-indexed) each number was spoken,\n    # but exclude the last starting number from the initial dict.\n    last = starting[-1]\n    seen = {num: i for i, num in enumerate(starting[:-1], start=1)}\n\n    for turn in range(len(starting), turns):\n        if last in seen:\n            next_num = turn - seen[last]\n        else:\n            next_num = 0\n        seen[last] = turn\n        last = next_num\n\n    return last"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    last = {n: i for i, n in enumerate(starting[:-1], 1)}\n    previous = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if previous in last:\n            spoken = (turn - 1) - last[previous]\n        else:\n            spoken = 0\n        last[previous] = turn - 1\n        previous = spoken\n\n    return previous"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {n: i for i, n in enumerate(starting[:-1], 1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            spoken = (turn - 1) - last[prev]\n        else:\n            spoken = 0\n        last[prev] = turn - 1\n        prev = spoken\n\n    return prev"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_seen = {n: i for i, n in enumerate(starting[:-1], 1)}\n    last = starting[-1]\n\n    for turn in range(len(starting), turns):\n        if last in last_seen:\n            nxt = turn - last_seen[last]\n        else:\n            nxt = 0\n        last_seen[last] = turn\n        last = nxt\n\n    return last"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {num: idx for idx, num in enumerate(starting[:-1], start=1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            speak = turn - 1 - last[prev]\n        else:\n            speak = 0\n        last[prev] = turn - 1\n        prev = speak\n\n    return prev"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {n: i for i, n in enumerate(starting[:-1], start=1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            num = (turn - 1) - last[prev]\n        else:\n            num = 0\n        last[prev] = turn - 1\n        prev = num\n\n    return prev"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {num: idx + 1 for idx, num in enumerate(starting[:-1])}\n    last_spoken = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last_spoken in last:\n            age = (turn - 1) - last[last_spoken]\n        else:\n            age = 0\n        last[last_spoken] = turn - 1\n        last_spoken = age\n\n    return last_spoken"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {num: i + 1 for i, num in enumerate(starting[:-1])}\n    spoken = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        previous_turn = turn - 1\n        if spoken in last:\n            last[spoken], spoken = previous_turn, previous_turn - last[spoken]\n        else:\n            last[spoken] = previous_turn\n            spoken = 0\n\n    return spoken"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {value: i + 1 for i, value in enumerate(starting[:-1])}\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            spoken = (turn - 1) - last[prev]\n        else:\n            spoken = 0\n        last[prev] = turn - 1\n        prev = spoken\n\n    return prev"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {num: idx for idx, num in enumerate(starting[:-1], 1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            current = (turn - 1) - last[prev]\n        else:\n            current = 0\n        last[prev] = turn - 1\n        prev = current\n\n    return prev"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    last = {}\n    before = {}\n    last_spoken = None\n\n    for turn in range(1, turns + 1):\n        if turn <= len(starting):\n            num = starting[turn - 1]\n        else:\n            x = last_spoken\n            p = before.get(x)\n            if p is None:\n                num = 0\n            else:\n                num = (turn - 1) - p\n\n        if num in last:\n            before[num] = last[num]\n        else:\n            before[num] = None\n        last[num] = turn\n        last_spoken = num\n\n    return last_spoken"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {n: i + 1 for i, n in enumerate(starting[:-1])}\n    prev = starting[-1]\n\n    for i in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            nxt = i - 1 - last[prev]\n        else:\n            nxt = 0\n        last[prev] = i - 1\n        prev = nxt\n\n    return prev"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    said = {n: i for i, n in enumerate(starting[:-1], 1)}\n    spoken = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if spoken in said:\n            nxt = (turn - 1) - said[spoken]\n        else:\n            nxt = 0\n        said[spoken] = turn - 1\n        spoken = nxt\n\n    return spoken"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    last = {}\n    cur = None\n\n    for i in range(1, turns + 1):\n        if i <= len(starting):\n            nxt = starting[i - 1]\n        else:\n            if cur in last:\n                nxt = (i - 1) - last[cur]\n            else:\n                nxt = 0\n\n        last[cur] = i - 1\n        cur = nxt\n\n    return cur"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    previous_occurrence = {\n        number: turn\n        for turn, number in enumerate(starting[:-1], start=1)\n    }\n    last_number = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last_number in previous_occurrence:\n            spoken = (turn - 1) - previous_occurrence[last_number]\n        else:\n            spoken = 0\n\n        previous_occurrence[last_number] = turn - 1\n        last_number = spoken\n\n    return last_number"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    spoken = {num: i for i, num in enumerate(starting[:-1], 1)}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in spoken:\n            next_num = turn - 1 - spoken[last]\n        else:\n            next_num = 0\n\n        spoken[last] = turn - 1\n        last = next_num\n\n    return last"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": false,
+        "pass_normalised": false,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {value: idx for idx, value in enumerate(starting[:-1], start=1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            current = turn - last[prev]\n        else:\n            current = 0\n        last[prev] = turn - 1\n        prev = current\n\n    return prev"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_spoken = {num: i for i, num in enumerate(starting, 1)}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        previous_turn = turn - 1\n        if last in last_spoken:\n            current = previous_turn - last_spoken[last]\n        else:\n            current = 0\n\n        last_spoken[last] = previous_turn\n        last = current\n\n    return last"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    # Store the last turn each number was spoken, excluding the last starting number.\n    last = {n: i for i, n in enumerate(starting[:-1], start=1)}\n    current = starting[-1]\n\n    for turn in range(len(starting), turns):\n        if current in last:\n            nxt = turn - last[current]\n        else:\n            nxt = 0\n        last[current] = turn\n        current = nxt\n\n    return current"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {num: turn for turn, num in enumerate(starting[:-1], 1)}\n    spoken = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if spoken in last:\n            nxt = (turn - 1) - last[spoken]\n        else:\n            nxt = 0\n        last[spoken] = turn - 1\n        spoken = nxt\n\n    return spoken"
+      }
+    ]
+  },
+  "families_residual2.json@9000": {
+    "n": 80,
+    "pass": 0.4875,
+    "pass_normalised": 0.4875,
+    "static_fail": 36,
+    "reasons": {
+      "no code": 36
+    },
+    "per_family_pass_normalised_n": {
+      "queue_shrink": [
+        22,
+        22,
+        40
+      ],
+      "memory_game": [
+        17,
+        17,
+        40
+      ]
+    },
+    "rows": [
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def queue_shrink(q: list[int]) -> int:\n    steps = 0\n    while q:\n        L = len(q)\n        x = q.pop(0)\n        steps += 1\n        if x > L:\n            q.append(x - 1)\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    q = deque(q)\n    steps = 0\n    while q:\n        L = len(q)\n        x = q.popleft()\n        steps += 1\n        if x > L:\n            q.append(x - 1)\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    q = deque(q)\n    steps = 0\n\n    while q:\n        L = len(q)\n        x = q.popleft()\n        if x > L:\n            q.append(x - 1)\n        steps += 1\n\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    queue = deque(q)\n    steps = 0\n    while queue:\n        L = len(queue)\n        x = queue.popleft()\n        if x > L:\n            queue.append(x - 1)\n        steps += 1\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n\n        if x > L:\n            dq.append(x - 1)\n\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    queue = deque(q)\n    steps = 0\n\n    while queue:\n        L = len(queue)\n        x = queue.popleft()\n        steps += 1\n        if x > L:\n            queue.append(x - 1)\n\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    queue = deque(q)\n    steps = 0\n    while queue:\n        L = len(queue)\n        x = queue.popleft()\n        steps += 1\n        if x > L:\n            queue.append(x - 1)\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "from collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    queue = deque(q)\n    steps = 0\n    while queue:\n        L = len(queue)\n        x = queue.popleft()\n        if x > L:\n            queue.append(x - 1)\n        steps += 1\n    return steps"
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "queue_shrink",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    # Store the turn number of the last occurrence of each number,\n    # excluding the final starting number (which we keep as `last`).\n    spoken = {n: i for i, n in enumerate(starting[:-1], 1)}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in spoken:\n            new = (turn - 1) - spoken[last]\n        else:\n            new = 0\n        spoken[last] = turn - 1\n        last = new\n\n    return last"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_pos = {value: idx + 1 for idx, value in enumerate(starting[:-1])}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in last_pos:\n            value = turn - 1 - last_pos[last]\n        else:\n            value = 0\n\n        last_pos[last] = turn - 1\n        last = value\n\n    return last"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    spoken = {num: i + 1 for i, num in enumerate(starting[:-1])}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in spoken:\n            n = turn - 1 - spoken[last]\n        else:\n            n = 0\n        spoken[last] = turn - 1\n        last = n\n\n    return last"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": false,
+        "pass_normalised": false,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {n: i for i, n in enumerate(starting[:-1], start=1)}\n    prev = starting[-1]\n\n    for t in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            spoken = t - last[prev]\n        else:\n            spoken = 0\n        last[prev] = t - 1\n        prev = spoken\n\n    return prev"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {num: i + 1 for i, num in enumerate(starting[:-1])}\n    current = starting[-1]\n\n    for i in range(len(starting), turns):\n        if current in last:\n            next_num = i - last[current]\n        else:\n            next_num = 0\n        last[current] = i\n        current = next_num\n\n    return current"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {num: i for i, num in enumerate(starting[:-1], 1)}\n    last_num = starting[-1]\n\n    for t in range(len(starting), turns):\n        if last_num in last:\n            nxt = t - last[last_num]\n        else:\n            nxt = 0\n        last[last_num] = t\n        last_num = nxt\n\n    return last_num"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": false,
+        "pass_normalised": false,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    # last occurrence index (1-based) of each number among turns 1..len(starting)-1\n    last = {n: i + 1 for i, n in enumerate(starting[:-1])}\n    last_num = starting[-1]\n\n    for t in range(len(starting) + 1, turns + 1):\n        if last_num in last:\n            nxt = t - last[last_num]\n        else:\n            nxt = 0\n        last[last_num] = t - 1\n        last_num = nxt\n\n    return last_num"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_spoken = {n: i + 1 for i, n in enumerate(starting[:-1])}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in last_spoken:\n            num = (turn - 1) - last_spoken[last]\n        else:\n            num = 0\n        last_spoken[last] = turn - 1\n        last = num\n\n    return last"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": false,
+        "pass_normalised": false,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    last = {}\n    for i, num in enumerate(starting, 1):\n        last[num] = i\n    current = starting[-1]\n    for turn in range(len(starting) + 1, turns + 1):\n        if current in last:\n            spoken = turn - 1 - last[current]\n        else:\n            spoken = 0\n        last[current] = turn - 1\n        current = spoken\n    return current"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = starting[-1]\n    spoken = {num: i + 1 for i, num in enumerate(starting[:-1])}\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in spoken:\n            num = (turn - 1) - spoken[last]\n        else:\n            num = 0\n        spoken[last] = turn - 1\n        last = num\n\n    return last"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    last_seen = {}\n    second_last = {}\n    last_num = None\n\n    for t in range(1, turns + 1):\n        if t <= len(starting):\n            num = starting[t - 1]\n        else:\n            if last_num in second_last:\n                num = (t - 1) - second_last[last_num]\n            else:\n                num = 0\n\n        if num in last_seen:\n            second_last[num] = last_seen[num]\n        last_seen[num] = t\n        last_num = num\n\n    return last_num"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_seen = {num: i for i, num in enumerate(starting[:-1], start=1)}\n    current = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        prev = current\n        if prev in last_seen:\n            current = (turn - 1) - last_seen[prev]\n        else:\n            current = 0\n        last_seen[prev] = turn - 1\n\n    return current"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_pos = {num: idx for idx, num in enumerate(starting[:-1], 1)}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in last_pos:\n            num = (turn - 1) - last_pos[last]\n        else:\n            num = 0\n        last_pos[last] = turn - 1\n        last = num\n\n    return last"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": false,
+        "pass_normalised": false,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    spoken = {}\n    for i, num in enumerate(starting, 1):\n        spoken[num] = i\n\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in spoken:\n            current = (turn - 1) - spoken[last]\n        else:\n            current = 0\n\n        spoken[last] = turn - 1\n        last = current\n\n    return last"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": false,
+        "pass_normalised": false,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    seen = {}\n    prev = starting[0]\n    for i in range(2, len(starting) + 1):\n        seen[prev] = i - 1\n        prev = starting[i - 1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in seen:\n            cur = (turn - 1) - seen[prev]\n        else:\n            cur = 0\n        seen[prev] = turn - 1\n        prev = cur\n\n    return prev"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    spoken = {}\n    last_num = None\n\n    for turn in range(1, turns + 1):\n        if turn <= len(starting):\n            num = starting[turn - 1]\n        else:\n            prev = last_num\n            if prev not in spoken:\n                num = 0\n            else:\n                num = turn - 1 - spoken[prev]\n\n        if last_num is not None:\n            spoken[last_num] = turn - 1\n\n        last_num = num\n\n    return last_num"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    last = {}\n    next_num = None\n\n    for i in range(1, turns + 1):\n        if i <= len(starting):\n            num = starting[i - 1]\n        else:\n            num = next_num\n\n        if num in last:\n            next_num = i - last[num]\n        else:\n            next_num = 0\n\n        last[num] = i\n\n        if i == turns:\n            return num"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    last = {}\n    prev = None\n    for t in range(1, turns + 1):\n        if t <= len(starting):\n            nxt = starting[t - 1]\n        else:\n            if prev not in last:\n                nxt = 0\n            else:\n                nxt = (t - 1) - last[prev]\n        if prev is not None:\n            last[prev] = t - 1\n        prev = nxt\n    return prev"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    n = len(starting)\n    if turns <= n:\n        return starting[turns - 1]\n\n    last = {}\n    for i in range(n - 1):\n        last[starting[i]] = i + 1\n\n    prev = starting[-1]\n    for t in range(n + 1, turns + 1):\n        if prev in last:\n            num = (t - 1) - last[prev]\n        else:\n            num = 0\n        last[prev] = t - 1\n        prev = num\n\n    return prev"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    spoken = {n: i for i, n in enumerate(starting[:-1], 1)}\n    last = starting[-1]\n    turn = len(starting)\n\n    while turn < turns:\n        if last in spoken:\n            nxt = turn - spoken[last]\n        else:\n            nxt = 0\n        spoken[last] = turn\n        last = nxt\n        turn += 1\n\n    return last"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    # Store the last turn index for each number, excluding the last starting number\n    last_seen = {num: i for i, num in enumerate(starting[:-1], start=1)}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in last_seen:\n            said = turn - 1 - last_seen[last]\n        else:\n            said = 0\n        last_seen[last] = turn - 1\n        last = said\n\n    return last"
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": false,
+        "reason": "no code",
+        "pass": false,
+        "pass_normalised": false,
+        "code": null
+      },
+      {
+        "template": "memory_game",
+        "static_ok": true,
+        "reason": "ok",
+        "pass": true,
+        "pass_normalised": true,
+        "code": "def memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_spoken = {n: i + 1 for i, n in enumerate(starting[:-1])}\n    previous = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if previous in last_spoken:\n            current = (turn - 1) - last_spoken[previous]\n        else:\n            current = 0\n        last_spoken[previous] = turn - 1\n        previous = current\n\n    return previous"
+      }
+    ]
+  },
+  "_meta": {
+    "model_calls": 232,
+    "model_failures": 0
+  }
+}
