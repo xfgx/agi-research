@@ -1,5 +1,5 @@
 name: run-load-audit
-# One-shot bounded live run of evals/load_audit.py (owner-approved 2026-12-01).
+# One-shot bounded live run of evals/load_audit.py (owner-approved 2026-12-01; re-triggered after the repo became public).
 # Triggered only by a push to this run branch; results are committed back to the same branch.
 # Pushes made with GITHUB_TOKEN do not trigger workflows, so this cannot re-trigger itself.
 on:
