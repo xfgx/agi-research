@@ -66,7 +66,7 @@ jobs:
           path: result-${{ matrix.family }}.json
   decide:
     needs: eval
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
       pull-requests: write
