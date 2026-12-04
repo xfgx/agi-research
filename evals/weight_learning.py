@@ -91,6 +91,39 @@ def build(sample_fn, families, train_frac, k, n_tasks, out_dir, workers=12, held
     return meta
 
 
+def assemble(data_dir, heldout, out_dir):
+    """Training files for one pre-registered split: drop every held-out family; drop DPO pairs whose rejected reply
+    contains no code (an empty, incomplete reply is not a meaningful 'worse answer')."""
+    os.makedirs(out_dir, exist_ok=True)
+    stats = {}
+    for name in ("sft.jsonl", "dpo.jsonl"):
+        rows = [json.loads(l) for l in open(os.path.join(data_dir, name), encoding="utf-8")]
+        keep = [r for r in rows if r["family"] not in heldout and (name == "sft.jsonl" or extract_code(r["rejected"]))]
+        with open(os.path.join(out_dir, name), "w", encoding="utf-8") as fh:
+            for r in keep:
+                fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+        stats[name] = len(keep)
+    json.dump({"heldout_families": sorted(heldout), **stats}, open(os.path.join(out_dir, "split.json"), "w"), indent=2)
+    return stats
+
+
+def launch(out_dir, model, method, iterations):
+    """Start one AutoScientist run (paid). SFT: prompt/completion; alignment: chosen/rejected preference pairs."""
+    import adaption
+    c = adaption.Adaption(timeout=300)
+    if method == "instruction":
+        ds = c.datasets.upload_file(os.path.join(out_dir, "sft.jsonl"), name="wl-sft", processing_mode="raw",
+                                    column_mapping={"prompt": "prompt", "completion": "completion"})
+    else:
+        ds = c.datasets.upload_file(os.path.join(out_dir, "dpo.jsonl"), name="wl-dpo", processing_mode="raw",
+                                    column_mapping={"prompt": "prompt", "chosen": "chosen", "rejected": "rejected"})
+    c.datasets.wait_for_completion(ds.dataset_id)
+    run = c.autoscientist.create(dataset_id=ds.dataset_id, model=model, training_method=method,
+                                 max_iterations=iterations, idempotency_key=f"wl-{method}-{ds.dataset_id}")
+    print(json.dumps({"dataset": ds.dataset_id, "run": run.id, "status": run.status, "model": model}), flush=True)
+    return run.id
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -100,9 +133,24 @@ def main() -> int:
     b.add_argument("--k", type=int, default=4)
     b.add_argument("--n-tasks", type=int, default=30)
     b.add_argument("--max-calls", type=int, default=3000)
+    s2 = sub.add_parser("assemble")
+    s2.add_argument("--data", required=True)
+    s2.add_argument("--heldout", required=True)
+    s2.add_argument("--out", required=True)
+    s3 = sub.add_parser("launch")
+    s3.add_argument("--dir", required=True)
+    s3.add_argument("--model", required=True)
+    s3.add_argument("--method", choices=["instruction", "alignment"], default="instruction")
+    s3.add_argument("--iterations", type=int, default=1)
     b.add_argument("--heldout", default="", help="comma-separated held-out families (pre-registered split), or 'none' to collect for all")
     b.add_argument("--out", default="state/wl")
     a = ap.parse_args()
+    if a.cmd == "assemble":
+        print(assemble(a.data, set(a.heldout.split(",")), a.out))
+        return 0
+    if a.cmd == "launch":
+        launch(a.dir, a.model, a.method, a.iterations)
+        return 0
     if a.cmd == "build":
         import threading
         import adaption
