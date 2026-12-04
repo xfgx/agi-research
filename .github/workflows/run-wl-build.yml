@@ -1,0 +1,37 @@
+name: run-wl-build
+# One-shot bounded live run of evals/weight_learning.py build (owner-approved 2026-12-01).
+# Triggered only by a push to this run branch; results are committed back to the same branch.
+# Pushes made with GITHUB_TOKEN do not trigger workflows, so this cannot re-trigger itself.
+on:
+  push:
+    branches: [claude/run-wl-build]
+    paths: [".github/workflows/run-wl-build.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: run-wl-build
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Run (bounded)
+        env:
+          ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
+        run: |
+          mkdir -p docs/results/weight_learning
+          python3 evals/weight_learning.py build --families docs/results/weight_learning/families.json --heldout none --k 4 --n-tasks 20 --max-calls 3500 --out docs/results/weight_learning/data 2>&1 | tee docs/results/weight_learning/data_log.txt
+          { echo '## weight_learning build'; echo '```'; tail -40 docs/results/weight_learning/data_log.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit results back to the run branch
+        if: always()
+        run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          echo "run_id=${{ github.run_id }}" > docs/results/weight_learning/data_run.txt
+          git add docs/results/weight_learning
+          git commit -m "weight_learning data (teacher, complete replies) (run ${{ github.run_id }}) [skip ci]" && git push origin HEAD:claude/run-wl-build
