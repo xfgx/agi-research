@@ -1,0 +1,62 @@
+name: run-student-floor
+# One-shot floor check of candidate Plan B students on CPU (no API calls, no secrets).
+# Triggered only by a push to this run branch; a final job commits the merged results back to it.
+on:
+  push:
+    branches: [claude/run-student-floor]
+    paths: [".github/workflows/run-student-floor.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: run-student-floor
+  cancel-in-progress: false
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        model: ["Qwen/Qwen3.5-2B", "Qwen/Qwen3.5-4B"]
+        family: [reduce_until_one, queue_shrink, elementary_ca, survive_prefix, instant_runoff, memory_game, move_2048,
+                 prune_cyclic_peaks, chip_fire, remove_triplets, parity_merge, reduce_coprime, remove_dominant]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install -r requirements.txt
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "transformers>=5.0" peft safetensors
+      - name: Evaluate (CPU)
+        env:
+          M: ${{ matrix.model }}
+          F: ${{ matrix.family }}
+        run: |
+          tag=$(echo "$M" | tr '/.' '__')
+          python3 evals/local_code_eval.py --model "$M" --families docs/results/weight_learning/families.json \
+            --family "$F" --n 5 --max-new-tokens 3072 --out "out/floor_${tag}_${F}.json" 2>&1 | tail -8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: floor-${{ strategy.job-index }}
+          path: out
+  collect:
+    needs: eval
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+      - name: Commit results back to the run branch
+        run: |
+          mkdir -p docs/results/weight_learning/floor
+          find art -name 'floor_*.json' -exec cp {} docs/results/weight_learning/floor/ \;
+          echo "run_id=${{ github.run_id }}" > docs/results/weight_learning/floor/run.txt
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add docs/results/weight_learning/floor
+          git commit -m "student floor results (run ${{ github.run_id }}) [skip ci]" && git push origin HEAD:claude/run-student-floor
