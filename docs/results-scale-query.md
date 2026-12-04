@@ -65,3 +65,70 @@ imports the sandbox disallows, rather than fixing its reading of the spec. Pre-r
 one direct attempt per task on the same task sets (6 families @ seed 500; residual families @ 7000 and @ 9000).
 Record the static-check reasons, and the grade after a purely mechanical normalisation (drop typing/__future__ imports
 and annotations). If normalised-direct is close to public_repair, the repair gain is mostly an artefact.
+
+## Load audit result (run 47301831165; 232 direct calls, 0 failed calls)
+
+| task set | direct | after normalisation | failures | of which "no code" |
+|---|---|---|---|---|
+| 6 families @ seed 500 | 83% | 83% | 12 | **11** |
+| residual @ seed 7000 | 39% | 39% | 49 | **47** |
+| residual @ seed 9000 | 49% | 49% | 41 | **36** |
+
+- **The typing-import hypothesis is rejected.** There are no disallowed imports, and normalisation rescues 0 tasks.
+- **New finding: 94 of 102 direct failures (92%) are replies from which no code block could be extracted.** When the
+  model does return code, it is almost always correct here. This changes the reading of earlier results:
+  - the "repair" gain (72 -> 94%, 45 -> 89%) is mostly the repair loop asking again after a reply with no code, not a
+    better reading of the spec;
+  - the "blind-spot" families and the self-verification / owner-question findings may partly measure a reply-format or
+    output-budget failure, not spec misreading. This is not settled until we know *why* there is no code.
+- Next pre-registered diagnostic, `evals/no_code_diag.py`: residual @ 7000 (80 tasks). Record the response status,
+  incomplete reason, output tokens and reply tail, with the default output budget vs `max_output_tokens=32000`.
+  If no-code replies are "incomplete" and disappear with the larger budget, the blind spots were mostly an output-budget
+  artefact.
+
+## Why there is no code (run 47306071453; residual @ 7000, 80 tasks x 2 arms)
+
+| output budget | pass | replies with code | no-code replies | pass among replies with code |
+|---|---|---|---|---|
+| default (16,384 tokens) | 44% | 37/80 | 43, **all** `incomplete: max_output_tokens`, 16,384 reasoning tokens, 0 characters of text | 35/37 |
+| max_output_tokens = 32,000 | 57% | 48/80 | 32, all incomplete at 32,000 reasoning tokens | 46/48 |
+
+**Verdict:** on these "blind-spot" families the model mostly does **not** misread the spec. It **reasons without
+terminating** until the output budget is spent and returns no answer. When it does answer, 95-96% of answers are
+correct. Doubling the budget recovers only part of the loss (+13 pp). The rest keeps reasoning past 32k tokens.
+
+**Consequences for earlier results (corrections):**
+- The stage 11 "blind-spot" admission and the families built on it measured non-termination under a token budget as
+  well as wrong code. The two cannot be told apart from the pass rate alone.
+- "Repair" (72 -> 94%, 45 -> 89%) works mostly because a second call after an empty reply usually terminates.
+- Self-verification, cross-model B and owner questions all start from a first reply that often does not exist, which
+  explains part of why they could not help. The "correlated spec misreadings" explanation in results-self-verify.md
+  is **at best partial** and should be re-tested with complete replies.
+- The large run-to-run noise of "direct" is consistent with random non-termination.
+
+Pre-registered follow-up, `evals/budget_arms.py` (same 80 tasks): default vs retry-while-incomplete (<= 3 calls) vs
+a brief-reasoning instruction vs a 64k budget. Report pass rate, reasoning tokens per task, and the paired CI vs default.
+
+## Remedies for non-terminating reasoning (run 47310563538; same 80 tasks)
+
+| arm | pass | vs default [95% CI] | replies with code | calls / task | queue_shrink | memory_game |
+|---|---|---|---|---|---|---|
+| default | 46% | – | 41/80 | 1.00 | 9/40 | 28/40 |
+| retry3 (re-ask while incomplete) | **76%** | **+30.0 pp [+16.3, +43.8]** | 67/80 | 1.74 | 30/40 | 31/40 |
+| brief (short reasoning + literal simulation) | 70% | +23.7 pp [+6.2, +40.0] | 64/80 | 1.00 | **39/40** | 17/40 |
+| budget64k | 68% | +21.2 pp [+7.5, +35.0] | 58/80 | 1.00 | 19/40 | **35/40** |
+
+(The "tokens per task" printed in the log comes from the API usage field. It is not used for conclusions.)
+
+**Verdict (CI rule):** all three remedies beat default. The best single change is to re-ask while incomplete:
++30 pp for 1.74 calls per task. The effect depends on the family:
+- queue_shrink: in default, replies with code were **9/9 correct**, so its whole "blind spot" was non-termination. The brief
+  instruction removes it (39/40).
+- memory_game: the brief instruction **hurts** (17/40: fewer complete replies and 8 wrong). The large budget helps most (35/40).
+  So a long reasoning is sometimes *needed* there, and on queue_shrink it is a loop.
+
+**What this means for the research line:** the dominant failure on our self-found "blind spots" is a reasoning *control*
+problem (when to stop, how much to think), not missing knowledge or a misread spec. That is a property of the weights
+and their training, which makes it a concrete target for Plan B: teach the model to finish. Distilling complete,
+verified answers obtained by retry / brief / large budget should, in principle, transfer across families, because
+"stop looping" is not family-specific. This is a hypothesis to test on held-out families.
