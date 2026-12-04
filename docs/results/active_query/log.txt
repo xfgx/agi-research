@@ -1,0 +1,16 @@
+repeat 0 direct         69%
+repeat 0 public_repair  96%
+repeat 0 passive[3]     96%
+repeat 0 active[3]      97%
+repeat 1 direct         71%
+repeat 1 public_repair  94%
+repeat 1 passive[3]     97%
+repeat 1 active[3]      97%
+repeat 2 direct         76%
+repeat 2 public_repair  93%
+repeat 2 passive[3]     96%
+repeat 2 active[3]      96%
+direct         72.2% runs=[0.69, 0.71, 0.76] q/task=0.00 {'vs_public_repair': (-0.222, (-0.287, -0.157))}
+public_repair  94.4% runs=[0.96, 0.94, 0.93] q/task=0.00 {'vs_direct': (0.222, (0.157, 0.287))}
+passive[3]     96.3% runs=[0.96, 0.97, 0.96] q/task=2.94 {'vs_direct': (0.241, (0.176, 0.306)), 'vs_public_repair': (0.019, (-0.014, 0.051))}
+active[3]      96.8% runs=[0.97, 0.97, 0.96] q/task=0.06 {'vs_direct': (0.245, (0.176, 0.315)), 'vs_public_repair': (0.023, (-0.009, 0.06))}

@@ -431,6 +431,83 @@ def test_paired_bootstrap():
     assert big["significant"] and big["ci95"][0] > 0.4
 
 
+def test_active_query_asks_owner_only_on_disagreement():
+    from active_query import arm_active, arm_passive, fresh, owner_labels
+    fam = "def reference(xs):\n    return sum(x for x in xs if x > 0)\n"
+    wrong = "def f(xs):\n    return sum(xs)\n"            # a misreading: ignores 'positive only'
+    right = "def f(xs):\n    return sum(x for x in xs if x > 0)\n"
+    assert owner_labels(fam, [[[1, -2, 3]], [5]]) == [[[[1, -2, 3]], 4]]   # invalid input declined
+    pub = [[[[1, 2]], 3], [[[]], 0]]                     # public examples cannot tell the readings apart
+    hidden = [[[[-1, 2]], 2], [[[3, -3, 1]], 4]]
+    t = {"fn": "f", "task": "f sums the positive numbers", "public": pub, "hidden": hidden}
+    assert fresh([[[1, 2]], [[-1, 2]], [[9, -1]], [[9, -1]]], t, 5) == [[[9, -1]]]   # no public/hidden/dups
+
+    class Misreader:                                     # A misreads; B (literal) is right; fixes when told
+        def generate(self, system, msgs):
+            last = msgs[-1]["content"]
+            if "SECOND, independent" in last or "task author answered" in last or "confirmed" in last:
+                return "```python\n" + right + "```"
+            return "```python\n" + wrong + "```"
+    r = arm_active(Misreader(), t, fam, 3, 1)
+    assert r["hidden_pass"] and 1 <= r["queries"] <= 3
+
+    class Agreeing:                                      # A and B share the misreading -> no questions
+        def generate(self, system, msgs):
+            return "```python\n" + wrong + "```"
+    r = arm_active(Agreeing(), t, fam, 3, 1)
+    assert not r["hidden_pass"] and r["queries"] == 0
+    r = arm_passive(Agreeing(), t, fam, 3, 1)            # passive spends its budget regardless
+    assert r["queries"] >= 1
+
+
+def test_active_query_summary_has_paired_ci():
+    from active_query import summarize
+    tasks = [{"template": "a"}, {"template": "b"}] * 10
+    mk = lambda v: [{"hidden_pass": v[i % len(v)], "queries": 1} for i in range(len(tasks))]
+    res = summarize({"direct": [mk([0, 1])] * 2, "public_repair": [mk([0, 1])] * 2,
+                     "active[3]": [mk([1, 1])] * 2}, tasks, 2)
+    assert res["direct"]["pass"] == 0.5 and res["active[3]"]["pass"] == 1.0
+    assert res["active[3]"]["vs_direct"]["significant"] and res["active[3]"]["queries_per_task"] == 1
+    assert res["_per_task"]["direct"][:2] == [0, 1]
+    res = summarize({"direct": [mk([0, 1])], "passive[3]": [mk([0, 1])], "active[3]": [mk([1, 1])]}, tasks, 1)
+    assert "vs_passive[3]" in res["active[3]"] and "vs_passive[3]" not in res["passive[3]"]
+
+
+def test_scale_query_probes_and_diagnostics():
+    from scale_query import check, diagnose, owner_scaled, scale_inputs, summarize, timed_outputs
+    pub = [[[[1, 2, 3], 4], 6], [[[5], 2], 5]]
+    sc = scale_inputs(pub, n=20, seed=3)
+    assert len(sc) == 20 and max(len(x[0]) for x in sc) > 3 and max(x[1] for x in sc) > 4   # actually larger
+    slow = "def f(xs, n):\n    while True:\n        pass\n"
+    outs = timed_outputs(slow, "f", [[[1], 1], [[2], 2]], per=0.2)
+    assert [o[0] for o in outs] == ["timeout", "timeout"]                 # per-input limit, no hang
+    outs = timed_outputs(slow.replace("def f", "def g") + "def f(xs, n):\n    return g(xs, n) if n == 7 else n\n", "f",
+                         [[[1], 7], [[1], 7], [[1], 7], [[1], 3]], per=2.0)
+    assert outs[-1] == ["ok", 3]          # slow inputs no longer kill the batch (5 s CPU cap per child)
+    fam = "def reference(xs, n):\n    if n > 100:\n        raise ValueError\n    return sum(xs)\n"
+    assert owner_scaled(fam, [[[1, 2], 5], [[1], 500]]) == [[[[1, 2], 5], 3]]   # owner declines invalid input
+    fails = check("def f(xs, n):\n    return len(xs)\n", "f", [[[[1, 2], 5], 3], [[[1], 1], 1]])
+    assert len(fails) == 1 and fails[0][2] == "2"
+    t = {"fn": "f", "hidden": [[[[1, 2], 1], 3], [[[4], 1], 4], [[[1] * 50, 9], 50], [[[2] * 9, 9], 18]], "n_easy": 2}
+    d = diagnose(t, "def f(xs, n):\n    return sum(xs) if len(xs) < 5 else 0\n")
+    assert not d["hidden_pass"] and d["easy_ok"] and not d["hard_ok"] and d["wrong"] == 2
+    rows = {"public_repair": [[{**d, "queries": 0}] * 2], "scale_passive": [[{**d, "queries": 3}] * 2],
+            "scale_active": [[{**d, "queries": 1}] * 2]}
+    res = summarize(rows, [{"template": "a"}] * 2, 1)
+    assert res["public_repair"]["failures"]["hard_only"] == 2 and "vs_scale_passive" in res["scale_active"]
+
+
+def test_load_audit_normalise_and_check_reason():
+    from load_audit import normalise
+    from scale_query import check
+    from sandbox import static_check
+    code = "from typing import List\ndef f(xs: List[int]) -> int:\n    y: int = 1\n    return len(xs) + y\n"
+    assert not static_check(code, required=("f",)).ok
+    n = normalise(code)
+    assert static_check(n, required=("f",)).ok and "List" not in n and "y = 1" in n
+    assert "import not allowed: typing" in check(code, "f", [[[[1]], 2]])[0][2]   # repair feedback names the reason
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

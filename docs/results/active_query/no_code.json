@@ -1,0 +1,3231 @@
+{
+  "_meta": {
+    "model": "deepseek-v4-flash",
+    "tasks": 80,
+    "seed": 7000
+  },
+  "default": {
+    "pass": 0.4375,
+    "has_code": 37,
+    "kinds": {
+      "incomplete": 43,
+      "fenced": 37
+    },
+    "output_tokens_median": 16384,
+    "output_tokens_max": 16384,
+    "rows": [
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 5867,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 5785,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 257,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 1415,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 1333,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 257,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 1162,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 1080,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 257,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 518,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 436,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 257,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 5975,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 5893,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 259,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 1055,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 978,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 252,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    d = deque(q)\n    steps = 0\n    while d:\n        L = len(d)\n        x = d.popleft()\n        if x > L:\n            d.append(x - 1)\n        steps += 1\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    d = deque(q)\n    steps = 0\n    while d:\n        L = len(d)\n        x = d.popleft()\n        if x > L:\n            d.append(x - 1)\n        steps += 1\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 1319,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 1241,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 278,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\ndef queue_shrink(q: list[int]) -> int:\n    from collections import deque\n\n    queue = deque(q)\n    steps = 0\n\n    while queue:\n        L = len(queue)\n        x = queue.popleft()\n        steps += 1\n        if x > L:\n            queue.append(x - 1)\n\n    return steps\n```",
+        "text": "```python\ndef queue_shrink(q: list[int]) -> int:\n    from collections import deque\n\n    queue = deque(q)\n    steps = 0\n\n    while queue:\n        L = len(queue)\n        x = queue.popleft()\n        steps += 1\n        if x > L:\n            queue.append(x - 1)\n\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 3380,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 3303,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 254,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    q = deque(q)\n    steps = 0\n\n    while q:\n        L = len(q)\n        x = q.popleft()\n        if x > L:\n            q.append(x - 1)\n        steps += 1\n\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    q = deque(q)\n    steps = 0\n\n    while q:\n        L = len(q)\n        x = q.popleft()\n        if x > L:\n            q.append(x - 1)\n        steps += 1\n\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 1188,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 1106,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 257,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 983,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 901,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 257,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 2297,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 2215,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 257,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 2139,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 2062,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 272,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    queue = deque(q)\n    steps = 0\n    while queue:\n        L = len(queue)\n        x = queue.popleft()\n        if x > L:\n            queue.append(x - 1)\n        steps += 1\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    queue = deque(q)\n    steps = 0\n    while queue:\n        L = len(queue)\n        x = queue.popleft()\n        if x > L:\n            queue.append(x - 1)\n        steps += 1\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 8255,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 8147,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 389,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "i, num in enumerate(starting[:-1], 1):\n        last[num] = i\n\n    current = starting[-1]\n    for i in range(len(starting), turns):\n        if current in last:\n            nxt = i - last[current]\n        else:\n            nxt = 0\n        last[current] = i\n        current = nxt\n\n    return current\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    last = {}\n    for i, num in enumerate(starting[:-1], 1):\n        last[num] = i\n\n    current = starting[-1]\n    for i in range(len(starting), turns):\n        if current in last:\n            nxt = i - last[current]\n        else:\n            nxt = 0\n        last[current] = i\n        current = nxt\n\n    return current\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 7137,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 6933,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 718,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": false,
+        "tail": "irst, second = last_two[prev]\n        if second is None:\n            nxt = 0\n        else:\n            nxt = turn - second\n\n        if nxt in last_two:\n            last_two[nxt] = (turn, last_two[nxt][0])\n        else:\n            last_two[nxt] = (turn, None)\n\n        prev = nxt\n\n    return prev\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    n = len(starting)\n    if turns <= n:\n        return starting[turns - 1]\n\n    last_two = {}\n    for turn, num in enumerate(starting, 1):\n        if num in last_two:\n            last_two[num] = (turn, last_two[num][0])\n        else:\n            last_two[num] = (turn, None)\n\n    prev = starting[-1]\n    for turn in range(n + 1, turns + 1):\n        first, second = last_two[prev]\n        if second is None:\n            nxt = 0\n        else:\n            nxt = turn - second\n\n        if nxt in last_two:\n            last_two[nxt] = (turn, last_two[nxt][0])\n        else:\n            last_two[nxt] = (turn, None)\n\n        prev = nxt\n\n    return prev\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 6197,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 6075,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 392,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "num in enumerate(starting[:-1], 1):\n        last[num] = i\n\n    prev = starting[-1]\n    for t in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            curr = (t - 1) - last[prev]\n        else:\n            curr = 0\n        last[prev] = t - 1\n        prev = curr\n\n    return prev\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    last = {}\n    for i, num in enumerate(starting[:-1], 1):\n        last[num] = i\n\n    prev = starting[-1]\n    for t in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            curr = (t - 1) - last[prev]\n        else:\n            curr = 0\n        last[prev] = t - 1\n        prev = curr\n\n    return prev\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 6771,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 6627,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 486,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": ", num in enumerate(starting[:-1], 1):\n        last_pos[num] = i\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in last_pos:\n            num = (turn - 1) - last_pos[last]\n        else:\n            num = 0\n        last_pos[last] = turn - 1\n        last = num\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = starting[-1]\n    last_pos = {}\n\n    for i, num in enumerate(starting[:-1], 1):\n        last_pos[num] = i\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in last_pos:\n            num = (turn - 1) - last_pos[last]\n        else:\n            num = 0\n        last_pos[last] = turn - 1\n        last = num\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 10003,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 9877,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 442,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "\n\n    spoken = {num: idx for idx, num in enumerate(starting[:-1], start=1)}\n    last = starting[-1]\n\n    for turn in range(n, turns):\n        if last in spoken:\n            nxt = turn - spoken[last]\n        else:\n            nxt = 0\n        spoken[last] = turn\n        last = nxt\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    n = len(starting)\n    if turns <= n:\n        return starting[turns - 1]\n\n    spoken = {num: idx for idx, num in enumerate(starting[:-1], start=1)}\n    last = starting[-1]\n\n    for turn in range(n, turns):\n        if last in spoken:\n            nxt = turn - spoken[last]\n        else:\n            nxt = 0\n        spoken[last] = turn\n        last = nxt\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 3644,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 3518,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 420,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "nge(1, len(starting)):\n        seen[last] = i\n        last = starting[i]\n\n    for i in range(len(starting) + 1, turns + 1):\n        if last in seen:\n            current = (i - 1) - seen[last]\n        else:\n            current = 0\n        seen[last] = i - 1\n        last = current\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    seen = {}\n    last = starting[0]\n\n    for i in range(1, len(starting)):\n        seen[last] = i\n        last = starting[i]\n\n    for i in range(len(starting) + 1, turns + 1):\n        if last in seen:\n            current = (i - 1) - seen[last]\n        else:\n            current = 0\n        seen[last] = i - 1\n        last = current\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 7237,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 7099,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 479,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "erate(starting[:-1], start=1)}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in spoken:\n            next_num = (turn - 1) - spoken[last]\n        else:\n            next_num = 0\n        spoken[last] = turn - 1\n        last = next_num\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    spoken = {num: turn for turn, num in enumerate(starting[:-1], start=1)}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in spoken:\n            next_num = (turn - 1) - spoken[last]\n        else:\n            next_num = 0\n        spoken[last] = turn - 1\n        last = next_num\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 3222,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 3060,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 589,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "en(starting) + 1, turns + 1):\n        prev = starting[-1]\n        if before[prev] is None:\n            speak = 0\n        else:\n            speak = last[prev] - before[prev]\n\n        before[speak] = last.get(speak)\n        last[speak] = turn\n        starting.append(speak)\n\n    return starting[-1]\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    last = {}\n    before = {}\n\n    for i, num in enumerate(starting, 1):\n        before[num] = last.get(num)\n        last[num] = i\n\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        prev = starting[-1]\n        if before[prev] is None:\n            speak = 0\n        else:\n            speak = last[prev] - before[prev]\n\n        before[speak] = last.get(speak)\n        last[speak] = turn\n        starting.append(speak)\n\n    return starting[-1]\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 10882,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 10745,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 431,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "]\n\n    last = {v: i for i, v in enumerate(starting[:-1], 1)}\n    prev = starting[-1]\n\n    for t in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            nxt = (t - 1) - last[prev]\n        else:\n            nxt = 0\n        last[prev] = t - 1\n        prev = nxt\n\n    return prev\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {v: i for i, v in enumerate(starting[:-1], 1)}\n    prev = starting[-1]\n\n    for t in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            nxt = (t - 1) - last[prev]\n        else:\n            nxt = 0\n        last[prev] = t - 1\n        prev = nxt\n\n    return prev\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 15023,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 14906,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 381,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": false,
+        "tail": "m: idx for idx, num in enumerate(starting[:-1], 1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            num = (turn - 1) - last[prev]\n        else:\n            num = 0\n        last[prev] = turn - 1\n        prev = num\n\n    return prev\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    last = {num: idx for idx, num in enumerate(starting[:-1], 1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            num = (turn - 1) - last[prev]\n        else:\n            num = 0\n        last[prev] = turn - 1\n        prev = num\n\n    return prev\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 10636,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 10506,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 442,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "_seen = {n: i for i, n in enumerate(starting[:-1], 1)}\n    last = starting[-1]\n\n    for turn in range(len(starting), turns):\n        if last in last_seen:\n            nxt = turn - last_seen[last]\n        else:\n            nxt = 0\n        last_seen[last] = turn\n        last = nxt\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_seen = {n: i for i, n in enumerate(starting[:-1], 1)}\n    last = starting[-1]\n\n    for turn in range(len(starting), turns):\n        if last in last_seen:\n            nxt = turn - last_seen[last]\n        else:\n            nxt = 0\n        last_seen[last] = turn\n        last = nxt\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 2124,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 1984,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 495,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": ":-1], 1)}\n    current = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if current in last_seen:\n            spoken = (turn - 1) - last_seen[current]\n        else:\n            spoken = 0\n        last_seen[current] = turn - 1\n        current = spoken\n\n    return current\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_seen = {num: idx for idx, num in enumerate(starting[:-1], 1)}\n    current = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if current in last_seen:\n            spoken = (turn - 1) - last_seen[current]\n        else:\n            spoken = 0\n        last_seen[current] = turn - 1\n        current = spoken\n\n    return current\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 13624,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 13479,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 468,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": " num in enumerate(starting[:-1], 1)}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in last_seen:\n            nxt = (turn - 1) - last_seen[last]\n        else:\n            nxt = 0\n        last_seen[last] = turn - 1\n        last = nxt\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_seen = {num: idx for idx, num in enumerate(starting[:-1], 1)}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in last_seen:\n            nxt = (turn - 1) - last_seen[last]\n        else:\n            nxt = 0\n        last_seen[last] = turn - 1\n        last = nxt\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 13064,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 12925,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 465,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": " enumerate(starting[:-1], 1):\n        last[num] = i\n\n    prev = starting[-1]\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            age = (turn - 1) - last[prev]\n        else:\n            age = 0\n        last[prev] = turn - 1\n        prev = age\n\n    return prev\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {}\n    for i, num in enumerate(starting[:-1], 1):\n        last[num] = i\n\n    prev = starting[-1]\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            age = (turn - 1) - last[prev]\n        else:\n            age = 0\n        last[prev] = turn - 1\n        prev = age\n\n    return prev\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 3625,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 3481,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 512,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "= starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if current in last_spoken:\n            next_number = (turn - 1) - last_spoken[current]\n        else:\n            next_number = 0\n\n        last_spoken[current] = turn - 1\n        current = next_number\n\n    return current\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_spoken = {n: i + 1 for i, n in enumerate(starting[:-1])}\n    current = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if current in last_spoken:\n            next_number = (turn - 1) - last_spoken[current]\n        else:\n            next_number = 0\n\n        last_spoken[current] = turn - 1\n        current = next_number\n\n    return current\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 3456,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 3316,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 471,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "rate(starting[:-1], start=1):\n        last[num] = i\n\n    prev = starting[-1]\n    for t in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            spoken = (t - 1) - last[prev]\n        else:\n            spoken = 0\n        last[prev] = t - 1\n        prev = spoken\n\n    return prev\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {}\n    for i, num in enumerate(starting[:-1], start=1):\n        last[num] = i\n\n    prev = starting[-1]\n    for t in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            spoken = (t - 1) - last[prev]\n        else:\n            spoken = 0\n        last[prev] = t - 1\n        prev = spoken\n\n    return prev\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 8801,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 8638,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 612,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": " = starting[-1]  # number spoken on the previous turn\n\n    for t in range(len(starting) + 1, turns + 1):\n        previous = current\n        if previous in last:\n            current = (t - 1) - last[previous]\n        else:\n            current = 0\n        last[previous] = t - 1\n\n    return current\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    # last occurrence of each number among turns strictly before the previous turn\n    last = {}\n    for i, num in enumerate(starting[:-1], 1):\n        last[num] = i\n\n    current = starting[-1]  # number spoken on the previous turn\n\n    for t in range(len(starting) + 1, turns + 1):\n        previous = current\n        if previous in last:\n            current = (t - 1) - last[previous]\n        else:\n            current = 0\n        last[previous] = t - 1\n\n    return current\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 1903,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 1754,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 560,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "ng[i]\n\n    current_turn = len(starting)\n\n    while current_turn < turns:\n        if last in history:\n            next_num = current_turn - history[last]\n        else:\n            next_num = 0\n\n        history[last] = current_turn\n        last = next_num\n        current_turn += 1\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = starting[0]\n    history = {}\n\n    for i in range(1, len(starting)):\n        history[last] = i\n        last = starting[i]\n\n    current_turn = len(starting)\n\n    while current_turn < turns:\n        if last in history:\n            next_num = current_turn - history[last]\n        else:\n            next_num = 0\n\n        history[last] = current_turn\n        last = next_num\n        current_turn += 1\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 12668,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 12543,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 436,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "  last = {n: i for i, n in enumerate(starting[:-1])}\n    current = starting[-1]\n\n    for i in range(len(starting) - 1, turns - 1):\n        if current in last:\n            nxt = i - last[current]\n        else:\n            nxt = 0\n        last[current] = i\n        current = nxt\n\n    return current\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {n: i for i, n in enumerate(starting[:-1])}\n    current = starting[-1]\n\n    for i in range(len(starting) - 1, turns - 1):\n        if current in last:\n            nxt = i - last[current]\n        else:\n            nxt = 0\n        last[current] = i\n        current = nxt\n\n    return current\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 4231,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 4044,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 679,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "[:-1], 1)}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        previous_turn = turn - 1\n        if last in seen:\n            nxt = previous_turn - seen[last]\n        else:\n            nxt = 0\n        seen[last] = previous_turn\n        last = nxt\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    # Store the most recent turn (1-indexed) on which each number was spoken,\n    # excluding the last starting number because that one is \"spoken\" on the\n    # previous turn when we begin.\n    seen = {num: idx for idx, num in enumerate(starting[:-1], 1)}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        previous_turn = turn - 1\n        if last in seen:\n            nxt = previous_turn - seen[last]\n        else:\n            nxt = 0\n        seen[last] = previous_turn\n        last = nxt\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 4831,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 4706,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 412,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": " starting[turns - 1]\n\n    last = {n: i for i, n in enumerate(starting[:-1])}\n    num = starting[-1]\n\n    for i in range(len(starting) - 1, turns - 1):\n        if num in last:\n            nxt = i - last[num]\n        else:\n            nxt = 0\n        last[num] = i\n        num = nxt\n\n    return num\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {n: i for i, n in enumerate(starting[:-1])}\n    num = starting[-1]\n\n    for i in range(len(starting) - 1, turns - 1):\n        if num in last:\n            nxt = i - last[num]\n        else:\n            nxt = 0\n        last[num] = i\n        num = nxt\n\n    return num\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16381,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 9,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "```python",
+        "text": "```python"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 8856,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 8717,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 469,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "merate(starting[:-1], 1):\n        last[num] = i\n\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            curr = (turn - 1) - last[prev]\n        else:\n            curr = 0\n        last[prev] = turn - 1\n        prev = curr\n\n    return prev\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {}\n    for i, num in enumerate(starting[:-1], 1):\n        last[num] = i\n\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            curr = (turn - 1) - last[prev]\n        else:\n            curr = 0\n        last[prev] = turn - 1\n        prev = curr\n\n    return prev\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 9220,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 9093,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 452,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "um: i for i, num in enumerate(starting[:-1], 1)}\n    last = starting[-1]\n\n    for turn in range(len(starting), turns):\n        if last in last_seen:\n            speak = turn - last_seen[last]\n        else:\n            speak = 0\n        last_seen[last] = turn\n        last = speak\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_seen = {num: i for i, num in enumerate(starting[:-1], 1)}\n    last = starting[-1]\n\n    for turn in range(len(starting), turns):\n        if last in last_seen:\n            speak = turn - last_seen[last]\n        else:\n            speak = 0\n        last_seen[last] = turn\n        last = speak\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 12954,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 12798,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 500,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "en(starting)):\n        last_seen[last] = i\n        last = starting[i]\n\n    for i in range(len(starting) + 1, turns + 1):\n        if last in last_seen:\n            nxt = (i - 1) - last_seen[last]\n        else:\n            nxt = 0\n        last_seen[last] = i - 1\n        last = nxt\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_seen = {}\n    last = starting[0]\n\n    for i in range(1, len(starting)):\n        last_seen[last] = i\n        last = starting[i]\n\n    for i in range(len(starting) + 1, turns + 1):\n        if last in last_seen:\n            nxt = (i - 1) - last_seen[last]\n        else:\n            nxt = 0\n        last_seen[last] = i - 1\n        last = nxt\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 7946,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 7840,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 359,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "-> int:\n    seen = {n: i for i, n in enumerate(starting[:-1], start=1)}\n    last = starting[-1]\n    for turn in range(len(starting), turns):\n        if last in seen:\n            nxt = turn - seen[last]\n        else:\n            nxt = 0\n        seen[last] = turn\n        last = nxt\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    seen = {n: i for i, n in enumerate(starting[:-1], start=1)}\n    last = starting[-1]\n    for turn in range(len(starting), turns):\n        if last in seen:\n            nxt = turn - seen[last]\n        else:\n            nxt = 0\n        seen[last] = turn\n        last = nxt\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 16384,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16384,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      }
+    ]
+  },
+  "max_output_tokens=32000": {
+    "pass": 0.575,
+    "has_code": 48,
+    "kinds": {
+      "incomplete": 32,
+      "fenced": 48
+    },
+    "output_tokens_median": 17930,
+    "output_tokens_max": 32000,
+    "rows": [
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 360,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 283,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 272,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    queue = deque(q)\n    steps = 0\n    while queue:\n        L = len(queue)\n        x = queue.popleft()\n        if x > L:\n            queue.append(x - 1)\n        steps += 1\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    queue = deque(q)\n    steps = 0\n    while queue:\n        L = len(queue)\n        x = queue.popleft()\n        if x > L:\n            queue.append(x - 1)\n        steps += 1\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 1756,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 1674,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 257,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 837,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 755,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 257,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 358,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 276,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 257,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 18298,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 18216,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 257,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 2721,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 2639,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 257,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 783,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 701,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 257,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 1227,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 1150,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 252,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    q = deque(q)\n    steps = 0\n    while q:\n        L = len(q)\n        x = q.popleft()\n        steps += 1\n        if x > L:\n            q.append(x - 1)\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    q = deque(q)\n    steps = 0\n    while q:\n        L = len(q)\n        x = q.popleft()\n        steps += 1\n        if x > L:\n            q.append(x - 1)\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 1089,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 1007,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 257,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 1852,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 1770,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 259,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 994,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 912,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 257,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 276,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 198,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 275,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\ndef queue_shrink(q: list[int]) -> int:\n    from collections import deque\n    queue = deque(q)\n    steps = 0\n    while queue:\n        L = len(queue)\n        x = queue.popleft()\n        steps += 1\n        if x > L:\n            queue.append(x - 1)\n    return steps\n```",
+        "text": "```python\ndef queue_shrink(q: list[int]) -> int:\n    from collections import deque\n    queue = deque(q)\n    steps = 0\n    while queue:\n        L = len(queue)\n        x = queue.popleft()\n        steps += 1\n        if x > L:\n            queue.append(x - 1)\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 250,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 158,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 288,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    if not q:\n        return 0\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    if not q:\n        return 0\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 209,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 143,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 201,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\ndef queue_shrink(q: list[int]) -> int:\n    steps = 0\n    while q:\n        L = len(q)\n        x = q.pop(0)\n        if x > L:\n            q.append(x - 1)\n        steps += 1\n    return steps\n```",
+        "text": "```python\ndef queue_shrink(q: list[int]) -> int:\n    steps = 0\n    while q:\n        L = len(q)\n        x = q.pop(0)\n        if x > L:\n            q.append(x - 1)\n        steps += 1\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 31644,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 31567,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 254,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    q = deque(q)\n    steps = 0\n\n    while q:\n        L = len(q)\n        x = q.popleft()\n        if x > L:\n            q.append(x - 1)\n        steps += 1\n\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    q = deque(q)\n    steps = 0\n\n    while q:\n        L = len(q)\n        x = q.popleft()\n        if x > L:\n            q.append(x - 1)\n        steps += 1\n\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 4897,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 4815,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 257,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        if x > L:\n            dq.append(x - 1)\n        steps += 1\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 15142,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 15065,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 272,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    queue = deque(q)\n    steps = 0\n    while queue:\n        L = len(queue)\n        x = queue.popleft()\n        steps += 1\n        if x > L:\n            queue.append(x - 1)\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    queue = deque(q)\n    steps = 0\n    while queue:\n        L = len(queue)\n        x = queue.popleft()\n        steps += 1\n        if x > L:\n            queue.append(x - 1)\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 1470,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 1388,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 257,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    dq = deque(q)\n    steps = 0\n    while dq:\n        L = len(dq)\n        x = dq.popleft()\n        steps += 1\n        if x > L:\n            dq.append(x - 1)\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 6691,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 6614,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 272,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    queue = deque(q)\n    steps = 0\n    while queue:\n        L = len(queue)\n        x = queue.popleft()\n        if x > L:\n            queue.append(x - 1)\n        steps += 1\n    return steps\n```",
+        "text": "```python\nfrom collections import deque\n\ndef queue_shrink(q: list[int]) -> int:\n    queue = deque(q)\n    steps = 0\n    while queue:\n        L = len(queue)\n        x = queue.popleft()\n        if x > L:\n            queue.append(x - 1)\n        steps += 1\n    return steps\n```"
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "queue_shrink",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 20409,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 20287,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 422,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "turns - 1]\n\n    last = {v: i for i, v in enumerate(starting[:-1], 1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting), turns):\n        if prev in last:\n            nxt = turn - last[prev]\n        else:\n            nxt = 0\n        last[prev] = turn\n        prev = nxt\n\n    return prev\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {v: i for i, v in enumerate(starting[:-1], 1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting), turns):\n        if prev in last:\n            nxt = turn - last[prev]\n        else:\n            nxt = 0\n        last[prev] = turn\n        prev = nxt\n\n    return prev\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 4221,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 4087,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 452,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "g[-1]\n    history = {n: i for i, n in enumerate(starting[:-1], 1)}\n\n    for t in range(len(starting) + 1, turns + 1):\n        if last in history:\n            spoken = (t - 1) - history[last]\n        else:\n            spoken = 0\n        history[last] = t - 1\n        last = spoken\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = starting[-1]\n    history = {n: i for i, n in enumerate(starting[:-1], 1)}\n\n    for t in range(len(starting) + 1, turns + 1):\n        if last in history:\n            spoken = (t - 1) - history[last]\n        else:\n            spoken = 0\n        history[last] = t - 1\n        last = spoken\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 3966,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 3821,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 526,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": " = i\n\n    previous = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if previous in last_pos:\n            number = (turn - 1) - last_pos[previous]\n        else:\n            number = 0\n\n        last_pos[previous] = turn - 1\n        previous = number\n\n    return previous\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_pos = {}\n    for i, num in enumerate(starting[:-1], start=1):\n        last_pos[num] = i\n\n    previous = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if previous in last_pos:\n            number = (turn - 1) - last_pos[previous]\n        else:\n            number = 0\n\n        last_pos[previous] = turn - 1\n        previous = number\n\n    return previous\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 9017,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 8882,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 497,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "-1], 1)}\n    current = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if current in last:\n            next_number = (turn - 1) - last[current]\n        else:\n            next_number = 0\n\n        last[current] = turn - 1\n        current = next_number\n\n    return current\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {value: turn for turn, value in enumerate(starting[:-1], 1)}\n    current = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if current in last:\n            next_number = (turn - 1) - last[current]\n        else:\n            next_number = 0\n\n        last[current] = turn - 1\n        current = next_number\n\n    return current\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 11628,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 11485,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 460,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "1 for i, n in enumerate(starting[:-1])}\n    last = starting[-1]\n\n    for t in range(len(starting) + 1, turns + 1):\n        if last in last_spoken:\n            num = (t - 1) - last_spoken[last]\n        else:\n            num = 0\n        last_spoken[last] = t - 1\n        last = num\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_spoken = {n: i + 1 for i, n in enumerate(starting[:-1])}\n    last = starting[-1]\n\n    for t in range(len(starting) + 1, turns + 1):\n        if last in last_spoken:\n            num = (t - 1) - last_spoken[last]\n        else:\n            num = 0\n        last_spoken[last] = t - 1\n        last = num\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 3414,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 3270,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 501,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "numerate(starting[:-1], 1)}\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last_spoken in spoken:\n            number = turn - 1 - spoken[last_spoken]\n        else:\n            number = 0\n        spoken[last_spoken] = turn - 1\n        last_spoken = number\n\n    return last_spoken\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_spoken = starting[-1]\n    spoken = {num: i for i, num in enumerate(starting[:-1], 1)}\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last_spoken in spoken:\n            number = turn - 1 - spoken[last_spoken]\n        else:\n            number = 0\n        spoken[last_spoken] = turn - 1\n        last_spoken = number\n\n    return last_spoken\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 16627,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16478,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 523,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "= i\n\n    previous = starting[-1]\n    for turn in range(len(starting) + 1, turns + 1):\n        if previous in last_seen:\n            number = (turn - 1) - last_seen[previous]\n        else:\n            number = 0\n        last_seen[previous] = turn - 1\n        previous = number\n\n    return previous\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_seen = {}\n    for i, num in enumerate(starting[:-1], 1):\n        last_seen[num] = i\n\n    previous = starting[-1]\n    for turn in range(len(starting) + 1, turns + 1):\n        if previous in last_seen:\n            number = (turn - 1) - last_seen[previous]\n        else:\n            number = 0\n        last_seen[previous] = turn - 1\n        previous = number\n\n    return previous\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 21523,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 21399,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 453,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "or i, num in enumerate(starting[:-1], 1):\n        last[num] = i\n\n    prev = starting[-1]\n    for turn in range(len(starting), turns):\n        if prev in last:\n            speak = turn - last[prev]\n        else:\n            speak = 0\n        last[prev] = turn\n        prev = speak\n\n    return prev\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {}\n    for i, num in enumerate(starting[:-1], 1):\n        last[num] = i\n\n    prev = starting[-1]\n    for turn in range(len(starting), turns):\n        if prev in last:\n            speak = turn - last[prev]\n        else:\n            speak = 0\n        last[prev] = turn\n        prev = speak\n\n    return prev\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 17930,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 17801,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 460,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "1 for i, n in enumerate(starting[:-1])}\n    current = starting[-1]\n\n    for t in range(len(starting), turns):\n        if current in last_spoken:\n            nxt = t - last_spoken[current]\n        else:\n            nxt = 0\n        last_spoken[current] = t\n        current = nxt\n\n    return current\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_spoken = {n: i + 1 for i, n in enumerate(starting[:-1])}\n    current = starting[-1]\n\n    for t in range(len(starting), turns):\n        if current in last_spoken:\n            nxt = t - last_spoken[current]\n        else:\n            nxt = 0\n        last_spoken[current] = t\n        current = nxt\n\n    return current\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 5356,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 5164,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 751,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": false,
+        "tail": "       speak = 0\n        else:\n            speak = occ[-1] - occ[-2]\n\n        if speak in occurrences:\n            occurrences[speak].append(turn)\n            occurrences[speak] = occurrences[speak][-2:]\n        else:\n            occurrences[speak] = [turn]\n\n        last = speak\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    # Map each number to its last two occurrence turn indices (1-indexed).\n    occurrences = {}\n    for turn, num in enumerate(starting, start=1):\n        occurrences[num] = [turn]\n        last = num\n\n    for turn in range(len(starting) + 1, turns + 1):\n        occ = occurrences[last]\n        if len(occ) == 1:\n            speak = 0\n        else:\n            speak = occ[-1] - occ[-2]\n\n        if speak in occurrences:\n            occurrences[speak].append(turn)\n            occurrences[speak] = occurrences[speak][-2:]\n        else:\n            occurrences[speak] = [turn]\n\n        last = speak\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 13672,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 13526,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 481,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "rting[:-1], start=1)}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in last_seen:\n            next_num = (turn - 1) - last_seen[last]\n        else:\n            next_num = 0\n        last_seen[last] = turn - 1\n        last = next_num\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_seen = {x: i for i, x in enumerate(starting[:-1], start=1)}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in last_seen:\n            next_num = (turn - 1) - last_seen[last]\n        else:\n            next_num = 0\n        last_seen[last] = turn - 1\n        last = next_num\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 6379,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 6189,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 628,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "ange(len(starting) + 1, turns + 1):\n        p = prev.get(current, 0)\n        if p == 0:\n            nxt = 0\n        else:\n            nxt = (i - 1) - p\n\n        old = last.get(nxt, 0)\n        if old != 0:\n            prev[nxt] = old\n        last[nxt] = i\n        current = nxt\n\n    return current\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {}\n    prev = {}\n\n    for i, num in enumerate(starting, 1):\n        if num in last:\n            prev[num] = last[num]\n        last[num] = i\n\n    current = starting[-1]\n\n    for i in range(len(starting) + 1, turns + 1):\n        p = prev.get(current, 0)\n        if p == 0:\n            nxt = 0\n        else:\n            nxt = (i - 1) - p\n\n        old = last.get(nxt, 0)\n        if old != 0:\n            prev[nxt] = old\n        last[nxt] = i\n        current = nxt\n\n    return current\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 31858,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 31698,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 631,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "urn in range(len(starting) + 1, turns + 1):\n        n = current\n        if n in previous:\n            current = turn - 1 - previous[n]\n        else:\n            current = 0\n\n        if current in last:\n            previous[current] = last[current]\n        last[current] = turn\n\n    return current\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {}\n    previous = {}\n\n    for turn, num in enumerate(starting, 1):\n        if num in last:\n            previous[num] = last[num]\n        last[num] = turn\n        current = num\n\n    for turn in range(len(starting) + 1, turns + 1):\n        n = current\n        if n in previous:\n            current = turn - 1 - previous[n]\n        else:\n            current = 0\n\n        if current in last:\n            previous[current] = last[current]\n        last[current] = turn\n\n    return current\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 5743,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 5612,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 453,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "+ 1 for i, n in enumerate(starting[:-1])}\n    last = starting[-1]\n    turn = len(starting)\n\n    while turn < turns:\n        if last in spoken:\n            nxt = turn - spoken[last]\n        else:\n            nxt = 0\n        spoken[last] = turn\n        last = nxt\n        turn += 1\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    spoken = {n: i + 1 for i, n in enumerate(starting[:-1])}\n    last = starting[-1]\n    turn = len(starting)\n\n    while turn < turns:\n        if last in spoken:\n            nxt = turn - spoken[last]\n        else:\n            nxt = 0\n        spoken[last] = turn\n        last = nxt\n        turn += 1\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 9604,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 9482,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 428,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "- 1]\n\n    seen = {n: i for i, n in enumerate(starting[:-1], 1)}\n    last = starting[-1]\n\n    for i in range(len(starting), turns):\n        if last in seen:\n            next_num = i - seen[last]\n        else:\n            next_num = 0\n        seen[last] = i\n        last = next_num\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    seen = {n: i for i, n in enumerate(starting[:-1], 1)}\n    last = starting[-1]\n\n    for i in range(len(starting), turns):\n        if last in seen:\n            next_num = i - seen[last]\n        else:\n            next_num = 0\n        seen[last] = i\n        last = next_num\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 8334,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 8202,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 443,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": false,
+        "tail": "= starting[-1]\n    seen = {num: idx for idx, num in enumerate(starting[:-1], 1)}\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in seen:\n            nxt = turn - seen[last]\n        else:\n            nxt = 0\n\n        seen[last] = turn - 1\n        last = nxt\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = starting[-1]\n    seen = {num: idx for idx, num in enumerate(starting[:-1], 1)}\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in seen:\n            nxt = turn - seen[last]\n        else:\n            nxt = 0\n\n        seen[last] = turn - 1\n        last = nxt\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 11989,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 11852,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 444,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": " {num: i for i, num in enumerate(starting[:-1], 1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            nxt = (turn - 1) - last[prev]\n        else:\n            nxt = 0\n        last[prev] = turn - 1\n        prev = nxt\n\n    return prev\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {num: i for i, num in enumerate(starting[:-1], 1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            nxt = (turn - 1) - last[prev]\n        else:\n            nxt = 0\n        last[prev] = turn - 1\n        prev = nxt\n\n    return prev\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 10390,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 10240,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 532,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": " num in enumerate(starting[:-1], start=1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            spoken = (turn - 1) - last[prev]\n        else:\n            spoken = 0\n        last[prev] = turn - 1\n        prev = spoken\n\n    return prev\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    # Last occurrence of each number before the current \"previous\" turn.\n    last = {num: i for i, num in enumerate(starting[:-1], start=1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            spoken = (turn - 1) - last[prev]\n        else:\n            spoken = 0\n        last[prev] = turn - 1\n        prev = spoken\n\n    return prev\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 1777,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 1606,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 597,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "n]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last_spoken in last_seen:\n            next_number = turn - 1 - last_seen[last_spoken]\n        else:\n            next_number = 0\n\n        last_seen[last_spoken] = turn - 1\n        last_spoken = next_number\n\n    return last_spoken\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_seen = {}\n    last_spoken = starting[0]\n\n    for turn in range(1, len(starting)):\n        last_seen[last_spoken] = turn\n        last_spoken = starting[turn]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last_spoken in last_seen:\n            next_number = turn - 1 - last_seen[last_spoken]\n        else:\n            next_number = 0\n\n        last_seen[last_spoken] = turn - 1\n        last_spoken = next_number\n\n    return last_spoken\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 3338,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 3174,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 542,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "st] = turn - 1\n        last = starting[turn - 1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in last_seen:\n            current = (turn - 1) - last_seen[last]\n        else:\n            current = 0\n        last_seen[last] = turn - 1\n        last = current\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_seen = {}\n    last = starting[0]\n\n    for turn in range(2, len(starting) + 1):\n        last_seen[last] = turn - 1\n        last = starting[turn - 1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in last_seen:\n            current = (turn - 1) - last_seen[last]\n        else:\n            current = 0\n        last_seen[last] = turn - 1\n        last = current\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 11640,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 11485,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 529,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "g[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        prev_turn = turn - 1\n        if prev_num in last_seen:\n            speak = prev_turn - last_seen[prev_num]\n        else:\n            speak = 0\n        last_seen[prev_num] = prev_turn\n        prev_num = speak\n\n    return prev_num\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_seen = {num: i for i, num in enumerate(starting[:-1], start=1)}\n    prev_num = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        prev_turn = turn - 1\n        if prev_num in last_seen:\n            speak = prev_turn - last_seen[prev_num]\n        else:\n            speak = 0\n        last_seen[prev_num] = prev_turn\n        prev_num = speak\n\n    return prev_num\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 5145,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 4998,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 500,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "       last_pos[num] = i\n\n    last = starting[-1]\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in last_pos:\n            next_num = (turn - 1) - last_pos[last]\n        else:\n            next_num = 0\n        last_pos[last] = turn - 1\n        last = next_num\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last_pos = {}\n    for i, num in enumerate(starting[:-1], 1):\n        last_pos[num] = i\n\n    last = starting[-1]\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in last_pos:\n            next_num = (turn - 1) - last_pos[last]\n        else:\n            next_num = 0\n        last_pos[last] = turn - 1\n        last = next_num\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 16337,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 16202,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 472,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "in enumerate(starting[:-1], 1)}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in spoken:\n            next_num = turn - 1 - spoken[last]\n        else:\n            next_num = 0\n\n        spoken[last] = turn - 1\n        last = next_num\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    spoken = {num: turn for turn, num in enumerate(starting[:-1], 1)}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in spoken:\n            next_num = turn - 1 - spoken[last]\n        else:\n            next_num = 0\n\n        spoken[last] = turn - 1\n        last = next_num\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 20724,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 20589,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 456,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": " i, num in enumerate(starting[:-1], start=1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            speak = (turn - 1) - last[prev]\n        else:\n            speak = 0\n        last[prev] = turn - 1\n        prev = speak\n\n    return prev\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {num: i for i, num in enumerate(starting[:-1], start=1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            speak = (turn - 1) - last[prev]\n        else:\n            speak = 0\n        last[prev] = turn - 1\n        prev = speak\n\n    return prev\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 19474,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 19342,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 436,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "  last = {num: i for i, num in enumerate(starting[:-1], 1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            n = turn - 1 - last[prev]\n        else:\n            n = 0\n        last[prev] = turn - 1\n        prev = n\n\n    return prev\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {num: i for i, num in enumerate(starting[:-1], 1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            n = turn - 1 - last[prev]\n        else:\n            n = 0\n        last[prev] = turn - 1\n        prev = n\n\n    return prev\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 9711,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 9560,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 571,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "occurrence is None:\n                num = 0\n            else:\n                num = (turn - 1) - prev_occurrence\n\n        if num in last:\n            prev_occurrence = last[num]\n        else:\n            prev_occurrence = None\n\n        last[num] = turn\n        prev_num = num\n\n    return prev_num\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    last = {}\n    prev_num = None\n    prev_occurrence = None\n\n    for turn in range(1, turns + 1):\n        if turn <= len(starting):\n            num = starting[turn - 1]\n        else:\n            if prev_occurrence is None:\n                num = 0\n            else:\n                num = (turn - 1) - prev_occurrence\n\n        if num in last:\n            prev_occurrence = last[num]\n        else:\n            prev_occurrence = None\n\n        last[num] = turn\n        prev_num = num\n\n    return prev_num\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 13561,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 13428,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 463,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "i, num in enumerate(starting[:-1])}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in spoken:\n            current = turn - 1 - spoken[last]\n        else:\n            current = 0\n        spoken[last] = turn - 1\n        last = current\n\n    return last\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    spoken = {num: i + 1 for i, num in enumerate(starting[:-1])}\n    last = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if last in spoken:\n            current = turn - 1 - spoken[last]\n        else:\n            current = 0\n        spoken[last] = turn - 1\n        last = current\n\n    return last\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 32000,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 32000,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 0,
+        "kind": "incomplete",
+        "has_code": false,
+        "pass": false,
+        "tail": "",
+        "text": ""
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 17248,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 17116,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 444,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": " {n: i for i, n in enumerate(starting[:-1], 1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            speak = turn - 1 - last[prev]\n        else:\n            speak = 0\n        last[prev] = turn - 1\n        prev = speak\n\n    return prev\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    if turns <= len(starting):\n        return starting[turns - 1]\n\n    last = {n: i for i, n in enumerate(starting[:-1], 1)}\n    prev = starting[-1]\n\n    for turn in range(len(starting) + 1, turns + 1):\n        if prev in last:\n            speak = turn - 1 - last[prev]\n        else:\n            speak = 0\n        last[prev] = turn - 1\n        prev = speak\n\n    return prev\n```"
+      },
+      {
+        "template": "memory_game",
+        "status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 6372,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 6218,
+          "text_tokens": null,
+          "tool_output_tokens": 0,
+          "output_tokens_per_turn": [],
+          "tool_output_tokens_per_turn": []
+        },
+        "chars": 531,
+        "kind": "fenced",
+        "has_code": true,
+        "pass": true,
+        "tail": "num in enumerate(starting[:-1], start=1):\n        last[num] = i\n\n    prev = starting[-1]\n    for t in range(n + 1, turns + 1):\n        if prev in last:\n            spoken = (t - 1) - last[prev]\n        else:\n            spoken = 0\n        last[prev] = t - 1\n        prev = spoken\n\n    return prev\n```",
+        "text": "```python\ndef memory_game(starting: list[int], turns: int) -> int:\n    n = len(starting)\n    if turns <= n:\n        return starting[turns - 1]\n\n    # last occurrence of each number before the previous turn\n    last = {}\n    for i, num in enumerate(starting[:-1], start=1):\n        last[num] = i\n\n    prev = starting[-1]\n    for t in range(n + 1, turns + 1):\n        if prev in last:\n            spoken = (t - 1) - last[prev]\n        else:\n            spoken = 0\n        last[prev] = t - 1\n        prev = spoken\n\n    return prev\n```"
+      }
+    ]
+  }
+}

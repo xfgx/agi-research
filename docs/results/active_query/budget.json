@@ -1,0 +1,3365 @@
+{
+  "_meta": {
+    "model": "deepseek-v4-flash",
+    "tasks": 80,
+    "seed": 7000
+  },
+  "default": {
+    "pass": 0.4625,
+    "with_code": 41,
+    "calls_per_task": 1.0,
+    "tokens_per_task": 11895.85,
+    "per_family": {
+      "queue_shrink": [
+        9,
+        40
+      ],
+      "memory_game": [
+        28,
+        40
+      ]
+    },
+    "rows": [
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1697,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1179,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 3313,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 16314,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1229,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 4910,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 790,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 7204,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 7214,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 12305,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 7528,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 14717,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 13342,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 5895,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 11221,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 14959,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 15042,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 3656,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 6047,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 3336,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 6090,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 7621,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 6590,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 15621,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 13516,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 7184,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 4999,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1391,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 4011,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 8160,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 11803,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 11618,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 8746,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 5564,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 921,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 7054,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 11519,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 8867,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 9249,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 6677,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 3593,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      }
+    ]
+  },
+  "retry3": {
+    "pass": 0.7625,
+    "with_code": 67,
+    "calls_per_task": 1.7375,
+    "tokens_per_task": 19559.4,
+    "per_family": {
+      "queue_shrink": [
+        30,
+        40
+      ],
+      "memory_game": [
+        31,
+        40
+      ]
+    },
+    "rows": [
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 3,
+        "tokens": 49152,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 2,
+        "tokens": 18574,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 2,
+        "tokens": 17569,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 3,
+        "tokens": 49152,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 3,
+        "tokens": 49152,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 713,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 703,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 3,
+        "tokens": 49152,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1688,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 7906,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 2,
+        "tokens": 17013,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 3,
+        "tokens": 34221,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 290,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 3,
+        "tokens": 49152,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 3,
+        "tokens": 33983,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 2,
+        "tokens": 16894,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 2286,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 16141,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 3,
+        "tokens": 33006,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 337,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 3,
+        "tokens": 34132,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 2,
+        "tokens": 21055,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1226,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 2,
+        "tokens": 17854,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 15082,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 3,
+        "tokens": 49152,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 3,
+        "tokens": 34529,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 2,
+        "tokens": 17179,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 3036,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 3,
+        "tokens": 49152,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1113,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 2,
+        "tokens": 20561,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1604,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 3,
+        "tokens": 34304,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 3,
+        "tokens": 49152,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 14203,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 3,
+        "tokens": 49152,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 3,
+        "tokens": 49152,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 169,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 2,
+        "tokens": 27096,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 2327,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 5121,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 3,
+        "tokens": 46225,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 3,
+        "tokens": 49152,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 14075,
+        "template": "memory_game",
+        "kinds": [
+          "empty"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 3,
+        "tokens": 40927,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 10438,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 5164,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 2,
+        "tokens": 24480,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 5651,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 10045,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 2,
+        "tokens": 20125,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 2,
+        "tokens": 24731,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 11063,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 3214,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 2,
+        "tokens": 26100,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 9185,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 8121,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 5447,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 7959,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 4955,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 9543,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 14446,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 2,
+        "tokens": 24172,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 5834,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 2,
+        "tokens": 21346,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 8893,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 4565,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 5285,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 9726,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 3,
+        "tokens": 32910,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 3,
+        "tokens": 37944,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 14667,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 5154,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 3,
+        "tokens": 49152,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete",
+          "incomplete",
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 14851,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 14666,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 9449,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 7144,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 4513,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      }
+    ],
+    "vs_default": {
+      "diff": 0.3,
+      "ci95": [
+        0.1625,
+        0.4375
+      ],
+      "significant": true,
+      "n": 80
+    }
+  },
+  "brief": {
+    "pass": 0.7,
+    "with_code": 64,
+    "calls_per_task": 1.0,
+    "tokens_per_task": 6865.0625,
+    "per_family": {
+      "queue_shrink": [
+        39,
+        40
+      ],
+      "memory_game": [
+        17,
+        40
+      ]
+    },
+    "rows": [
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1068,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 15084,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 381,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 3276,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 348,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 585,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 765,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1511,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1575,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 949,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1062,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1047,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 6751,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 2286,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 2464,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1053,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 7729,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 343,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 10310,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1374,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 336,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 423,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1113,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 471,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 965,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 715,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1350,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 211,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 474,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 970,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 924,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 989,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 616,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 632,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "queue_shrink",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 234,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 650,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 206,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 693,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1039,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 15621,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 7101,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 7243,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 11204,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 14121,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 7638,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 9285,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 4894,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 12861,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 3934,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 6137,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 14050,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 12603,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 5838,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 3633,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 3391,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 8203,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 8390,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 2057,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 9070,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 7846,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 11038,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 12950,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 4614,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 10367,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 16384,
+        "template": "memory_game",
+        "kinds": [
+          "incomplete"
+        ]
+      }
+    ],
+    "vs_default": {
+      "diff": 0.2375,
+      "ci95": [
+        0.0625,
+        0.4
+      ],
+      "significant": true,
+      "n": 80
+    }
+  },
+  "budget64k": {
+    "pass": 0.675,
+    "with_code": 58,
+    "calls_per_task": 1.0,
+    "tokens_per_task": 8257.975,
+    "per_family": {
+      "queue_shrink": [
+        19,
+        40
+      ],
+      "memory_game": [
+        35,
+        40
+      ]
+    },
+    "rows": [
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 27090,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1311,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 17166,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1515,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 27702,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 342,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 2026,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 12260,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 2074,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 251,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1192,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 31504,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 3499,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 2397,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 34809,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 30480,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 181,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "queue_shrink",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 3284,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 7019,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1484,
+        "template": "queue_shrink",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 6299,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 0,
+        "template": "memory_game",
+        "kinds": [
+          "api_error"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 788,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 3490,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 5280,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": false,
+        "calls": 1,
+        "tokens": 11963,
+        "template": "memory_game",
+        "kinds": [
+          "empty"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 6206,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 4719,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 17416,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 12453,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 23087,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 2127,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 10572,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 32342,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 9788,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 15174,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 5984,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 3672,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 19824,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 4032,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 2876,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 19767,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 9390,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 7903,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 5662,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 19070,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": false,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 33279,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 15003,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 18591,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 3669,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 6809,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 12505,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 7271,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 17696,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 8065,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 23666,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 18436,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 9231,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 17936,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      },
+      {
+        "pass": true,
+        "has_code": true,
+        "calls": 1,
+        "tokens": 1011,
+        "template": "memory_game",
+        "kinds": [
+          "fenced"
+        ]
+      }
+    ],
+    "vs_default": {
+      "diff": 0.2125,
+      "ci95": [
+        0.075,
+        0.35
+      ],
+      "significant": true,
+      "n": 80
+    }
+  }
+}

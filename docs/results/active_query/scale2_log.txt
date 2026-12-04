@@ -1,0 +1,12 @@
+repeat 0 public_repair  66%
+repeat 0 scale_passive  80%
+repeat 0 scale_active   65%
+repeat 1 public_repair  68%
+repeat 1 scale_passive  74%
+repeat 1 scale_active   71%
+repeat 2 public_repair  71%
+repeat 2 scale_passive  71%
+repeat 2 scale_active   66%
+public_repair  68.3% runs=[0.66, 0.68, 0.71] q/task=0.00 fails={'n': 76, 'easy_failed': 76, 'hard_only': 0, 'load_error': 68, 'with_timeout': 0, 'with_wrong': 8, 'with_raise': 0} {}
+scale_passive  75.0% runs=[0.8, 0.74, 0.71] q/task=6.00 fails={'n': 60, 'easy_failed': 60, 'hard_only': 0, 'load_error': 56, 'with_timeout': 0, 'with_wrong': 4, 'with_raise': 0} {'vs_public_repair': (0.067, (0.004, 0.129))}
+scale_active   67.5% runs=[0.65, 0.71, 0.66] q/task=0.36 fails={'n': 78, 'easy_failed': 77, 'hard_only': 1, 'load_error': 72, 'with_timeout': 0, 'with_wrong': 6, 'with_raise': 0} {'vs_public_repair': (-0.008, (-0.075, 0.062)), 'vs_scale_passive': (-0.075, (-0.142, -0.004))}
