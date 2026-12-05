@@ -1,15 +1,0 @@
-Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 14547.31it/s]
-LoRA modules attached: 128
-[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
-[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
-[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
-[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
-{"i": 0, "tokens": 267, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.0, "seconds": 9.0}
-{"i": 1, "tokens": 265, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.0, "seconds": 8.4}
-{"i": 2, "tokens": 267, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.0, "seconds": 8.4}
-{"i": 3, "tokens": 299, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.0, "seconds": 9.5}
-{"i": 4, "tokens": 303, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.0, "seconds": 9.6}
-{"i": 5, "tokens": 301, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.0, "seconds": 9.5}
-{"i": 6, "tokens": 265, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.0, "seconds": 8.4}
-{"i": 7, "tokens": 265, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.0, "seconds": 8.4}
-hard:stack_vm Qwen/Qwen3.5-4B thinking=False: pass 0%
