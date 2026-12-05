@@ -2,7 +2,7 @@ name: run-wl-eval4
 # One-shot CPU re-test (pre-registered in docs/plan-weight-learning.md, "eval4") of the SAME Plan B adapter as eval3
 # (AutoScientist run 459867ed-855c-41c2-acab-1557de6812a9) on held-out split v2: 21 families with no look-alike in
 # train (docs/results/weight_learning/split_v2.json), 8 fresh tasks each (seed 40000+). The only paid/external call is
-# the adapter download. Runs only on a push to claude/run-wl-eval4; results are committed back to that branch.
+# the adapter download (owner-approved 2026-12-05, self-hosted RTX 5090 runner). Runs only on a push to claude/run-wl-eval4; results are committed back to that branch.
 on:
   push:
     branches: [claude/run-wl-eval4]
