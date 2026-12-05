@@ -1,0 +1,15 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 15721.86it/s]
+LoRA modules attached: 128
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"i": 0, "tokens": 95, "hit_cap": false, "has_code": true, "pass": true, "hidden_frac": 1.0, "seconds": 4.0}
+{"i": 1, "tokens": 92, "hit_cap": false, "has_code": true, "pass": true, "hidden_frac": 1.0, "seconds": 3.2}
+{"i": 2, "tokens": 92, "hit_cap": false, "has_code": true, "pass": true, "hidden_frac": 1.0, "seconds": 3.0}
+{"i": 3, "tokens": 95, "hit_cap": false, "has_code": true, "pass": true, "hidden_frac": 1.0, "seconds": 3.2}
+{"i": 4, "tokens": 92, "hit_cap": false, "has_code": true, "pass": true, "hidden_frac": 1.0, "seconds": 3.0}
+{"i": 5, "tokens": 92, "hit_cap": false, "has_code": true, "pass": true, "hidden_frac": 1.0, "seconds": 3.0}
+{"i": 6, "tokens": 95, "hit_cap": false, "has_code": true, "pass": true, "hidden_frac": 1.0, "seconds": 3.1}
+{"i": 7, "tokens": 95, "hit_cap": false, "has_code": true, "pass": true, "hidden_frac": 1.0, "seconds": 3.1}
+hard:josephus_var Qwen/Qwen3.5-4B thinking=False: pass 100%
