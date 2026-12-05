@@ -1,0 +1,21 @@
+name: run-st-salvage
+# Recover the partial results of run-st-full (47522340638) from the self-hosted runner's workspace. No checkout
+# (it would clean the untracked results); no API calls.
+on:
+  push:
+    branches: [claude/run-st-salvage]
+    paths: [".github/workflows/run-st-salvage.yml"]
+permissions:
+  contents: write
+jobs:
+  salvage:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    steps:
+      - run: |
+          cd "$GITHUB_WORKSPACE" && git status --short | head -20; ls docs/results/self_train/run1 || true
+          df -h / ; nvidia-smi --query-gpu=memory.used --format=csv || true
+          D=docs/results/self_train/run1
+          rm -f $D/gen/sft_reasoning_embedded.jsonl
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git checkout -B salvage && git add -f $D && git commit -m "self-train run1 partial results (salvaged from run 47522340638) [skip ci]"
+          git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" salvage:refs/heads/claude/run-st-salvage-data
