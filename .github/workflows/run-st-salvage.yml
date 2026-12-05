@@ -1,6 +1,6 @@
 name: run-st-salvage
 # Recover the partial results of run-st-full (47522340638) from the self-hosted runner's workspace. No checkout
-# (it would clean the untracked results); no API calls.
+# (it would clean, triggered) the untracked results); no API calls.
 on:
   push:
     branches: [claude/run-st-salvage]
