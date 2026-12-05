@@ -44,7 +44,9 @@ def split_reply(text):
 
 def llm(model, max_len):
     from vllm import LLM
-    return LLM(model=model, dtype="bfloat16", max_model_len=max_len, gpu_memory_utilization=0.85, seed=0)
+    # text only: no image/video encoder budget; Qwen3.5's linear-attention state caps concurrent sequences
+    return LLM(model=model, dtype="bfloat16", max_model_len=max_len, gpu_memory_utilization=0.9, seed=0,
+               max_num_seqs=64, limit_mm_per_prompt={"image": 0, "video": 0})
 
 
 def chat(engine, prompts, params, thinking):

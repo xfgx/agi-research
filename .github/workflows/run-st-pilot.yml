@@ -28,7 +28,7 @@ jobs:
           if [ "$(id -u)" = 0 ] && [ -n "$pythonLocation" ]; then echo "$pythonLocation/lib" > /etc/ld.so.conf.d/wl-python.conf && ldconfig; fi
           mkdir -p out
           { nvidia-smi; pip install -r requirements.txt; pip install vllm; pip install peft safetensors zstandard;
-            pip list 2>/dev/null | grep -iE "^(vllm|torch|transformers|peft) "; } > out/install.txt 2>&1 || true
+            pip list 2>/dev/null | grep -iE "^(vllm|torch|transformers|peft) "; pip cache purge; df -h / ; } > out/install.txt 2>&1 || true
           tail -5 out/install.txt
       - name: Sandbox preflight
         run: |
@@ -47,6 +47,7 @@ jobs:
           ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
         run: |
           { python3 -c "import sys; sys.path[:0]=['evals','src']; from distill import download; download('$RUN', 'adapters/wl')" &&
+            rm -f adapters/wl/ckpt.tgz && df -h / &&
             python3 evals/self_train.py merge --adapter adapters/wl --out merged/wl &&
             python3 evals/self_train.py eval --model merged/wl --arm adapter --families remove_triplets,builtin:rotate --n 4 --out out/eval_merged; } > out/merge.txt 2>&1; tail -5 out/merge.txt
       - name: Commit results back
