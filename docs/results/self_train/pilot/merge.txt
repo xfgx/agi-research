@@ -1,0 +1,17 @@
+extracted to adapters/wl ['ckpt.tgz', 'README.md', 'adapter_config.json', 'adapter_model.safetensors', 'chat_template.jinja', 'config.json', 'preprocessor_config.json', 'processor_config.json', 'special_tokens_map.json', 'tokenizer.json', 'tokenizer_config.json', 'trainer_state.json']
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 15286.72it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Traceback (most recent call last):
+  File "/workspace/actions-runner/_work/agi-research/agi-research/evals/self_train.py", line 169, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/actions-runner/_work/agi-research/agi-research/evals/self_train.py", line 165, in main
+    return {"gen": gen, "merge": merge, "eval": evaluate}[a.cmd](a)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/actions-runner/_work/agi-research/agi-research/evals/self_train.py", line 106, in merge
+    model.merge_and_unload().save_pretrained(a.out)
+  File "/workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages/transformers/modeling_utils.py", line 3547, in save_pretrained
+    safe_save_file(shard_state_dict, filename, metadata=metadata)
+  File "/workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages/safetensors/torch.py", line 323, in save_file
+    serialize_file(
+safetensors._safetensors_rust.SafetensorError: Error while serializing: I/O error: No space left on device (os error 28)
