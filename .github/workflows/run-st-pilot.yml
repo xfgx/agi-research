@@ -1,7 +1,7 @@
 name: run-st-pilot
 # Pilot for Plan B step 2 (self-training with reasoning traces): vLLM install on the self-hosted GPU, generation
 # throughput and yield on 2 TRAIN families, merged-adapter loading in vLLM, thinking-mode token lengths on a held-out
-# family. Only API call: download of the already-evaluated eval3 adapter (owner-approved). Results are committed back.
+# family (owner-approved run). Only API call: download of the already-evaluated eval3 adapter (owner-approved). Results are committed back.
 on:
   push:
     branches: [claude/run-st-pilot]

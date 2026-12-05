@@ -1,0 +1,46 @@
+{
+  "model": "merged/wl",
+  "adapter": true,
+  "family": "builtin:rotate",
+  "thinking": false,
+  "max_new_tokens": 6144,
+  "pass": 1.0,
+  "rows": [
+    {
+      "i": 0,
+      "tokens": 58,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": true,
+      "hidden_frac": 1.0,
+      "seconds": 0.2
+    },
+    {
+      "i": 1,
+      "tokens": 58,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": true,
+      "hidden_frac": 1.0,
+      "seconds": 0.2
+    },
+    {
+      "i": 2,
+      "tokens": 58,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": true,
+      "hidden_frac": 1.0,
+      "seconds": 0.2
+    },
+    {
+      "i": 3,
+      "tokens": 58,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": true,
+      "hidden_frac": 1.0,
+      "seconds": 0.2
+    }
+  ]
+}
