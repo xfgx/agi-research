@@ -1,0 +1,59 @@
+name: run-st-pilot
+# Pilot for Plan B step 2 (self-training with reasoning traces): vLLM install on the self-hosted GPU, generation
+# throughput and yield on 2 TRAIN families, merged-adapter loading in vLLM, thinking-mode token lengths on a held-out
+# family. Only API call: download of the already-evaluated eval3 adapter (owner-approved). Results are committed back.
+on:
+  push:
+    branches: [claude/run-st-pilot]
+    paths: [".github/workflows/run-st-pilot.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: run-st-pilot
+  cancel-in-progress: false
+env:
+  STUDENT: Qwen/Qwen3.5-4B
+  RUN: 459867ed-855c-41c2-acab-1557de6812a9
+jobs:
+  pilot:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          if [ "$(id -u)" = 0 ] && [ -n "$pythonLocation" ]; then echo "$pythonLocation/lib" > /etc/ld.so.conf.d/wl-python.conf && ldconfig; fi
+          mkdir -p out
+          { nvidia-smi; pip install -r requirements.txt; pip install vllm; pip install peft safetensors zstandard;
+            pip list 2>/dev/null | grep -iE "^(vllm|torch|transformers|peft) "; pip cache purge; df -h / ; } > out/install.txt 2>&1 || true
+          tail -5 out/install.txt
+      - name: Sandbox preflight
+        run: |
+          python3 -c "import sys; sys.path.insert(0, 'src'); import codetasks as c; t = c.builtin_family_task('builtin:rotate', 1); ok = 'def rotate_right(xs, r):\n    if not xs: return []\n    r %= len(xs)\n    return xs[-r:] + xs[:-r] if r else list(xs)\n'; r = c.run_tests(ok, t['fn'], t['hidden']); print(r); assert r['passed'] == r['total'], 'sandbox broken'"
+      - name: Gen pilot (2 train families, 8 tasks, k=4, thinking)
+        continue-on-error: true
+        run: |
+          python3 evals/self_train.py gen --families reduce_until_one,remove_triplets --n-tasks 8 --k 4 --out out/gen > out/gen.txt 2>&1; tail -5 out/gen.txt
+      - name: Thinking-mode eval pilot (base, held-out)
+        continue-on-error: true
+        run: |
+          python3 evals/self_train.py eval --model "$STUDENT" --arm base --thinking --families elementary_ca,queue_shrink,builtin:rotate --n 4 --out out/eval_think > out/eval_think.txt 2>&1; tail -5 out/eval_think.txt
+      - name: Merge eval3 adapter and load it in vLLM
+        continue-on-error: true
+        env:
+          ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
+        run: |
+          { python3 -c "import sys; sys.path[:0]=['evals','src']; from distill import download; download('$RUN', 'adapters/wl')" &&
+            rm -f adapters/wl/ckpt.tgz && df -h / &&
+            python3 evals/self_train.py merge --adapter adapters/wl --out merged/wl &&
+            python3 evals/self_train.py eval --model merged/wl --arm adapter --families remove_triplets,builtin:rotate --n 4 --out out/eval_merged; } > out/merge.txt 2>&1; tail -5 out/merge.txt
+      - name: Commit results back
+        if: always()
+        run: |
+          D=docs/results/self_train/pilot; mkdir -p $D; cp -r out/* $D/ 2>/dev/null || true
+          echo "workflow_run=${{ github.run_id }}" > $D/run.txt
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add $D && git commit -m "self-train pilot results (run ${{ github.run_id }}) [skip ci]" && git push origin HEAD:claude/run-st-pilot

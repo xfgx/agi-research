@@ -1,0 +1,62 @@
+name: run-st-full
+# Plan B step 2, pre-registered in docs/plan-weight-learning.md ("self-train 1"). Owner-approved: one paid
+# AutoScientist SFT run on the student's own test-verified reasoning traces from the 7 TRAIN families, then
+# base vs trained evaluation (thinking mode) on held-out split v2. Results are committed back to the run branch.
+on:
+  push:
+    branches: [claude/run-st-full]
+    paths: [".github/workflows/run-st-full.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: run-st-full
+  cancel-in-progress: false
+env:
+  STUDENT: Qwen/Qwen3.5-4B
+  D: docs/results/self_train/run1
+  HELD: "elementary_ca,instant_runoff,move_2048,queue_shrink,memory_game,builtin:sum_divisible,builtin:rotate,builtin:longest_run,builtin:recurrence,builtin:count_long_words,builtin:balanced,builtin:merge_intervals,builtin:kth_distinct,builtin:caesar_decode,builtin:digits_product,hard:stack_vm,hard:multikey_sort,hard:odd_calendar,hard:custom_edit,hard:josephus_var,hard:swapped_precedence"
+  SANITY: "reduce_until_one,remove_triplets"
+jobs:
+  all:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 720
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          if [ "$(id -u)" = 0 ] && [ -n "$pythonLocation" ]; then echo "$pythonLocation/lib" > /etc/ld.so.conf.d/wl-python.conf && ldconfig; fi
+          mkdir -p $D
+          { pip install -r requirements.txt; pip install vllm peft safetensors zstandard; pip cache purge; df -h /; } > $D/install.txt 2>&1
+          python3 -c "import sys; sys.path.insert(0, 'src'); import codetasks as c; t = c.builtin_family_task('builtin:rotate', 1); ok = 'def rotate_right(xs, r):\n    if not xs: return []\n    r %= len(xs)\n    return xs[-r:] + xs[:-r] if r else list(xs)\n'; r = c.run_tests(ok, t['fn'], t['hidden']); print(r); assert r['passed'] == r['total'], 'sandbox broken'"
+      - name: Base eval (thinking) on held-out + sanity
+        run: python3 evals/self_train.py eval --model "$STUDENT" --arm base --thinking --families "$HELD,$SANITY" --n 8 --out $D/eval > $D/eval_base.txt 2>&1
+      - name: Generate verified reasoning traces (TRAIN families only)
+        run: python3 evals/self_train.py gen --out $D/gen > $D/gen.txt 2>&1
+      - name: Launch AutoScientist (paid)
+        env:
+          ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
+        run: python3 evals/self_train.py launch --data $D/gen/sft_reasoning.jsonl --run-file $D/autoscientist_run_id.txt > $D/launch.txt 2>&1
+      - name: Wait and download
+        env:
+          ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
+        run: |
+          RUN=$(cat $D/autoscientist_run_id.txt)
+          python3 -c "import sys; sys.path[:0]=['evals','src']; from weight_learning import wait; sys.exit(0 if wait('$RUN', max_hours=8) else 1)" > $D/wait.txt 2>&1
+          rm -rf adapters/st && python3 -c "import sys; sys.path[:0]=['evals','src']; from distill import download; download('$RUN', 'adapters/st')"
+          rm -f adapters/st/ckpt.tgz
+      - name: Merge and evaluate trained student
+        run: |
+          python3 evals/self_train.py merge --adapter adapters/st --out merged/st > $D/merge.txt 2>&1
+          python3 evals/self_train.py eval --model merged/st --arm adapter --thinking --families "$HELD,$SANITY" --n 8 --out $D/eval > $D/eval_adapter.txt 2>&1
+          rm -rf merged/st
+      - name: Analyse
+        run: python3 evals/wl_analyze.py --dir $D/eval --heldout "$HELD" > $D/analysis.txt 2>&1
+      - name: Commit results back
+        if: always()
+        run: |
+          echo "workflow_run=${{ github.run_id }}" > $D/run.txt
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add $D && git commit -m "self-train run1 results (run ${{ github.run_id }}) [skip ci]" && git push origin HEAD:claude/run-st-full

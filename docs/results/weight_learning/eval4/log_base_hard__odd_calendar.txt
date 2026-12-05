@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 15017.30it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"i": 0, "tokens": 331, "hit_cap": false, "has_code": true, "pass": true, "hidden_frac": 1.0, "seconds": 8.2}
+{"i": 1, "tokens": 316, "hit_cap": false, "has_code": true, "pass": true, "hidden_frac": 1.0, "seconds": 7.4}
+{"i": 2, "tokens": 330, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.2, "seconds": 7.8}
+{"i": 3, "tokens": 346, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.16, "seconds": 8.1}
+{"i": 4, "tokens": 330, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.2, "seconds": 7.7}
+{"i": 5, "tokens": 325, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.08, "seconds": 7.6}
+{"i": 6, "tokens": 485, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.12, "seconds": 11.3}
+{"i": 7, "tokens": 749, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.24, "seconds": 17.4}
+hard:odd_calendar Qwen/Qwen3.5-4B thinking=False: pass 25%

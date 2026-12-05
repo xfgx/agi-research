@@ -174,7 +174,10 @@ def digits_product(rng):
 
 
 def make_task(rng, hard=False, n_public=5, n_hidden=25):
-    t = rng.choice(TEMPLATES)
+    return make_template_task(rng.choice(TEMPLATES), rng, hard, n_public, n_hidden)
+
+
+def make_template_task(t, rng, hard=False, n_public=5, n_hidden=25):
     name, spec, ref, gen = t(rng)
     def cases(n, h):
         out = []
@@ -390,6 +393,14 @@ def swapped_precedence(rng):
             return "(" + gen_expr(r, depth - 1) + ")"
         return gen_expr(r, depth - 1) + r.choice(["+", "*", " + ", " * "]) + gen_expr(r, depth - 1)
     return name, spec, ref, (lambda r, h: (gen_expr(r, 5 if h else 3),))
+
+
+def builtin_family_task(family: str, seed: int) -> dict:
+    """One task of a hand-written template as a stand-alone family: "builtin:<template>" or "hard:<template>"."""
+    kind, _, tname = family.partition(":")
+    pool = {"builtin": TEMPLATES, "hard": HARD_TEMPLATES}[kind]
+    t = next(t for t in pool if t.__name__ == tname)
+    return make_template_task(t, random.Random(f"{family}:{seed}"), hard=True)
 
 
 def sample_hard_code_tasks(n, seed, hard=True):

@@ -1,0 +1,238 @@
+{
+  "per_family": {
+    "builtin:balanced": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 8,
+      "adapter_pass": 8,
+      "base_frac": 1.0,
+      "adapter_frac": 1.0,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "builtin:caesar_decode": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 7,
+      "adapter_pass": 7,
+      "base_frac": 0.88,
+      "adapter_frac": 0.88,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "builtin:count_long_words": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 8,
+      "adapter_pass": 8,
+      "base_frac": 1.0,
+      "adapter_frac": 1.0,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "builtin:digits_product": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 5,
+      "adapter_pass": 4,
+      "base_frac": 0.625,
+      "adapter_frac": 0.5,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "builtin:kth_distinct": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 8,
+      "adapter_pass": 8,
+      "base_frac": 1.0,
+      "adapter_frac": 1.0,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "builtin:longest_run": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 8,
+      "adapter_pass": 8,
+      "base_frac": 1.0,
+      "adapter_frac": 1.0,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "builtin:merge_intervals": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 5,
+      "adapter_pass": 6,
+      "base_frac": 0.745,
+      "adapter_frac": 0.79,
+      "base_has_code": 6,
+      "adapter_has_code": 8
+    },
+    "builtin:recurrence": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 8,
+      "adapter_pass": 8,
+      "base_frac": 1.0,
+      "adapter_frac": 1.0,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "builtin:rotate": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 8,
+      "adapter_pass": 8,
+      "base_frac": 1.0,
+      "adapter_frac": 1.0,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "builtin:sum_divisible": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 8,
+      "adapter_pass": 8,
+      "base_frac": 1.0,
+      "adapter_frac": 1.0,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "elementary_ca": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 4,
+      "adapter_pass": 4,
+      "base_frac": 0.52,
+      "adapter_frac": 0.54,
+      "base_has_code": 7,
+      "adapter_has_code": 8
+    },
+    "hard:custom_edit": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 7,
+      "adapter_pass": 5,
+      "base_frac": 0.875,
+      "adapter_frac": 0.795,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "hard:josephus_var": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 5,
+      "adapter_pass": 8,
+      "base_frac": 0.645,
+      "adapter_frac": 1.0,
+      "base_has_code": 7,
+      "adapter_has_code": 8
+    },
+    "hard:multikey_sort": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 8,
+      "adapter_pass": 8,
+      "base_frac": 1.0,
+      "adapter_frac": 1.0,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "hard:odd_calendar": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 2,
+      "adapter_pass": 0,
+      "base_frac": 0.375,
+      "adapter_frac": 0.17,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "hard:stack_vm": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 8,
+      "adapter_pass": 8,
+      "base_frac": 1.0,
+      "adapter_frac": 1.0,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "hard:swapped_precedence": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 0,
+      "adapter_pass": 0,
+      "base_frac": 0.07,
+      "adapter_frac": 0.18,
+      "base_has_code": 2,
+      "adapter_has_code": 8
+    },
+    "instant_runoff": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 0,
+      "adapter_pass": 0,
+      "base_frac": 0.65,
+      "adapter_frac": 0.42,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "memory_game": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 0,
+      "adapter_pass": 0,
+      "base_frac": 0.09,
+      "adapter_frac": 0.045,
+      "base_has_code": 5,
+      "adapter_has_code": 8
+    },
+    "move_2048": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 0,
+      "adapter_pass": 0,
+      "base_frac": 0.36,
+      "adapter_frac": 0.375,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "queue_shrink": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 1,
+      "adapter_pass": 0,
+      "base_frac": 0.21,
+      "adapter_frac": 0.1,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    }
+  },
+  "missing": [],
+  "held": {
+    "n": 168,
+    "pass": {
+      "diff": -0.011904761904761904,
+      "ci95": [
+        -0.05952380952380952,
+        0.03571428571428571
+      ],
+      "significant": false,
+      "n": 168
+    },
+    "hidden_frac": {
+      "diff": -0.011904761904761904,
+      "ci95": [
+        -0.05738095238095237,
+        0.032857142857142856
+      ],
+      "significant": false,
+      "n": 168
+    },
+    "base_pass_rate": 0.6428571428571429,
+    "adapter_pass_rate": 0.6309523809523809
+  }
+}

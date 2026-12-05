@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 from codetasks import run_tests                  # noqa: E402
 from learner import extract_code                 # noqa: E402
+from code_curriculum import CodeCurriculum       # noqa: E402
 
 SYSTEM = "You are an expert Python programmer. Follow the requested output format exactly."
 
@@ -37,9 +38,13 @@ def main() -> int:
     a = ap.parse_args()
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    from code_curriculum import CodeCurriculum
     torch.set_num_threads(os.cpu_count() or 4)
-    fam = next(f for f in CodeCurriculum(model=None, path=a.families).load().families if f.name == a.family)
+    if ":" in a.family:                          # built-in template as a family, e.g. hard:stack_vm
+        from codetasks import builtin_family_task
+        make_task = lambda seed: builtin_family_task(a.family, seed)
+    else:
+        make_task = next(f for f in CodeCurriculum(model=None, path=a.families).load().families
+                         if f.name == a.family).make_task
     tok = AutoTokenizer.from_pretrained(a.adapter or a.model)
     model = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.bfloat16)
     if a.adapter:
@@ -49,13 +54,16 @@ def main() -> int:
         n_lora = sum(1 for n, _ in model.named_modules() if n.endswith("lora_A"))
         print(f"LoRA modules attached: {n_lora}", flush=True)
         assert n_lora > 0, "adapter did not attach"
+    if torch.cuda.is_available():
+        model = model.to("cuda")
     model.eval()
     rows = []
     for i in range(a.n):
-        t = fam.make_task(a.seed + i)
+        t = make_task(a.seed + i)
         msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": t["task"]}]
         enc = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt", return_dict=True,
                                       enable_thinking=a.thinking)
+        enc = enc.to(model.device)
         t0 = time.time()
         with torch.no_grad():
             g = model.generate(**enc, max_new_tokens=a.max_new_tokens, do_sample=False)

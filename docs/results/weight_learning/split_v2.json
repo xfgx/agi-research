@@ -1,0 +1,150 @@
+{
+  "train": [
+    "chip_fire",
+    "parity_merge",
+    "prune_cyclic_peaks",
+    "reduce_coprime",
+    "reduce_until_one",
+    "remove_triplets",
+    "survive_prefix"
+  ],
+  "threshold": 0.3,
+  "heldout": [
+    "builtin:balanced",
+    "builtin:caesar_decode",
+    "builtin:count_long_words",
+    "builtin:digits_product",
+    "builtin:kth_distinct",
+    "builtin:longest_run",
+    "builtin:merge_intervals",
+    "builtin:recurrence",
+    "builtin:rotate",
+    "builtin:sum_divisible",
+    "elementary_ca",
+    "hard:custom_edit",
+    "hard:josephus_var",
+    "hard:multikey_sort",
+    "hard:odd_calendar",
+    "hard:stack_vm",
+    "hard:swapped_precedence",
+    "instant_runoff",
+    "memory_game",
+    "move_2048",
+    "queue_shrink"
+  ],
+  "excluded": [
+    "remove_dominant"
+  ],
+  "overlap": {
+    "queue_shrink": {
+      "max_overlap": 0.245,
+      "nearest_train": "reduce_until_one",
+      "excluded": false
+    },
+    "elementary_ca": {
+      "max_overlap": 0.157,
+      "nearest_train": "chip_fire",
+      "excluded": false
+    },
+    "instant_runoff": {
+      "max_overlap": 0.165,
+      "nearest_train": "chip_fire",
+      "excluded": false
+    },
+    "memory_game": {
+      "max_overlap": 0.156,
+      "nearest_train": "prune_cyclic_peaks",
+      "excluded": false
+    },
+    "move_2048": {
+      "max_overlap": 0.187,
+      "nearest_train": "reduce_until_one",
+      "excluded": false
+    },
+    "remove_dominant": {
+      "max_overlap": 0.34,
+      "nearest_train": "prune_cyclic_peaks",
+      "excluded": true
+    },
+    "builtin:sum_divisible": {
+      "max_overlap": 0.239,
+      "nearest_train": "reduce_coprime",
+      "excluded": false
+    },
+    "builtin:rotate": {
+      "max_overlap": 0.185,
+      "nearest_train": "prune_cyclic_peaks",
+      "excluded": false
+    },
+    "builtin:longest_run": {
+      "max_overlap": 0.158,
+      "nearest_train": "remove_triplets",
+      "excluded": false
+    },
+    "builtin:recurrence": {
+      "max_overlap": 0.114,
+      "nearest_train": "survive_prefix",
+      "excluded": false
+    },
+    "builtin:count_long_words": {
+      "max_overlap": 0.12,
+      "nearest_train": "survive_prefix",
+      "excluded": false
+    },
+    "builtin:balanced": {
+      "max_overlap": 0.146,
+      "nearest_train": "remove_triplets",
+      "excluded": false
+    },
+    "builtin:merge_intervals": {
+      "max_overlap": 0.141,
+      "nearest_train": "parity_merge",
+      "excluded": false
+    },
+    "builtin:kth_distinct": {
+      "max_overlap": 0.235,
+      "nearest_train": "prune_cyclic_peaks",
+      "excluded": false
+    },
+    "builtin:caesar_decode": {
+      "max_overlap": 0.133,
+      "nearest_train": "remove_triplets",
+      "excluded": false
+    },
+    "builtin:digits_product": {
+      "max_overlap": 0.095,
+      "nearest_train": "survive_prefix",
+      "excluded": false
+    },
+    "hard:stack_vm": {
+      "max_overlap": 0.195,
+      "nearest_train": "survive_prefix",
+      "excluded": false
+    },
+    "hard:multikey_sort": {
+      "max_overlap": 0.183,
+      "nearest_train": "chip_fire",
+      "excluded": false
+    },
+    "hard:odd_calendar": {
+      "max_overlap": 0.179,
+      "nearest_train": "reduce_until_one",
+      "excluded": false
+    },
+    "hard:custom_edit": {
+      "max_overlap": 0.148,
+      "nearest_train": "prune_cyclic_peaks",
+      "excluded": false
+    },
+    "hard:josephus_var": {
+      "max_overlap": 0.192,
+      "nearest_train": "reduce_until_one",
+      "excluded": false
+    },
+    "hard:swapped_precedence": {
+      "max_overlap": 0.131,
+      "nearest_train": "prune_cyclic_peaks",
+      "excluded": false
+    }
+  }
+}

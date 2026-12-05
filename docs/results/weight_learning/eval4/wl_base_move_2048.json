@@ -1,0 +1,82 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "adapter": null,
+  "family": "move_2048",
+  "thinking": false,
+  "max_new_tokens": 3072,
+  "pass": 0.0,
+  "rows": [
+    {
+      "i": 0,
+      "tokens": 531,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": false,
+      "hidden_frac": 0.4,
+      "seconds": 12.9
+    },
+    {
+      "i": 1,
+      "tokens": 407,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": false,
+      "hidden_frac": 0.4,
+      "seconds": 9.6
+    },
+    {
+      "i": 2,
+      "tokens": 391,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": false,
+      "hidden_frac": 0.4,
+      "seconds": 9.2
+    },
+    {
+      "i": 3,
+      "tokens": 393,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": false,
+      "hidden_frac": 0.52,
+      "seconds": 9.2
+    },
+    {
+      "i": 4,
+      "tokens": 637,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": false,
+      "hidden_frac": 0.24,
+      "seconds": 14.9
+    },
+    {
+      "i": 5,
+      "tokens": 406,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": false,
+      "hidden_frac": 0.48,
+      "seconds": 9.6
+    },
+    {
+      "i": 6,
+      "tokens": 471,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": false,
+      "hidden_frac": 0.36,
+      "seconds": 11.1
+    },
+    {
+      "i": 7,
+      "tokens": 451,
+      "hit_cap": false,
+      "has_code": true,
+      "pass": false,
+      "hidden_frac": 0.08,
+      "seconds": 10.6
+    }
+  ]
+}

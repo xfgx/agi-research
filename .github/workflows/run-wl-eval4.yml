@@ -1,0 +1,85 @@
+name: run-wl-eval4
+# One-shot CPU re-test (pre-registered in docs/plan-weight-learning.md, "eval4") of the SAME Plan B adapter as eval3
+# (AutoScientist run 459867ed-855c-41c2-acab-1557de6812a9) on held-out split v2: 21 families with no look-alike in
+# train (docs/results/weight_learning/split_v2.json), 8 fresh tasks each (seed 40000+). The only paid/external call is
+# the adapter download. Runs only on a push to claude/run-wl-eval4; results are committed back to that branch.
+on:
+  push:
+    branches: [claude/run-wl-eval4]
+    paths: [".github/workflows/run-wl-eval4.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: run-wl-eval4
+  cancel-in-progress: false
+env:
+  STUDENT: Qwen/Qwen3.5-4B
+  RUN: 459867ed-855c-41c2-acab-1557de6812a9
+jobs:
+  eval:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        family: [elementary_ca, instant_runoff, move_2048, queue_shrink, memory_game,
+                 "builtin:sum_divisible", "builtin:rotate", "builtin:longest_run", "builtin:recurrence",
+                 "builtin:count_long_words", "builtin:balanced", "builtin:merge_intervals", "builtin:kth_distinct",
+                 "builtin:caesar_decode", "builtin:digits_product",
+                 "hard:stack_vm", "hard:multikey_sort", "hard:odd_calendar", "hard:custom_edit", "hard:josephus_var",
+                 "hard:swapped_precedence"]
+        arm: [base, adapter]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install -r requirements.txt > /dev/null
+          if command -v nvidia-smi > /dev/null; then pip install torch > /dev/null
+          else pip install torch --index-url https://download.pytorch.org/whl/cpu > /dev/null; fi
+          pip install "transformers>=5.0" peft safetensors zstandard > /dev/null
+      - name: Sandbox preflight (fail the job instead of scoring everything 0)
+        run: |
+          # The sandbox child runs with env={}; a tool-cache Python then cannot find libpython on a self-hosted box.
+          if [ "$(id -u)" = 0 ] && [ -n "$pythonLocation" ]; then echo "$pythonLocation/lib" > /etc/ld.so.conf.d/wl-python.conf && ldconfig; fi
+          python3 -c "import sys; sys.path.insert(0, 'src'); import codetasks as c; t = c.builtin_family_task('builtin:rotate', 1); ok = 'def rotate_right(xs, r):\n    if not xs: return []\n    r %= len(xs)\n    return xs[-r:] + xs[:-r] if r else list(xs)\n'; r = c.run_tests(ok, t['fn'], t['hidden']); print(r); assert r['passed'] == r['total'], 'sandbox broken'"
+      - name: Evaluate
+        env:
+          ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
+          F: ${{ matrix.family }}
+          ARM: ${{ matrix.arm }}
+        run: |
+          mkdir -p out
+          S="${F/:/__}"                       # artifact paths may not contain ':'
+          extra=""
+          if [ "$ARM" = adapter ]; then
+            python3 -c "import sys; sys.path[:0]=['evals','src']; from distill import download; download('$RUN', 'adapters/wl')" 2>&1 | tail -3
+            extra="--adapter adapters/wl"
+          fi
+          python3 evals/local_code_eval.py --model "$STUDENT" $extra --families docs/results/weight_learning/families.json \
+            --family "$F" --n 8 --seed 40000 --max-new-tokens 3072 --out "out/wl_${ARM}_${S}.json" > "out/log_${ARM}_${S}.txt" 2>&1 || true
+          tail -12 "out/log_${ARM}_${S}.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wl-${{ strategy.job-index }}
+          path: out
+  collect:
+    needs: eval
+    if: always()
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          path: art
+      - name: Commit results back to the run branch
+        run: |
+          D=docs/results/weight_learning/eval4; mkdir -p $D
+          find art \( -name 'wl_*.json' -o -name 'log_*.txt' \) -exec cp {} $D/ \; 2>/dev/null || true
+          echo "workflow_run=${{ github.run_id }} autoscientist_run=$RUN" > $D/run.txt
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add $D && git commit -m "Plan B eval4 results (run ${{ github.run_id }}) [skip ci]" && git push origin HEAD:claude/run-wl-eval4
