@@ -1,6 +1,6 @@
 name: run-st-full
 # Plan B step 2, pre-registered in docs/plan-weight-learning.md ("self-train 1"). Owner-approved: one paid
-# AutoScientist SFT run on the student's own test-verified reasoning traces from the 7 TRAIN families, then
+# AutoScientist SFT run (triggered) on the student's own test-verified reasoning traces from the 7 TRAIN families, then
 # base vs trained evaluation (thinking mode) on held-out split v2. Results are committed back to the run branch.
 on:
   push:
