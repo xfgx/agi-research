@@ -1,0 +1,12 @@
+{
+  "heldout_families": [
+    "elementary_ca",
+    "instant_runoff",
+    "memory_game",
+    "move_2048",
+    "queue_shrink",
+    "remove_dominant"
+  ],
+  "sft.jsonl": 136,
+  "dpo.jsonl": 27
+}
