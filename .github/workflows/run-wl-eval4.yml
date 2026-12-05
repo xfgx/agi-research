@@ -40,6 +40,11 @@ jobs:
           if command -v nvidia-smi > /dev/null; then pip install torch > /dev/null
           else pip install torch --index-url https://download.pytorch.org/whl/cpu > /dev/null; fi
           pip install "transformers>=5.0" peft safetensors zstandard > /dev/null
+      - name: Sandbox preflight (fail the job instead of scoring everything 0)
+        run: |
+          # The sandbox child runs with env={}; a tool-cache Python then cannot find libpython on a self-hosted box.
+          if [ "$(id -u)" = 0 ] && [ -n "$pythonLocation" ]; then echo "$pythonLocation/lib" > /etc/ld.so.conf.d/wl-python.conf && ldconfig; fi
+          python3 -c "import sys; sys.path.insert(0, 'src'); import codetasks as c; t = c.builtin_family_task('builtin:rotate', 1); ok = 'def rotate_right(xs, r):\n    if not xs: return []\n    r %= len(xs)\n    return xs[-r:] + xs[:-r] if r else list(xs)\n'; r = c.run_tests(ok, t['fn'], t['hidden']); print(r); assert r['passed'] == r['total'], 'sandbox broken'"
       - name: Evaluate
         env:
           ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
