@@ -1,4 +1,4 @@
-Sat Dec  5 12:36:06 2026       
+Sat Dec  5 12:42:48 2026       
 +-----------------------------------------------------------------------------------------+
 | NVIDIA-SMI 595.99.02              Driver Version: 595.99.02      CUDA Version: 13.2     |
 +-----------------------------------------+------------------------+----------------------+
@@ -7,11 +7,11 @@ Sat Dec  5 12:36:06 2026
 |                                         |                        |               MIG M. |
 |=========================================+========================+======================|
 |   0  NVIDIA GeForce RTX 5080        On  |   00000000:01:00.0 Off |                  N/A |
-|  0%   28C    P8              8W /  360W |       2MiB /  16303MiB |      0%      Default |
+|  0%   28C    P8              6W /  360W |       2MiB /  16303MiB |      0%      Default |
 |                                         |                        |                  N/A |
 +-----------------------------------------+------------------------+----------------------+
 |   1  NVIDIA GeForce RTX 5080        On  |   00000000:03:00.0 Off |                  N/A |
-| 30%   44C    P1            127W /  360W |    8920MiB /  16303MiB |      0%      Default |
+|  0%   29C    P8             12W /  360W |       2MiB /  16303MiB |      0%      Default |
 |                                         |                        |                  N/A |
 +-----------------------------------------+------------------------+----------------------+
 
@@ -20,7 +20,7 @@ Sat Dec  5 12:36:06 2026
 |  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
 |        ID   ID                                                               Usage      |
 |=========================================================================================|
-|    1   N/A  N/A           42879      C   python                                 8910MiB |
+|  No running processes found                                                             |
 +-----------------------------------------------------------------------------------------+
 Requirement already satisfied: adaption>=0.1.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from -r requirements.txt (line 1)) (0.20.0)
 Requirement already satisfied: python-dotenv>=1.0.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from -r requirements.txt (line 2)) (1.2.4)
@@ -38,640 +38,204 @@ Requirement already satisfied: annotated-types>=0.6.0 in /workspace/actions-runn
 Requirement already satisfied: pydantic-core==2.50.5 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from pydantic<3,>=1.9.0->adaption>=0.1.0->-r requirements.txt (line 1)) (2.50.5)
 Requirement already satisfied: typing-inspection>=0.4.4 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from pydantic<3,>=1.9.0->adaption>=0.1.0->-r requirements.txt (line 1)) (0.4.5)
 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
-Collecting vllm
-  Downloading vllm-0.34.0-cp38-abi3-manylinux_2_28_x86_64.whl.metadata (11 kB)
+Requirement already satisfied: vllm in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (0.34.0)
 Requirement already satisfied: regex in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (2026.12.2)
-Collecting cachetools (from vllm)
-  Downloading cachetools-8.0.5-py3-none-any.whl.metadata (5.6 kB)
+Requirement already satisfied: cachetools in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (8.0.5)
 Requirement already satisfied: psutil in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (7.2.2)
-Collecting sentencepiece (from vllm)
-  Downloading sentencepiece-0.2.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (34 kB)
-Requirement already satisfied: numpy in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (2.4.6)
-Collecting requests>=2.33.0 (from vllm)
-  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Requirement already satisfied: sentencepiece in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.2.3)
+Requirement already satisfied: numpy in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (2.3.5)
+Requirement already satisfied: requests>=2.33.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (2.34.2)
 Requirement already satisfied: certifi>=2026.10.19 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (2026.11.20)
 Requirement already satisfied: tqdm in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (4.70.1)
-Collecting blake3 (from vllm)
-  Downloading blake3-1.0.11-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
-Collecting py-cpuinfo (from vllm)
-  Downloading py_cpuinfo-9.0.0-py3-none-any.whl.metadata (794 bytes)
-Collecting transformers<5.23.0,>=5.16.1 (from vllm)
-  Downloading transformers-5.22.2-py3-none-any.whl.metadata (31 kB)
+Requirement already satisfied: blake3 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (1.0.11)
+Requirement already satisfied: py-cpuinfo in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (9.0.0)
+Requirement already satisfied: transformers<5.23.0,>=5.16.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (5.22.2)
 Requirement already satisfied: huggingface_hub>=2.0.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (2.6.0)
 Requirement already satisfied: tokenizers>=0.23.3 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.23.3)
 Requirement already satisfied: safetensors>=0.6.2 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.8.0)
-Collecting protobuf!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*,>=5.29.6 (from vllm)
-  Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
-Collecting fastapi<0.137.0,>=0.133.0 (from fastapi[standard]<0.137.0,>=0.133.0->vllm)
-  Downloading fastapi-0.136.3-py3-none-any.whl.metadata (27 kB)
-Collecting starlette>=1.0.1 (from vllm)
-  Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
-Collecting aiohttp>=3.14.4 (from vllm)
-  Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
-Collecting multidict>=6.9.1 (from vllm)
-  Downloading multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
-Collecting openai>=2.25.0 (from vllm)
-  Downloading openai-3.65.0-py3-none-any.whl.metadata (44 kB)
+Requirement already satisfied: protobuf!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*,>=5.29.6 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (7.36.2)
+Requirement already satisfied: fastapi<0.137.0,>=0.133.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from fastapi[standard]<0.137.0,>=0.133.0->vllm) (0.136.3)
+Requirement already satisfied: starlette>=1.0.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (1.10.0)
+Requirement already satisfied: aiohttp>=3.14.4 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (3.14.5)
+Requirement already satisfied: multidict>=6.9.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (7.2.1)
+Requirement already satisfied: openai>=2.25.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (3.65.0)
 Requirement already satisfied: pydantic>=2.12.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (2.14.4)
-Collecting orjson>=3.11.6 (from vllm)
-  Downloading orjson-3.13.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (42 kB)
-Collecting prometheus_client>=0.18.0 (from vllm)
-  Downloading prometheus_client-0.26.0-py3-none-any.whl.metadata (2.1 kB)
-Collecting pillow>=13.0.0 (from vllm)
-  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
-Collecting prometheus-fastapi-instrumentator>=8.0.0 (from vllm)
-  Downloading prometheus_fastapi_instrumentator-8.1.0-py3-none-any.whl.metadata (13 kB)
-Collecting tiktoken>=0.6.0 (from vllm)
-  Downloading tiktoken-0.14.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (6.7 kB)
-Collecting lm-format-enforcer==0.11.3 (from vllm)
-  Downloading lm_format_enforcer-0.11.3-py3-none-any.whl.metadata (17 kB)
-Collecting llguidance<1.8.0,>=1.7.0 (from vllm)
-  Downloading llguidance-1.7.6-cp39-abi3-manylinux_2_31_x86_64.whl.metadata (10 kB)
-Collecting outlines_core==0.2.14 (from vllm)
-  Downloading outlines_core-0.2.14-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.6 kB)
-Collecting lark==1.2.2 (from vllm)
-  Downloading lark-1.2.2-py3-none-any.whl.metadata (1.8 kB)
-Collecting xgrammar==0.2.8 (from vllm)
-  Downloading xgrammar-0.2.8-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+Requirement already satisfied: orjson>=3.11.6 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (3.13.0)
+Requirement already satisfied: prometheus_client>=0.18.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.26.0)
+Requirement already satisfied: pillow>=13.0.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (13.0.0)
+Requirement already satisfied: prometheus-fastapi-instrumentator>=8.0.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (8.1.0)
+Requirement already satisfied: tiktoken>=0.6.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.14.0)
+Requirement already satisfied: lm-format-enforcer==0.11.3 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.11.3)
+Requirement already satisfied: llguidance<1.8.0,>=1.7.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (1.7.6)
+Requirement already satisfied: outlines_core==0.2.14 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.2.14)
+Requirement already satisfied: lark==1.2.2 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (1.2.2)
+Requirement already satisfied: xgrammar==0.2.8 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.2.8)
 Requirement already satisfied: typing_extensions>=4.10 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (4.16.0)
 Requirement already satisfied: filelock>=4.2.4 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (4.3.3)
-Collecting partial-json-parser (from vllm)
-  Downloading partial_json_parser-0.2.1.1.post7-py3-none-any.whl.metadata (6.1 kB)
-Collecting jsonschema>=4.23.0 (from vllm)
-  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
-Collecting pyzmq>=25.0.0 (from vllm)
-  Downloading pyzmq-27.3.0-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
-Collecting msgspec (from vllm)
-  Downloading msgspec-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.2 kB)
-Collecting mistral_common>=1.13.0 (from mistral_common[image]>=1.13.0->vllm)
-  Downloading mistral_common-1.13.1-py3-none-any.whl.metadata (5.9 kB)
-Collecting opencv-python-headless>=4.13.0 (from vllm)
-  Downloading opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (20 kB)
+Requirement already satisfied: partial-json-parser in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.2.1.1.post7)
+Requirement already satisfied: jsonschema>=4.23.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (4.26.0)
+Requirement already satisfied: pyzmq>=25.0.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (27.3.0)
+Requirement already satisfied: msgspec in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.23.0)
+Requirement already satisfied: mistral_common>=1.13.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from mistral_common[image]>=1.13.0->vllm) (1.13.1)
+Requirement already satisfied: opencv-python-headless>=4.13.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (5.1.0.95)
 Requirement already satisfied: pyyaml in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (6.0.4)
-Collecting einops (from vllm)
-  Downloading einops-0.8.2-py3-none-any.whl.metadata (13 kB)
-Collecting compressed-tensors==0.17.0 (from vllm)
-  Downloading compressed_tensors-0.17.0-py3-none-any.whl.metadata (4.7 kB)
-Collecting depyf==0.20.0 (from vllm)
-  Downloading depyf-0.20.0-py3-none-any.whl.metadata (7.3 kB)
-Collecting cloudpickle (from vllm)
-  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
-Collecting watchfiles (from vllm)
-  Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
-Collecting python-json-logger (from vllm)
-  Downloading python_json_logger-4.2.0-py3-none-any.whl.metadata (2.9 kB)
-Collecting ninja (from vllm)
-  Downloading ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
-Collecting pybase64 (from vllm)
-  Downloading pybase64-1.5.2-cp311-cp311-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl.metadata (11 kB)
-Collecting cbor2 (from vllm)
-  Downloading cbor2-6.3.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (6.5 kB)
-Collecting ijson (from vllm)
-  Downloading ijson-3.6.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (23 kB)
-Collecting setproctitle (from vllm)
-  Downloading setproctitle-1.3.8-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (10 kB)
-Collecting oss-harmony>=0.0.11 (from vllm)
-  Downloading oss_harmony-0.0.12-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.4 kB)
-Collecting anthropic>=0.71.0 (from vllm)
-  Downloading anthropic-2.17.0-py3-none-any.whl.metadata (3.6 kB)
-Collecting model-hosting-container-standards<1.0.0,>=0.1.14 (from vllm)
-  Downloading model_hosting_container_standards-0.1.16-py3-none-any.whl.metadata (24 kB)
-Collecting mcp<3.0.0,>=2.2.0 (from vllm)
-  Downloading mcp-2.3.0-py3-none-any.whl.metadata (6.6 kB)
-Collecting opentelemetry-sdk>=1.45.1 (from vllm)
-  Downloading opentelemetry_sdk-1.46.1-py3-none-any.whl.metadata (1.7 kB)
-Collecting opentelemetry-api>=1.45.1 (from vllm)
-  Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
-Collecting opentelemetry-exporter-otlp>=1.45.1 (from vllm)
-  Downloading opentelemetry_exporter_otlp-1.46.1-py3-none-any.whl.metadata (2.4 kB)
-Collecting opentelemetry-semantic-conventions-ai>=0.4.1 (from vllm)
-  Downloading opentelemetry_semantic_conventions_ai-0.5.1-py3-none-any.whl.metadata (997 bytes)
-Collecting numba==0.65.0 (from vllm)
-  Downloading numba-0.65.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.9 kB)
-Collecting torch==2.14.0 (from vllm)
-  Downloading torch-2.14.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (37 kB)
-Collecting torchaudio==2.11.0 (from vllm)
-  Downloading torchaudio-2.11.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (6.9 kB)
-Collecting torchvision==0.29.0 (from vllm)
-  Downloading torchvision-0.29.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
-Collecting torchcodec>=0.14 (from vllm)
-  Downloading torchcodec-1.0.0-py3-none-manylinux_2_27_x86_64.whl.metadata (10 kB)
-Collecting PyNvVideoCodec==2.0.4 (from vllm)
-  Downloading pynvvideocodec-2.0.4-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (5.3 kB)
-Collecting flashinfer-python==0.7.3 (from vllm)
-  Downloading flashinfer_python-0.7.3-py3-none-any.whl.metadata (12 kB)
-Collecting apache-tvm-ffi==0.1.11 (from vllm)
-  Downloading apache_tvm_ffi-0.1.11-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
-Collecting tilelang==0.1.12 (from vllm)
-  Downloading tilelang-0.1.12-cp38-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (15 kB)
-Collecting nvidia-cudnn-frontend>=1.31.0 (from vllm)
-  Downloading nvidia_cudnn_frontend-1.34.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (20 kB)
-Collecting nvtx==0.2.15 (from vllm)
-  Downloading nvtx-0.2.15-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.8 kB)
-Collecting fastsafetensors>=0.3.3 (from vllm)
-  Downloading fastsafetensors-0.5.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (4.3 kB)
-Collecting instanttensor>=0.2.2 (from vllm)
-  Downloading instanttensor-0.2.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (27 kB)
-Collecting nvidia-cutlass-dsl==4.8.0 (from nvidia-cutlass-dsl[cu13]==4.8.0->vllm)
-  Downloading nvidia_cutlass_dsl-4.8.0-py3-none-any.whl.metadata (3.0 kB)
-Collecting quack-kernels==0.6.5 (from vllm)
-  Downloading quack_kernels-0.6.5-py3-none-any.whl.metadata (834 bytes)
-Collecting tokenspeed-mla==2.0.3 (from vllm)
-  Downloading tokenspeed_mla-2.0.3-py3-none-any.whl.metadata (21 kB)
-Collecting humming-kernels==0.1.19 (from humming-kernels[cu13]==0.1.19->vllm)
-  Downloading humming_kernels-0.1.19-cp310-abi3-manylinux_2_28_x86_64.whl.metadata (5.1 kB)
-Collecting loguru (from compressed-tensors==0.17.0->vllm)
-  Downloading loguru-0.8.0-py3-none-any.whl.metadata (23 kB)
-Collecting astor (from depyf==0.20.0->vllm)
-  Downloading astor-0.8.1-py2.py3-none-any.whl.metadata (4.2 kB)
-Collecting dill (from depyf==0.20.0->vllm)
-  Downloading dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: einops in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.8.2)
+Requirement already satisfied: compressed-tensors==0.17.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.17.0)
+Requirement already satisfied: depyf==0.20.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.20.0)
+Requirement already satisfied: cloudpickle in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (3.1.3)
+Requirement already satisfied: watchfiles in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (1.3.0)
+Requirement already satisfied: python-json-logger in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (4.2.0)
+Requirement already satisfied: ninja in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (1.13.2)
+Requirement already satisfied: pybase64 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (1.5.2)
+Requirement already satisfied: cbor2 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (6.3.0)
+Requirement already satisfied: ijson in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (3.6.0)
+Requirement already satisfied: setproctitle in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (1.3.8)
+Requirement already satisfied: oss-harmony>=0.0.11 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.0.12)
+Requirement already satisfied: anthropic>=0.71.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (2.17.0)
+Requirement already satisfied: model-hosting-container-standards<1.0.0,>=0.1.14 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.1.16)
+Requirement already satisfied: mcp<3.0.0,>=2.2.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (2.3.0)
+Requirement already satisfied: opentelemetry-sdk>=1.45.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (1.46.1)
+Requirement already satisfied: opentelemetry-api>=1.45.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (1.46.1)
+Requirement already satisfied: opentelemetry-exporter-otlp>=1.45.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (1.46.1)
+Requirement already satisfied: opentelemetry-semantic-conventions-ai>=0.4.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.5.1)
+Requirement already satisfied: numba==0.65.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.65.0)
+Requirement already satisfied: torch==2.14.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (2.14.0)
+Requirement already satisfied: torchaudio==2.11.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (2.11.0)
+Requirement already satisfied: torchvision==0.29.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.29.0)
+Requirement already satisfied: torchcodec>=0.14 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (1.0.0)
+Requirement already satisfied: PyNvVideoCodec==2.0.4 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (2.0.4)
+Requirement already satisfied: flashinfer-python==0.7.3 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.7.3)
+Requirement already satisfied: apache-tvm-ffi==0.1.11 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.1.11)
+Requirement already satisfied: tilelang==0.1.12 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.1.12)
+Requirement already satisfied: nvidia-cudnn-frontend>=1.31.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (1.34.0)
+Requirement already satisfied: nvtx==0.2.15 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.2.15)
+Requirement already satisfied: fastsafetensors>=0.3.3 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.5.0)
+Requirement already satisfied: instanttensor>=0.2.2 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.2.3)
+Requirement already satisfied: nvidia-cutlass-dsl==4.8.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from nvidia-cutlass-dsl[cu13]==4.8.0->vllm) (4.8.0)
+Requirement already satisfied: quack-kernels==0.6.5 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (0.6.5)
+Requirement already satisfied: tokenspeed-mla==2.0.3 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from vllm) (2.0.3)
+Requirement already satisfied: humming-kernels==0.1.19 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from humming-kernels[cu13]==0.1.19->vllm) (0.1.19)
+Requirement already satisfied: loguru in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from compressed-tensors==0.17.0->vllm) (0.8.0)
+Requirement already satisfied: astor in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from depyf==0.20.0->vllm) (0.8.1)
+Requirement already satisfied: dill in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from depyf==0.20.0->vllm) (0.4.1)
 Requirement already satisfied: click in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from flashinfer-python==0.7.3->vllm) (8.5.1)
-Collecting cuda-python>=12.0 (from flashinfer-python==0.7.3->vllm)
-  Downloading cuda_python-13.5.0-py3-none-any.whl.metadata (6.8 kB)
-Collecting cuda-tile>=1.4.0 (from flashinfer-python==0.7.3->vllm)
-  Downloading cuda_tile-1.8.1-cp311-cp311-manylinux2014_x86_64.whl.metadata (7.3 kB)
-Collecting nccl-extensions>=0.1.0 (from flashinfer-python==0.7.3->vllm)
-  Downloading nccl_extensions-0.3.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (8.0 kB)
-Collecting nccl4py>=0.4.1 (from flashinfer-python==0.7.3->vllm)
-  Downloading nccl4py-0.7.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.2 kB)
-Collecting nvidia-ml-py (from flashinfer-python==0.7.3->vllm)
-  Downloading nvidia_ml_py-13.615.71-py3-none-any.whl.metadata (9.7 kB)
+Requirement already satisfied: cuda-python>=12.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from flashinfer-python==0.7.3->vllm) (13.5.0)
+Requirement already satisfied: cuda-tile>=1.4.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from flashinfer-python==0.7.3->vllm) (1.8.1)
+Requirement already satisfied: nccl-extensions>=0.1.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from flashinfer-python==0.7.3->vllm) (0.3.0)
+Requirement already satisfied: nccl4py>=0.4.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from flashinfer-python==0.7.3->vllm) (0.7.0)
+Requirement already satisfied: nvidia-ml-py in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from flashinfer-python==0.7.3->vllm) (13.615.71)
 Requirement already satisfied: packaging>=24.2 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from flashinfer-python==0.7.3->vllm) (26.4)
-Collecting tabulate (from flashinfer-python==0.7.3->vllm)
-  Downloading tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)
-Requirement already satisfied: triton in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from humming-kernels==0.1.19->humming-kernels[cu13]==0.1.19->vllm) (3.9.0)
+Requirement already satisfied: tabulate in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from flashinfer-python==0.7.3->vllm) (0.10.0)
+Requirement already satisfied: triton in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from humming-kernels==0.1.19->humming-kernels[cu13]==0.1.19->vllm) (3.8.0)
 Requirement already satisfied: jinja2 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from humming-kernels==0.1.19->humming-kernels[cu13]==0.1.19->vllm) (3.1.6)
 Requirement already satisfied: cuda-bindings in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from humming-kernels==0.1.19->humming-kernels[cu13]==0.1.19->vllm) (13.5.0)
-Requirement already satisfied: nvidia-cuda-runtime in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from humming-kernels[cu13]==0.1.19->vllm) (13.2.86)
+Requirement already satisfied: nvidia-cuda-runtime in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from humming-kernels[cu13]==0.1.19->vllm) (13.0.96)
 Requirement already satisfied: nvidia-cuda-cccl in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from humming-kernels[cu13]==0.1.19->vllm) (13.3.5.0.6)
-Collecting nvidia-cuda-nvcc (from humming-kernels[cu13]==0.1.19->vllm)
-  Downloading nvidia_cuda_nvcc-13.5.37-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.9 kB)
-Requirement already satisfied: nvidia-cuda-nvrtc in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from humming-kernels[cu13]==0.1.19->vllm) (13.2.86)
-Collecting interegular>=0.3.2 (from lm-format-enforcer==0.11.3->vllm)
-  Downloading interegular-0.3.3-py37-none-any.whl.metadata (3.0 kB)
-Collecting llvmlite<0.48,>=0.47.0dev0 (from numba==0.65.0->vllm)
-  Downloading llvmlite-0.47.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.0 kB)
-Collecting nvidia-cutlass-dsl-libs-base==4.8.0 (from nvidia-cutlass-dsl==4.8.0->nvidia-cutlass-dsl[cu13]==4.8.0->vllm)
-  Downloading nvidia_cutlass_dsl_libs_base-4.8.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (2.9 kB)
-Collecting nvidia-cutlass-dsl-libs-cu12==4.8.0 (from nvidia-cutlass-dsl==4.8.0->nvidia-cutlass-dsl[cu13]==4.8.0->vllm)
-  Downloading nvidia_cutlass_dsl_libs_cu12-4.8.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (2.9 kB)
-Collecting nvidia-cutlass-dsl-libs-core==4.8.0 (from nvidia-cutlass-dsl-libs-base==4.8.0->nvidia-cutlass-dsl==4.8.0->nvidia-cutlass-dsl[cu13]==4.8.0->vllm)
-  Downloading nvidia_cutlass_dsl_libs_core-4.8.0-py3-none-any.whl.metadata (2.8 kB)
-Collecting nvidia-cutlass-dsl-libs-cu13==4.8.0 (from nvidia-cutlass-dsl[cu13]==4.8.0->vllm)
-  Downloading nvidia_cutlass_dsl_libs_cu13-4.8.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (2.9 kB)
-Collecting torch-c-dlpack-ext (from quack-kernels==0.6.5->vllm)
-  Downloading torch_c_dlpack_ext-0.1.5-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (14 kB)
-Collecting ml-dtypes (from tilelang==0.1.12->vllm)
-  Downloading ml_dtypes-0.7.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
-Collecting z3-solver<4.15.5,>=4.13.0 (from tilelang==0.1.12->vllm)
-  Downloading z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (602 bytes)
-Collecting tokenspeed-triton>=3.9.10.post20261008 (from tokenspeed-mla==2.0.3->vllm)
-  Downloading tokenspeed_triton-3.9.10.post20261028-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.0 kB)
+Requirement already satisfied: nvidia-cuda-nvcc in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from humming-kernels[cu13]==0.1.19->vllm) (13.5.37)
+Requirement already satisfied: nvidia-cuda-nvrtc in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from humming-kernels[cu13]==0.1.19->vllm) (13.0.88)
+Requirement already satisfied: interegular>=0.3.2 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from lm-format-enforcer==0.11.3->vllm) (0.3.3)
+Requirement already satisfied: llvmlite<0.48,>=0.47.0dev0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from numba==0.65.0->vllm) (0.47.0)
+Requirement already satisfied: nvidia-cutlass-dsl-libs-base==4.8.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from nvidia-cutlass-dsl==4.8.0->nvidia-cutlass-dsl[cu13]==4.8.0->vllm) (4.8.0)
+Requirement already satisfied: nvidia-cutlass-dsl-libs-cu12==4.8.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from nvidia-cutlass-dsl==4.8.0->nvidia-cutlass-dsl[cu13]==4.8.0->vllm) (4.8.0)
+Requirement already satisfied: nvidia-cutlass-dsl-libs-core==4.8.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from nvidia-cutlass-dsl-libs-base==4.8.0->nvidia-cutlass-dsl==4.8.0->nvidia-cutlass-dsl[cu13]==4.8.0->vllm) (4.8.0)
+Requirement already satisfied: nvidia-cutlass-dsl-libs-cu13==4.8.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from nvidia-cutlass-dsl[cu13]==4.8.0->vllm) (4.8.0)
+Requirement already satisfied: torch-c-dlpack-ext in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from quack-kernels==0.6.5->vllm) (0.1.5)
+Requirement already satisfied: ml-dtypes in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from tilelang==0.1.12->vllm) (0.7.0)
+Requirement already satisfied: z3-solver<4.15.5,>=4.13.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from tilelang==0.1.12->vllm) (4.15.4.0)
+Requirement already satisfied: tokenspeed-triton>=3.9.10.post20261008 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from tokenspeed-mla==2.0.3->vllm) (3.9.10.post20261028)
 Requirement already satisfied: setuptools>=77.0.3 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from torch==2.14.0->vllm) (79.0.1)
 Requirement already satisfied: sympy>=1.13.3 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from torch==2.14.0->vllm) (1.14.0)
 Requirement already satisfied: networkx>=2.5.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from torch==2.14.0->vllm) (3.6.1)
 Requirement already satisfied: fsspec>=0.8.5 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from torch==2.14.0->vllm) (2026.9.0)
-Collecting cuda-toolkit==13.0.3 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm)
-  Downloading cuda_toolkit-13.0.3.0-py2.py3-none-any.whl.metadata (17 kB)
-Collecting nvidia-cudnn-cu13==9.24.0.43 (from torch==2.14.0->vllm)
-  Downloading nvidia_cudnn_cu13-9.24.0.43-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+Requirement already satisfied: cuda-toolkit==13.0.3 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm) (13.0.3.0)
+Requirement already satisfied: nvidia-cudnn-cu13==9.24.0.43 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from torch==2.14.0->vllm) (9.24.0.43)
 Requirement already satisfied: nvidia-cusparselt-cu13==0.8.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from torch==2.14.0->vllm) (0.8.1)
 Requirement already satisfied: nvidia-nccl-cu13==2.30.7 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from torch==2.14.0->vllm) (2.30.7)
-Collecting nvidia-nvshmem-cu13==3.4.5 (from torch==2.14.0->vllm)
-  Downloading nvidia_nvshmem_cu13-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.1 kB)
-Collecting triton (from humming-kernels==0.1.19->humming-kernels[cu13]==0.1.19->vllm)
-  Downloading triton-3.8.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (978 bytes)
-Collecting nvidia-cublas==13.1.1.3.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm)
-  Downloading nvidia_cublas-13.1.1.3-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
-Collecting nvidia-cuda-nvrtc (from humming-kernels[cu13]==0.1.19->vllm)
-  Downloading nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
-Collecting nvidia-cuda-runtime (from humming-kernels[cu13]==0.1.19->vllm)
-  Downloading nvidia_cuda_runtime-13.0.96-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
-Collecting nvidia-cufft==12.0.0.61.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm)
-  Downloading nvidia_cufft-12.0.0.61-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from torch==2.14.0->vllm) (3.4.5)
+Requirement already satisfied: nvidia-cublas==13.1.1.3.* in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm) (13.1.1.3)
+Requirement already satisfied: nvidia-cufft==12.0.0.61.* in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm) (12.0.0.61)
 Requirement already satisfied: nvidia-nvjitlink<14,>=13.0.88 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm) (13.5.37)
-Collecting nvidia-cufile==1.15.1.6.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm)
-  Downloading nvidia_cufile-1.15.1.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
-Collecting nvidia-cuda-cupti==13.0.85.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm)
-  Downloading nvidia_cuda_cupti-13.0.85-py3-none-manylinux_2_25_x86_64.whl.metadata (1.7 kB)
-Collecting nvidia-curand==10.4.0.35.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm)
-  Downloading nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_x86_64.whl.metadata (1.7 kB)
-Collecting nvidia-cusolver==12.0.4.66.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm)
-  Downloading nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
-Collecting nvidia-cusparse==12.6.3.3.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm)
-  Downloading nvidia_cusparse-12.6.3.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
-Collecting nvidia-nvtx==13.0.85.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm)
-  Downloading nvidia_nvtx-13.0.85-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl.metadata (1.8 kB)
+Requirement already satisfied: nvidia-cufile==1.15.1.6.* in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm) (1.15.1.6)
+Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm) (13.0.85)
+Requirement already satisfied: nvidia-curand==10.4.0.35.* in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm) (10.4.0.35)
+Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm) (12.0.4.66)
+Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm) (12.6.3.3)
+Requirement already satisfied: nvidia-nvtx==13.0.85.* in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm) (13.0.85)
 Requirement already satisfied: cuda-pathfinder>=1.4.2 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from cuda-bindings->humming-kernels==0.1.19->humming-kernels[cu13]==0.1.19->vllm) (1.9.1)
 Requirement already satisfied: typing-inspection>=0.4.2 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from fastapi<0.137.0,>=0.133.0->fastapi[standard]<0.137.0,>=0.133.0->vllm) (0.4.5)
 Requirement already satisfied: annotated-doc>=0.0.2 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from fastapi<0.137.0,>=0.133.0->fastapi[standard]<0.137.0,>=0.133.0->vllm) (0.0.7)
-Collecting fastapi-cli>=0.0.8 (from fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm)
-  Downloading fastapi_cli-0.0.34-py3-none-any.whl.metadata (6.6 kB)
-Collecting fastar>=0.9.0 (from fastapi[standard]<0.137.0,>=0.133.0->vllm)
-  Downloading fastar-0.12.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Requirement already satisfied: fastapi-cli>=0.0.8 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm) (0.0.34)
+Requirement already satisfied: fastar>=0.9.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from fastapi[standard]<0.137.0,>=0.133.0->vllm) (0.12.0)
 Requirement already satisfied: httpx<1.0.0,>=0.23.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from fastapi[standard]<0.137.0,>=0.133.0->vllm) (0.29.0)
-Collecting python-multipart>=0.0.18 (from fastapi[standard]<0.137.0,>=0.133.0->vllm)
-  Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
-Collecting email-validator>=2.0.0 (from fastapi[standard]<0.137.0,>=0.133.0->vllm)
-  Downloading email_validator-2.4.0-py3-none-any.whl.metadata (26 kB)
-Collecting uvicorn>=0.12.0 (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm)
-  Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
-Collecting pydantic-settings>=2.0.0 (from fastapi[standard]<0.137.0,>=0.133.0->vllm)
-  Downloading pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
-Collecting pydantic-extra-types>=2.0.0 (from fastapi[standard]<0.137.0,>=0.133.0->vllm)
-  Downloading pydantic_extra_types-2.11.1-py3-none-any.whl.metadata (4.2 kB)
+Requirement already satisfied: python-multipart>=0.0.18 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from fastapi[standard]<0.137.0,>=0.133.0->vllm) (0.0.34)
+Requirement already satisfied: email-validator>=2.0.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from fastapi[standard]<0.137.0,>=0.133.0->vllm) (2.4.0)
+Requirement already satisfied: uvicorn>=0.12.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm) (0.55.0)
+Requirement already satisfied: pydantic-settings>=2.0.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from fastapi[standard]<0.137.0,>=0.133.0->vllm) (2.16.4)
+Requirement already satisfied: pydantic-extra-types>=2.0.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from fastapi[standard]<0.137.0,>=0.133.0->vllm) (2.11.1)
 Requirement already satisfied: anyio in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from httpx<1.0.0,>=0.23.0->fastapi[standard]<0.137.0,>=0.133.0->vllm) (4.16.0)
 Requirement already satisfied: httpcore==1.* in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from httpx<1.0.0,>=0.23.0->fastapi[standard]<0.137.0,>=0.133.0->vllm) (1.0.9)
 Requirement already satisfied: idna in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from httpx<1.0.0,>=0.23.0->fastapi[standard]<0.137.0,>=0.133.0->vllm) (3.21)
 Requirement already satisfied: h11>=0.16 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from httpcore==1.*->httpx<1.0.0,>=0.23.0->fastapi[standard]<0.137.0,>=0.133.0->vllm) (0.16.0)
 Requirement already satisfied: httpx2>=2.10.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from mcp<3.0.0,>=2.2.0->vllm) (2.18.0)
-Collecting mcp-types==2.3.0 (from mcp<3.0.0,>=2.2.0->vllm)
-  Downloading mcp_types-2.3.0-py3-none-any.whl.metadata (1.9 kB)
-Collecting pyjwt>=2.10.1 (from pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=2.2.0->vllm)
-  Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
-Collecting sse-starlette>=3.0.0 (from mcp<3.0.0,>=2.2.0->vllm)
-  Downloading sse_starlette-3.7.1-py3-none-any.whl.metadata (15 kB)
-Collecting jmespath (from model-hosting-container-standards<1.0.0,>=0.1.14->vllm)
-  Downloading jmespath-1.1.0-py3-none-any.whl.metadata (7.6 kB)
-Collecting supervisor>=4.2.0 (from model-hosting-container-standards<1.0.0,>=0.1.14->vllm)
-  Downloading supervisor-4.3.0-py2.py3-none-any.whl.metadata (87 kB)
+Requirement already satisfied: mcp-types==2.3.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from mcp<3.0.0,>=2.2.0->vllm) (2.3.0)
+Requirement already satisfied: pyjwt>=2.10.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=2.2.0->vllm) (2.15.1)
+Requirement already satisfied: sse-starlette>=3.0.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from mcp<3.0.0,>=2.2.0->vllm) (3.7.1)
+Requirement already satisfied: jmespath in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from model-hosting-container-standards<1.0.0,>=0.1.14->vllm) (1.1.0)
+Requirement already satisfied: supervisor>=4.2.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from model-hosting-container-standards<1.0.0,>=0.1.14->vllm) (4.3.0)
 Requirement already satisfied: typer in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from transformers<5.23.0,>=5.16.1->vllm) (0.29.3)
 Requirement already satisfied: hf-xet<2.0.0,>=1.8.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from huggingface_hub>=2.0.0->vllm) (1.8.0)
 Requirement already satisfied: httpcore2==2.18.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from httpx2>=2.10.0->mcp<3.0.0,>=2.2.0->vllm) (2.18.0)
 Requirement already satisfied: truststore>=0.10 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from httpx2>=2.10.0->mcp<3.0.0,>=2.2.0->vllm) (0.10.5)
-Collecting aiohappyeyeballs>=2.5.0 (from aiohttp>=3.14.4->vllm)
-  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
-Collecting aiosignal>=1.4.0 (from aiohttp>=3.14.4->vllm)
-  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
-Collecting attrs>=17.3.0 (from aiohttp>=3.14.4->vllm)
-  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
-Collecting frozenlist>=1.1.1 (from aiohttp>=3.14.4->vllm)
-  Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
-Collecting propcache>=0.2.0 (from aiohttp>=3.14.4->vllm)
-  Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
-Collecting yarl<2.0,>=1.25.1 (from aiohttp>=3.14.4->vllm)
-  Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
-Collecting docstring-parser<1,>=0.15 (from anthropic>=0.71.0->vllm)
-  Downloading docstring_parser-0.18.0-py3-none-any.whl.metadata (3.5 kB)
-Collecting jiter<1,>=0.4.0 (from anthropic>=0.71.0->vllm)
-  Downloading jiter-0.19.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from aiohttp>=3.14.4->vllm) (2.7.1)
+Requirement already satisfied: aiosignal>=1.4.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from aiohttp>=3.14.4->vllm) (1.4.0)
+Requirement already satisfied: attrs>=17.3.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from aiohttp>=3.14.4->vllm) (26.1.0)
+Requirement already satisfied: frozenlist>=1.1.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from aiohttp>=3.14.4->vllm) (1.8.0)
+Requirement already satisfied: propcache>=0.2.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from aiohttp>=3.14.4->vllm) (0.5.4)
+Requirement already satisfied: yarl<2.0,>=1.25.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from aiohttp>=3.14.4->vllm) (1.25.1)
+Requirement already satisfied: docstring-parser<1,>=0.15 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from anthropic>=0.71.0->vllm) (0.18.0)
+Requirement already satisfied: jiter<1,>=0.4.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from anthropic>=0.71.0->vllm) (0.19.0)
 Requirement already satisfied: sniffio<2,>=1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from anthropic>=0.71.0->vllm) (1.3.1)
 Requirement already satisfied: annotated-types>=0.6.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from pydantic>=2.12.0->vllm) (0.8.0)
 Requirement already satisfied: pydantic-core==2.50.5 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from pydantic>=2.12.0->vllm) (2.50.5)
-Collecting cuda-core~=1.2.0 (from cuda-python>=12.0->flashinfer-python==0.7.3->vllm)
-  Downloading cuda_core-1.2.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.4 kB)
-Collecting dnspython>=2.0.0 (from email-validator>=2.0.0->fastapi[standard]<0.137.0,>=0.133.0->vllm)
-  Downloading dnspython-2.9.2-py3-none-any.whl.metadata (5.8 kB)
-Collecting rich-toolkit>=0.14.8 (from fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm)
-  Downloading rich_toolkit-0.20.6-py3-none-any.whl.metadata (3.0 kB)
-Collecting fastapi-cloud-cli>=0.1.1 (from fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm)
-  Downloading fastapi_cloud_cli-0.29.0-py3-none-any.whl.metadata (3.2 kB)
-Collecting rignore>=0.5.1 (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm)
-  Downloading rignore-0.8.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
-Collecting sentry-sdk>=2.20.0 (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm)
-  Downloading sentry_sdk-3.0.2-py3-none-any.whl.metadata (8.0 kB)
-Collecting detect-installer>=0.1.0 (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm)
-  Downloading detect_installer-0.2.1-py3-none-any.whl.metadata (1.2 kB)
-Collecting agent-detector>=1.1.0 (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm)
-  Downloading agent_detector-2.0.0-py3-none-any.whl.metadata (6.6 kB)
+Requirement already satisfied: cuda-core~=1.2.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from cuda-python>=12.0->flashinfer-python==0.7.3->vllm) (1.2.2)
+Requirement already satisfied: dnspython>=2.0.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from email-validator>=2.0.0->fastapi[standard]<0.137.0,>=0.133.0->vllm) (2.9.2)
+Requirement already satisfied: rich-toolkit>=0.14.8 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm) (0.20.6)
+Requirement already satisfied: fastapi-cloud-cli>=0.1.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm) (0.29.0)
+Requirement already satisfied: rignore>=0.5.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm) (0.8.1)
+Requirement already satisfied: sentry-sdk>=2.20.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm) (3.0.2)
+Requirement already satisfied: detect-installer>=0.1.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm) (0.2.1)
+Requirement already satisfied: agent-detector>=1.1.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm) (2.0.0)
 Requirement already satisfied: MarkupSafe>=2.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from jinja2->humming-kernels==0.1.19->humming-kernels[cu13]==0.1.19->vllm) (3.0.4)
-Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=4.23.0->vllm)
-  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
-Collecting referencing>=0.28.4 (from jsonschema>=4.23.0->vllm)
-  Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
-Collecting rpds-py>=0.25.0 (from jsonschema>=4.23.0->vllm)
-  Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
-Collecting numpy (from vllm)
-  Downloading numpy-2.3.5-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
-Collecting opentelemetry-exporter-otlp-proto-grpc==1.46.1 (from opentelemetry-exporter-otlp>=1.45.1->vllm)
-  Downloading opentelemetry_exporter_otlp_proto_grpc-1.46.1-py3-none-any.whl.metadata (2.7 kB)
-Collecting opentelemetry-exporter-otlp-proto-http==1.46.1 (from opentelemetry-exporter-otlp>=1.45.1->vllm)
-  Downloading opentelemetry_exporter_otlp_proto_http-1.46.1-py3-none-any.whl.metadata (3.1 kB)
-Collecting googleapis-common-protos~=1.57 (from opentelemetry-exporter-otlp-proto-grpc==1.46.1->opentelemetry-exporter-otlp>=1.45.1->vllm)
-  Downloading googleapis_common_protos-1.76.0-py3-none-any.whl.metadata (8.5 kB)
-Collecting grpcio<2.0.0,>=1.63.2 (from opentelemetry-exporter-otlp-proto-grpc==1.46.1->opentelemetry-exporter-otlp>=1.45.1->vllm)
-  Downloading grpcio-1.86.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
-Collecting opentelemetry-exporter-otlp-common==0.67b1 (from opentelemetry-exporter-otlp-proto-grpc==1.46.1->opentelemetry-exporter-otlp>=1.45.1->vllm)
-  Downloading opentelemetry_exporter_otlp_common-0.67b1-py3-none-any.whl.metadata (2.0 kB)
-Collecting opentelemetry-exporter-otlp-proto-common==1.46.1 (from opentelemetry-exporter-otlp-proto-grpc==1.46.1->opentelemetry-exporter-otlp>=1.45.1->vllm)
-  Downloading opentelemetry_exporter_otlp_proto_common-1.46.1-py3-none-any.whl.metadata (1.9 kB)
-Collecting opentelemetry-proto==1.46.1 (from opentelemetry-exporter-otlp-proto-grpc==1.46.1->opentelemetry-exporter-otlp>=1.45.1->vllm)
-  Downloading opentelemetry_proto-1.46.1-py3-none-any.whl.metadata (2.4 kB)
-Collecting opentelemetry-exporter-http-transport==0.67b1 (from opentelemetry-exporter-http-transport[requests]==0.67b1->opentelemetry-exporter-otlp-proto-http==1.46.1->opentelemetry-exporter-otlp>=1.45.1->vllm)
-  Downloading opentelemetry_exporter_http_transport-0.67b1-py3-none-any.whl.metadata (2.9 kB)
-Collecting opentelemetry-semantic-conventions==0.67b1 (from opentelemetry-sdk>=1.45.1->vllm)
-  Downloading opentelemetry_semantic_conventions-0.67b1-py3-none-any.whl.metadata (2.5 kB)
-Collecting charset_normalizer<4,>=2 (from requests>=2.33.0->vllm)
-  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
-Collecting urllib3<3,>=1.26 (from requests>=2.33.0->vllm)
-  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
-Collecting pycountry>=23 (from pydantic-extra-types[pycountry]>=2.10.5->mistral_common>=1.13.0->mistral_common[image]>=1.13.0->vllm)
-  Downloading pycountry-26.2.16-py3-none-any.whl.metadata (12 kB)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from jsonschema>=4.23.0->vllm) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from jsonschema>=4.23.0->vllm) (0.37.0)
+Requirement already satisfied: rpds-py>=0.25.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from jsonschema>=4.23.0->vllm) (2026.9.1)
+Requirement already satisfied: opentelemetry-exporter-otlp-proto-grpc==1.46.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from opentelemetry-exporter-otlp>=1.45.1->vllm) (1.46.1)
+Requirement already satisfied: opentelemetry-exporter-otlp-proto-http==1.46.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from opentelemetry-exporter-otlp>=1.45.1->vllm) (1.46.1)
+Requirement already satisfied: googleapis-common-protos~=1.57 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from opentelemetry-exporter-otlp-proto-grpc==1.46.1->opentelemetry-exporter-otlp>=1.45.1->vllm) (1.76.0)
+Requirement already satisfied: grpcio<2.0.0,>=1.63.2 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from opentelemetry-exporter-otlp-proto-grpc==1.46.1->opentelemetry-exporter-otlp>=1.45.1->vllm) (1.86.0)
+Requirement already satisfied: opentelemetry-exporter-otlp-common==0.67b1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from opentelemetry-exporter-otlp-proto-grpc==1.46.1->opentelemetry-exporter-otlp>=1.45.1->vllm) (0.67b1)
+Requirement already satisfied: opentelemetry-exporter-otlp-proto-common==1.46.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from opentelemetry-exporter-otlp-proto-grpc==1.46.1->opentelemetry-exporter-otlp>=1.45.1->vllm) (1.46.1)
+Requirement already satisfied: opentelemetry-proto==1.46.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from opentelemetry-exporter-otlp-proto-grpc==1.46.1->opentelemetry-exporter-otlp>=1.45.1->vllm) (1.46.1)
+Requirement already satisfied: opentelemetry-exporter-http-transport==0.67b1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from opentelemetry-exporter-http-transport[requests]==0.67b1->opentelemetry-exporter-otlp-proto-http==1.46.1->opentelemetry-exporter-otlp>=1.45.1->vllm) (0.67b1)
+Requirement already satisfied: opentelemetry-semantic-conventions==0.67b1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from opentelemetry-sdk>=1.45.1->vllm) (0.67b1)
+Requirement already satisfied: charset_normalizer<4,>=2 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from requests>=2.33.0->vllm) (3.5.3)
+Requirement already satisfied: urllib3<3,>=1.26 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from requests>=2.33.0->vllm) (2.8.0)
+Requirement already satisfied: pycountry>=23 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from pydantic-extra-types[pycountry]>=2.10.5->mistral_common>=1.13.0->mistral_common[image]>=1.13.0->vllm) (26.2.16)
 Requirement already satisfied: python-dotenv>=1.2.2 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from pydantic-settings>=2.0.0->fastapi[standard]<0.137.0,>=0.133.0->vllm) (1.2.4)
-Collecting cryptography>=3.4.0 (from pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=2.2.0->vllm)
-  Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
-Collecting cffi>=2.0.0 (from cryptography>=3.4.0->pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=2.2.0->vllm)
-  Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
-Collecting pycparser (from cffi>=2.0.0->cryptography>=3.4.0->pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=2.2.0->vllm)
-  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Requirement already satisfied: cryptography>=3.4.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=2.2.0->vllm) (51.0.1)
+Requirement already satisfied: cffi>=2.0.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from cryptography>=3.4.0->pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=2.2.0->vllm) (2.1.1)
+Requirement already satisfied: pycparser in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from cffi>=2.0.0->cryptography>=3.4.0->pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=2.2.0->vllm) (3.12)
 Requirement already satisfied: rich>=13.7.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from rich-toolkit>=0.14.8->fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm) (15.0.0)
 Requirement already satisfied: markdown-it-py>=2.2.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from rich>=13.7.1->rich-toolkit>=0.14.8->fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm) (4.3.0)
 Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from rich>=13.7.1->rich-toolkit>=0.14.8->fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm) (2.21.0)
 Requirement already satisfied: mdurl~=0.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from markdown-it-py>=2.2.0->rich>=13.7.1->rich-toolkit>=0.14.8->fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm) (0.1.2)
 Requirement already satisfied: mpmath<1.4,>=1.1.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from sympy>=1.13.3->torch==2.14.0->vllm) (1.3.0)
 Requirement already satisfied: shellingham>=1.3.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from typer->transformers<5.23.0,>=5.16.1->vllm) (1.5.4)
-Collecting httptools>=0.8.0 (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm)
-  Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
-Collecting uvloop>=0.15.1 (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm)
-  Downloading uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
-Collecting websockets>=13.0 (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm)
-  Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
-Collecting nvidia-nvvm (from nvidia-cuda-nvcc->humming-kernels[cu13]==0.1.19->vllm)
-  Downloading nvidia_nvvm-13.5.37-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
-Collecting nvidia-cuda-crt (from nvidia-cuda-nvcc->humming-kernels[cu13]==0.1.19->vllm)
-  Downloading nvidia_cuda_crt-13.5.37-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
-Downloading vllm-0.34.0-cp38-abi3-manylinux_2_28_x86_64.whl (239.0 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 239.0/239.0 MB 225.3 MB/s  0:00:01
-Downloading apache_tvm_ffi-0.1.11-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (2.8 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.8/2.8 MB 106.1 MB/s  0:00:00
-Downloading compressed_tensors-0.17.0-py3-none-any.whl (211 kB)
-Downloading depyf-0.20.0-py3-none-any.whl (39 kB)
-Downloading flashinfer_python-0.7.3-py3-none-any.whl (79.8 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.8/79.8 MB 186.9 MB/s  0:00:00
-Downloading humming_kernels-0.1.19-cp310-abi3-manylinux_2_28_x86_64.whl (556 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 556.0/556.0 kB 21.0 MB/s  0:00:00
-Downloading lark-1.2.2-py3-none-any.whl (111 kB)
-Downloading lm_format_enforcer-0.11.3-py3-none-any.whl (45 kB)
-Downloading numba-0.65.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.7 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.7/3.7 MB 124.6 MB/s  0:00:00
-Downloading nvidia_cutlass_dsl-4.8.0-py3-none-any.whl (10 kB)
-Downloading nvidia_cutlass_dsl_libs_base-4.8.0-cp311-cp311-manylinux_2_28_x86_64.whl (3.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 107.2 MB/s  0:00:00
-Downloading nvidia_cutlass_dsl_libs_core-4.8.0-py3-none-any.whl (1.6 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 85.9 MB/s  0:00:00
-Downloading nvidia_cutlass_dsl_libs_cu12-4.8.0-cp311-cp311-manylinux_2_28_x86_64.whl (91.7 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 91.7/91.7 MB 135.2 MB/s  0:00:00
-Downloading nvidia_cutlass_dsl_libs_cu13-4.8.0-cp311-cp311-manylinux_2_28_x86_64.whl (92.0 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.0/92.0 MB 142.3 MB/s  0:00:00
-Downloading nvtx-0.2.15-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (808 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 808.2/808.2 kB 38.2 MB/s  0:00:00
-Downloading outlines_core-0.2.14-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 73.1 MB/s  0:00:00
-Downloading pynvvideocodec-2.0.4-cp311-cp311-manylinux_2_28_x86_64.whl (43.2 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.2/43.2 MB 192.6 MB/s  0:00:00
-Downloading quack_kernels-0.6.5-py3-none-any.whl (729 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 729.6/729.6 kB 31.8 MB/s  0:00:00
-Downloading tilelang-0.1.12-cp38-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (50.5 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.5/50.5 MB 197.0 MB/s  0:00:00
-Downloading tokenspeed_mla-2.0.3-py3-none-any.whl (238 kB)
-Downloading torch-2.14.0-cp311-cp311-manylinux_2_28_x86_64.whl (554.6 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 554.6/554.6 MB 150.8 MB/s  0:00:03
-Downloading cuda_toolkit-13.0.3.0-py2.py3-none-any.whl (2.5 kB)
-Downloading nvidia_cudnn_cu13-9.24.0.43-py3-none-manylinux_2_27_x86_64.whl (553.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 553.1/553.1 MB 160.2 MB/s  0:00:03
-Downloading nvidia_nvshmem_cu13-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (60.4 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.4/60.4 MB 172.7 MB/s  0:00:00
-Downloading torchaudio-2.11.0-cp311-cp311-manylinux_2_28_x86_64.whl (1.8 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 67.9 MB/s  0:00:00
-Downloading torchvision-0.29.0-cp311-cp311-manylinux_2_28_x86_64.whl (7.4 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 115.0 MB/s  0:00:00
-Downloading xgrammar-0.2.8-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (1.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 68.2 MB/s  0:00:00
-Downloading fastapi-0.136.3-py3-none-any.whl (117 kB)
-Downloading llguidance-1.7.6-cp39-abi3-manylinux_2_31_x86_64.whl (3.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 117.2 MB/s  0:00:00
-Downloading llvmlite-0.47.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (56.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 MB 168.5 MB/s  0:00:00
-Downloading mcp-2.3.0-py3-none-any.whl (368 kB)
-Downloading mcp_types-2.3.0-py3-none-any.whl (69 kB)
-Downloading model_hosting_container_standards-0.1.16-py3-none-any.whl (125 kB)
-Downloading nvidia_cublas-13.1.1.3-py3-none-manylinux_2_27_x86_64.whl (423.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 423.1/423.1 MB 165.6 MB/s  0:00:02
-Downloading nvidia_cuda_cupti-13.0.85-py3-none-manylinux_2_25_x86_64.whl (10.7 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.7/10.7 MB 139.8 MB/s  0:00:00
-Downloading nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (90.2 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.2/90.2 MB 179.3 MB/s  0:00:00
-Downloading nvidia_cuda_runtime-13.0.96-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.2 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 96.3 MB/s  0:00:00
-Downloading nvidia_cufft-12.0.0.61-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (214.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 214.1/214.1 MB 183.4 MB/s  0:00:01
-Downloading nvidia_cufile-1.15.1.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 63.2 MB/s  0:00:00
-Downloading nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_x86_64.whl (59.5 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.5/59.5 MB 179.6 MB/s  0:00:00
-Downloading nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_x86_64.whl (200.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 200.9/200.9 MB 172.7 MB/s  0:00:01
-Downloading nvidia_cusparse-12.6.3.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (145.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 145.9/145.9 MB 173.1 MB/s  0:00:00
-Downloading nvidia_nvtx-13.0.85-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (148 kB)
-Downloading transformers-5.22.2-py3-none-any.whl (13.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 163.9 MB/s  0:00:00
-Downloading triton-3.8.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (247.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 247.9/247.9 MB 185.8 MB/s  0:00:01
-Downloading z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (29.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.3/29.3 MB 170.3 MB/s  0:00:00
-Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 94.5 MB/s  0:00:00
-Downloading multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (510 kB)
-Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
-Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
-Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
-Downloading anthropic-2.17.0-py3-none-any.whl (2.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.9/2.9 MB 117.4 MB/s  0:00:00
-Downloading docstring_parser-0.18.0-py3-none-any.whl (22 kB)
-Downloading jiter-0.19.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (337 kB)
-Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
-Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
-Downloading cuda_python-13.5.0-py3-none-any.whl (7.6 kB)
-Downloading cuda_core-1.2.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (6.5 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.5/6.5 MB 146.4 MB/s  0:00:00
-Downloading cuda_tile-1.8.1-cp311-cp311-manylinux2014_x86_64.whl (534 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 534.3/534.3 kB 20.4 MB/s  0:00:00
-Downloading email_validator-2.4.0-py3-none-any.whl (36 kB)
-Downloading dnspython-2.9.2-py3-none-any.whl (360 kB)
-Downloading fastapi_cli-0.0.34-py3-none-any.whl (14 kB)
-Downloading fastapi_cloud_cli-0.29.0-py3-none-any.whl (110 kB)
-Downloading agent_detector-2.0.0-py3-none-any.whl (9.4 kB)
-Downloading detect_installer-0.2.1-py3-none-any.whl (5.4 kB)
-Downloading fastar-0.12.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (812 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 812.8/812.8 kB 35.9 MB/s  0:00:00
-Downloading fastsafetensors-0.5.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (2.7 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 94.6 MB/s  0:00:00
-Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
-Downloading instanttensor-0.2.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.3/7.3 MB 67.0 MB/s  0:00:00
-Downloading interegular-0.3.3-py37-none-any.whl (23 kB)
-Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
-Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
-Downloading mistral_common-1.13.1-py3-none-any.whl (6.6 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 150.9 MB/s  0:00:00
-Downloading numpy-2.3.5-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 169.5 MB/s  0:00:00
-Downloading nccl_extensions-0.3.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (26.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 26.9/26.9 MB 159.4 MB/s  0:00:00
-Downloading nccl4py-0.7.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (3.7 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.7/3.7 MB 117.2 MB/s  0:00:00
-Downloading nvidia_cudnn_frontend-1.34.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (29.7 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.7/29.7 MB 174.4 MB/s  0:00:00
-Downloading openai-3.65.0-py3-none-any.whl (2.5 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.5/2.5 MB 108.9 MB/s  0:00:00
-Downloading opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl (63.7 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.7/63.7 MB 184.6 MB/s  0:00:00
-Downloading opentelemetry_exporter_otlp-1.46.1-py3-none-any.whl (6.7 kB)
-Downloading opentelemetry_exporter_otlp_proto_grpc-1.46.1-py3-none-any.whl (20 kB)
-Downloading opentelemetry_exporter_otlp_common-0.67b1-py3-none-any.whl (12 kB)
-Downloading opentelemetry_exporter_otlp_proto_common-1.46.1-py3-none-any.whl (15 kB)
-Downloading opentelemetry_exporter_otlp_proto_http-1.46.1-py3-none-any.whl (22 kB)
-Downloading opentelemetry_exporter_http_transport-0.67b1-py3-none-any.whl (14 kB)
-Downloading opentelemetry_proto-1.46.1-py3-none-any.whl (72 kB)
-Downloading googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
-Downloading grpcio-1.86.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 147.5 MB/s  0:00:00
-Downloading opentelemetry_sdk-1.46.1-py3-none-any.whl (143 kB)
-Downloading opentelemetry_semantic_conventions-0.67b1-py3-none-any.whl (223 kB)
-Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
-Downloading requests-2.34.2-py3-none-any.whl (73 kB)
-Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
-Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
-Downloading opentelemetry_semantic_conventions_ai-0.5.1-py3-none-any.whl (11 kB)
-Downloading orjson-3.13.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (130 kB)
-Downloading oss_harmony-0.0.12-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.5 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 119.7 MB/s  0:00:00
-Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 152.7 MB/s  0:00:00
-Downloading prometheus_client-0.26.0-py3-none-any.whl (64 kB)
-Downloading prometheus_fastapi_instrumentator-8.1.0-py3-none-any.whl (19 kB)
-Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
-Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (235 kB)
-Downloading pydantic_extra_types-2.11.1-py3-none-any.whl (79 kB)
-Downloading pycountry-26.2.16-py3-none-any.whl (8.0 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 148.6 MB/s  0:00:00
-Downloading pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
-Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
-Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 126.8 MB/s  0:00:00
-Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
-Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
-Downloading pyzmq-27.3.0-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (875 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 875.0/875.0 kB 41.1 MB/s  0:00:00
-Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
-Downloading rich_toolkit-0.20.6-py3-none-any.whl (39 kB)
-Downloading rignore-0.8.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (932 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 932.6/932.6 kB 48.7 MB/s  0:00:00
-Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (375 kB)
-Downloading sentry_sdk-3.0.2-py3-none-any.whl (477 kB)
-Downloading sse_starlette-3.7.1-py3-none-any.whl (18 kB)
-Downloading supervisor-4.3.0-py2.py3-none-any.whl (320 kB)
-Downloading tiktoken-0.14.0-cp311-cp311-manylinux_2_28_x86_64.whl (1.2 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 60.6 MB/s  0:00:00
-Downloading tokenspeed_triton-3.9.10.post20261028-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (94.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.9/94.9 MB 187.2 MB/s  0:00:00
-Downloading torchcodec-1.0.0-py3-none-manylinux_2_27_x86_64.whl (10.0 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.0/10.0 MB 159.5 MB/s  0:00:00
-Downloading uvicorn-0.55.0-py3-none-any.whl (87 kB)
-Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (499 kB)
-Downloading uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.0 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 117.9 MB/s  0:00:00
-Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
-Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
-Downloading astor-0.8.1-py2.py3-none-any.whl (27 kB)
-Downloading blake3-1.0.11-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (385 kB)
-Downloading cachetools-8.0.5-py3-none-any.whl (19 kB)
-Downloading cbor2-6.3.0-cp311-cp311-manylinux_2_28_x86_64.whl (480 kB)
-Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
-Downloading dill-0.4.1-py3-none-any.whl (120 kB)
-Downloading einops-0.8.2-py3-none-any.whl (65 kB)
-Downloading ijson-3.6.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (135 kB)
-Downloading jmespath-1.1.0-py3-none-any.whl (20 kB)
-Downloading loguru-0.8.0-py3-none-any.whl (69 kB)
-Downloading ml_dtypes-0.7.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (467 kB)
-Downloading msgspec-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (232 kB)
-Downloading ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (183 kB)
-Downloading nvidia_cuda_nvcc-13.5.37-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (47.0 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.0/47.0 MB 182.1 MB/s  0:00:00
-Downloading nvidia_cuda_crt-13.5.37-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (166 kB)
-Downloading nvidia_ml_py-13.615.71-py3-none-any.whl (58 kB)
-Downloading nvidia_nvvm-13.5.37-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (75.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 75.1/75.1 MB 186.9 MB/s  0:00:00
-Downloading partial_json_parser-0.2.1.1.post7-py3-none-any.whl (10 kB)
-Downloading py_cpuinfo-9.0.0-py3-none-any.whl (22 kB)
-Downloading pybase64-1.5.2-cp311-cp311-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl (94 kB)
-Downloading pycparser-3.12-py3-none-any.whl (62 kB)
-Downloading python_json_logger-4.2.0-py3-none-any.whl (14 kB)
-Downloading sentencepiece-0.2.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (1.7 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 78.9 MB/s  0:00:00
-Downloading setproctitle-1.3.8-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (32 kB)
-Downloading tabulate-0.10.0-py3-none-any.whl (39 kB)
-Downloading torch_c_dlpack_ext-0.1.5-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (897 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 897.8/897.8 kB 43.8 MB/s  0:00:00
-Installing collected packages: z3-solver, torchaudio, supervisor, py-cpuinfo, nvtx, nvidia-ml-py, cuda-toolkit, websockets, uvloop, uvicorn, urllib3, triton, torchcodec, tokenspeed-triton, tabulate, setproctitle, sentencepiece, rpds-py, rignore, pyzmq, python-multipart, python-json-logger, PyNvVideoCodec, pyjwt, pycparser, pycountry, pybase64, protobuf, propcache, prometheus_client, pillow, partial-json-parser, outlines_core, orjson, opentelemetry-api, nvidia-nvvm, nvidia-nvtx, nvidia-nvshmem-cu13, nvidia-cusparse, nvidia-curand, nvidia-cufile, nvidia-cufft, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-crt, numpy, ninja, multidict, msgspec, loguru, llvmlite, llguidance, lark, jmespath, jiter, interegular, ijson, httptools, grpcio, frozenlist, fastar, einops, docstring-parser, dnspython, dill, detect-installer, cuda-tile, cloudpickle, charset_normalizer, cbor2, cachetools, blake3, attrs, astor, apache-tvm-ffi, aiohappyeyeballs, agent-detector, yarl, watchfiles, starlette, sentry-sdk, requests, referencing, opentelemetry-semantic-conventions, opentelemetry-proto, opentelemetry-exporter-http-transport, opencv-python-headless, nvidia-cutlass-dsl-libs-core, nvidia-cuda-nvcc, nvidia-cublas, numba, ml-dtypes, googleapis-common-protos, email-validator, depyf, cuda-core, cffi, aiosignal, tiktoken, sse-starlette, rich-toolkit, pydantic-settings, pydantic-extra-types, prometheus-fastapi-instrumentator, oss-harmony, opentelemetry-sdk, opentelemetry-exporter-otlp-proto-common, openai, nvidia-cutlass-dsl-libs-base, nvidia-cusolver, nvidia-cudnn-cu13, nccl4py, mcp-types, lm-format-enforcer, jsonschema-specifications, fastapi, cuda-python, cryptography, anthropic, aiohttp, opentelemetry-semantic-conventions-ai, opentelemetry-exporter-otlp-common, nvidia-cutlass-dsl-libs-cu13, nvidia-cutlass-dsl-libs-cu12, nccl-extensions, model-hosting-container-standards, jsonschema, fastsafetensors, fastapi-cloud-cli, fastapi-cli, transformers, torch, opentelemetry-exporter-otlp-proto-http, opentelemetry-exporter-otlp-proto-grpc, nvidia-cutlass-dsl, mistral_common, mcp, xgrammar, torchvision, torch-c-dlpack-ext, tokenspeed-mla, opentelemetry-exporter-otlp, instanttensor, humming-kernels, compressed-tensors, tilelang, quack-kernels, nvidia-cudnn-frontend, flashinfer-python, vllm
-  Attempting uninstall: cuda-toolkit
-    Found existing installation: cuda-toolkit 13.2.2
-    Uninstalling cuda-toolkit-13.2.2:
-      Successfully uninstalled cuda-toolkit-13.2.2
-  Attempting uninstall: triton
-    Found existing installation: triton 3.9.0
-    Uninstalling triton-3.9.0:
-      Successfully uninstalled triton-3.9.0
-  Attempting uninstall: nvidia-nvtx
-    Found existing installation: nvidia-nvtx 13.2.86
-    Uninstalling nvidia-nvtx-13.2.86:
-      Successfully uninstalled nvidia-nvtx-13.2.86
-  Attempting uninstall: nvidia-nvshmem-cu13
-    Found existing installation: nvidia-nvshmem-cu13 3.7.2
-    Uninstalling nvidia-nvshmem-cu13-3.7.2:
-      Successfully uninstalled nvidia-nvshmem-cu13-3.7.2
-  Attempting uninstall: nvidia-cusparse
-    Found existing installation: nvidia-cusparse 12.7.10.12
-    Uninstalling nvidia-cusparse-12.7.10.12:
-      Successfully uninstalled nvidia-cusparse-12.7.10.12
-  Attempting uninstall: nvidia-cufile
-    Found existing installation: nvidia-cufile 1.17.1.22
-    Uninstalling nvidia-cufile-1.17.1.22:
-      Successfully uninstalled nvidia-cufile-1.17.1.22
-  Attempting uninstall: nvidia-cufft
-    Found existing installation: nvidia-cufft 12.2.0.57
-    Uninstalling nvidia-cufft-12.2.0.57:
-      Successfully uninstalled nvidia-cufft-12.2.0.57
-  Attempting uninstall: nvidia-cuda-runtime
-    Found existing installation: nvidia-cuda-runtime 13.2.86
-    Uninstalling nvidia-cuda-runtime-13.2.86:
-      Successfully uninstalled nvidia-cuda-runtime-13.2.86
-  Attempting uninstall: nvidia-cuda-nvrtc
-    Found existing installation: nvidia-cuda-nvrtc 13.2.86
-    Uninstalling nvidia-cuda-nvrtc-13.2.86:
-      Successfully uninstalled nvidia-cuda-nvrtc-13.2.86
-  Attempting uninstall: nvidia-cuda-cupti
-    Found existing installation: nvidia-cuda-cupti 13.2.86
-    Uninstalling nvidia-cuda-cupti-13.2.86:
-      Successfully uninstalled nvidia-cuda-cupti-13.2.86
-  Attempting uninstall: numpy
-    Found existing installation: numpy 2.4.6
-    Uninstalling numpy-2.4.6:
-      Successfully uninstalled numpy-2.4.6
-  Attempting uninstall: nvidia-cublas
-    Found existing installation: nvidia-cublas 13.4.1.3
-    Uninstalling nvidia-cublas-13.4.1.3:
-      Successfully uninstalled nvidia-cublas-13.4.1.3
-  Attempting uninstall: nvidia-cusolver
-    Found existing installation: nvidia-cusolver 12.2.0.11
-    Uninstalling nvidia-cusolver-12.2.0.11:
-      Successfully uninstalled nvidia-cusolver-12.2.0.11
-  Attempting uninstall: nvidia-cudnn-cu13
-    Found existing installation: nvidia-cudnn-cu13 9.26.0.51
-    Uninstalling nvidia-cudnn-cu13-9.26.0.51:
-      Successfully uninstalled nvidia-cudnn-cu13-9.26.0.51
-  Attempting uninstall: transformers
-    Found existing installation: transformers 5.26.0
-    Uninstalling transformers-5.26.0:
-      Successfully uninstalled transformers-5.26.0
-  Attempting uninstall: torch
-    Found existing installation: torch 2.15.0
-    Uninstalling torch-2.15.0:
-      Successfully uninstalled torch-2.15.0
-
-Successfully installed PyNvVideoCodec-2.0.4 agent-detector-2.0.0 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 anthropic-2.17.0 apache-tvm-ffi-0.1.11 astor-0.8.1 attrs-26.1.0 blake3-1.0.11 cachetools-8.0.5 cbor2-6.3.0 cffi-2.1.1 charset_normalizer-3.5.3 cloudpickle-3.1.3 compressed-tensors-0.17.0 cryptography-51.0.1 cuda-core-1.2.2 cuda-python-13.5.0 cuda-tile-1.8.1 cuda-toolkit-13.0.3.0 depyf-0.20.0 detect-installer-0.2.1 dill-0.4.1 dnspython-2.9.2 docstring-parser-0.18.0 einops-0.8.2 email-validator-2.4.0 fastapi-0.136.3 fastapi-cli-0.0.34 fastapi-cloud-cli-0.29.0 fastar-0.12.0 fastsafetensors-0.5.0 flashinfer-python-0.7.3 frozenlist-1.8.0 googleapis-common-protos-1.76.0 grpcio-1.86.0 httptools-0.9.0 humming-kernels-0.1.19 ijson-3.6.0 instanttensor-0.2.3 interegular-0.3.3 jiter-0.19.0 jmespath-1.1.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 lark-1.2.2 llguidance-1.7.6 llvmlite-0.47.0 lm-format-enforcer-0.11.3 loguru-0.8.0 mcp-2.3.0 mcp-types-2.3.0 mistral_common-1.13.1 ml-dtypes-0.7.0 model-hosting-container-standards-0.1.16 msgspec-0.23.0 multidict-7.2.1 nccl-extensions-0.3.0 nccl4py-0.7.0 ninja-1.13.2 numba-0.65.0 numpy-2.3.5 nvidia-cublas-13.1.1.3 nvidia-cuda-crt-13.5.37 nvidia-cuda-cupti-13.0.85 nvidia-cuda-nvcc-13.5.37 nvidia-cuda-nvrtc-13.0.88 nvidia-cuda-runtime-13.0.96 nvidia-cudnn-cu13-9.24.0.43 nvidia-cudnn-frontend-1.34.0 nvidia-cufft-12.0.0.61 nvidia-cufile-1.15.1.6 nvidia-curand-10.4.0.35 nvidia-cusolver-12.0.4.66 nvidia-cusparse-12.6.3.3 nvidia-cutlass-dsl-4.8.0 nvidia-cutlass-dsl-libs-base-4.8.0 nvidia-cutlass-dsl-libs-core-4.8.0 nvidia-cutlass-dsl-libs-cu12-4.8.0 nvidia-cutlass-dsl-libs-cu13-4.8.0 nvidia-ml-py-13.615.71 nvidia-nvshmem-cu13-3.4.5 nvidia-nvtx-13.0.85 nvidia-nvvm-13.5.37 nvtx-0.2.15 openai-3.65.0 opencv-python-headless-5.1.0.95 opentelemetry-api-1.46.1 opentelemetry-exporter-http-transport-0.67b1 opentelemetry-exporter-otlp-1.46.1 opentelemetry-exporter-otlp-common-0.67b1 opentelemetry-exporter-otlp-proto-common-1.46.1 opentelemetry-exporter-otlp-proto-grpc-1.46.1 opentelemetry-exporter-otlp-proto-http-1.46.1 opentelemetry-proto-1.46.1 opentelemetry-sdk-1.46.1 opentelemetry-semantic-conventions-0.67b1 opentelemetry-semantic-conventions-ai-0.5.1 orjson-3.13.0 oss-harmony-0.0.12 outlines_core-0.2.14 partial-json-parser-0.2.1.1.post7 pillow-13.0.0 prometheus-fastapi-instrumentator-8.1.0 prometheus_client-0.26.0 propcache-0.5.4 protobuf-7.36.2 py-cpuinfo-9.0.0 pybase64-1.5.2 pycountry-26.2.16 pycparser-3.12 pydantic-extra-types-2.11.1 pydantic-settings-2.16.4 pyjwt-2.15.1 python-json-logger-4.2.0 python-multipart-0.0.34 pyzmq-27.3.0 quack-kernels-0.6.5 referencing-0.37.0 requests-2.34.2 rich-toolkit-0.20.6 rignore-0.8.1 rpds-py-2026.9.1 sentencepiece-0.2.3 sentry-sdk-3.0.2 setproctitle-1.3.8 sse-starlette-3.7.1 starlette-1.10.0 supervisor-4.3.0 tabulate-0.10.0 tiktoken-0.14.0 tilelang-0.1.12 tokenspeed-mla-2.0.3 tokenspeed-triton-3.9.10.post20261028 torch-2.14.0 torch-c-dlpack-ext-0.1.5 torchaudio-2.11.0 torchcodec-1.0.0 torchvision-0.29.0 transformers-5.22.2 triton-3.8.0 urllib3-2.8.0 uvicorn-0.55.0 uvloop-0.23.0 vllm-0.34.0 watchfiles-1.3.0 websockets-17.4 xgrammar-0.2.8 yarl-1.25.1 z3-solver-4.15.4.0
+Requirement already satisfied: httptools>=0.8.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm) (0.9.0)
+Requirement already satisfied: uvloop>=0.15.1 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm) (0.23.0)
+Requirement already satisfied: websockets>=13.0 in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm) (17.4)
+Requirement already satisfied: nvidia-nvvm in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from nvidia-cuda-nvcc->humming-kernels[cu13]==0.1.19->vllm) (13.5.37)
+Requirement already satisfied: nvidia-cuda-crt in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (from nvidia-cuda-nvcc->humming-kernels[cu13]==0.1.19->vllm) (13.5.37)
 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
 Requirement already satisfied: peft in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (0.22.0)
 Requirement already satisfied: safetensors in /workspace/actions-runner/_work/_tool/Python/3.11.18/x64/lib/python3.11/site-packages (0.8.0)
@@ -739,3 +303,7 @@ peft                                     0.22.0
 torch                                    2.14.0
 transformers                             5.22.2
 vllm                                     0.34.0
+Files removed: 1348 (6821.2 MB)
+Directories removed: 2220
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          60G   51G  9.9G  84% /

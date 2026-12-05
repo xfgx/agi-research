@@ -1,0 +1,37 @@
+{
+  "stats": {
+    "reduce_until_one": {
+      "tasks": 8,
+      "samples": 32,
+      "passed": 8,
+      "closed_think": 10,
+      "tasks_solved": 7,
+      "rows": 7,
+      "tokens": 155698,
+      "seconds": 154.0
+    },
+    "remove_triplets": {
+      "tasks": 8,
+      "samples": 32,
+      "passed": 19,
+      "closed_think": 21,
+      "tasks_solved": 8,
+      "rows": 13,
+      "tokens": 112761,
+      "seconds": 92.9
+    }
+  },
+  "rows": 20,
+  "args": {
+    "cmd": "gen",
+    "model": "Qwen/Qwen3.5-4B",
+    "families": "reduce_until_one,remove_triplets",
+    "n_tasks": 8,
+    "k": 4,
+    "per_task": 2,
+    "temperature": 0.7,
+    "max_tokens": 6144,
+    "seed": 20000,
+    "out": "out/gen"
+  }
+}
