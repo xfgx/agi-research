@@ -5,7 +5,7 @@ on:
     branches: [claude/run-sandbox-diag]
     paths: [".github/workflows/run-sandbox-diag.yml"]
 permissions:
-  contents: read
+  contents: write
 jobs:
   diag:
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
@@ -15,6 +15,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: |
+          exec > diag.txt 2>&1
           uname -a; cat /etc/os-release | head -3; nproc; ulimit -a
           python3 - <<'E'
           import subprocess, sys, resource
@@ -32,3 +33,8 @@ jobs:
               run({"RLIMIT_AS": mb * 2**20})
           E
           python3 -c "import sys; sys.path.insert(0,'src'); import codetasks as c; t=c.builtin_family_task('builtin:rotate',1); print(c.run_tests('def rotate_right(xs,r):\n    return xs', t['fn'], t['hidden'][:3]))"
+      - if: always()
+        run: |
+          mkdir -p docs/results/sandbox_diag && cp diag.txt docs/results/sandbox_diag/ || true
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add docs/results/sandbox_diag && git commit -m "sandbox diag [skip ci]" && git push origin HEAD:claude/run-sandbox-diag
