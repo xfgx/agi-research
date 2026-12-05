@@ -1,0 +1,131 @@
+{
+  "per_family": {
+    "elementary_ca": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 5,
+      "adapter_pass": 1,
+      "base_frac": 0.68,
+      "adapter_frac": 0.265,
+      "base_has_code": 7,
+      "adapter_has_code": 8
+    },
+    "instant_runoff": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 2,
+      "adapter_pass": 0,
+      "base_frac": 0.735,
+      "adapter_frac": 0.31,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "memory_game": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 0,
+      "adapter_pass": 0,
+      "base_frac": 0.105,
+      "adapter_frac": 0.085,
+      "base_has_code": 6,
+      "adapter_has_code": 8
+    },
+    "move_2048": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 1,
+      "adapter_pass": 0,
+      "base_frac": 0.485,
+      "adapter_frac": 0.375,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "queue_shrink": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 2,
+      "adapter_pass": 1,
+      "base_frac": 0.35,
+      "adapter_frac": 0.245,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "reduce_until_one": {
+      "split": "train",
+      "n": 8,
+      "base_pass": 6,
+      "adapter_pass": 8,
+      "base_frac": 0.765,
+      "adapter_frac": 1.0,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "remove_dominant": {
+      "split": "heldout",
+      "n": 8,
+      "base_pass": 0,
+      "adapter_pass": 8,
+      "base_frac": 0.13,
+      "adapter_frac": 1.0,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    },
+    "remove_triplets": {
+      "split": "train",
+      "n": 8,
+      "base_pass": 0,
+      "adapter_pass": 8,
+      "base_frac": 0.3,
+      "adapter_frac": 1.0,
+      "base_has_code": 8,
+      "adapter_has_code": 8
+    }
+  },
+  "missing": [],
+  "held": {
+    "n": 48,
+    "pass": {
+      "diff": 0.0,
+      "ci95": [
+        -0.16666666666666666,
+        0.16666666666666666
+      ],
+      "significant": false,
+      "n": 48
+    },
+    "hidden_frac": {
+      "diff": -0.03416666666666671,
+      "ci95": [
+        -0.18333333333333332,
+        0.11583333333333333
+      ],
+      "significant": false,
+      "n": 48
+    },
+    "base_pass_rate": 0.20833333333333334,
+    "adapter_pass_rate": 0.20833333333333334
+  },
+  "train": {
+    "n": 16,
+    "pass": {
+      "diff": 0.625,
+      "ci95": [
+        0.375,
+        0.875
+      ],
+      "significant": true,
+      "n": 16
+    },
+    "hidden_frac": {
+      "diff": 0.46749999999999997,
+      "ci95": [
+        0.26999999999999996,
+        0.65
+      ],
+      "significant": true,
+      "n": 16
+    },
+    "base_pass_rate": 0.375,
+    "adapter_pass_rate": 1.0
+  }
+}

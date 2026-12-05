@@ -1,0 +1,16 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:43<00:43, 43.17s/it]Fetching 2 files: 100%|██████████| 2/2 [00:53<00:00, 24.12s/it]Fetching 2 files: 100%|██████████| 2/2 [00:53<00:00, 26.98s/it]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 23501.21it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"i": 0, "tokens": 313, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.08, "seconds": 176.8}
+{"i": 1, "tokens": 411, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.12, "seconds": 220.4}
+{"i": 2, "tokens": 347, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.04, "seconds": 185.6}
+{"i": 3, "tokens": 350, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.2, "seconds": 183.8}
+{"i": 4, "tokens": 288, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.16, "seconds": 162.3}
+{"i": 5, "tokens": 562, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.08, "seconds": 281.9}
+{"i": 6, "tokens": 295, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.2, "seconds": 159.8}
+{"i": 7, "tokens": 338, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.16, "seconds": 184.5}
+remove_dominant Qwen/Qwen3.5-4B thinking=False: pass 0%

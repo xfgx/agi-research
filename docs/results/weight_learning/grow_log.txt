@@ -1,0 +1,7 @@
+session 0: admitted ['move_2048']
+session 1: admitted ['prune_cyclic_peaks']
+session 2: admitted ['chip_fire', 'remove_triplets']
+session 3: admitted []
+session 4: admitted ['parity_merge', 'reduce_coprime']
+session 5: admitted ['remove_dominant']
+families: 6 -> 13; model calls 185

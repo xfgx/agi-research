@@ -86,7 +86,7 @@ def download(run_id: str, dest: str) -> None:
     print("extracted to", dest, os.listdir(dest))
 
 
-def _text_only_adapter(adapter: str) -> str:
+def _text_only_adapter(adapter: str, base: str = "Qwen/Qwen3.5-2B") -> str:
     """AutoScientist trains Qwen3.5 as an image-text model (keys under
     model.language_model.*); the text-only CausalLM names them model.*. Write a
     renamed copy so PEFT attaches every LoRA module (checked by the caller)."""
@@ -99,7 +99,7 @@ def _text_only_adapter(adapter: str) -> str:
               os.path.join(dst, "adapter_model.safetensors"))
     cfg = json.load(open(os.path.join(adapter, "adapter_config.json")))
     cfg["exclude_modules"] = None
-    cfg["base_model_name_or_path"] = "Qwen/Qwen3.5-2B"
+    cfg["base_model_name_or_path"] = base
     json.dump(cfg, open(os.path.join(dst, "adapter_config.json"), "w"))
     for f in os.listdir(adapter):
         if f.startswith(("tokenizer", "special_tokens", "chat_template")):

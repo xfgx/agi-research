@@ -1,0 +1,14 @@
+trainable models: {'models': [{'id': 'google/gemma-3-4b-pt', 'display_name': 'Gemma 3 4B PT', 'api_model_size': '4B', 'context_length': 131072.0, 'methods': ['sft'], 'training_types': ['lora', 'full'], 'train_with_reasoning': False}, {'id': 'google/gemma-4-31B-it', 'display_name': 'Gemma 4 (31B Instruct)', 'api_model_size': '31B', 'context_length': 262144.0, 'methods': ['sft', 'dpo'], 'training_types': ['lora', 'full'], 'train_with_reasoning': True}, {'id': 'google/gemma-4-31B-it-VLM', 'display_name': 'Gemma 4 (31B) VLM', 'api_model_size': '31B', 'context_length': 262144.0, 'methods': ['sft', 'dpo'], 'training_types': ['lora'], 'train_with_reasoning': False}, {'id': 'openai/gpt-oss-120b', 'display_name': 'gpt-oss (120B)', 'api_model_size': '120B', 'context_length': 131072.0, 'methods': ['sft', 'dpo'], 'training_types': ['lora'], 'train_with_reasoning': True}, {'id': 'openai/gpt-oss-20b', 'display_name': 'gpt-oss (20B)', 'api_model_size': '20B', 'context_length': 131072.0, 'methods': ['sft', 'dpo'], 'training_types': ['lora'], 'train_with_reasoning': True}, {'id': 'meta-llama/Llama-3.3-70B-Instruct-Reference', 'display_name': 'Llama 3.3 (70B Instruct)', 'api_model_size': '70B', 'context_length': 131072.0, 'methods': ['sft', 'dpo'], 'training_types': ['lora', 'full'], 'train_with_reasoning': False}, {'id': 'meta-llama/Llama-4-Scout-17B-16E-Instruct', 'display_name': 'Llama 4 Scout (17B-16E Instruct)', 'api_model_size': '109B', 'context_length': 10485760.0, 'methods': ['sft', 'dpo'], 'training_ty
+reduce_until_one       first-call complete 80% | correct among complete 100% | pass 100% | calls 24 | easy
+queue_shrink           first-call complete 45% | correct among complete 100% | pass 85% | calls 37 | non_termination
+elementary_ca          first-call complete 100% | correct among complete 100% | pass 100% | calls 20 | easy
+survive_prefix         first-call complete 80% | correct among complete 90% | pass 90% | calls 25 | easy
+instant_runoff         first-call complete 100% | correct among complete 95% | pass 90% | calls 20 | easy
+memory_game            first-call complete 60% | correct among complete 100% | pass 85% | calls 31 | non_termination
+move_2048              first-call complete 100% | correct among complete 100% | pass 100% | calls 20 | easy
+prune_cyclic_peaks     first-call complete 70% | correct among complete 63% | pass 60% | calls 27 | true_blind_spot
+chip_fire              first-call complete 25% | correct among complete 94% | pass 75% | calls 43 | non_termination
+remove_triplets        first-call complete 95% | correct among complete 100% | pass 100% | calls 21 | easy
+parity_merge           first-call complete 55% | correct among complete 100% | pass 85% | calls 33 | non_termination
+reduce_coprime         first-call complete 100% | correct among complete 100% | pass 100% | calls 20 | easy
+remove_dominant        first-call complete 85% | correct among complete 75% | pass 75% | calls 23 | true_blind_spot
