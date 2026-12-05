@@ -1,0 +1,12 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 57056.25it/s]
+LoRA modules attached: 128
+Traceback (most recent call last):
+  File "/workspace/actions-runner/_work/agi-research/agi-research/evals/local_code_eval.py", line 87, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/actions-runner/_work/agi-research/agi-research/evals/local_code_eval.py", line 62, in main
+    t = make_task(a.seed + i)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/actions-runner/_work/agi-research/agi-research/evals/../src/code_curriculum.py", line 115, in make_task
+    raise RuntimeError(res["error"])
+RuntimeError: runtime: crash/timeout

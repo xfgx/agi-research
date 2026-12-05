@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 15363.49it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"i": 0, "tokens": 60, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.0, "seconds": 2.0}
+{"i": 1, "tokens": 60, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.0, "seconds": 1.5}
+{"i": 2, "tokens": 67, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.0, "seconds": 1.7}
+{"i": 3, "tokens": 60, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.0, "seconds": 1.5}
+{"i": 4, "tokens": 60, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.0, "seconds": 1.5}
+{"i": 5, "tokens": 60, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.0, "seconds": 1.5}
+{"i": 6, "tokens": 60, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.0, "seconds": 1.5}
+{"i": 7, "tokens": 60, "hit_cap": false, "has_code": true, "pass": false, "hidden_frac": 0.0, "seconds": 1.5}
+builtin:rotate Qwen/Qwen3.5-4B thinking=False: pass 0%
