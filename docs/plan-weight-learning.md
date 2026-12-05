@@ -79,3 +79,22 @@ null transfer result and the exploratory negative far transfer (-20 pp on 5 fami
   roughly 10-40 CPU-hours. The adapter download is the only Adaption API call. `run-wl-eval4.yml` runs only after a
   push to `claude/run-wl-eval4`, which needs explicit owner approval and a runner (`vars.RUNNER`, docs/compute.md;
   hosted Actions minutes were exhausted).
+
+## Pre-registered "self-train 1" (step 2: the student's own reasoning traces; written before the run)
+
+- **Data:** Qwen3.5-4B (thinking on, T = 0.7, top-p 0.95, 4,096 tokens, k = 8) solves fresh tasks of the 7 TRAIN
+  families (seeds 20000+, in rounds of 20 tasks per family). A sample is kept only if its think block closes and
+  the answer passes **all** public and hidden tests. Up to 3 distinct solutions are kept per task, and at most 300
+  rows per family. The target is 1,200 rows (platform minimum 1,000). The budget is 4,000 samples or 120 minutes.
+  No held-out family is generated (asserted).
+- **Training:** one AutoScientist SFT run, 1 iteration, LoRA (platform-derived hyperparameters), with the trace as
+  `reasoning_trace`. If the platform rejects that column, the trace is embedded as a think block in the completion.
+  The log records which variant ran.
+- **Evaluation:** base vs trained (merged LoRA), vLLM, greedy, **thinking on**, 6,144 new tokens. The 21 held-out v2
+  families x 8 tasks (seed 40000+, the same tasks as eval4), plus reduce_until_one and remove_triplets as an
+  in-family sanity check.
+- **Primary:** paired bootstrap 95% CI over the 168 held-out tasks (adapter - base). Transfer is claimed only if the
+  CI of the pass rate or of the hidden-test fraction is above 0. Harm is claimed only if it is below 0. Otherwise
+  "no detectable effect".
+- **Mechanism (reported):** the rate of replies that hit the token cap, base vs trained. A gain that comes only from
+  shorter, terminating reasoning still counts as transfer of reasoning control, and is reported as such.
