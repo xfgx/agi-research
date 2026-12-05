@@ -54,6 +54,8 @@ def main() -> int:
         n_lora = sum(1 for n, _ in model.named_modules() if n.endswith("lora_A"))
         print(f"LoRA modules attached: {n_lora}", flush=True)
         assert n_lora > 0, "adapter did not attach"
+    if torch.cuda.is_available():
+        model = model.to("cuda")
     model.eval()
     rows = []
     for i in range(a.n):
@@ -61,6 +63,7 @@ def main() -> int:
         msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": t["task"]}]
         enc = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt", return_dict=True,
                                       enable_thinking=a.thinking)
+        enc = enc.to(model.device)
         t0 = time.time()
         with torch.no_grad():
             g = model.generate(**enc, max_new_tokens=a.max_new_tokens, do_sample=False)
