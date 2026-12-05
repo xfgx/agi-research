@@ -537,6 +537,25 @@ def test_weight_learning_build_explicit_heldout_no_leak():
         assert all(r["family"] != fams[0].name for r in rows)
 
 
+def test_builtin_family_task_deterministic():
+    import random as _r
+    import codetasks as ct
+    for fam in ("builtin:rotate", "hard:stack_vm", "hard:josephus_var"):
+        a, b = ct.builtin_family_task(fam, 40000), ct.builtin_family_task(fam, 40000)
+        assert a == b and a["template"] == fam.split(":")[1] and len(a["hidden"]) == 25
+    # make_task keeps the same rng call order as before the refactor
+    r2 = _r.Random(7)
+    assert ct.make_task(_r.Random(7)) == ct.make_template_task(r2.choice(ct.TEMPLATES), r2)
+
+
+def test_wl_split_v2_has_no_train_or_lookalike():
+    from wl_split import split, TRAIN, THRESHOLD
+    s = split()
+    assert not set(s["heldout"]) & set(TRAIN) and "remove_dominant" in s["excluded"]
+    assert all(s["overlap"][n]["max_overlap"] < THRESHOLD for n in s["heldout"])
+    assert len(s["heldout"]) >= 20
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

@@ -51,3 +51,31 @@ specifications better?**
   (adapter - base). **Transfer is claimed only if the CI of the hidden-test fraction or of the pass rate is above 0.**
   A gain on train families alone is memorisation. With 48 held-out tasks, only large effects are detectable;
   a null result is "no detectable transfer", not "no transfer".
+
+## Pre-registered re-test "eval4" (written before any eval4 run; next step 3 of results-weight-learning-1.md)
+
+Why: eval3 had only 48 held-out tasks, and one held-out family (remove_dominant) has a look-alike in train. Both the
+null transfer result and the exploratory negative far transfer (-20 pp on 5 families) need a cleaner, larger test.
+
+- **Model and adapter:** unchanged. The same Qwen3.5-4B base and the same LoRA (AutoScientist 459867ed). No retraining,
+  so this tests the existing adapter, not a new recipe.
+- **Held-out split v2** (`evals/wl_split.py` -> `docs/results/weight_learning/split_v2.json`): every generated
+  family not in train, plus all 16 hand-written templates in `src/codetasks.py` (10 easy as `builtin:*`, 6 hard as
+  `hard:*`). A family is excluded as a look-alike if its spec word-set Jaccard to any train family is >= 0.30, or if it
+  has the structural "repeatedly rewrite/delete at the smallest qualifying index" pattern. Only remove_dominant is
+  excluded (0.34). The other 21 are below 0.25.
+- **Tasks:** 8 per family, fresh seeds 40000+ (eval3 used 30000+). 168 held-out tasks per arm. Same settings as eval3:
+  CPU, greedy, no thinking, 3,072 new tokens, identical tasks for base and adapter.
+- **Primary analysis** (`evals/wl_analyze.py`, paired bootstrap 95% CI over the 168 tasks, adapter - base):
+  - Transfer is claimed only if the CI of the pass rate or of the hidden-test fraction is above 0.
+  - Negative transfer is claimed only if the CI of the pass rate or of the hidden-test fraction is below 0. This
+    replicates or refutes the eval3 exploratory finding.
+  - Otherwise: "no detectable effect". The expected CI half-width at n = 168 is about ±9 pp (eval3: ±17 pp at n = 48).
+- **Secondary (reported, not claims on their own):** (a) the 16 hand-written templates alone. None of them appeared in
+  any training or earlier evaluation, so this is the cleanest replication. (b) The 5 generated families alone, on fresh
+  seeds, for a direct comparison with eval3. (c) Families at ceiling, where base passes 8/8: only negative transfer can
+  show there.
+- **Cost and approval:** 42 CPU jobs (21 families x 2 arms). From eval3's per-task times (about 0.3-18 min), this is
+  roughly 10-40 CPU-hours. The adapter download is the only Adaption API call. `run-wl-eval4.yml` runs only after a
+  push to `claude/run-wl-eval4`, which needs explicit owner approval and a runner (`vars.RUNNER`, docs/compute.md;
+  hosted Actions minutes were exhausted).
